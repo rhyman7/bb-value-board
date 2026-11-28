@@ -184,3 +184,29 @@ button.linkish { all: unset; cursor: pointer; color: var(--link); text-decoratio
 button.linkish:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 tr.on td { background: var(--raised); }
 #night { scroll-margin-top: 64px; }
+
+/* ---- The shared page frame (Nov 28, 2026; rhyman7.github.io's DESIGN.md and /site.css, which each
+   page links before this file). Screen only, so print is as it was. The page sits at the site's
+   width and left edge and opens with the title block (section label, title on one line, one
+   sentence); the board's own section links are the row under the title instead of a row above
+   it, and still stick to the top while scrolling. Headings take the site's type (48px title,
+   24px section headings, normal width). The section label is hidden in print. ---- */
+@media print { .wgb-eyebrow { display: none; } }
+@media screen {
+  .wrap { --gutter: 22px; max-width: 1280px; display: flex; flex-direction: column; padding-block: 0 64px; }
+  header.top { order: 0; gap: 0; padding-block: 40px 0; }
+  header.top h1 { margin: 6px 0 8px; font-size: 48px; line-height: 1.08; font-stretch: normal; letter-spacing: -.01em; }
+  header.top h1 br { display: none; }
+  header.top .lede { max-width: 640px; font-size: 15px; color: var(--ink-3); }
+  header.top .stamp { margin-top: 8px; }
+  .bar { order: 1; margin-top: 16px; }
+  main { order: 2; }
+  footer.site { order: 3; }
+  h2 { font-size: 24px; line-height: 1.2; font-stretch: normal; letter-spacing: 0; }
+}
+@media screen and (max-width: 760px) {
+  .wrap { --gutter: 16px; padding-block: 0 48px; }
+  header.top { padding-top: 24px; }
+  header.top h1 { font-size: 28px; }
+  .caveat h2 { font-size: 20px; }
+}
