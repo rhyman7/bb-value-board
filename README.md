@@ -201,3 +201,7 @@ unchanged** (checked page by page for both boards, Players and Past nights).
 - Section headings are 24px at normal width. The condensed type stays on the game cards.
 - Each `<h1>` keeps its `<br>` for print, with a space before it so the title reads right on one
   line on screen.
+- **The sweep (step 7):** browser tab titles are "Page · Nightly Hardwood Slate" in sentence case
+  (the game page's title is set in `docs/game.js`), and the page titles themselves are sentence
+  case ("NBA value board", "Player projections", "Past nights"). The capital letters are the only
+  change to print.
