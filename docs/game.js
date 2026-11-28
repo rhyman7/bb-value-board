@@ -72,7 +72,7 @@
     try { const r = await fetch(`../feed/${L}.json`, { cache: "no-cache" }); feed = r.ok ? await r.json() : null; } catch (e) { feed = null; }
     const g = feed && feed.games.find((x) => x.id === id);
     if (!g) { $("#page").innerHTML = '<p class="empty">This game is not on the board any more. <a href="./">Back to the board</a>.</p>'; return; }
-    document.title = `${g.away} at ${g.home} · ${L === "nba" ? "NBA" : "College"} Value Board`;
+    document.title = `${g.away} at ${g.home} · ${L === "nba" ? "NBA" : "College"} value board · Nightly Hardwood Slate`;
     const T = feed.teams || {};
     const nTeams = feed.nTeams || Object.keys(T).length || 30;
     const ph = g.win_prob, pa = 1 - ph;
