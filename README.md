@@ -185,3 +185,19 @@ The boards wear the Weekly Gridiron Board's dark look: every colour is a token a
 Headings are condensed Archivo. With the shared bar on (`html.wgb-shell-on`) the board's name and
 its link to the other board (`li.xboard`) are hidden, since the bar's basketball row has both; the
 board's own row of section links stays.
+
+## The shared page frame (Nov 28, 2026)
+
+Step 6 of the one-page-frame plan (Project doc `claude/plan-one-page-frame-2026-11-28.md`; rules
+in rhyman7.github.io's `DESIGN.md`, styles in `/site.css`, which every board page links before
+`board.css`). The rules are the last block of `docs/board.css` and are **screen only, so print is
+unchanged** (checked page by page for both boards, Players and Past nights).
+
+- Pages sit at the site's width (1280px) and left edge and open with the title block: a section
+  label (`wgb-eyebrow`, "Basketball · NBA" or "Basketball · College", hidden in print), the
+  title on one line at 48px (28px on a phone), one sentence, the update stamp.
+- The board's own section links (`.bar`) are the row under the title, not above it (CSS `order`;
+  the markup order is unchanged), and still stick to the top while scrolling.
+- Section headings are 24px at normal width. The condensed type stays on the game cards.
+- Each `<h1>` keeps its `<br>` for print, with a space before it so the title reads right on one
+  line on screen.
