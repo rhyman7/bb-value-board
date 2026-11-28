@@ -88,7 +88,7 @@
       try { const r = await fetch("../feed/cbb_players.json", { cache: "no-cache" }); const pf = r.ok ? await r.json() : null; g.players = pf && pf.games && pf.games[g.id]; } catch (e) { g.players = null; }
     }
     $("#page").innerHTML = `
-      <p class="crumbs"><a href="./">&larr; All games</a><span>${dayLabel(g.date)}${g.neutral ? " · neutral site" : ""}</span></p>
+      <p class="crumbs"><a href="./">&larr; All games</a><span>${dayLabel(g.date)}${g.neutral ? " · neutral site" : ""}</span><a href="/${L === "cbb" ? "cbb" : "nba"}/matchup.html?game=${encodeURIComponent(g.id)}">Full matchup breakdown: luck, form, schedule, Four Factors &rarr;</a></p>
       <div class="gh">${team(g.away, pa, g.rest && g.rest.away, pa > ph)}${team(g.home, ph, g.rest && g.rest.home, ph >= pa)}</div>
       <aside class="caveat slim"><p>The model trails the closing line (see the <a href="./#model">model record</a>). Its number is shown next to the market's for context, not as a bet.</p></aside>
       <section><div class="section-head"><h2>The numbers</h2></div><div class="tbl-wrap"><table>
