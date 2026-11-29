@@ -1,0 +1,52 @@
+name: Odds API 5M backfill (lines)
+
+# One-off pull for the Nov 29, 2026 backfill (Ryan: 5M plan, 2.5M cap for that month's backfills;
+# this workflow's share is capped below at about 130,000). Starts on a single push to the odds-5m
+# branch; the bot's own commit back doesn't trigger another run. Resumable: a rerun skips what is
+# already in the files, so start a fresh run (never Re-run) if it stops.
+#   1. US-book spreads and totals: every season in data/odds/plan.json, 11 AM ET and the
+#      night-before snapshot (oddsapi/history.py).
+#   2. Pinnacle spreads, totals and moneylines, NBA and college, every season (oddsapi/sharp_history.py).
+on:
+  push:
+    branches: [odds-5m]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds-history
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: US books, both snapshots
+        run: python -m oddsapi.history
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          MAX_CREDITS: "70000"
+      - name: Pinnacle, all markets
+        if: always()
+        run: python -m oddsapi.sharp_history
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          LEAGUES: nba,cbb
+          MARKETS: spreads,totals,h2h
+          MAX_CREDITS: "65000"
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/odds
+          if git diff --staged --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Odds API 5M backfill: past lines"
+          git push
