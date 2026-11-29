@@ -210,3 +210,16 @@ tr.on td { background: var(--raised); }
   header.top h1 { font-size: 28px; }
   .caveat h2 { font-size: 20px; }
 }
+
+/* ---- The sweep, round 2 (step 7 of the one-page-frame plan, Nov 28, 2026; Ryan's choices 1B and
+   2B). Screen only: nothing printed changes. Labels and notes are never under 13px (column
+   heads, game-card labels, spot notes, tile labels, tags, result chips, the footer); the small
+   numbers under a projection keep their size. On a phone the switches, sort buttons, search
+   boxes and "Show more" buttons are 44px tall. The section links already stay in view, so the
+   filters do not stick as well. ---- */
+@media screen {
+  th, th .muted, button.sort, .spots li, .bug-top span, .bug-lines .h, .tile .lab, .tag, .res, footer.site p { font-size: 13px !important; }
+}
+@media screen and (max-width: 760px) {
+  .seg button, button.sort, input.search, button.more, p > button { min-height: 44px; }
+}
