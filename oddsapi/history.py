@@ -1,5 +1,5 @@
 """Past spreads and totals from the Odds API, one snapshot per game day at 16:00 UTC (11 AM ET in
-winter), for the seasons in data/odds/plan.json. A snapshot holds every upcoming game with each US
+winter), for the seasons in data/odds/plan.json. Keys ending in _n are a second, night-before snapshot (02:00 UTC). A snapshot holds every upcoming game with each US
 book's line at that moment, so a game's earliest snapshot is our stand-in for its opener (at most a
 day before tip). Cost: 10 credits per market per snapshot, so 20 a day for spreads and totals.
 
@@ -21,6 +21,13 @@ from . import client
 DIR = Path(__file__).resolve().parent.parent / "data" / "odds"
 COLS = ["snapshot", "event_id", "commence_time", "home_team", "away_team", "book", "last_update",
         "home_spread", "home_spread_price", "away_spread_price", "total", "over_price", "under_price"]
+COLS_ML = COLS + ["home_ml", "away_ml"]     # files that also ask for h2h (oddsapi/sharp_history.py)
+
+
+def snap_time(key):
+    """Plan keys ending in _n are the night-before snapshot: 02:00 UTC on the game day (9 PM ET the
+    evening before in winter), the nearest stand-in for the opener. Others are 16:00 UTC (11 AM ET)."""
+    return "02:00:00Z" if key.endswith("_n") else "16:00:00Z"
 
 
 def rows_from(snap, hours=40):
@@ -44,6 +51,12 @@ def rows_from(snap, hours=40):
                             r["home_spread"], r["home_spread_price"] = o.get("point"), o.get("price")
                         elif o["name"] == e["away_team"]:
                             r["away_spread_price"] = o.get("price")
+                elif m["key"] == "h2h":
+                    for o in m["outcomes"]:
+                        if o["name"] == e["home_team"]:
+                            r["home_ml"] = o.get("price")
+                        elif o["name"] == e["away_team"]:
+                            r["away_ml"] = o.get("price")
                 elif m["key"] == "totals":
                     for o in m["outcomes"]:
                         if o["name"].lower() == "over":
@@ -77,7 +90,7 @@ def run():
                     return
                 try:
                     snap, _ = client.get(f"/historical/sports/{sport}/odds", regions="us", markets="spreads,totals",
-                                         oddsFormat="american", date=f"{d}T16:00:00Z")
+                                         oddsFormat="american", date=f"{d}T{snap_time(key)}")
                 except Exception as ex:
                     print("  failed", key, d, repr(ex))
                     continue
