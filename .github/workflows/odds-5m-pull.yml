@@ -28,19 +28,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: US books, both snapshots
+      # Nov 29, 2026: US-book moneylines at the 11 AM snapshot for the sharp-price moneyline test
+      # (run by hand from the odds-ml branch; about 18,800 credits). The earlier steps (spreads and
+      # totals, Pinnacle) are finished and removed so a run cannot repeat them.
+      - name: US books, moneylines (11 AM)
         run: python -m oddsapi.history
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          MAX_CREDITS: "70000"
-      - name: Pinnacle, all markets
-        if: always()
-        run: python -m oddsapi.sharp_history
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          LEAGUES: nba,cbb
-          MARKETS: spreads,totals,h2h
-          MAX_CREDITS: "65000"
+          MARKETS: h2h
+          MAX_CREDITS: "20000"
       - name: Commit
         if: always()
         run: |
@@ -48,5 +44,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/odds
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "Odds API 5M backfill: past lines"
+          git commit -m "Odds API backfill: US-book moneylines [skip ci]"
           git push

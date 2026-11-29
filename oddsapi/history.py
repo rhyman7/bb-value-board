@@ -70,26 +70,33 @@ def rows_from(snap, hours=40):
 def run():
     cap = int(os.environ.get("MAX_CREDITS", "13000"))
     plan = json.loads((DIR / "plan.json").read_text())
+    # MARKETS=h2h (Nov 29, 2026): US-book moneylines at the 11 AM snapshot only, into <key>_ml.csv.gz,
+    # 10 credits a day. The default (spreads,totals) writes the files the backtests read, as before.
+    markets = os.environ.get("MARKETS", "spreads,totals")
+    ml = markets == "h2h"
+    cols, per = (COLS_ML, 10) if ml else (COLS, 20)
     for key, days in plan.items():
+        if ml and key.endswith("_n"):
+            continue
         sport = client.SPORTS[key.split("_")[0]]
-        path = DIR / f"{key}.csv.gz"
+        path = DIR / f"{key}{'_ml' if ml else ''}.csv.gz"
         done = set()
         if path.exists():
             with gzip.open(path, "rt", newline="") as f:
                 done = {r["snapshot_day"] for r in csv.DictReader(f)}
         new = not path.exists()
         with gzip.open(path, "at", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=["snapshot_day"] + COLS)
+            w = csv.DictWriter(f, fieldnames=["snapshot_day"] + cols, extrasaction="ignore")
             if new:
                 w.writeheader()
             for d in days:
                 if d in done:
                     continue
-                if client.used_total + 20 > cap:
+                if client.used_total + per > cap:
                     print(f"stopping: {client.used_total} credits used, cap {cap}")
                     return
                 try:
-                    snap, _ = client.get(f"/historical/sports/{sport}/odds", regions="us", markets="spreads,totals",
+                    snap, _ = client.get(f"/historical/sports/{sport}/odds", regions="us", markets=markets,
                                          oddsFormat="american", date=f"{d}T{snap_time(key)}")
                 except Exception as ex:
                     print("  failed", key, d, repr(ex))
