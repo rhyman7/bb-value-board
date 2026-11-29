@@ -1,22 +1,22 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "runs": 39,
  "games_logged": 38,
- "news_events": 8,
- "line_moved_toward_model_pct": null,
- "avg_move_toward_model": 0.0,
+ "news_events": 9,
+ "line_moved_toward_model_pct": 0.0,
+ "avg_move_toward_model": -0.11,
  "record_at_news_line": {
-  "w": 4,
+  "w": 5,
   "l": 4,
   "p": 0,
-  "pct": 50.0,
-  "se": 17.7
+  "pct": 55.6,
+  "se": 16.7
  },
  "record_at_close_same_side": {
-  "w": 4,
+  "w": 5,
   "l": 4,
   "p": 0,
-  "pct": 50.0,
-  "se": 17.7
+  "pct": 55.6,
+  "se": 16.7
  }
 }

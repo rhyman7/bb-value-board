@@ -3,14 +3,14 @@
  "read_at": "2026-11-29T01:07:00+00:00",
  "tonight": [],
  "record": {
-  "bets": 1,
+  "bets": 2,
   "w": 0,
-  "l": 1,
+  "l": 2,
   "p": 0,
-  "units": -1.0,
+  "units": -2.0,
   "roi": -100.0,
-  "avg_clv_pts": 0.0,
-  "beat_close_pct": 0.0
+  "avg_clv_pts": 1.5,
+  "beat_close_pct": 50.0
  },
  "backtest": "Past lines, 2024-26: 145 bets, 55.9%, +9.4% \u00b1 7.9%; beat the closing line 54% of the time."
 }
