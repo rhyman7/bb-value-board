@@ -205,3 +205,7 @@ unchanged** (checked page by page for both boards, Players and Past nights).
   (the game page's title is set in `docs/game.js`), and the page titles themselves are sentence
   case ("NBA value board", "Player projections", "Past nights"). The capital letters are the only
   change to print.
+- **The sweep, round 2 (Nov 28, 2026):** labels and notes are never under 13px and, on a phone,
+  switches, sort buttons, search boxes and "Show more" buttons are 44px tall (last block of
+  `docs/board.css`, screen only; print compared and unchanged). The small numbers under a
+  projection keep their size. Back to top comes from the shared `site-bar.js`.
