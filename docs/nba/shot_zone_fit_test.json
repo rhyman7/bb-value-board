@@ -1,0 +1,239 @@
+{
+ "rule": "claude/plan-nba-shot-zone-fit-test-2026-11-30.md",
+ "delta": {
+  "points": 0.0,
+  "threes": 0.0
+ },
+ "fit_spread": {
+  "points": {
+   "sd": 0.0216,
+   "p5": -0.0351,
+   "p95": 0.0352,
+   "zero_share": 0.03
+  },
+  "threes": {
+   "sd": 0.0266,
+   "p5": -0.0431,
+   "p95": 0.0436,
+   "zero_share": 0.048
+  }
+ },
+ "mae": {
+  "points": {
+   "tuning": {
+    "with_minus_without": 0.0,
+    "se": 0.0,
+    "n": 72444
+   },
+   "holdout": {
+    "with_minus_without": 0.0,
+    "se": 0.0,
+    "n": 76727
+   }
+  },
+  "threes": {
+   "tuning": {
+    "with_minus_without": 0.0,
+    "se": 0.0,
+    "n": 72444
+   },
+   "holdout": {
+    "with_minus_without": 0.0,
+    "se": 0.0,
+    "n": 76727
+   }
+  }
+ },
+ "brier_vs_baseline": {
+  "points": {
+   "with_minus_without": 0.0,
+   "se": 0.0,
+   "n": 29828
+  },
+  "threes": {
+   "with_minus_without": 0.0,
+   "se": 0.0,
+   "n": 26112
+  }
+ },
+ "props_check": {
+  "points": {
+   "2024": {
+    "overs_fit_plus5": {
+     "n": 54,
+     "win": 0.5,
+     "return": -0.039,
+     "return_se": 0.132
+    },
+    "unders_fit_minus5": {
+     "n": 62,
+     "win": 0.419,
+     "return": -0.209,
+     "return_se": 0.119
+    },
+    "all_overs": {
+     "n": 8438,
+     "win": 0.482,
+     "return": -0.072,
+     "return_se": 0.01
+    },
+    "all_unders": {
+     "n": 8438,
+     "win": 0.518,
+     "return": -0.008,
+     "return_se": 0.01
+    }
+   },
+   "2025": {
+    "overs_fit_plus5": {
+     "n": 44,
+     "win": 0.591,
+     "return": 0.13,
+     "return_se": 0.144
+    },
+    "unders_fit_minus5": {
+     "n": 224,
+     "win": 0.513,
+     "return": -0.02,
+     "return_se": 0.064
+    },
+    "all_overs": {
+     "n": 9603,
+     "win": 0.497,
+     "return": -0.045,
+     "return_se": 0.01
+    },
+    "all_unders": {
+     "n": 9603,
+     "win": 0.503,
+     "return": -0.041,
+     "return_se": 0.01
+    }
+   },
+   "2026": {
+    "overs_fit_plus5": {
+     "n": 529,
+     "win": 0.512,
+     "return": -0.022,
+     "return_se": 0.042
+    },
+    "unders_fit_minus5": {
+     "n": 159,
+     "win": 0.509,
+     "return": -0.026,
+     "return_se": 0.076
+    },
+    "all_overs": {
+     "n": 11787,
+     "win": 0.488,
+     "return": -0.063,
+     "return_se": 0.009
+    },
+    "all_unders": {
+     "n": 11787,
+     "win": 0.512,
+     "return": -0.026,
+     "return_se": 0.009
+    }
+   }
+  },
+  "threes": {
+   "2024": {
+    "overs_fit_plus5": {
+     "n": 393,
+     "win": 0.45,
+     "return": -0.15,
+     "return_se": 0.049
+    },
+    "unders_fit_minus5": {
+     "n": 278,
+     "win": 0.478,
+     "return": -0.104,
+     "return_se": 0.058
+    },
+    "all_overs": {
+     "n": 8099,
+     "win": 0.468,
+     "return": -0.088,
+     "return_se": 0.011
+    },
+    "all_unders": {
+     "n": 8099,
+     "win": 0.532,
+     "return": -0.006,
+     "return_se": 0.011
+    }
+   },
+   "2025": {
+    "overs_fit_plus5": {
+     "n": 168,
+     "win": 0.429,
+     "return": -0.173,
+     "return_se": 0.075
+    },
+    "unders_fit_minus5": {
+     "n": 237,
+     "win": 0.515,
+     "return": -0.025,
+     "return_se": 0.063
+    },
+    "all_overs": {
+     "n": 8206,
+     "win": 0.475,
+     "return": -0.059,
+     "return_se": 0.011
+    },
+    "all_unders": {
+     "n": 8206,
+     "win": 0.525,
+     "return": -0.025,
+     "return_se": 0.01
+    }
+   },
+   "2026": {
+    "overs_fit_plus5": {
+     "n": 157,
+     "win": 0.459,
+     "return": -0.091,
+     "return_se": 0.081
+    },
+    "unders_fit_minus5": {
+     "n": 210,
+     "win": 0.519,
+     "return": -0.048,
+     "return_se": 0.065
+    },
+    "all_overs": {
+     "n": 9807,
+     "win": 0.458,
+     "return": -0.087,
+     "return_se": 0.01
+    },
+    "all_unders": {
+     "n": 9807,
+     "win": 0.542,
+     "return": -0.003,
+     "return_se": 0.009
+    }
+   }
+  }
+ },
+ "kept": {
+  "points": {
+   "checks": {
+    "mae_tuning_better": false,
+    "mae_holdout_1se": false,
+    "brier_holdout_1se": false
+   },
+   "kept": false
+  },
+  "threes": {
+   "checks": {
+    "mae_tuning_better": false,
+    "mae_holdout_1se": false,
+    "brier_holdout_1se": false
+   },
+   "kept": false
+  }
+ }
+}
