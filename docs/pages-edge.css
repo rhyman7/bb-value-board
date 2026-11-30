@@ -1,0 +1,73 @@
+/* The +EDGE look on the boards' Game, Players and Past nights pages (Nov 30, 2026). Screen only,
+   with board-edge.css (the navy tokens, pills and the warning card). pages-edge.js adds the pe-x
+   pieces, hidden in print; pe-hide marks what they replace on screen, which still prints. */
+@media screen {
+  html.edge-look .pe-hide { display: none !important; }
+  html.edge-look section, html.edge-look .grades > div, html.edge-look .two > div { min-width: 0; }
+  html.edge-look .tbl-wrap { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--wgb-radius-card, 16px); padding: 4px 10px; }
+  html.edge-look .tbl-wrap table th { border-bottom-color: var(--rule); }
+  html.edge-look h3 { font: 800 16px/1.3 var(--wgb-font, var(--sans)); }
+  html.edge-look .crumbs a { color: var(--ink); }
+  html.edge-look .caveat.slim { padding-left: 60px; }
+  html.edge-look .tiles .tile, html.edge-look .tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; }
+  html.edge-look .tile b { font-family: var(--wgb-narrow, var(--display)); }
+  html.edge-look .search { border-radius: 999px; background: var(--page); border-color: var(--rule); }
+  html.edge-look button.more { border-radius: 999px; }
+  html.edge-look .contrib { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--wgb-radius-card, 16px); padding: 12px 16px; }
+  html.edge-look .rk { border-radius: 999px; }
+  .pe-card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--wgb-radius-card, 16px); padding: 14px 16px; min-width: 0; }
+  .pe-h { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pe-h b { font-size: 15px; }
+  .pe-h small { font-size: 12.5px; color: var(--ink-3); }
+  .pe-h small i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin: 0 4px 0 8px; vertical-align: 0; }
+
+  /* Game */
+  .pe-gh { display: grid; gap: 12px; }
+  .pe-teams { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+  .pe-t { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .pe-t.r { flex-direction: row-reverse; text-align: right; }
+  .pe-t .wgb-chip { min-width: 46px; height: 46px; padding: 0 5px; font-size: 15px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+  .pe-t b { display: block; font: 700 20px var(--wgb-narrow, var(--display)); }
+  .pe-t small { display: block; font-size: 12.5px; color: var(--ink-3); }
+  .pe-at { color: var(--ink-3); font-weight: 700; font-size: 13px; }
+  .pe-wp { display: flex; gap: 2px; height: 32px; border-radius: 10px; overflow: hidden; font: 700 16px var(--wgb-narrow, var(--display)); }
+  .pe-wp i { display: flex; align-items: center; padding: 0 12px; font-style: normal; }
+  .pe-wp i:last-child { justify-content: flex-end; }
+  .pe-cap { font-size: 12.5px; color: var(--ink-3); }
+  .pe-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pe-tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 11px 13px; min-width: 0; }
+  .pe-tile span { display: block; font-size: 12.5px; color: var(--ink-3); }
+  .pe-tile b { display: block; font: 700 22px/1.15 var(--wgb-narrow, var(--display)); margin-top: 3px; overflow-wrap: anywhere; }
+  .pe-tile small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+  .pe-wl { display: flex; gap: 4px; margin: 6px 0 10px; }
+  .pe-wl i { flex: 1; height: 26px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; }
+  .pe-wl i.w { background: rgba(129, 243, 147, .18); color: #81f393; }
+  .pe-wl i.l { background: rgba(255, 107, 107, .16); color: #ff6b6b; }
+  @media (max-width: 560px) { .pe-tiles { grid-template-columns: 1fr; } .pe-t b { font-size: 17px; } }
+
+  /* Players */
+  html.edge-look small.pe-up { color: #81f393; }
+  html.edge-look small.pe-dn { color: #ff8a8a; }
+  html.edge-look small.pe-up::before { content: "\25B2 "; font-size: 9px; }
+  html.edge-look small.pe-dn::before { content: "\25BC "; font-size: 9px; }
+
+  /* Past nights */
+  .pe-be { position: relative; display: block; height: 6px; margin-top: 10px; border-radius: 99px; background: var(--rule); }
+  .pe-be i { display: block; height: 100%; border-radius: 99px; background: #ff6b6b; }
+  .pe-be.up i { background: #81f393; }
+  .pe-be.plain i { background: var(--ink-3); }
+  .pe-be b { position: absolute; top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: var(--ink); }
+  .pe-nights { margin-bottom: 12px; }
+  .pe-cols { display: flex; align-items: stretch; gap: 6px; height: 130px; overflow-x: auto; scrollbar-width: none; }
+  .pe-cols button { flex: 1 0 22px; display: grid; grid-template-rows: 1fr auto; gap: 4px; padding: 0; border: 0; background: none; color: var(--ink-3); cursor: pointer; font: inherit; }
+  .pe-cols .c { display: flex; flex-direction: column-reverse; gap: 2px; min-height: 0; }
+  .pe-cols .c i { display: block; border-radius: 3px; }
+  .pe-cols i.w, .pe-h i.w { background: #81f393; }
+  .pe-cols i.l, .pe-h i.l { background: #ff6b6b; opacity: .8; }
+  .pe-cols small { font-size: 11px; text-align: center; }
+  .pe-cols button.on small { color: var(--ink); font-weight: 800; }
+  .pe-cols button.on .c { box-shadow: 0 0 0 2px var(--raised); border-radius: 3px; }
+}
+@media print {
+  .pe-x { display: none !important; }
+}
