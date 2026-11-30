@@ -130,7 +130,9 @@
         list = list.filter((g) => g.home.toUpperCase().includes(t) || g.away.toUpperCase().includes(t));
       }
       if (state.sort === "gap") list = [...list].sort((a, b) => gapSize(b) - gapSize(a));
-      box.innerHTML = list.length ? `<div class="cards">${list.map(card).join("")}</div>` : '<p class="empty">No games match.</p>';
+      // the +EDGE look (board-edge.js): cards with a market/model track on screen, these for print
+      const EB = window.BBEDGE && window.BBEDGE.on;
+      box.innerHTML = list.length ? `${EB ? window.BBEDGE.games(list) : ""}<div class="cards${EB ? " eb-print-only" : ""}">${list.map(card).join("")}</div>` : '<p class="empty">No games match.</p>';
     }
     daySeg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.day = b.dataset.day || null; render(); } });
     sortSeg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.sort = b.dataset.sort; render(); } });
@@ -326,7 +328,8 @@
       tonight = `<h3>${esc(dayLabel(k.date, true))}: ${(k.games || []).length} game${(k.games || []).length === 1 ? "" : "s"}</h3>
         <p class="note">${games}. ${locked ? "Locked at the first tip." : `Place it before the first tip, ${et(k.first_tip)}; DraftKings sets the actual cutoff.`}
         The winning number is usually about <b>${Math.round(k.median_winning_pra)}</b> PRA.${outs.length ? " Listed out: " + outs.map(esc).join(", ") + "." : ""}</p>
-        <div class="tbl-wrap"><table><thead><tr><th>Player</th><th>Chance to lead</th><th>Projected PRA <span class="muted">pts/reb/ast</span></th><th>Season avg PRA</th></tr></thead>
+        ${window.BBEDGE ? window.BBEDGE.kotc(k) : ""}
+        <div class="tbl-wrap${window.BBEDGE && window.BBEDGE.on ? " eb-print-only" : ""}"><table><thead><tr><th>Player</th><th>Chance to lead</th><th>Projected PRA <span class="muted">pts/reb/ast</span></th><th>Season avg PRA</th></tr></thead>
         <tbody>${t.map(row).join("")}</tbody></table></div>`;
     }
     const rc = k.record;
@@ -367,6 +370,13 @@
     box.innerHTML = `<p class="note"><strong>Not proven.</strong> ${esc(pp.backtest)}</p>${tonight}<h3 style="margin-top:20px">Record</h3>${record}`;
     const more = $("#picks-more");
     if (more) more.addEventListener("click", () => { $("#picks-rows").innerHTML = t.map(row).join(""); more.remove(); });
+    if (window.BBEDGE && window.BBEDGE.on && t.length) {
+      // on screen the picks are cards (board-edge.js); the table above stays for print
+      const tw = box.querySelector(".tbl-wrap"); if (tw) tw.classList.add("eb-print-only");
+      if (more) more.parentElement.classList.add("eb-print-only");
+      const h = box.querySelector("h3"); if (h) h.classList.add("eb-print-only");
+      window.BBEDGE.picks(pp, box);
+    }
   }
 
   // NBA only: US-book spreads that beat Pinnacle's fair price (nbamodel/sharp.py)
@@ -414,6 +424,13 @@
     const mlHtml = mlSection(ml);
     if (mlHtml) $("#model-body").insertAdjacentHTML("beforeend", mlHtml);
     drawOpeners(op);
+    if (window.BBEDGE) window.BBEDGE.folds([
+      ["sharp", "Sharp-price spreads", "US-book spreads that beat Pinnacle's fair price"],
+      ["ratings", "Team ratings", "Every team, adjusted for who they have played"],
+      ["model", "Model record", "The backtest against the closing line"],
+      ["openers", "Opening-line test", "Graded against the first line posted"],
+      ["soft", "Softer markets", "First halves, team totals and props"],
+    ]);
     if (L === "nba") {
       const [past, tt, sm, pt] = await Promise.all([get("../opening_lines_test.json"), get("../team_totals_test.json"), get("soft_markets.json"), get("pretip.json")]);
       drawSoft(past, tt, sm);

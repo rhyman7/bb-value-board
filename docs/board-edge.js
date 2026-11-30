@@ -1,0 +1,115 @@
+// The +EDGE look on the basketball value boards (Nov 30, 2026; Ryan approved the mockup "Basketball,
+// in the +EDGE look" the same day). A page is in the look when its site-bar.js tag has
+// data-look="edge" (site-bar.js puts the class "edge-look" on <html>). Screen only and display
+// only: board.js draws its tables as before (they print), and calls these to draw the same numbers
+// as cards beside them. Nothing new is worked out here beyond turning a chance into fair odds.
+// Team colours come from the dashboards' teamcolors.js (same site), loaded by the page.
+(function () {
+  const EDGE = document.documentElement.classList.contains("edge-look");
+  const MINUS = "−";
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const f1 = (x) => (x == null || isNaN(x) ? "–" : Number(x).toFixed(1));
+  const pct = (x) => (100 * x < 1 ? "<1" : Math.round(100 * x)) + "%";
+  const am = (o) => (o > 0 ? "+" : MINUS) + Math.abs(Math.round(o));
+  const fair = (p) => am(p >= 0.5 ? (-100 * p) / (1 - p) : (100 * (1 - p)) / p);
+  const hasTC = () => typeof teamColors === "function" && typeof teamVars === "function";
+  const ink = (k) => (hasTC() ? teamColors(k).ink : "#9ba3b8");
+  function chip(k, cls) {
+    if (!hasTC()) return `<span class="wgb-chip ${cls || ""}">${esc(k)}</span>`;
+    return `<span class="wgb-chip ${cls || ""}" style="${teamVars(k)};--tc-on:${teamColors(k).on2}">${esc(k)}</span>`;
+  }
+  function lineTxt(m, g) {
+    if (m == null) return "–";
+    if (Math.abs(m) < 0.05) return "Pick";
+    return m > 0 ? `${esc(g.home)} ${MINUS}${f1(m)}` : `${esc(g.away)} ${MINUS}${f1(-m)}`;
+  }
+  const tipTxt = (g) => (g.tip ? new Date(g.tip).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" }) : "");
+  const outOf = (g, k) => (g.missing && (Array.isArray(g.missing[k]) ? g.missing[k] : g.missing[k + "_names"])) || [];
+
+  // Games: the market spread and the model's on one track, the model's win chance for each team.
+  function gameCard(g) {
+    const ph = g.win_prob, pa = 1 - ph;
+    const team = (k, p, rest, fav) => `<div class="eb-tr">${chip(k)}<div><b>${esc(k)}</b><small>${rest == null ? "" : rest === 0 ? "Back-to-back" : rest + (rest === 1 ? " day" : " days") + " rest"}</small></div><span class="eb-pc${fav ? " fav" : ""}">${Math.round(100 * p)}%</span></div>`;
+    const big = Math.max(Math.abs(g.margin), g.mkt_spread == null ? 0 : Math.abs(g.mkt_spread));
+    const R = Math.max(8, Math.ceil((big + 2) / 4) * 4), x = (v) => 50 + 48 * v / R;
+    const track = `<div class="eb-track"><div class="lab"><span>${esc(g.away)} by ${R}</span><span>Spread</span><span>${esc(g.home)} by ${R}</span></div><div class="ln"><span class="z" style="left:50%"></span>${
+      g.mkt_spread != null ? `<span class="s" style="left:${Math.min(x(g.mkt_spread), x(g.margin))}%;width:${Math.abs(x(g.mkt_spread) - x(g.margin))}%"></span><span class="mk" style="left:${x(g.mkt_spread)}%"></span>` : ""
+    }<span class="md" style="left:${x(g.margin)}%"></span></div></div>`;
+    const d = g.mkt_spread == null ? null : g.margin - g.mkt_spread;
+    const gap = g.mkt_spread == null
+      ? `No market line yet. Model ${lineTxt(g.margin, g)}, total ${f1(g.total)}.`
+      : `Market <b>${lineTxt(g.mkt_spread, g)}</b>, model <b>${lineTxt(g.margin, g)}</b>: ${Math.abs(d) < 0.05 ? "the same." : `${f1(Math.abs(d))} pts toward ${esc(d > 0 ? g.home : g.away)}.`}${g.mkt_total != null ? ` Total ${f1(g.mkt_total)}, model ${f1(g.total)}.` : ` Model total ${f1(g.total)}.`}`;
+    const out = [...outOf(g, "away"), ...outOf(g, "home")];
+    const favH = ph >= 0.5;
+    return `<a class="eb-card" href="game.html?id=${encodeURIComponent(g.id)}">
+      <div class="eb-top"><span>${esc(tipTxt(g))}${g.neutral ? " · Neutral site" : ""}</span><span>Model's fair price ${esc(favH ? g.home : g.away)} ${fair(Math.min(0.995, Math.max(ph, pa)))}</span></div>
+      ${team(g.away, pa, g.rest && g.rest.away, pa > ph)}${team(g.home, ph, g.rest && g.rest.home, ph >= pa)}
+      ${track}<div class="eb-gap">${gap}</div>
+      ${out.length ? `<div class="eb-out"><b>Out:</b> ${out.map(esc).join(", ")}</div>` : ""}
+      ${g.spots && g.spots.length ? `<div class="eb-spots">${g.spots.map((t) => `<span class="eb-tag">${esc(t)}</span>`).join("")}</div>` : ""}
+      <span class="eb-go">Game page →</span></a>`;
+  }
+  function games(list) {
+    if (!EDGE) return "";
+    return `<div class="eb-screen"><div class="eb-key"><span><i class="mk"></i>Market spread</span><span><i class="md"></i>Model</span><span>Win chances are the model's</span></div>
+      <div class="eb-games">${list.map(gameCard).join("")}</div></div>`;
+  }
+
+  // King of the Court: each player's chance as a bar.
+  function kotc(k) {
+    if (!EDGE || !k || !(k.players || []).length) return "";
+    const top = k.players, mx = top[0].chance || 1;
+    return `<div class="eb-screen eb-kp">${top.map((p) => `<div class="r">${chip(p.team, "sm")}<div><b>${esc(p.name)}</b><small>${f1(p.proj)} projected (${f1(p.pts)}/${f1(p.reb)}/${f1(p.ast)}), season ${f1(p.avg)} · vs ${esc(p.opp)}</small><div class="eb-bar"><i style="width:${(100 * p.chance / mx).toFixed(1)}%"></i></div></div><span class="pc">${pct(p.chance)}</span></div>`).join("")}</div>`;
+  }
+
+  // Prop picks: one card each, with True prob, Fair odds, the price and EV per $1.
+  const STAT = { points: "points", rebounds: "rebounds", assists: "assists", threes: "3-pointers" };
+  function pickCard(p) {
+    return `<article class="eb-pk"><div class="h">${chip(p.team, "sm")}<div><b>${esc(p.name)}</b><small>${esc(p.team)} vs ${esc(p.opp)} · projected ${f1(p.projection)}</small></div></div>
+      <div class="bet">${p.side === "over" ? "Over" : "Under"} ${f1(p.line)} ${STAT[p.stat] || esc(p.stat)}<small>${am(p.price)} ${esc(p.book || "")}</small></div>
+      <div class="nums"><div><span>True prob</span><b>${Math.round(100 * p.chance)}%</b></div><div><span>Fair odds</span><b>${fair(p.chance)}</b></div><div><span>Price</span><b>${am(p.price)}</b></div><div><span>EV per $1</span><b class="pos">+$${p.edge.toFixed(2)}</b></div></div>
+      <div class="src">Model ${Math.round(100 * p.model_chance)}%, market ${Math.round(100 * p.market_chance)}%</div></article>`;
+  }
+  function picks(pp, box) {
+    if (!EDGE || !pp || !(pp.tonight || []).length) return;
+    const t = pp.tonight, SHOW = 6, s = pp.record && pp.record.season;
+    const wrap = document.createElement("div");
+    wrap.className = "eb-screen";
+    wrap.innerHTML = `${s && s.picks ? `<p class="eb-rec">This season: <b>${s.w}-${s.l}${s.p ? "-" + s.p : ""}</b>, ${s.roi >= 0 ? "+" : MINUS}${Math.abs(s.roi).toFixed(1)}% over ${s.picks} picks. <span class="eb-tag warn">Not proven</span></p>` : ""}
+      <div class="eb-picks">${t.slice(0, SHOW).map(pickCard).join("")}</div>
+      ${t.length > SHOW ? `<button type="button" class="eb-btn">Show all ${t.length} picks</button>` : ""}`;
+    const note = box.querySelector("p.note");
+    if (note) note.after(wrap); else box.prepend(wrap);
+    const b = wrap.querySelector(".eb-btn");
+    if (b) b.addEventListener("click", () => { wrap.querySelector(".eb-picks").innerHTML = t.map(pickCard).join(""); b.remove(); });
+  }
+
+  // The longer sections fold behind headers on screen; they stay in place, so print is unchanged.
+  function folds(items) {
+    if (!EDGE) return;
+    const host = document.createElement("section");
+    host.className = "eb-screen eb-folds";
+    host.setAttribute("aria-label", "More on the board");
+    const live = items.filter(([id]) => document.getElementById(id));
+    host.innerHTML = `<div class="section-head"><h2>More on the board</h2><p class="note">Tap a header to open it.</p></div>
+      <div>${live.map(([id, label, sub]) => `<button type="button" class="eb-fold" aria-expanded="false" aria-controls="${id}"><span>${label}</span><small>${sub}</small></button>`).join("")}</div>`;
+    live.forEach(([id]) => document.getElementById(id).classList.add("eb-shut"));
+    const first = document.getElementById(live[0] && live[0][0]);
+    if (first) first.before(host);
+    host.addEventListener("click", (e) => {
+      const b = e.target.closest(".eb-fold"); if (!b) return;
+      const s = document.getElementById(b.getAttribute("aria-controls"));
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", open);
+      if (s) { s.classList.toggle("eb-shut", !open); if (open) s.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+    // a link to a folded section (the bar's section links) opens it
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      const id = a.getAttribute("href").slice(1), b = host.querySelector(`[aria-controls="${id}"]`);
+      if (b && b.getAttribute("aria-expanded") !== "true") b.click();
+    });
+  }
+
+  window.BBEDGE = { on: EDGE, games, kotc, picks, folds };
+})();
