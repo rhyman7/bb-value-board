@@ -178,7 +178,7 @@ workflow runs it after every board update. These are projections, not picks.
 
 ## One site: the dark look and the shared bar (Nov 26, 2026)
 
-The boards wear the Weekly Gridiron Board's dark look: every colour is a token at the top of
+The boards wear +EDGE's dark look: every colour is a token at the top of
 `docs/board.css` (graphite page `#131416`, panels `#1b1d21`, text `#f2f1ee`, good `#4ade80`, bad
 `#f87171`), always, no longer following the device's light or dark setting; the hardwood stays. A
 `@media print` block puts the light colours back, so the matchup report PDFs are unchanged.
