@@ -282,3 +282,12 @@ allowed a game per zone, with ranks. **Shot-zone fit** (his mix at this defence'
 toward the league with 150 attempts, against the league's) is shown under "What adds up" labelled
 **not in the grade**: adding it needs its own pre-set test (plan: CFB/NFL Model project doc
 `claude/plan-nba-shot-zones-2026-11-30.md`).
+
+### Threes opponent adjustment from attempts (Nov 30, 2026)
+
+NBA threes projections use the opponent's three-point **attempts** allowed a game against the league's
+(shrunk with 10 games, weight 1), not threes made, which carry the shooting luck. Pre-set test passed
+(CFB/NFL Model project docs `claude/plan-nba-threes-attempts-opponent-test-2026-11-30.md` and
+`claude/nba-threes-attempts-opponent-test-results-2026-11-30.md`; script
+`experiments/threes_attempts_opp_test.py`). Provisional; recheck on the full 2026-27 season. College
+unchanged. Off switch: `State.threes_by_attempts` in `nbamodel/players.py`.
