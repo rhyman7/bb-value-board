@@ -1,0 +1,477 @@
+{
+ "rule": "claude/plan-nba-sweet-spot-model-agrees-test-2026-11-30.md",
+ "counts": {
+  "sweet_spot_all_stats_after_data_rules": 11174,
+  "note": "rungs loaded for modeled stats only",
+  "with_projection": 10406
+ },
+ "tuning_today": {
+  "n": 7421,
+  "games": 1649,
+  "roi": -0.0365,
+  "se": 0.0094,
+  "win": 0.6942
+ },
+ "tuning_versions": {
+  "A(0)": {
+   "n": 6831,
+   "games": 1589,
+   "roi": -0.0296,
+   "se": 0.0094,
+   "win": 0.7084,
+   "lower": -0.0484,
+   "qualifies": false
+  },
+  "A(0.05)": {
+   "n": 6449,
+   "games": 1557,
+   "roi": -0.0285,
+   "se": 0.0094,
+   "win": 0.7151,
+   "lower": -0.0473,
+   "qualifies": false
+  },
+  "A(0.1)": {
+   "n": 5910,
+   "games": 1498,
+   "roi": -0.0234,
+   "se": 0.0095,
+   "win": 0.7267,
+   "lower": -0.0424,
+   "qualifies": false
+  },
+  "A(0.2)": {
+   "n": 4717,
+   "games": 1335,
+   "roi": -0.0239,
+   "se": 0.01,
+   "win": 0.7405,
+   "lower": -0.0439,
+   "qualifies": false
+  },
+  "A(0.3)": {
+   "n": 3344,
+   "games": 1121,
+   "roi": -0.0238,
+   "se": 0.0111,
+   "win": 0.7521,
+   "lower": -0.046,
+   "qualifies": false
+  },
+  "B(0)": {
+   "n": 1138,
+   "games": 647,
+   "roi": 0.0168,
+   "se": 0.0201,
+   "win": 0.7179,
+   "lower": -0.0234,
+   "qualifies": true
+  },
+  "B(0.03)": {
+   "n": 670,
+   "games": 458,
+   "roi": 0.0013,
+   "se": 0.0278,
+   "win": 0.6925,
+   "lower": -0.0543,
+   "qualifies": true
+  }
+ },
+ "chosen": "B(0)",
+ "pieces": {
+  "points": {
+   "tuning_today": {
+    "n": 1464,
+    "games": 833,
+    "roi": -0.0111,
+    "se": 0.018,
+    "win": 0.7001
+   },
+   "tuning_filtered": {
+    "n": 546,
+    "games": 395,
+    "roi": -0.0033,
+    "se": 0.0303,
+    "win": 0.696
+   },
+   "holdout_today": {
+    "n": 559,
+    "games": 384,
+    "roi": -0.0047,
+    "se": 0.0278,
+    "win": 0.7263
+   },
+   "holdout_filtered": {
+    "n": 225,
+    "games": 180,
+    "roi": -0.0109,
+    "se": 0.0449,
+    "win": 0.7111
+   },
+   "holdout_dropped": {
+    "n": 334,
+    "games": 248,
+    "roi": -0.0006,
+    "se": 0.0348,
+    "win": 0.7365
+   },
+   "holdout_kept_minus_dropped": {
+    "diff": -0.0103,
+    "se": 0.0562
+   },
+   "checks": {
+    "1_tuning_above_0": false,
+    "2_tuning_above_today": true,
+    "3_holdout_above_dropped_1se": false,
+    "4_holdout_signal_2se_100": false
+   },
+   "passes": false
+  },
+  "rebounds": {
+   "tuning_today": {
+    "n": 1347,
+    "games": 814,
+    "roi": -0.0211,
+    "se": 0.0187,
+    "win": 0.706
+   },
+   "tuning_filtered": {
+    "n": 262,
+    "games": 217,
+    "roi": 0.026,
+    "se": 0.0409,
+    "win": 0.7214
+   },
+   "holdout_today": {
+    "n": 1156,
+    "games": 666,
+    "roi": -0.0372,
+    "se": 0.0194,
+    "win": 0.7292
+   },
+   "holdout_filtered": {
+    "n": 364,
+    "games": 273,
+    "roi": -0.0769,
+    "se": 0.0331,
+    "win": 0.6951
+   },
+   "holdout_dropped": {
+    "n": 792,
+    "games": 522,
+    "roi": -0.0189,
+    "se": 0.0234,
+    "win": 0.7449
+   },
+   "holdout_kept_minus_dropped": {
+    "diff": -0.058,
+    "se": 0.04
+   },
+   "checks": {
+    "1_tuning_above_0": true,
+    "2_tuning_above_today": true,
+    "3_holdout_above_dropped_1se": false,
+    "4_holdout_signal_2se_100": false
+   },
+   "passes": false
+  },
+  "assists": {
+   "tuning_today": {
+    "n": 715,
+    "games": 536,
+    "roi": -0.0132,
+    "se": 0.0249,
+    "win": 0.7231
+   },
+   "tuning_filtered": {
+    "n": 220,
+    "games": 183,
+    "roi": 0.0408,
+    "se": 0.0429,
+    "win": 0.75
+   },
+   "holdout_today": {
+    "n": 816,
+    "games": 570,
+    "roi": -0.0534,
+    "se": 0.0217,
+    "win": 0.723
+   },
+   "holdout_filtered": {
+    "n": 254,
+    "games": 219,
+    "roi": -0.073,
+    "se": 0.0425,
+    "win": 0.6969
+   },
+   "holdout_dropped": {
+    "n": 562,
+    "games": 426,
+    "roi": -0.0446,
+    "se": 0.0256,
+    "win": 0.7349
+   },
+   "holdout_kept_minus_dropped": {
+    "diff": -0.0284,
+    "se": 0.0505
+   },
+   "checks": {
+    "1_tuning_above_0": true,
+    "2_tuning_above_today": true,
+    "3_holdout_above_dropped_1se": false,
+    "4_holdout_signal_2se_100": false
+   },
+   "passes": false
+  },
+  "threes": {
+   "tuning_today": {
+    "n": 439,
+    "games": 324,
+    "roi": -0.0489,
+    "se": 0.0317,
+    "win": 0.6993
+   },
+   "tuning_filtered": {
+    "n": 110,
+    "games": 101,
+    "roi": 0.0462,
+    "se": 0.0586,
+    "win": 0.7545
+   },
+   "holdout_today": {
+    "n": 316,
+    "games": 259,
+    "roi": -0.1296,
+    "se": 0.0367,
+    "win": 0.6582
+   },
+   "holdout_filtered": {
+    "n": 90,
+    "games": 85,
+    "roi": -0.1459,
+    "se": 0.0687,
+    "win": 0.6333
+   },
+   "holdout_dropped": {
+    "n": 226,
+    "games": 199,
+    "roi": -0.123,
+    "se": 0.042,
+    "win": 0.6681
+   },
+   "holdout_kept_minus_dropped": {
+    "diff": -0.0229,
+    "se": 0.0789
+   },
+   "checks": {
+    "1_tuning_above_0": true,
+    "2_tuning_above_today": true,
+    "3_holdout_above_dropped_1se": false,
+    "4_holdout_signal_2se_100": false
+   },
+   "passes": false
+  },
+  "combos": "not judged (no model chance for combos)"
+ },
+ "all_pieces": {
+  "tuning_today": {
+   "n": 7421,
+   "games": 1649,
+   "roi": -0.0365,
+   "se": 0.0094,
+   "win": 0.6942
+  },
+  "tuning_filtered": {
+   "n": 1138,
+   "games": 647,
+   "roi": 0.0168,
+   "se": 0.0201,
+   "win": 0.7179
+  },
+  "holdout_today": {
+   "n": 2985,
+   "games": 1012,
+   "roi": -0.0381,
+   "se": 0.0124,
+   "win": 0.7173
+  },
+  "holdout_filtered": {
+   "n": 933,
+   "games": 557,
+   "roi": -0.0666,
+   "se": 0.022,
+   "win": 0.6935
+  },
+  "holdout_dropped": {
+   "n": 2052,
+   "games": 884,
+   "roi": -0.0251,
+   "se": 0.0146,
+   "win": 0.7281
+  },
+  "holdout_kept_minus_dropped": {
+   "diff": -0.0414,
+   "se": 0.0259
+  },
+  "checks": {
+   "1_tuning_above_0": true,
+   "2_tuning_above_today": true,
+   "3_holdout_above_dropped_1se": false,
+   "4_holdout_signal_2se_100": false
+  },
+  "passes": false
+ },
+ "reported": {
+  "by_side": {
+   "o": {
+    "n": 899,
+    "games": 549,
+    "roi": -0.0611,
+    "se": 0.0222,
+    "win": 0.7019
+   },
+   "u": {
+    "n": 34,
+    "games": 28,
+    "roi": -0.2111,
+    "se": 0.1676,
+    "win": 0.4706
+   }
+  },
+  "by_book": {
+   "dk": {
+    "n": 635,
+    "games": 425,
+    "roi": -0.0545,
+    "se": 0.0258,
+    "win": 0.7087
+   },
+   "fd": {
+    "n": 298,
+    "games": 232,
+    "roi": -0.0923,
+    "se": 0.0415,
+    "win": 0.6611
+   }
+  },
+  "calibration_holdout_filtered": {
+   "hit": 0.6935,
+   "nine_book_true": 0.7755,
+   "implied": 0.7378,
+   "model_chance_singles": 0.7891
+  },
+  "main_vs_alternate": {
+   "main": {
+    "n": 47,
+    "games": 40,
+    "roi": -0.2862,
+    "se": 0.1452,
+    "win": 0.4043
+   },
+   "alternate": {
+    "n": 886,
+    "games": 543,
+    "roi": -0.0549,
+    "se": 0.0214,
+    "win": 0.7088
+   }
+  },
+  "holdout_every_version": {
+   "A(0)": {
+    "n": 2867,
+    "games": 1001,
+    "roi": -0.0445,
+    "se": 0.0123,
+    "win": 0.7185
+   },
+   "A(0.05)": {
+    "n": 2794,
+    "games": 994,
+    "roi": -0.0492,
+    "se": 0.0122,
+    "win": 0.7187
+   },
+   "A(0.1)": {
+    "n": 2689,
+    "games": 985,
+    "roi": -0.0468,
+    "se": 0.0123,
+    "win": 0.7237
+   },
+   "A(0.2)": {
+    "n": 2438,
+    "games": 954,
+    "roi": -0.052,
+    "se": 0.0127,
+    "win": 0.726
+   },
+   "A(0.3)": {
+    "n": 2139,
+    "games": 906,
+    "roi": -0.0505,
+    "se": 0.0133,
+    "win": 0.7317
+   },
+   "B(0)": {
+    "n": 933,
+    "games": 557,
+    "roi": -0.0666,
+    "se": 0.022,
+    "win": 0.6935
+   },
+   "B(0.03)": {
+    "n": 538,
+    "games": 360,
+    "roi": -0.0706,
+    "se": 0.0298,
+    "win": 0.6784
+   }
+  },
+  "live_model": {
+   "tuning": {
+    "n": 1137,
+    "games": 651,
+    "roi": 0.0154,
+    "se": 0.02,
+    "win": 0.7168
+   },
+   "holdout": {
+    "n": 929,
+    "games": 558,
+    "roi": -0.0634,
+    "se": 0.0219,
+    "win": 0.6964
+   }
+  },
+  "fixed_v3": {
+   "tuning_today": {
+    "n": 1997,
+    "games": 969,
+    "roi": -0.0097,
+    "se": 0.0202,
+    "win": 0.6324
+   },
+   "tuning_filtered": {
+    "n": 508,
+    "games": 353,
+    "roi": 0.0489,
+    "se": 0.0349,
+    "win": 0.687
+   },
+   "holdout_today": {
+    "n": 620,
+    "games": 356,
+    "roi": 0.0012,
+    "se": 0.036,
+    "win": 0.6548
+   },
+   "holdout_filtered": {
+    "n": 271,
+    "games": 196,
+    "roi": -0.0545,
+    "se": 0.0494,
+    "win": 0.6494
+   }
+  }
+ }
+}
