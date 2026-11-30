@@ -209,3 +209,25 @@ unchanged** (checked page by page for both boards, Players and Past nights).
   switches, sort buttons, search boxes and "Show more" buttons are 44px tall (last block of
   `docs/board.css`, screen only; print compared and unchanged). The small numbers under a
   projection keep their size. Back to top comes from the shared `site-bar.js`.
+
+## The +EDGE look on the boards (Nov 30, 2026)
+
+Ryan approved the basketball mockup ("Basketball, in the +EDGE look"; copy at
+`redesign/basketball/mockup.html` in the project files). `docs/nba/index.html` and `docs/cbb/index.html`
+load the bar script with `data-look="edge"`, plus `docs/board-edge.css`, `docs/board-edge.js` and the
+dashboard's `teamcolors.js` (`/nba/teamcolors.js`, `/cbb/teamcolors.js`) for team colours. College colours
+come with the college dashboard's 5 MB data file, which the board does not load, so college chips are
+plain. **Screen only, and print is unchanged**: both boards were printed and compared page by page with
+`main` and are identical.
+
+- The warning stays first, as a verdict card, word for word.
+- **Games:** `board.js` still draws its cards (they print, `.eb-print-only` on screen); beside them each
+  game gets a card with the model's win chance per team, the market spread and the model's on one track,
+  the gap in words, who is out, and the situational tags.
+- **King of the Court** shows each player's chance as a bar (the table prints). The **Not proven** note
+  and the record stay.
+- **Prop picks** are cards with True prob, Fair odds, Price and EV per $1 (`edge`), the model and market
+  chances and the season record with a **Not proven** tag; the table prints.
+- Sharp-price spreads, team ratings, model record, the opening-line test and softer markets fold under
+  "More on the board" on screen (`.eb-shut`); a section link in the bar opens its fold.
+- Nothing new is worked out: the cards read the same feeds `board.js` already reads.
