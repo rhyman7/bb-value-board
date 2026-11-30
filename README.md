@@ -261,9 +261,13 @@ players at his position (G / F / C) against this defence, narrowed to players in
 league for that stat, his own games against them, and the game's pace. Samples are shrunk by expected
 counts, so a few hot shooting nights can't make a grade. Page: `docs/nba/matchups.html` (tonight's
 Best / Toughest list and a page per player), feed `docs/nba/matchups.json`, built by the pipeline on
-every run. **Display only**: the grade is not in the projections or the prop picks.
+every run.
 
-Pre-set test (CFB/NFL Model project doc `claude/plan-nba-matchup-grades-2026-11-30.md`; script
-`experiments/matchup_grade_test.py`, results `docs/nba/matchup_grade_test.json`): not kept. It makes the
-projections slightly more accurate for points and rebounds, but the model with it still trails the
-books' no-vig chance on every stat. Grades carry a **Not proven** tag on the page.
+Pre-set test (CFB/NFL Model project docs `claude/plan-nba-matchup-grades-2026-11-30.md` and
+`claude/nba-matchup-grades-test-results-2026-11-30.md`; script `experiments/matchup_grade_test.py`, results
+`docs/nba/matchup_grade_test.json`): not kept under the rule. Points and rebounds passed three of four
+measures (more accurate projections, better prop chances than without; still behind the books).
+**Applied provisionally (Ryan's call, Nov 30, 2026):** today's points and rebounds projections are
+multiplied by grade ** 0.15 (`matchup.APPLY`), so the Players page, prop picks and King of the Court
+use them. Assists and threes are unchanged and their grades are display only. Recheck on the full
+2026-27 season; to switch it off, empty `APPLY`. Grades carry a **Not proven** tag on the page.
