@@ -1,7 +1,7 @@
 /* Basketball value boards. Same tokens, type and layout as the football value boards
    (rhyman7/fb-value-board site/template.html), with the hardwood standing in for the turf. */
 :root {
-  /* One site, one look (Nov 26, 2026): the Weekly Gridiron Board's graphite, always (no longer
+  /* One site, one look (Nov 26, 2026): +EDGE's graphite, always (no longer
      following the device's light or dark setting). The hardwood stays. Print goes back to light. */
   --page: #131416;  --surface: #1b1d21;  --raised: #24272c;
   --ink: #f2f1ee;   --ink-2: #c3c6cc;    --ink-3: #9da2ab;
