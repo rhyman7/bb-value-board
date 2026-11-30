@@ -177,7 +177,7 @@ def build(season, games, out_ids, abbr, today):
                 show = p["minutes"] >= 18          # the pages list regulars; every player gets factors
                 mypos = pos.get(a, "F")
                 mine = box[box.athlete_id == a].sort_values("date")
-                rec = {"id": a, "name": p["name"], "team": p["team"], "opp": p["opp"], "pos": mypos,
+                rec = {"id": a, "opp_id": int(opp), "name": p["name"], "team": p["team"], "opp": p["opp"], "pos": mypos,
                        "game_id": gid, "minutes": p["minutes"], "stats": {}}
                 for s in STATS:
                     myrate = st.rate(a, s)
@@ -218,8 +218,18 @@ def build(season, games, out_ids, abbr, today):
                     out_players.append(rec)
     # what each defence allows, per position, per game, with ranks (1 = allows the most)
     allow = defence_tables(season)
+    zones = None
+    try:    # shot zones (display only; plan: claude/plan-nba-shot-zones-2026-11-30.md)
+        from . import shotzones
+        zones = shotzones.feed(shotzones.shots(season, refresh=True), out_players, abbr)
+        for rec in out_players:
+            z = zones["players"].get(str(rec["id"]))
+            if z:
+                rec["stats"]["points"]["parts"]["zones"] = z["fit"]
+    except Exception as e:
+        print("shot zones failed:", repr(e))
     return {"generatedAt": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"), "date": today,
-            "spread": spread, "applied": APPLY, "factors": factors, "players": out_players, "cards": cards, "defence": allow,
+            "spread": spread, "zones": zones, "applied": APPLY, "factors": factors, "players": out_players, "cards": cards, "defence": allow,
             "note": "Display only: not in the model's projections. Not proven until the pre-set test passes."}
 
 

@@ -30,7 +30,7 @@ h1{font-size:clamp(28px,4vw,48px);line-height:1.05;margin:4px 0 8px;font-weight:
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
 .seg{display:inline-flex;flex-wrap:wrap;background:var(--raised);border:1px solid var(--border);border-radius:999px;padding:3px}
 .seg button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--dim);min-height:24px}
-.seg button[aria-pressed=true]{background:var(--good);color:#06210d}
+.seg button:disabled{cursor:default;opacity:.45}.seg button[aria-pressed=true]{background:var(--good);color:#06210d}
 .seg button:focus-visible,.card:focus-visible,.tile:focus-visible{outline:2px solid var(--good);outline-offset:2px}
 .sp{flex:1}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -94,6 +94,24 @@ th{text-align:left;color:var(--dim);font-weight:600;font-size:13px;padding:6px 8
 td{padding:7px 8px;border-bottom:1px solid #1c2440}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{color:var(--dim);font-size:13px;margin-top:10px}
+.track.dashed{background:repeating-linear-gradient(90deg,var(--raised) 0 6px,transparent 6px 9px)}
+.court rect[data-z]{cursor:pointer}
+.zchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.zchips button{all:unset;cursor:pointer;font-size:13px;padding:6px 11px;border-radius:999px;background:var(--raised);color:var(--dim);font-weight:600}
+.zchips button[aria-pressed=true]{background:var(--good);color:#06210d}
+.zpanel .zwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.zpanel .zwrap{grid-template-columns:minmax(0,1fr)}}
+.courtbox{perspective:1100px;padding:4px 0 0}
+.court{width:100%;height:auto;display:block;background:#0d1328;border-radius:12px;transform:rotateX(24deg);transform-origin:50% 100%;box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
+@media(max-width:600px){.court{transform:none}}
+.zctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.zh{font-size:clamp(22px,2.6vw,30px);margin:6px 0 8px;font-weight:800;line-height:1.15}.zh span{font-family:var(--narrow)}
+.zh small{font-size:14px;color:var(--dim);font-weight:500}
+.zbul{list-style:none;margin:0;padding:0}.zbul li{position:relative;padding-left:18px;margin:6px 0}
+.zbul li:before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:#ffc46b}
+.zbreakbox{margin-top:22px;border:1px solid var(--border);border-radius:14px;padding:16px;background:rgba(10,15,30,.35)}
+.zbreak{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}@media(max-width:700px){.zbreak{grid-template-columns:1fr}}
+.zbreak th{font-size:13px}.zbreak td.lab{display:table-cell;vertical-align:middle}.zbreak td{padding:6px 4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -208,6 +226,8 @@ function playerView(id) {
   const parts = s.parts ? [["Position vs this defence","pos"],["His role vs this defence","role"],["His history vs them","hist"],["Pace","pace"]].map(([t,k]) => {
       const v = s.parts[k], w = Math.min(50, Math.abs(v) * 2);
       return `<div class="row"><span>${t}</span><span class="track"><i style="${v>=0?`left:50%;width:${w}%;background:var(--good)`:`right:50%;width:${w}%;background:var(--neg)`}"></i></span><span class="v ${tone(v)}">${sgn(v)}%</span></div>`; }).join("") : `<p class="note">PRA adds the three stats; see each one for its pieces.</p>`;
+  const zfit = pstat === "points" && s.parts && s.parts.zones != null ? (() => { const v = s.parts.zones, w = Math.min(50, Math.abs(v) * 2);
+      return `<div class="row zrow"><span>Shot zones <small class="lab" style="display:inline">not in the grade</small></span><span class="track dashed"><i style="${v>=0?`left:50%;width:${w}%;background:var(--good)`:`right:50%;width:${w}%;background:var(--neg)`};opacity:.6"></i></span><span class="v ${tone(v)}">${sgn(v)}%</span></div>`; })() : "";
   const rungs = []; const lo = Math.max(1, Math.floor(s.proj * .5)), hi = Math.ceil(s.proj * 1.6) + 1;
   for (let r = lo; r <= hi; r++) rungs.push([r, s.dist.slice(r).reduce((a,b) => a+b, 0)]);
   return `<button class="back" data-back>← Tonight's matchup grades</button>
@@ -230,15 +250,110 @@ function playerView(id) {
       <div class="rungs">${rungs.map(([r,c]) => `<div class="${r===s.rung?"on":""}">${r}+<b>${Math.round(c*100)}%</b></div>`).join("")}</div>
       <p class="note">True prob at each rung from the board's own distribution for this stat. Fair odds and the market price join each rung on the live page.</p></section>
   </div><div>
-    <section class="panel bars"><div class="ph"><h2>What adds up</h2><span class="${tone(s.pct)}"><b>${sgn(s.pct)}% vs his normal</b> · ${sgn(s.sd,2)} SD</span></div>${parts}
+    <section class="panel bars"><div class="ph"><h2>What adds up</h2><span class="${tone(s.pct)}"><b>${sgn(s.pct)}% vs his normal</b> · ${sgn(s.sd,2)} SD</span></div>${parts}${zfit}
       ${s.n ? `<p class="note">Position: ${s.n.pos} player-games vs ${esc(p.opp)}. Role: ${s.n.role}. His own: ${s.n.hist}. The role piece starts from the position piece, so the grade is role × history × pace.</p>` : ""}</section>
     <section class="panel"><div class="ph"><h2>${esc(p.opp)} defence vs ${POS[p.pos]}</h2><span>per game · ${def.games||0} games</span></div><div class="dgrid">${dgrid}</div>
       <p class="note">Rank among 30 defences, 1 = allows the most (for TO, 1 = forces the most). Green is good for ${esc(p.name.split(" ").slice(-1)[0])}.</p></section>
-    <section class="panel"><div class="ph"><h2>${POS[p.pos][0].toUpperCase()+POS[p.pos].slice(1)} vs ${esc(p.opp)}, ${SHORT[pstat]} against their own average</h2><span>last ${rv.length}: <b class="up">${over} over</b> · <b class="dn">${under} under</b></span></div>
+
+  </div></div>
+  ${zonesPanel(p)}
+  <section class="panel"><div class="ph"><h2>${POS[p.pos][0].toUpperCase()+POS[p.pos].slice(1)} vs ${esc(p.opp)}, ${SHORT[pstat]} against their own average</h2><span>last ${rv.length}: <b class="up">${over} over</b> · <b class="dn">${under} under</b></span></div>
       <div class="scroll"><table><thead><tr><th>Date</th><th>Player</th><th class="r">Min</th><th class="r">Avg</th><th class="r">Result</th></tr></thead><tbody>
       ${rv.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.name)} <span class="lab" style="display:inline">${esc(r.team)}${r.starter ? "" : " · bench"}</span></td><td class="r">${r.min}</td><td class="r">${r.v[0] ?? "–"}</td><td class="r ${r.v[0]==null?"":r.v[1]>r.v[0]?"up":r.v[1]<r.v[0]?"dn":""}"><b>${r.v[1]}</b></td></tr>`).join("")}
-      </tbody></table></div><p class="note">Avg: that player's season average before the game, rounded down. Bench: under 24 minutes.</p></section>
-  </div></div>`;
+      </tbody></table></div><p class="note">Avg: that player's season average before the game, rounded down. Bench: under 24 minutes.</p></section>`;
+}
+
+// ---- shot zones -------------------------------------------------------------------------------
+let zview = "overall", zrange = "season", zsel = null;
+function zoneAt(x, d) {                       // x: 0-50 across (shooter's left = small x), d: feet from the baseline
+  const dx = x - 25, dist = Math.hypot(dx, d - 5.25), ang = Math.atan2(Math.abs(dx), Math.max(d - 5.25, .01)) * 180 / Math.PI, left = x < 25;
+  const three = (d <= 14 && (x < 3 || x > 47)) || (d > 14 && dist > 23.75);
+  if (three) return d <= 14 ? (left ? "c3_l" : "c3_r") : ang <= 25 ? "top3" : (left ? "w3_l" : "w3_r");
+  if (dist <= 4) return "rim";
+  if (d <= 19 && Math.abs(dx) <= 8) return "paint";
+  return ang <= 30 ? "mid_c" : (left ? "mid_l" : "mid_r");
+}
+const CELLS = (() => { const c = []; for (let d = 0; d < 34; d += .25) for (let x = 0; x < 50; x += .25) c.push([x, d, zoneAt(x + .125, d + .125)]); return c; })();
+const ZPATH = (() => { const m = {}; for (const [x, d, z] of CELLS) m[z] = (m[z] || "") + `M${x} ${d}h.25v.25h-.25z`; return m; })();
+const CENT = (() => { const m = {}; for (const [x, d, z] of CELLS) { (m[z] = m[z] || [0, 0, 0]); m[z][0] += x; m[z][1] += d; m[z][2]++; }
+  const o = {}; for (const z in m) o[z] = [m[z][0] / m[z][2] + .125, m[z][1] / m[z][2] + .125];
+  o.c3_l = [1.5, 16.2]; o.c3_r = [48.5, 16.2]; o.rim = [25, 6.6]; o.paint = [25, 14.5]; return o; })();
+function zcol(v, n) { if (v == null || n === 0) return "rgba(155,163,184,.12)"; const a = Math.min(.85, .14 + Math.abs(v) / 9);
+  return v >= 0 ? `rgba(129,243,147,${a.toFixed(2)})` : `rgba(255,107,107,${a.toFixed(2)})`; }
+function zonesPanel(p) {
+  const Z = D.zones; if (!Z) return "";
+  const me = Z.players[String(p.id)], def = Z.defence[p.opp] || {}, lg = Z.league;
+  if (!me) return "";
+  const last = p.name.split(" ").slice(-1)[0];
+  const rk = zrange === "l5" ? "l5" : zrange === "l10" ? "l10" : null;
+  const fgOf = z => { const r = me[z]; if (!r) return null; return rk ? r[rk + "_fg"] : r.fg; };
+  const attOf = z => { const r = me[z]; if (!r) return 0; return rk ? r[rk + "_att"] : r.att; };
+  const val = z => zview === "his" ? (fgOf(z) == null || attOf(z) < 5 ? null : fgOf(z) - lg[z].fg) : (def[z] ? def[z].fg_adj - lg[z].fg : null);
+  const lab = z => zview === "his" ? (me[z] ? `${Math.round(shareOf(z))}% · ${fgOf(z) == null ? "–" : Math.round(fgOf(z)) + "%"}` : "–")
+                  : zview === "overall" ? `${Math.round(shareOf(z))}% · ${def[z] ? Math.round(def[z].fg) + "%" : "–"}`
+                  : (def[z] ? `${Math.round(def[z].fg)}% · #${def[z].rank}` : "–");
+  // his share of shots over the chosen games (season, last 5, last 10)
+  const tot = Z.zones.reduce((a, z) => a + attOf(z), 0) || 1;
+  const shareOf = z => rk ? attOf(z) / tot * 100 : ((me[z] && me[z].share) || 0);
+  // Overall fades zones he rarely uses: full colour at 15%+ of his shots
+  const weight = z => zview === "overall" ? Math.min(1, shareOf(z) / 15) : 1;
+  const sel = zsel && Z.names[zsel] ? zsel : me.main;
+  const small = window.innerWidth < 600, fs = small ? 2.5 : 1.45;
+  const rects = Z.zones.map(z => `<path d="${ZPATH[z]}" fill="${zcol(val(z))}" fill-opacity="${(.25 + .75 * weight(z)).toFixed(2)}" data-z="${z}"/>`).join("");
+  const hi = me.main ? `<path d="${ZPATH[me.main]}" fill="rgba(255,196,107,.28)" pointer-events="none"/>` : "";
+  const pick = `<path d="${ZPATH[sel]}" fill="rgba(244,245,247,.10)" pointer-events="none"/>`;
+  const labels = Z.zones.map(z => { const [cx, cy] = CENT[z], t = small ? (lab(z).split(" · ")[zview === "his" ? 1 : 0]) : lab(z), w = t.length * fs * .54 + fs, h = fs * 1.6, gold = z === me.main;
+    return `<g data-z="${z}" style="cursor:pointer"><rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${gold ? "#ffc46b" : "#0a0f1e"}" fill-opacity="${gold ? 1 : .82}" stroke="${z === sel ? "#f4f5f7" : "none"}" stroke-width=".15"/>
+      <text x="${cx}" y="${cy + fs * .36}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${gold ? "#0a0f1e" : "#f4f5f7"}" font-family="Archivo Narrow,Arial Narrow,sans-serif">${esc(t)}</text></g>`; }).join("");
+  const lines = `<g fill="none" stroke="#c9cfe0" stroke-opacity=".55" stroke-width=".18">
+    <line x1="0" y1="0" x2="50" y2="0"/><rect x="17" y="0" width="16" height="19"/><circle cx="25" cy="19" r="6"/>
+    <path d="M3 0 V14 A23.75 23.75 0 0 0 47 14 V0"/><path d="M21 5.25 A4 4 0 0 0 29 5.25"/><line x1="22" y1="4" x2="28" y2="4" stroke-width=".3"/>
+    <circle cx="25" cy="5.25" r=".75"/></g>`;
+  const seg = (k, opts, cur) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button data-zk="${k}" data-zv="${v}" aria-pressed="${cur === v}">${t}</button>`).join("")}</div>`;
+  const viewName = {overall: `Overall · his shots vs ${esc(p.opp)}'s defence`, his: `${esc(last)} · where he shoots`, def: `${esc(p.opp)} defence by zone`}[zview];
+  const mm = me[me.main] || {}, md = def[me.main] || {};
+  const lgAtt = z => { const v = Object.values(Z.defence).map(t => t[z] && t[z].att_pg).filter(x => x != null); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : "–"; };
+  const zv = z => z.includes("3") ? 3 : 2;
+  // the zone breakdown
+  const m = me[sel] || {}, dd = def[sel] || {};
+  const dDiff = dd.fg != null ? dd.fg - lg[sel].fg : 0;
+  const zLabel = dDiff >= 3 ? ["Good for him", "ev-Good"] : dDiff <= -3 ? ["Tough", "ev-Thin"] : ["Neutral", ""];
+  const rate = m.share ? (m.share / lg[sel].share) : 0;
+  const lgPps = lg[sel].fg / 100 * zv(sel);
+  const why = m.att ? `He takes ${Math.round(m.share)}% of his shots here (${rate.toFixed(1)}× the league rate) and makes ${Math.round(m.fg)}%, ${m.fg >= lg[sel].fg ? "better than" : "below"} the league (${m.pps.toFixed(2)} points a shot vs ${lgPps.toFixed(2)}). ${esc(p.opp)} allow ${Math.round(dd.fg)}% here, the #${dd.rank} highest of 30, ${Math.abs(dDiff) < 3 ? "about average" : dDiff > 0 ? "generous" : "stingy"}.`
+                    : `He hasn't shot from here this season. ${esc(p.opp)} allow ${dd.fg ?? "–"}% here (#${dd.rank ?? "–"} of 30).`;
+  const trend = m.l10_att >= 5 && m.fg != null ? (() => { const d = m.l10_fg - m.fg; return `Last 10 games: ${Math.round(m.l10_fg)}% on ${m.l10_att} shots (season ${Math.round(m.fg)}%) · ${Math.abs(d) < 5 ? "holding" : d > 0 ? "heating up" : "cooling off"}`; })() : "Last 10 games: too few shots here to read";
+  const trendTone = m.l10_att >= 5 && m.fg != null ? (m.l10_fg - m.fg >= 5 ? "var(--good)" : m.l10_fg - m.fg <= -5 ? "var(--neg)" : "var(--good)") : "var(--dim)";
+  return `<section class="panel zpanel" id="zones">
+    <div class="zwrap">
+      <div><div class="courtbox"><svg class="court" viewBox="-5 -0.5 60 34.5" role="img" aria-label="Half court coloured by zone">${rects}${hi}${pick}${lines}${labels}</svg></div>
+        <div class="zctl">${seg("view", [["overall","Overall"],["his",esc(last)],["def",esc(p.opp) + " defence"]], zview)}${zview === "def" ? `<div class="seg" role="group" aria-disabled="true" title="The defence numbers are season only">${[["season","Season"],["l5","L5"],["l10","L10"]].map(([v,t]) => `<button disabled aria-pressed="${v === "season"}">${t}</button>`).join("")}</div><span class="note" style="margin:0;align-self:center">Defence: season only</span>` : seg("range", [["season","Season"],["l5","L5"],["l10","L10"]], zrange)}</div></div>
+      <div class="zside">
+        <div class="eyebrow">${viewName}</div>
+        <h2 class="zh">Shot zones <span class="${tone(me.fit)}">${sgn(me.fit)}%</span> <small>points per shot at ${esc(p.opp)}'s zone FG% · not in the grade</small></h2>
+        <p class="note" style="margin:0 0 14px">${zview === "his" ? `Colour: his FG% in each zone vs the league (green higher, red lower). Pill: share of his shots · his FG%${small ? " (FG% only on a phone)" : ""}.`
+      : zview === "overall" ? `Colour: FG% ${esc(p.opp)} allow in each zone vs the league (green higher, red lower), faded where he rarely shoots, so his zones stand out. Pill: share of his shots · FG% ${esc(p.opp)} allow there${small ? " (his share only on a phone)" : ""}.`
+      : `Colour: FG% ${esc(p.opp)} allow in each zone vs the league (green higher, red lower), every zone at full strength. Pill: FG% allowed · rank of 30 (1 = allows the highest)${small ? "; ranks in the breakdown on a phone" : ""}.`} Gold: his spot (his share of shots vs the league's). Small zones swing more.</p>
+        ${me.main ? `<ul class="zbul"><li>his spot: ${Z.names[me.main].toLowerCase()}, ${Math.round(mm.share)}% of his shots (league ${Math.round(lg[me.main].share)}%, ${mm.made}/${mm.att})</li>
+          <li>${esc(p.opp)} allow ${Math.round(md.fg)}% there, league ${Math.round(lg[me.main].fg)}% (#${md.rank} of 30)</li></ul>` : ""}
+        <p class="note" style="margin-top:18px">${me.shots} shots in ${me.games} games this season · ${esc(p.opp)}: ${def.games || 0} games</p>
+      </div>
+    </div>
+    <div class="zbreakbox">
+      <div class="eyebrow" style="margin-bottom:8px">Zone breakdown · tap a zone on the court</div>
+      <div class="zchips">${Z.zones.map(z => `<button data-zz="${z}" aria-pressed="${z === sel}">${Z.names[z]}</button>`).join("")}</div>
+      <div class="ph" style="margin-top:6px"><h2 style="font-size:17px">${Z.names[sel]}</h2><span class="tag ${zLabel[1]}">${zLabel[0]}</span></div>
+      <div class="zbreak"><table><thead><tr><th>${esc(last)}</th><th class="r"></th><th class="r">League</th></tr></thead><tbody>
+          <tr><td>Shots a game here</td><td class="r"><b>${m.att_pg ?? 0}</b></td><td class="r lab"></td></tr>
+          <tr><td>Share of his shots${rk ? ` (last ${rk === "l5" ? 5 : 10})` : ""}</td><td class="r"><b>${rk ? shareOf(sel).toFixed(1) : (m.share ?? 0)}%</b></td><td class="r lab">${lg[sel].share}%</td></tr>
+          <tr><td>FG%${rk ? ` (last ${rk === "l5" ? 5 : 10})` : ""}</td><td class="r"><b>${fgOf(sel) ?? "–"}%</b> <span class="lab" style="display:inline">(${rk ? attOf(sel) + " shots" : (m.made ?? 0) + "/" + (m.att ?? 0)})</span></td><td class="r lab">${lg[sel].fg}%</td></tr>
+          <tr><td>Points per shot</td><td class="r"><b>${m.pps != null ? m.pps.toFixed(2) : "–"}</b></td><td class="r lab">${lgPps.toFixed(2)}</td></tr></tbody></table>
+        <table><thead><tr><th>${esc(p.opp)} defence</th><th class="r"></th><th class="r">League</th></tr></thead><tbody>
+          <tr><td>FG% allowed</td><td class="r"><b>${dd.fg ?? "–"}%</b> · #${dd.rank ?? "–"}</td><td class="r lab">${lg[sel].fg}%</td></tr>
+          <tr><td>Shots allowed a game</td><td class="r"><b>${dd.att_pg ?? "–"}</b> · #${dd.att_rank ?? "–"}</td><td class="r lab">${lgAtt(sel)}</td></tr></tbody></table></div>
+      <p style="margin:14px 0 6px"><b>Why it matters</b> · ${why}</p>
+      <p style="margin:0;display:flex;gap:8px;align-items:center"><span style="width:9px;height:9px;border-radius:50%;background:${trendTone};display:inline-block"></span>${trend}</p>
+    </div></section>`;
 }
 function ordinal(n){ const s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); }
 
@@ -259,10 +374,12 @@ function drawChart() {
 }
 
 let cur = null;
+function rerenderZones() { const el = document.getElementById("zones"); if (!el) return; const w = document.createElement("div"); w.innerHTML = zonesPanel(D.byId[cur]); el.replaceWith(w.firstElementChild); }
 const app = document.getElementById("app");
 function render() {
   const h = location.hash.slice(1);
   const m = h.match(/^player-(\d+)$/);
+  if ((m ? m[1] : null) !== cur) zsel = null;
   cur = m ? m[1] : null;
   app.innerHTML = cur ? playerView(cur) : listView();
   if (cur) { drawChart(); window.scrollTo(0, 0); }
@@ -272,6 +389,8 @@ const ro = new ResizeObserver(() => drawChart()); ro.observe(app);
 app.addEventListener("click", e => {
   const b = e.target.closest("[data-k]"); if (b) { view[b.dataset.k] = b.dataset.v; app.innerHTML = listView(); return; }
   const c = e.target.closest(".card"); if (c) { pstat = c.dataset.s; location.hash = "player-" + c.dataset.p; return; }
+  const zk = e.target.closest("[data-zk]"); if (zk) { if (zk.dataset.zk === "view") zview = zk.dataset.zv; else zrange = zk.dataset.zv; rerenderZones(); return; }
+  const zz = e.target.closest("[data-zz],[data-z]"); if (zz && cur) { zsel = zz.dataset.zz || zz.dataset.z; rerenderZones(); return; }
   const t = e.target.closest("[data-t]"); if (t) { pstat = t.dataset.t; app.innerHTML = playerView(cur); drawChart(); return; }
   if (e.target.closest("[data-back]")) { location.hash = ""; }
 });
@@ -280,7 +399,7 @@ window.addEventListener("hashchange", render);
 fetch("matchups.json", {cache:"no-cache"}).then(r => r.json()).then(d => {
   D = d; D.byId = Object.fromEntries(d.players.map(p => [String(p.id), p]));
   D.games = new Set(d.players.map(p => p.game_id)).size;
-  D.colors = Object.fromEntries(Object.entries(typeof TEAM_COLORS === "object" ? TEAM_COLORS : {}));
+  D.colors = typeof TEAM_COLORS === "object" ? TEAM_COLORS : (d.colors || {});
   D.updated = new Date(d.generatedAt).toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"America/New_York"}) + " ET";
   render();
 }).catch(() => { app.innerHTML = '<p class="empty">Could not load the matchup data.</p>'; });
