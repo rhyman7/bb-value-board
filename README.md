@@ -252,3 +252,18 @@ prints. Print was compared page by page with `main` and is identical.
   with a **Not proven** tag and each league card shows its record against the spread from
   `docs/archive/*/index.json`, an "Open the board" button and grouped links (built from the card's own
   list, plus Players and Past nights).
+
+## Matchup grades (Nov 30, 2026)
+
+`nbamodel/matchup.py` grades how tonight's defence treats each regular in points, rebounds, assists
+and threes, as a % against his own normal and in SD across every regular against every defence:
+players at his position (G / F / C) against this defence, narrowed to players in his third of the
+league for that stat, his own games against them, and the game's pace. Samples are shrunk by expected
+counts, so a few hot shooting nights can't make a grade. Page: `docs/nba/matchups.html` (tonight's
+Best / Toughest list and a page per player), feed `docs/nba/matchups.json`, built by the pipeline on
+every run. **Display only**: the grade is not in the projections or the prop picks.
+
+Pre-set test (CFB/NFL Model project doc `claude/plan-nba-matchup-grades-2026-11-30.md`; script
+`experiments/matchup_grade_test.py`, results `docs/nba/matchup_grade_test.json`): not kept. It makes the
+projections slightly more accurate for points and rebounds, but the model with it still trails the
+books' no-vig chance on every stat. Grades carry a **Not proven** tag on the page.

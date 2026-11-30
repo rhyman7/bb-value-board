@@ -257,6 +257,14 @@ def recent_vs(pg, names, abbr, opp, mypos, n=24):
                     int(getattr(r, f"a_{s}"))] for s in STATS}} for r in d.itertuples()]
 
 
+def write(season, games, out_ids, abbr, today):
+    """Called by the pipeline with today's games and the injury report."""
+    feed = build(season, games, out_ids, abbr, today)
+    feed["injuries"] = "injury report (Out or Doubtful)"
+    OUT.write_text(json.dumps(feed, separators=(",", ":")))
+    return len(feed["cards"])
+
+
 def main(day: str | None = None):
     today = day or date.today().isoformat()
     season = 2027

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchup grades · NBA · Nightly Hardwood Slate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the +EDGE site's own: plain words, numbers first, a verdict with its evidence.
+   IDEA: a scouting sheet for one matchup, beside the model, never inside it.
+   PICTURE: the chance curve of tonight's number with his last ten games under it; the court of grade cards on the list.
+   COLOUR and TYPE: +EDGE navy #0a0f1e, cards #111830, green #81f393 good, red #ff6b6b bad; Archivo, Archivo Narrow for numbers.
+   LAYOUT: site frame 1280px, title block, one controls row, cards; player page tiles then two-column cards, stacking under 900px. */
+:root{color-scheme:dark;--bg:#0a0f1e;--bar:#080c19;--panel:#111830;--raised:#1a2340;--border:#28324f;--text:#f4f5f7;--dim:#9ba3b8;--good:#81f393;--neg:#ff6b6b;--amb:#ffc46b;--narrow:"Archivo Narrow","Arial Narrow",sans-serif;
+--r1:#81f393;--r2:#b9f5c2;--r3:#9ba3b8;--r4:#ffc46b;--r5:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.xbar{overflow-x:auto;background:var(--bar);border-bottom:1px solid var(--border);padding:12px max(22px,calc((100% - 1280px)/2 + 22px));display:flex;gap:18px;align-items:center;font-weight:600;font-size:14px;flex-wrap:wrap}
+.bar b{font-family:var(--narrow);font-size:20px;letter-spacing:.5px}.bar b i{color:var(--good);font-style:normal}
+.bar span{color:var(--dim)}.bar .on{color:var(--text);border-bottom:2px solid var(--good);padding-bottom:2px}
+main{max-width:1280px;margin:0 auto;padding:26px 22px 60px}
+.eyebrow{color:var(--dim);font-size:13px;font-weight:600}
+h1{font-size:clamp(28px,4vw,48px);line-height:1.05;margin:4px 0 8px;font-weight:800;text-wrap:balance}
+.lede{color:var(--dim);max-width:760px;margin:0}
+.title{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+.how{color:var(--dim);font-size:13px}
+.mock{display:inline-block;margin-top:10px;font-size:13px;color:var(--amb);border:1px dashed var(--amb);border-radius:999px;padding:3px 12px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--raised);border:1px solid var(--border);border-radius:999px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--dim);min-height:24px}
+.seg button[aria-pressed=true]{background:var(--good);color:#06210d}
+.seg button:focus-visible,.card:focus-visible,.tile:focus-visible{outline:2px solid var(--good);outline-offset:2px}
+.sp{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.card:hover{border-color:#3d4a73}
+.who{display:flex;gap:10px;align-items:center}
+.av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:var(--narrow);font-weight:700;font-size:15px;flex:none}
+.who .n{font-weight:700;font-size:16px;line-height:1.2}.who .m{color:var(--dim);font-size:13px}
+.rk{font-family:var(--narrow);color:var(--dim);font-weight:700;margin-left:auto;font-size:14px}
+.statname{font-weight:700;font-size:15px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kv div{background:var(--raised);border-radius:10px;padding:8px 10px}
+.kv small,.lab{display:block;color:var(--dim);font-size:13px}
+.kv b{font-family:var(--narrow);font-size:22px;font-variant-numeric:tabular-nums}
+.up{color:var(--good)}.dn{color:var(--neg)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}
+.tag{border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--dim)}
+.tag.np{border-color:var(--amb);color:var(--amb)}
+.tag.ev-Good{color:var(--good);border-color:#2f6b3a}.tag.ev-Thin{color:var(--neg);border-color:#6b2f2f}
+.sup{font-size:13px;color:var(--dim)}.sup b{color:var(--text);font-weight:600}
+.empty{color:var(--dim);padding:30px 0}
+/* player page */
+.back{all:unset;cursor:pointer;color:var(--dim);font-size:14px;font-weight:600;padding:8px 0;display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 16px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:12px;text-align:center}
+.tile[aria-pressed=true]{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.tile .big{font-family:var(--narrow);font-size:24px;font-weight:700;line-height:1.1}
+.tile small{display:block;color:var(--dim);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.ph h2{margin:0;font-size:18px}.ph span{color:var(--dim);font-size:13px}
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
+.rank{display:inline-block;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700;color:#0a0f1e;font-family:var(--narrow)}
+.read p{margin:0 0 10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.cols{grid-template-columns:1fr}}
+.cols h3{font-size:13px;color:var(--dim);margin:0 0 6px;font-weight:600}
+.cols ul{margin:0;padding-left:18px}.cols li{margin-bottom:4px}
+.fig{position:relative;height:230px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--dim);align-items:center}
+.dot{font-family:var(--narrow);font-weight:700;border-radius:8px;padding:2px 8px;font-size:14px}
+.rungs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:12px}
+.rungs div{background:var(--raised);border-radius:10px;padding:6px;text-align:center;font-size:13px}
+.rungs div.on{outline:1px solid var(--good)}.rungs b{display:block;font-family:var(--narrow);font-size:17px}
+.bars .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.track{height:10px;background:var(--raised);border-radius:999px;position:relative}
+.track i{position:absolute;top:0;bottom:0;border-radius:999px}.track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--dim)}
+.bars .v{text-align:right;font-family:var(--narrow);font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dgrid div{background:var(--raised);border-radius:10px;padding:8px;text-align:center}
+.dgrid small{display:block;color:var(--dim);font-size:13px}.dgrid b{display:block;font-family:var(--narrow);font-size:19px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--dim);font-weight:600;font-size:13px;padding:6px 8px;border-bottom:1px solid var(--border)}
+td{padding:7px 8px;border-bottom:1px solid #1c2440}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--dim);font-size:13px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
+<script src="/nba/teamcolors.js"></script>
+<main id="app"><p class="empty">Loading…</p></main>
+<script>
+{
+const ST = {points:"Points", rebounds:"Rebounds", assists:"Assists", threes:"Threes made", pra:"Pts + Reb + Ast"};
+const SHORT = {points:"PTS", rebounds:"REB", assists:"AST", threes:"3PM", pra:"PRA"};
+const POS = {G:"guards", F:"forwards", C:"centers"};
+const DSTAT = {points:"pts", rebounds:"reb", assists:"ast", threes:"3pm"};
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sgn = (x, d=1) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d);
+let D, view = {tab:"best", stat:"all", ev:"all"}, pstat = "points";
+
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255);
+const lum = h => { const c = hex(h).map(v => v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+const contrast = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+function chip(team, text, big) {
+  const [p, s] = D.colors[team] || ["#28324f", "#ffffff"];
+  let fg = s;
+  if (lum(s) < .02 || contrast(p, s) < 3) fg = contrast(p, "#ffffff") >= 3 ? "#ffffff" : "#0a0f1e";
+  return `<span class="av" style="background:${p};color:${fg}${big ? ";width:56px;height:56px;font-size:22px;border-radius:16px" : ""}">${esc(text)}</span>`;
+}
+const initials = n => n.split(" ").filter(w => /^[A-Z]/.test(w)).slice(0,2).map(w => w[0]).join("");
+function label(sd){ return sd >= 1 ? "Strong" : sd >= .4 ? "Good" : sd > -.4 ? "Neutral" : sd > -1 ? "Tough" : "Very tough"; }
+const tone = x => x > 0 ? "up" : x < 0 ? "dn" : "";
+function rankColor(r, n=30){ const q = r / n; return q <= 6/32 ? "var(--r1)" : q <= 12/32 ? "var(--r2)" : q <= 20/32 ? "var(--r3)" : q <= 26/32 ? "var(--r4)" : "var(--r5)"; }
+
+// PRA from the three stats: projection is the sum; grade is the projection-weighted % (approximate)
+function withPRA(p) {
+  const s = p.stats, ks = ["points","rebounds","assists"];
+  const proj = ks.reduce((a,k) => a + s[k].proj, 0), avg = ks.reduce((a,k) => a + (s[k].avg||0), 0);
+  const pct = ks.reduce((a,k) => a + s[k].proj * s[k].pct, 0) / proj;
+  const sdp = ks.reduce((a,k) => a + s[k].proj * s[k].sd, 0) / proj;
+  let dist = [1];
+  for (const k of ks) { const d = s[k].dist, o = new Array(dist.length + d.length - 1).fill(0);
+    dist.forEach((x,i) => d.forEach((y,j) => o[i+j] += x*y)); dist = o; }
+  const rung = Math.max(1, Math.floor(avg));
+  const sums = s.points.last10.map((_,i) => s.points.last10[i] + s.rebounds.last10[i] + s.assists.last10[i]);
+  return {proj:+proj.toFixed(1), avg:+avg.toFixed(1), pct:+pct.toFixed(1), sd:+sdp.toFixed(2), label:label(sdp),
+    evidence: ks.every(k => s[k].evidence === "Good") ? "Good" : "Fair", parts:null, dist, rung,
+    p_rung: dist.slice(rung).reduce((a,b) => a+b, 0), last10: sums, hits:null, games:s.points.games, approx:true};
+}
+
+function listView() {
+  let cards = D.cards.filter(c => (view.stat === "all" || c.stat === view.stat) && (view.ev === "all" || c.evidence === "Good"));
+  cards.sort((a,b) => view.tab === "best" ? b.sd - a.sd : a.sd - b.sd);
+  cards = cards.slice(0, 12);
+  const seg = (key, opts) => `<div class="seg" role="group">${opts.map(([v,t]) => `<button data-k="${key}" data-v="${v}" aria-pressed="${view[key]===v}">${t}</button>`).join("")}</div>`;
+  return `<div class="title"><div><div class="eyebrow">Basketball · NBA</div><h1>NBA matchup grades, tonight</h1>
+    <p class="lede">How tonight's defence treats each player in one stat, against his own normal. Shown beside the model, never inside it.</p>
+    <span class="mock">${D.games} games tonight · updated ${esc(D.updated)}</span></div>
+    <a class="how" href="#how">New here? How to read this page</a></div>
+    <div class="controls">${seg("tab", [["best","Best"],["toughest","Toughest"]])}
+    ${seg("stat", [["all","All"],["points","Points"],["rebounds","Rebounds"],["assists","Assists"],["threes","Threes"]])}
+    <span class="sp"></span>${seg("ev", [["all","Any evidence"],["good","Good only"]])}</div>
+    <div class="grid">${cards.map((c,i) => {
+      const gap = c.proj - (c.avg ?? c.proj);
+      return `<article class="card" tabindex="0" data-p="${c.id}" data-s="${c.stat}">
+      <div class="who">${chip(c.team, initials(c.name))}<div><div class="n">${esc(c.name)}</div><div class="m">${esc(c.team)} vs ${esc(c.opp)}</div></div><span class="rk">#${i+1}</span></div>
+      <div class="statname">${ST[c.stat]}</div>
+      <div class="kv"><div><small>Model, if he plays</small><b>${c.proj.toFixed(1)}</b></div>
+        <div><small>Season avg</small><b>${c.avg == null ? "–" : c.avg.toFixed(1)}</b></div>
+        <div><small>Matchup</small><b class="${tone(c.sd)}">${sgn(c.sd,2)}<span style="font-size:14px"> SD</span></b></div></div>
+      <div class="tags"><span class="${tone(c.pct)}"><b>${sgn(c.pct)}%</b> vs his normal</span><span class="tag ev-${c.evidence}">Evidence: ${c.evidence}</span><span class="tag np">Not proven</span></div>
+      <div class="sup">${c.supports.length ? "Supports: <b>" + esc(c.supports.join(", ")) + "</b>" : "No single piece stands out"}</div>
+      <div class="sup">Market line: after the board's 4 PM run</div></article>`; }).join("") || '<p class="empty">No matchups for this choice.</p>'}</div>
+    <p class="note">SD: how far this matchup sits from an average one, measured across every regular against every defence this season. +1 SD is a top-sixth matchup. % vs his normal: what similar players have done against this defence compared with their own per-minute numbers. Market prices and the model's chance at the line join each card on the live page.</p>
+    <section class="panel" id="how" style="margin-top:18px"><div class="ph"><h2>How a grade is built</h2><span>only games before tonight</span></div>
+    <ul><li><b>Players at his position vs this defence:</b> every guard, forward or center who played 10+ minutes against them, actual against his own per-minute numbers.</li>
+    <li><b>Players of his role:</b> the same, only players in his third of the league for that stat (a 25-point scorer is compared with scorers, not with bench guards).</li>
+    <li><b>His history vs them:</b> his own games against this team, this season and last.</li>
+    <li><b>Pace:</b> more possessions, more chances.</li></ul>
+    <p class="note">Small samples are pulled toward average by how many points, rebounds, assists or threes they hold, so three hot shooting nights can't make a grade on their own. The grade is not in the model's projection and is not proven to beat the line: a test is written and waits to be run.</p></section>`;
+}
+
+function playerView(id) {
+  const p = D.byId[id];
+  if (!p) return `<p class="empty">Player not found. <a href="#">Back to tonight</a></p>`;
+  const S = {...p.stats, pra: withPRA(p)};
+  if (!S[pstat]) pstat = "points";
+  const s = S[pstat], dk = DSTAT[pstat];
+  const def = (D.defence[p.opp] || {})[p.pos] || {};
+  const tiles = ["points","rebounds","assists","threes","pra"].map(k => { const x = S[k];
+    return `<button class="tile" data-t="${k}" aria-pressed="${k===pstat}"><small>${SHORT[k]} · ${x.rung}+</small>
+      <div class="big ${tone(x.sd)}">${x.label}</div><small class="${tone(x.pct)}">${sgn(x.pct)}% vs normal · ${sgn(x.sd,2)} SD</small>
+      <small>${x.hits == null ? "" : `${x.hits}/${x.games} games at ${x.rung}+ · `}model ${x.proj.toFixed(1)}</small></button>`; }).join("");
+  // the read
+  const helps = [], hurts = [];
+  if (s.parts) {
+    const nm = {role:`Players of his role (${POS[p.pos]}) vs ${p.opp}`, hist:`His own games vs ${p.opp}`, pace:"Pace of this game"};
+    for (const k of ["role","hist","pace"]) { const v = s.parts[k]; if (Math.abs(v) < 1) continue;
+      (v > 0 ? helps : hurts).push(`${sgn(v)}% · ${nm[k]}${k==="role" ? ` (${s.n.role} player-games)` : k==="hist" ? ` (${s.n.hist} games)` : ""}`); }
+  }
+  const mn = Math.min(...s.last10), mx = Math.max(...s.last10);
+  if (mx - mn >= Math.max(6, s.proj)) hurts.push(`Swingy: his last 10 ran from ${mn} to ${mx}`);
+  if (s.evidence !== "Good") hurts.push(`Evidence is ${s.evidence.toLowerCase()}: few similar players have faced ${p.opp}`);
+  if (s.proj < s.rung) hurts.push(`The model's ${s.proj.toFixed(1)} sits under his usual ${s.rung}+ rung`);
+  if (def[dk]) { const [v, r] = def[dk]; (r <= 10 ? helps : r >= 21 ? hurts : []).push(`${p.opp} allow ${v} ${SHORT[pstat].toLowerCase()} a game to ${POS[p.pos]} (${ordinal(r)} most)`); }
+  const verdict = s.sd >= .4 ? `The matchup helps. ${p.opp} have let players like him beat their normal.` : s.sd <= -.4 ? `The matchup works against him. ${p.opp} have held players like him under their normal.` : `The matchup is about average; tonight rests on his own form and minutes.`;
+  // defence strip
+  const strip = ["pts","reb","ast","3pm"].filter(k => def[k]).map(k => `<span>${k.toUpperCase()} ${def[k][0]} <span class="rank" style="background:${rankColor(def[k][1])}">${ordinal(def[k][1])}</span></span>`).join("");
+  // defence grid
+  const DG = [["pts","PTS"],["fgm","FGM"],["fga","FGA"],["fg%","FG%"],["3pm","3PM"],["3pa","3PA"],["3p%","3P%"],["fta","FTA"],["reb","REB"],["oreb","OREB"],["dreb","DREB"],["ast","AST"],["tov","TO"]];
+  const dgrid = DG.filter(([k]) => def[k]).map(([k,t]) => `<div><small>${t}</small><b>${def[k][0]}</b><span class="rank" style="background:${rankColor(def[k][1])}">${def[k][1]}</span></div>`).join("");
+  // recent players at his position vs this opponent
+  const rv = pstat === "pra" ? p.recent_vs.map(r => ({...r, v:[r.points[0]!=null ? r.points[0]+r.rebounds[0]+r.assists[0] : null, r.points[1]+r.rebounds[1]+r.assists[1]]})) : p.recent_vs.map(r => ({...r, v:r[pstat]}));
+  const graded = rv.filter(r => r.v[0] != null), over = graded.filter(r => r.v[1] > r.v[0]).length, under = graded.filter(r => r.v[1] < r.v[0]).length;
+  const parts = s.parts ? [["Position vs this defence","pos"],["His role vs this defence","role"],["His history vs them","hist"],["Pace","pace"]].map(([t,k]) => {
+      const v = s.parts[k], w = Math.min(50, Math.abs(v) * 2);
+      return `<div class="row"><span>${t}</span><span class="track"><i style="${v>=0?`left:50%;width:${w}%;background:var(--good)`:`right:50%;width:${w}%;background:var(--neg)`}"></i></span><span class="v ${tone(v)}">${sgn(v)}%</span></div>`; }).join("") : `<p class="note">PRA adds the three stats; see each one for its pieces.</p>`;
+  const rungs = []; const lo = Math.max(1, Math.floor(s.proj * .5)), hi = Math.ceil(s.proj * 1.6) + 1;
+  for (let r = lo; r <= hi; r++) rungs.push([r, s.dist.slice(r).reduce((a,b) => a+b, 0)]);
+  return `<button class="back" data-back>← Tonight's matchup grades</button>
+  <div class="title"><div><div class="eyebrow">Matchup grades · ${esc(p.team)} vs ${esc(p.opp)} · tonight</div>
+    <h1 style="display:flex;gap:14px;align-items:center">${chip(p.team, initials(p.name), true)} <span>${esc(p.name)} <span style="color:var(--dim);font-weight:600">vs ${esc(p.opp)}</span></span></h1>
+    <p class="lede">${POS[p.pos][0].toUpperCase() + POS[p.pos].slice(1,-1)}, ${p.minutes.toFixed(0)} projected minutes. Box scores, team defence and pace, beside the model, never inside it.</p>
+    </div></div>
+  <div class="tiles">${tiles}</div>
+  <section class="panel"><div class="strip"><b>${esc(p.opp)} allow to ${POS[p.pos]}</b>${strip}<span class="note" style="margin:0">per game, all ${POS[p.pos]} combined, ${def.games||0} games; rank among 30 (1 = allows the most)</span></div></section>
+  <div class="two"><div>
+    <section class="panel read"><div class="ph"><h2>${esc(p.name)} ${s.rung}+ ${ST[pstat].toLowerCase()} vs ${esc(p.opp)}</h2><span class="tags"><span class="tag ${s.sd>=.4?"ev-Good":s.sd<=-.4?"ev-Thin":""}">${s.label}</span><span class="tag np">Not proven</span></span></div>
+      <p>${verdict}</p>
+      <div class="cols"><div><h3>What helps him</h3><ul>${helps.map(x => `<li>${esc(x)}</li>`).join("") || "<li>Nothing stands out.</li>"}</ul></div>
+      <div><h3>What could go wrong</h3><ul>${hurts.map(x => `<li>${esc(x)}</li>`).join("") || "<li>Nothing stands out.</li>"}</ul></div></div>
+      <p class="note">A plain summary of the numbers on this page, not a new model and not a bet. The grade is not in the model's projection and has not been tested against the line yet.</p></section>
+    <section class="panel"><div class="ph"><h2>Where tonight lands</h2><span>model ${s.proj.toFixed(1)} · season ${s.avg ?? "–"}</span></div>
+      <p style="margin:0 0 6px"><b style="font-size:22px;font-family:var(--narrow)">${s.rung}+ in ${Math.round(s.p_rung*100)}%</b> <span class="lab" style="display:inline">of his nights, if he plays${s.approx ? " (PRA treats the three stats as separate, so this is approximate)" : ""}</span></p>
+      <div class="fig"><svg id="chart" role="img" aria-label="Chance of each ${ST[pstat]} total tonight"></svg></div>
+      <div class="dots">Last 10 (oldest first): ${s.last10.map(v => `<span class="dot" style="background:${v>=s.rung?"#1f4a2a":"#4a1f27"};color:${v>=s.rung?"var(--good)":"var(--neg)"}">${v}</span>`).join("")}</div>
+      <div class="rungs">${rungs.map(([r,c]) => `<div class="${r===s.rung?"on":""}">${r}+<b>${Math.round(c*100)}%</b></div>`).join("")}</div>
+      <p class="note">True prob at each rung from the board's own distribution for this stat. Fair odds and the market price join each rung on the live page.</p></section>
+  </div><div>
+    <section class="panel bars"><div class="ph"><h2>What adds up</h2><span class="${tone(s.pct)}"><b>${sgn(s.pct)}% vs his normal</b> · ${sgn(s.sd,2)} SD</span></div>${parts}
+      ${s.n ? `<p class="note">Position: ${s.n.pos} player-games vs ${esc(p.opp)}. Role: ${s.n.role}. His own: ${s.n.hist}. The role piece starts from the position piece, so the grade is role × history × pace.</p>` : ""}</section>
+    <section class="panel"><div class="ph"><h2>${esc(p.opp)} defence vs ${POS[p.pos]}</h2><span>per game · ${def.games||0} games</span></div><div class="dgrid">${dgrid}</div>
+      <p class="note">Rank among 30 defences, 1 = allows the most (for TO, 1 = forces the most). Green is good for ${esc(p.name.split(" ").slice(-1)[0])}.</p></section>
+    <section class="panel"><div class="ph"><h2>${POS[p.pos][0].toUpperCase()+POS[p.pos].slice(1)} vs ${esc(p.opp)}, ${SHORT[pstat]} against their own average</h2><span>last ${rv.length}: <b class="up">${over} over</b> · <b class="dn">${under} under</b></span></div>
+      <div class="scroll"><table><thead><tr><th>Date</th><th>Player</th><th class="r">Min</th><th class="r">Avg</th><th class="r">Result</th></tr></thead><tbody>
+      ${rv.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.name)} <span class="lab" style="display:inline">${esc(r.team)}${r.starter ? "" : " · bench"}</span></td><td class="r">${r.min}</td><td class="r">${r.v[0] ?? "–"}</td><td class="r ${r.v[0]==null?"":r.v[1]>r.v[0]?"up":r.v[1]<r.v[0]?"dn":""}"><b>${r.v[1]}</b></td></tr>`).join("")}
+      </tbody></table></div><p class="note">Avg: that player's season average before the game, rounded down. Bench: under 24 minutes.</p></section>
+  </div></div>`;
+}
+function ordinal(n){ const s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); }
+
+function drawChart() {
+  const svg = document.getElementById("chart"); if (!svg) return;
+  const p = D.byId[cur]; const s = pstat === "pra" ? withPRA(p) : p.stats[pstat];
+  const W = svg.clientWidth, H = svg.clientHeight, pad = {l:8, r:8, t:18, b:26};
+  let n = s.dist.length; while (n > 5 && s.dist[n-1] < .002 && n - 1 > s.rung + 2) n--;
+  const max = Math.max(...s.dist.slice(0,n)), x = i => pad.l + (W - pad.l - pad.r) * i / (n - 1), y = v => H - pad.b - (H - pad.t - pad.b) * v / max;
+  const pts = s.dist.slice(0,n).map((v,i) => [x(i), y(v)]);
+  const area = (a,b) => { const seg = pts.slice(a, b+1); return `M${seg[0][0]},${H-pad.b} ` + seg.map(q => `L${q[0]},${q[1]}`).join(" ") + ` L${seg[seg.length-1][0]},${H-pad.b} Z`; };
+  const r = Math.min(s.rung, n-1), step = n > 40 ? 10 : n > 16 ? 5 : n > 8 ? 2 : 1;
+  let ticks = ""; for (let i = 0; i < n; i += step) ticks += `<text x="${x(i)}" y="${H-8}" fill="#9ba3b8" font-size="13" text-anchor="middle">${i}</text>`;
+  svg.innerHTML = `<path d="${area(0, r)}" fill="#28324f"/><path d="${area(r, n-1)}" fill="#81f393" fill-opacity=".35"/>
+    <path d="M${pts.map(q => q.join(",")).join(" L")}" fill="none" stroke="#f4f5f7" stroke-width="1.5"/>
+    <line x1="${x(r)}" x2="${x(r)}" y1="${pad.t-6}" y2="${H-pad.b}" stroke="#81f393" stroke-dasharray="4 3"/>
+    <text x="${x(r)+6}" y="${pad.t+6}" fill="#81f393" font-size="13" font-weight="700">${s.rung}+ · ${Math.round(s.p_rung*100)}%</text>${ticks}`;
+}
+
+let cur = null;
+const app = document.getElementById("app");
+function render() {
+  const h = location.hash.slice(1);
+  const m = h.match(/^player-(\d+)$/);
+  cur = m ? m[1] : null;
+  app.innerHTML = cur ? playerView(cur) : listView();
+  if (cur) { drawChart(); window.scrollTo(0, 0); }
+  else if (h === "how") document.getElementById("how")?.scrollIntoView();
+}
+const ro = new ResizeObserver(() => drawChart()); ro.observe(app);
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-k]"); if (b) { view[b.dataset.k] = b.dataset.v; app.innerHTML = listView(); return; }
+  const c = e.target.closest(".card"); if (c) { pstat = c.dataset.s; location.hash = "player-" + c.dataset.p; return; }
+  const t = e.target.closest("[data-t]"); if (t) { pstat = t.dataset.t; app.innerHTML = playerView(cur); drawChart(); return; }
+  if (e.target.closest("[data-back]")) { location.hash = ""; }
+});
+app.addEventListener("keydown", e => { const c = e.target.closest(".card"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); c.click(); } });
+window.addEventListener("hashchange", render);
+fetch("matchups.json", {cache:"no-cache"}).then(r => r.json()).then(d => {
+  D = d; D.byId = Object.fromEntries(d.players.map(p => [String(p.id), p]));
+  D.games = new Set(d.players.map(p => p.game_id)).size;
+  D.colors = Object.fromEntries(Object.entries(typeof TEAM_COLORS === "object" ? TEAM_COLORS : {}));
+  D.updated = new Date(d.generatedAt).toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"America/New_York"}) + " ET";
+  render();
+}).catch(() => { app.innerHTML = '<p class="empty">Could not load the matchup data.</p>'; });
+}
+</script>
+</body>
+</html>
