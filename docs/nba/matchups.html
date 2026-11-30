@@ -30,7 +30,7 @@ h1{font-size:clamp(28px,4vw,48px);line-height:1.05;margin:4px 0 8px;font-weight:
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
 .seg{display:inline-flex;flex-wrap:wrap;background:var(--raised);border:1px solid var(--border);border-radius:999px;padding:3px}
 .seg button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--dim);min-height:24px}
-.seg button[aria-pressed=true]{background:var(--good);color:#06210d}
+.seg button:disabled{cursor:default;opacity:.45}.seg button[aria-pressed=true]{background:var(--good);color:#06210d}
 .seg button:focus-visible,.card:focus-visible,.tile:focus-visible{outline:2px solid var(--good);outline-offset:2px}
 .sp{flex:1}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -289,11 +289,17 @@ function zonesPanel(p) {
   const fgOf = z => { const r = me[z]; if (!r) return null; return rk ? r[rk + "_fg"] : r.fg; };
   const attOf = z => { const r = me[z]; if (!r) return 0; return rk ? r[rk + "_att"] : r.att; };
   const val = z => zview === "his" ? (fgOf(z) == null || attOf(z) < 5 ? null : fgOf(z) - lg[z].fg) : (def[z] ? def[z].fg_adj - lg[z].fg : null);
-  const lab = z => zview === "his" ? (me[z] ? `${Math.round(me[z].share)}% · ${fgOf(z) == null ? "–" : Math.round(fgOf(z)) + "%"}` : "–")
-                                   : (def[z] ? `${Math.round(def[z].fg)}% · #${def[z].rank}` : "–");
+  const lab = z => zview === "his" ? (me[z] ? `${Math.round(shareOf(z))}% · ${fgOf(z) == null ? "–" : Math.round(fgOf(z)) + "%"}` : "–")
+                  : zview === "overall" ? `${Math.round(shareOf(z))}% · ${def[z] ? Math.round(def[z].fg) + "%" : "–"}`
+                  : (def[z] ? `${Math.round(def[z].fg)}% · #${def[z].rank}` : "–");
+  // his share of shots over the chosen games (season, last 5, last 10)
+  const tot = Z.zones.reduce((a, z) => a + attOf(z), 0) || 1;
+  const shareOf = z => rk ? attOf(z) / tot * 100 : ((me[z] && me[z].share) || 0);
+  // Overall fades zones he rarely uses: full colour at 15%+ of his shots
+  const weight = z => zview === "overall" ? Math.min(1, shareOf(z) / 15) : 1;
   const sel = zsel && Z.names[zsel] ? zsel : me.main;
   const small = window.innerWidth < 600, fs = small ? 2.5 : 1.45;
-  const rects = Z.zones.map(z => `<path d="${ZPATH[z]}" fill="${zcol(val(z))}" data-z="${z}"/>`).join("");
+  const rects = Z.zones.map(z => `<path d="${ZPATH[z]}" fill="${zcol(val(z))}" fill-opacity="${(.25 + .75 * weight(z)).toFixed(2)}" data-z="${z}"/>`).join("");
   const hi = me.main ? `<path d="${ZPATH[me.main]}" fill="rgba(255,196,107,.28)" pointer-events="none"/>` : "";
   const pick = `<path d="${ZPATH[sel]}" fill="rgba(244,245,247,.10)" pointer-events="none"/>`;
   const labels = Z.zones.map(z => { const [cx, cy] = CENT[z], t = small ? (lab(z).split(" · ")[zview === "his" ? 1 : 0]) : lab(z), w = t.length * fs * .54 + fs, h = fs * 1.6, gold = z === me.main;
@@ -321,11 +327,13 @@ function zonesPanel(p) {
   return `<section class="panel zpanel" id="zones">
     <div class="zwrap">
       <div><div class="courtbox"><svg class="court" viewBox="-5 -0.5 60 34.5" role="img" aria-label="Half court coloured by zone">${rects}${hi}${pick}${lines}${labels}</svg></div>
-        <div class="zctl">${seg("view", [["overall","Overall"],["his",esc(last)],["def",esc(p.opp) + " defence"]], zview)}${seg("range", [["season","Season"],["l5","L5"],["l10","L10"]], zrange)}</div></div>
+        <div class="zctl">${seg("view", [["overall","Overall"],["his",esc(last)],["def",esc(p.opp) + " defence"]], zview)}${zview === "def" ? `<div class="seg" role="group" aria-disabled="true" title="The defence numbers are season only">${[["season","Season"],["l5","L5"],["l10","L10"]].map(([v,t]) => `<button disabled aria-pressed="${v === "season"}">${t}</button>`).join("")}</div><span class="note" style="margin:0;align-self:center">Defence: season only</span>` : seg("range", [["season","Season"],["l5","L5"],["l10","L10"]], zrange)}</div></div>
       <div class="zside">
         <div class="eyebrow">${viewName}</div>
         <h2 class="zh">Shot zones <span class="${tone(me.fit)}">${sgn(me.fit)}%</span> <small>points per shot at ${esc(p.opp)}'s zone FG% · not in the grade</small></h2>
-        <p class="note" style="margin:0 0 14px">${zview === "his" ? `Colour: his FG% in each zone vs the league (green higher, red lower). Pill: share of his shots · his FG%${small ? " (FG% only on a phone)" : ""}.` : `Colour: FG% ${esc(p.opp)} allow in each zone vs the league (green higher, red lower). Pill: FG% allowed · rank of 30 (1 = allows the highest)${small ? "; ranks in the breakdown on a phone" : ""}.`} Gold: his spot (his share of shots vs the league's). Small zones swing more.</p>
+        <p class="note" style="margin:0 0 14px">${zview === "his" ? `Colour: his FG% in each zone vs the league (green higher, red lower). Pill: share of his shots · his FG%${small ? " (FG% only on a phone)" : ""}.`
+      : zview === "overall" ? `Colour: FG% ${esc(p.opp)} allow in each zone vs the league (green higher, red lower), faded where he rarely shoots, so his zones stand out. Pill: share of his shots · FG% ${esc(p.opp)} allow there${small ? " (his share only on a phone)" : ""}.`
+      : `Colour: FG% ${esc(p.opp)} allow in each zone vs the league (green higher, red lower), every zone at full strength. Pill: FG% allowed · rank of 30 (1 = allows the highest)${small ? "; ranks in the breakdown on a phone" : ""}.`} Gold: his spot (his share of shots vs the league's). Small zones swing more.</p>
         ${me.main ? `<ul class="zbul"><li>his spot: ${Z.names[me.main].toLowerCase()}, ${Math.round(mm.share)}% of his shots (league ${Math.round(lg[me.main].share)}%, ${mm.made}/${mm.att})</li>
           <li>${esc(p.opp)} allow ${Math.round(md.fg)}% there, league ${Math.round(lg[me.main].fg)}% (#${md.rank} of 30)</li></ul>` : ""}
         <p class="note" style="margin-top:18px">${me.shots} shots in ${me.games} games this season · ${esc(p.opp)}: ${def.games || 0} games</p>
@@ -337,7 +345,7 @@ function zonesPanel(p) {
       <div class="ph" style="margin-top:6px"><h2 style="font-size:17px">${Z.names[sel]}</h2><span class="tag ${zLabel[1]}">${zLabel[0]}</span></div>
       <div class="zbreak"><table><thead><tr><th>${esc(last)}</th><th class="r"></th><th class="r">League</th></tr></thead><tbody>
           <tr><td>Shots a game here</td><td class="r"><b>${m.att_pg ?? 0}</b></td><td class="r lab"></td></tr>
-          <tr><td>Share of his shots</td><td class="r"><b>${m.share ?? 0}%</b></td><td class="r lab">${lg[sel].share}%</td></tr>
+          <tr><td>Share of his shots${rk ? ` (last ${rk === "l5" ? 5 : 10})` : ""}</td><td class="r"><b>${rk ? shareOf(sel).toFixed(1) : (m.share ?? 0)}%</b></td><td class="r lab">${lg[sel].share}%</td></tr>
           <tr><td>FG%${rk ? ` (last ${rk === "l5" ? 5 : 10})` : ""}</td><td class="r"><b>${fgOf(sel) ?? "–"}%</b> <span class="lab" style="display:inline">(${rk ? attOf(sel) + " shots" : (m.made ?? 0) + "/" + (m.att ?? 0)})</span></td><td class="r lab">${lg[sel].fg}%</td></tr>
           <tr><td>Points per shot</td><td class="r"><b>${m.pps != null ? m.pps.toFixed(2) : "–"}</b></td><td class="r lab">${lgPps.toFixed(2)}</td></tr></tbody></table>
         <table><thead><tr><th>${esc(p.opp)} defence</th><th class="r"></th><th class="r">League</th></tr></thead><tbody>
