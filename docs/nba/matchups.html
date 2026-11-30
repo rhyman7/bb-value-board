@@ -107,6 +107,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .zctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .zh{font-size:clamp(22px,2.6vw,30px);margin:6px 0 8px;font-weight:800;line-height:1.15}.zh span{font-family:var(--narrow)}
 .zh small{font-size:14px;color:var(--dim);font-weight:500}
+.ztested{margin:0 0 12px;padding:8px 12px;border:1px dashed var(--amb);border-radius:10px;color:var(--amb);font-size:14px}
 .zbul{list-style:none;margin:0;padding:0}.zbul li{position:relative;padding-left:18px;margin:6px 0}
 .zbul li:before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:#ffc46b}
 .zbreakbox{margin-top:22px;border:1px solid var(--border);border-radius:14px;padding:16px;background:rgba(10,15,30,.35)}
@@ -227,7 +228,7 @@ function playerView(id) {
       const v = s.parts[k], w = Math.min(50, Math.abs(v) * 2);
       return `<div class="row"><span>${t}</span><span class="track"><i style="${v>=0?`left:50%;width:${w}%;background:var(--good)`:`right:50%;width:${w}%;background:var(--neg)`}"></i></span><span class="v ${tone(v)}">${sgn(v)}%</span></div>`; }).join("") : `<p class="note">PRA adds the three stats; see each one for its pieces.</p>`;
   const zfit = pstat === "points" && s.parts && s.parts.zones != null ? (() => { const v = s.parts.zones, w = Math.min(50, Math.abs(v) * 2);
-      return `<div class="row zrow"><span>Shot zones <small class="lab" style="display:inline">not in the grade</small></span><span class="track dashed"><i style="${v>=0?`left:50%;width:${w}%;background:var(--good)`:`right:50%;width:${w}%;background:var(--neg)`};opacity:.6"></i></span><span class="v ${tone(v)}">${sgn(v)}%</span></div>`; })() : "";
+      return `<div class="row zrow"><span>Shot zones <small class="lab" style="display:inline">not in the grade · tested: doesn't predict scoring</small></span><span class="track dashed"><i style="${v>=0?`left:50%;width:${w}%;background:var(--good)`:`right:50%;width:${w}%;background:var(--neg)`};opacity:.6"></i></span><span class="v ${tone(v)}">${sgn(v)}%</span></div>`; })() : "";
   const rungs = []; const lo = Math.max(1, Math.floor(s.proj * .5)), hi = Math.ceil(s.proj * 1.6) + 1;
   for (let r = lo; r <= hi; r++) rungs.push([r, s.dist.slice(r).reduce((a,b) => a+b, 0)]);
   return `<button class="back" data-back>← Tonight's matchup grades</button>
@@ -331,6 +332,7 @@ function zonesPanel(p) {
       <div class="zside">
         <div class="eyebrow">${viewName}</div>
         <h2 class="zh">Shot zones <span class="${tone(me.fit)}">${sgn(me.fit)}%</span> <small>points per shot at ${esc(p.opp)}'s zone FG% · not in the grade</small></h2>
+        <p class="ztested">Tested: doesn't predict scoring. Over six seasons this number didn't help the projections, and for threes it ran backwards (a defence that has allowed a high FG% in his zones tends to allow less next). Read the court as where he shoots and what this defence has allowed, not as a forecast.</p>
         <p class="note" style="margin:0 0 14px">${zview === "his" ? `Colour: his FG% in each zone vs the league (green higher, red lower). Pill: share of his shots · his FG%${small ? " (FG% only on a phone)" : ""}.`
       : zview === "overall" ? `Colour: FG% ${esc(p.opp)} allow in each zone vs the league (green higher, red lower), faded where he rarely shoots, so his zones stand out. Pill: share of his shots · FG% ${esc(p.opp)} allow there${small ? " (his share only on a phone)" : ""}.`
       : `Colour: FG% ${esc(p.opp)} allow in each zone vs the league (green higher, red lower), every zone at full strength. Pill: FG% allowed · rank of 30 (1 = allows the highest)${small ? "; ranks in the breakdown on a phone" : ""}.`} Gold: his spot (his share of shots vs the league's). Small zones swing more.</p>
