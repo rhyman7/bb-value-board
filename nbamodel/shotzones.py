@@ -96,15 +96,18 @@ def feed(sh: pd.DataFrame, players: list, abbr: dict, last_n: int = 10) -> dict:
            "defence": {}, "players": {}}
     for tid, g in dz.groupby("opp_id"):
         out["defence"][abbr.get(int(tid), str(tid))] = {
-            "games": int(games_d.get(tid, 0)),
+            "games": int(games_d.get(tid, 0)), "lg_att_pg": None,
             **{r.zone: {"fg": round(r.fg_raw * 100, 1), "fg_adj": round(r.fg * 100, 1), "rank": int(r.rank),
                         "att_pg": round(r.att_pg, 1), "att_rank": int(r.att_rank)} for r in g.itertuples()}}
     for p in players:
         a, opp = p["id"], p["opp_id"]
         mine = pz[pz.athlete_id == a]
-        recent_games = sh[sh.athlete_id == a].drop_duplicates("game_id").sort_values("date").game_id.tail(last_n)
-        rec = sh[(sh.athlete_id == a) & sh.game_id.isin(recent_games)]
-        rz = rec.groupby("zone").agg(att=("made", "size"), made=("made", "sum"))
+        order = sh[sh.athlete_id == a].drop_duplicates("game_id").sort_values("date").game_id
+        def recent(n):
+            r = sh[(sh.athlete_id == a) & sh.game_id.isin(order.tail(n))]
+            return r.groupby("zone").agg(att=("made", "size"), made=("made", "sum"))
+        rz, r5 = recent(last_n), recent(5)
+        pct = lambda t, z: round(t.made.get(z, 0) / t.att[z] * 100, 1) if t.att.get(z, 0) else None
         dzo = dz[dz.opp_id == opp]
         f = fit(mine, dzo, lg)
         main = mine.sort_values("att", ascending=False).zone.iloc[0] if len(mine) else None
@@ -112,6 +115,6 @@ def feed(sh: pd.DataFrame, players: list, abbr: dict, last_n: int = 10) -> dict:
             "games": int(games_p.get(a, 0)), "shots": int(mine.att.sum()), "main": main, "fit": round(f * 100, 1),
             **{r.zone: {"att_pg": round(r.att_pg, 1), "share": round(r.share * 100, 1), "fg": round(r.made / r.att * 100, 1),
                         "att": int(r.att), "made": int(r.made), "pps": round(r.pts / r.att, 2),
-                        "l10_fg": (round(rz.made.get(r.zone, 0) / rz.att.get(r.zone, 1) * 100, 1) if rz.att.get(r.zone, 0) else None),
-                        "l10_att": int(rz.att.get(r.zone, 0))} for r in mine.itertuples()}}
+                        "l10_fg": pct(rz, r.zone), "l10_att": int(rz.att.get(r.zone, 0)),
+                        "l5_fg": pct(r5, r.zone), "l5_att": int(r5.att.get(r.zone, 0))} for r in mine.itertuples()}}
     return out
