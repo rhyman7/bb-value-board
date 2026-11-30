@@ -231,3 +231,24 @@ plain. **Screen only, and print is unchanged**: both boards were printed and com
 - Sharp-price spreads, team ratings, model record, the opening-line test and softer markets fold under
   "More on the board" on screen (`.eb-shut`); a section link in the bar opens its fold.
 - Nothing new is worked out: the cards read the same feeds `board.js` already reads.
+
+### The rest of the basketball pages (Nov 30, 2026)
+
+Ryan approved the mockup of the last pages ("The 17 pages left, in the new look"; copy at
+`redesign/rest/mockup.html` in the project files). The Game, Players and Past nights pages of both boards
+load the bar with `data-look="edge"`, `docs/board-edge.css` and `docs/pages-edge.css`/`pages-edge.js`
+(the NBA game page also loads `/nba/teamcolors.js`; college chips stay plain). Everything the script adds
+has the class `pe-x` and is hidden in print; `pe-hide` marks what it replaces on screen, which still
+prints. Print was compared page by page with `main` and is identical.
+
+- **Game:** both teams as chips with the model's win chances as one bar, the numbers table as three
+  tiles, and each team's last ten as a W/L strip over its table.
+- **Players:** a season average under a projection turns green (projection a point or more above it)
+  or red (a point or more below).
+- **Past nights:** a bar under each record tile with the 52.4% break-even marked, and the nights as a
+  column chart of wins and losses against the spread (a column opens its night, like the table).
+- **The landing page** (`index.html`) has no league logos (Ryan's no-logos rule; the NCAA and NBA logos
+  and `img/` were removed Nov 30, 2026, so this also changes print). On screen the warning is a card
+  with a **Not proven** tag and each league card shows its record against the spread from
+  `docs/archive/*/index.json`, an "Open the board" button and grouped links (built from the card's own
+  list, plus Players and Past nights).

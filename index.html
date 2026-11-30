@@ -12,7 +12,8 @@
 <meta property="og:url" content="https://rhyman7.github.io/bb-value-board/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@600;700&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261128">
 <style>
   /* Same tokens, type and layout as the Nightly Hardwood Slate (rhyman7.github.io). */
   :root {
@@ -54,7 +55,6 @@
   .leagues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .league-col { display: flex; flex-direction: column; align-items: center; gap: 20px; }
   .league-col .league { width: 100%; flex: 1; }
-  .league-logo { display: block; height: 160px; width: auto; max-width: 100%; object-fit: contain; }
   .league {
     display: flex;
     flex-direction: column;
@@ -123,17 +123,62 @@
     main { padding: 32px 16px 40px; }
     .hub-title { font-size: 3.75rem; }
     .leagues { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .league-logo { height: 120px; }
   }
   @media (max-width: 480px) {
     .hub-title { font-size: 3rem; }
     .league-main { padding: 20px 16px 16px; }
     .league-links a { padding: 0 16px; }
   }
+  /* The +EDGE look (Nov 30, 2026; mockup approved by Ryan): screen only. The warning becomes a card
+     with a Not proven tag; each league card gets its record against the spread from the archive, an
+     "Open the board" button and its links grouped as Tonight and Track record (.lx pieces, built by
+     the script below). The plain lists stay for print, which is as before. */
+  .lx { display: none; }
+  @media screen {
+    html.edge-look { --bg: var(--wgb-bg); --panel: var(--wgb-panel); --panel-alt: var(--wgb-raised); --border: var(--wgb-border); --text: var(--wgb-text); --text-dim: var(--wgb-dim); --mute: var(--wgb-dim); }
+    html.edge-look main { max-width: 1240px; padding: 34px 24px 48px; }
+    html.edge-look .hub-head { text-align: left; }
+    html.edge-look .hub-head::before { content: "Basketball"; display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--wgb-dim); margin-bottom: 6px; }
+    html.edge-look .hub-title { font-size: 44px; font-stretch: 100%; line-height: 1.08; letter-spacing: -.01em; }
+    html.edge-look .hub-sub { margin: 8px 0 0; max-width: 640px; }
+    html.edge-look .warn { position: relative; margin: 18px 0 0; max-width: 760px; padding: 16px 18px 16px 60px; border: 1px solid rgba(242,180,90,.45); border-radius: var(--wgb-radius-card); background: var(--wgb-panel); color: var(--wgb-dim); font-size: 14px; }
+    html.edge-look .warn::before { content: "!"; position: absolute; left: 16px; top: 16px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(242,180,90,.16); color: #f2b45a; font-weight: 800; font-size: 16px; }
+    html.edge-look .warn strong { display: block; color: var(--wgb-text); font-size: 15px; margin-bottom: 3px; }
+    html.edge-look .warn strong::after { content: "Not proven"; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; margin-left: 8px; border-radius: 999px; font-size: 12px; vertical-align: 1px;
+      background: rgba(242,180,90,.14); color: #f2b45a; border: 1px solid rgba(242,180,90,.35); }
+    html.edge-look .leagues { gap: 16px; margin-top: 26px; }
+    html.edge-look .league-col { gap: 0; }
+    html.edge-look .league { border-radius: var(--wgb-radius-card); }
+    html.edge-look .league-main { padding: 20px 20px 6px; }
+    html.edge-look .league-main:hover { background: none; }
+    html.edge-look .league-main:hover .league-tag, html.edge-look .league-main:hover .league-desc { color: var(--wgb-dim); }
+    html.edge-look .league-tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--wgb-dim); }
+    html.edge-look .league-name { font-size: 32px; font-stretch: 100%; line-height: 1.05; margin: 4px 0 8px; }
+    html.edge-look .league-arrow { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 14px; background: var(--wgb-raised); border: 1px solid var(--wgb-border); font-size: 0; color: var(--wgb-text); }
+    html.edge-look .league-arrow::before { content: attr(data-badge); font-family: var(--wgb-narrow); font-size: 15px; font-weight: 700; }
+    html.edge-look .league-main:hover .league-arrow { transform: none; color: var(--wgb-text); }
+    html.edge-look .league-links { display: none; }
+    html.edge-look .lx { display: grid; gap: 14px; padding: 8px 20px 20px; }
+    html.edge-look .lx-stat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    html.edge-look .lx-stat div { background: var(--wgb-bg); border: 1px solid var(--wgb-border); border-radius: 12px; padding: 8px 10px; }
+    html.edge-look .lx-stat span { display: block; font-size: 12px; color: var(--wgb-dim); }
+    html.edge-look .lx-stat b { font-family: var(--wgb-narrow); font-size: 20px; white-space: nowrap; }
+    html.edge-look .lx-stat b.neg { color: #ff6b6b; } html.edge-look .lx-stat b.pos { color: #81f393; }
+    html.edge-look .lx-go { justify-self: start; display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 999px; background: var(--wgb-accent); color: var(--wgb-accent-ink); font-weight: 700; text-decoration: none; }
+    html.edge-look .lx h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--wgb-dim); }
+    html.edge-look .lx-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    html.edge-look .lx-links a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 13px; border-radius: 999px; background: var(--wgb-raised); border: 1px solid var(--wgb-border); color: var(--wgb-text); text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    html.edge-look .lx-links a:hover { border-color: var(--wgb-dim); }
+    html.edge-look .cross-link { text-align: left; margin-top: 18px; font-size: 15px; }
+    html.edge-look .cross-link a { color: var(--wgb-text); text-decoration-color: var(--wgb-accent); text-underline-offset: 3px; }
+    html.edge-look footer { text-align: left; max-width: 1240px; margin: 0 auto; padding: 16px 24px 28px; border-top: 1px solid var(--wgb-border); }
+    @media (max-width: 480px) { html.edge-look .hub-title { font-size: 32px; } html.edge-look main { padding: 22px 16px 36px; } html.edge-look .league-name { font-size: 26px; } html.edge-look .lx-stat b { font-size: 17px; } }
+  }
+  @media print { html.edge-look { background: none; color-scheme: normal; } html.edge-look body { background: var(--bg); } }
 </style>
 </head>
 <body>
-<script src="/site-bar.js" data-shell="2"></script>
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <main>
   <section class="hub-head">
     <h1 class="hub-title">Nightly Value Boards</h1>
@@ -143,11 +188,10 @@
 
   <div class="leagues">
     <div class="league-col">
-    <img class="league-logo" src="img/ncaa-basketball.png" width="309" height="320" alt="NCAA">
     <section class="league cbb">
       <a class="league-main" href="docs/cbb/">
         <span class="league-tag">College Basketball</span>
-        <span class="league-name">CBB Value Board <span class="league-arrow" aria-hidden="true">&rarr;</span></span>
+        <span class="league-name">CBB Value Board <span class="league-arrow" aria-hidden="true" data-badge="CBB">&rarr;</span></span>
         <p class="league-desc">Every Division I game, with the model's spread, total and win probability next to ESPN's line.</p>
       </a>
       <ul class="league-links">
@@ -160,11 +204,10 @@
     </div>
 
     <div class="league-col">
-    <img class="league-logo" src="img/nba.png" width="746" height="320" alt="NBA">
     <section class="league nba">
       <a class="league-main" href="docs/nba/">
         <span class="league-tag">NBA</span>
-        <span class="league-name">NBA Value Board <span class="league-arrow" aria-hidden="true">&rarr;</span></span>
+        <span class="league-name">NBA Value Board <span class="league-arrow" aria-hidden="true" data-badge="NBA">&rarr;</span></span>
         <p class="league-desc">Every game, with the model's spread, total and win probability next to the market's, adjusted for rest and the injury report.</p>
       </a>
       <ul class="league-links">
@@ -179,6 +222,33 @@
   </div>
   <p class="cross-link"><a href="https://rhyman7.github.io/basketball/">Basketball hub &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://rhyman7.github.io/fb-value-board/">Football value boards &rarr;</a></p>
 </main>
+<script>
+  // +EDGE look, screen only: grouped links built from each card's own list (plus Players and Past
+  // nights), and the board's record against the spread from its archive (docs/archive/*/index.json).
+  (function () {
+    if (!document.documentElement.classList.contains("edge-look")) return;
+    document.querySelectorAll(".league").forEach(function (lg) {
+      var lgk = lg.classList.contains("nba") ? "nba" : "cbb", main = lg.querySelector(".league-main");
+      var links = [].slice.call(lg.querySelectorAll(".league-links a")).map(function (a) { return a.outerHTML; });
+      var extra = ['<a href="docs/' + lgk + '/players.html">Players</a>', '<a href="docs/' + lgk + '/archive.html">Past nights</a>'];
+      var track = links.filter(function (h) { return /Record|Opening/.test(h); }), now = links.filter(function (h) { return !/Record|Opening/.test(h); });
+      var box = document.createElement("div");
+      box.className = "lx";
+      box.innerHTML = '<div class="lx-stat"><div><span>Against the spread</span><b data-k="ats">&nbsp;</b></div><div><span>Graded games</span><b data-k="n">&nbsp;</b></div><div><span>Break-even</span><b>52.4%</b></div></div>' +
+        '<a class="lx-go" href="' + main.getAttribute("href") + '">Open the ' + (lgk === "nba" ? "NBA" : "college") + ' board \u203A</a>' +
+        '<div><h3>Tonight</h3><div class="lx-links">' + now.concat(extra.slice(0, 1)).join("") + '</div></div>' +
+        '<div><h3>Track record</h3><div class="lx-links">' + extra.slice(1).concat(track).join("") + '</div></div>';
+      lg.appendChild(box);
+      fetch("docs/archive/" + lgk + "/index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (x) {
+        var s = x && x.season;
+        if (!s || !s.ats || s.ats.pct == null) { box.querySelector(".lx-stat").remove(); return; }
+        var b = box.querySelector('[data-k="ats"]');
+        b.textContent = s.ats.pct.toFixed(1) + "%"; b.className = s.ats.pct < 52.4 ? "neg" : "pos";
+        box.querySelector('[data-k="n"]').textContent = s.graded;
+      }).catch(function () { var t = box.querySelector(".lx-stat"); if (t) t.remove(); });
+    });
+  })();
+</script>
 
 <footer>
   <p>Lines: ESPN. Box scores and past closing lines: hoopR (sportsdataverse).</p>
