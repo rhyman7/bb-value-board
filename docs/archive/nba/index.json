@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-11-30T03:25:06+00:00",
+ "generatedAt": "2026-11-30T10:26:03+00:00",
  "seasonStart": "2026-10-01",
  "season": {
-  "games": 73,
+  "games": 80,
   "graded": 67,
   "su": {
    "w": 40,
@@ -27,6 +27,32 @@
   "with_line": 67
  },
  "nights": [
+  {
+   "date": "2026-11-30",
+   "games": 7,
+   "graded": 0,
+   "su": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": null
+   },
+   "ats": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": null
+   },
+   "ou": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": null
+   },
+   "model_mae": null,
+   "line_mae": null,
+   "with_line": 0
+  },
   {
    "date": "2026-11-29",
    "games": 6,
