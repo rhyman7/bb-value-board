@@ -43,9 +43,9 @@
     0.2118
    ],
    "threes": [
-    -0.0406,
-    0.8973,
-    0.1428
+    -0.0465,
+    0.9223,
+    0.1213
    ]
   }
  },
@@ -82,9 +82,9 @@
    "model_bias": -0.0
   },
   "threes": {
-   "model_mae": 0.95,
+   "model_mae": 0.949,
    "season_avg_mae": 0.953,
-   "gain": 0.003,
+   "gain": 0.004,
    "gain_se": 0.001,
    "model_bias": -0.0
   }
@@ -120,7 +120,7 @@
    "model_bias": 0.004
   },
   "threes": {
-   "model_mae": 0.977,
+   "model_mae": 0.976,
    "season_avg_mae": 0.983,
    "gain": 0.007,
    "gain_se": 0.001,
@@ -159,9 +159,9 @@
     "model_bias": -0.036
    },
    "threes": {
-    "model_mae": 0.961,
+    "model_mae": 0.96,
     "season_avg_mae": 0.97,
-    "gain": 0.009,
+    "gain": 0.01,
     "gain_se": 0.002,
     "model_bias": -0.014
    }
@@ -197,9 +197,9 @@
     "model_bias": 0.028
    },
    "threes": {
-    "model_mae": 0.991,
+    "model_mae": 0.99,
     "season_avg_mae": 0.996,
-    "gain": 0.005,
+    "gain": 0.006,
     "gain_se": 0.002,
     "model_bias": -0.022
    }
@@ -235,7 +235,7 @@
     "model_bias": 0.02
    },
    "threes": {
-    "model_mae": 0.978,
+    "model_mae": 0.977,
     "season_avg_mae": 0.984,
     "gain": 0.006,
     "gain_se": 0.002,
@@ -274,11 +274,11 @@
    "model_bias": -0.063
   },
   "threes": {
-   "model_mae": 0.999,
+   "model_mae": 0.998,
    "season_avg_mae": 1.001,
-   "gain": 0.001,
+   "gain": 0.002,
    "gain_se": 0.002,
-   "model_bias": -0.039
+   "model_bias": -0.037
   }
  }
 }

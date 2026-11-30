@@ -1,6 +1,6 @@
 {
  "date": "2026-11-30",
- "generated": "2026-11-30T11:29:35+00:00",
+ "generated": "2026-11-30T18:31:22+00:00",
  "first_tip": "2026-11-30T19:00:00-05:00",
  "games": [
   {
@@ -9,7 +9,9 @@
    "home": "DET",
    "tip": "2026-11-30T19:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Spencer Jones"
+    ],
     "home": [
      "Duncan Robinson",
      "Cade Cunningham"
@@ -86,18 +88,15 @@
    "tip": "2026-11-30T22:00:00-05:00",
    "out": {
     "away": [
-     "Zion Williamson",
      "Bennedict Mathurin",
      "Dejounte Murray"
     ],
-    "home": [
-     "Zach LaVine"
-    ]
+    "home": []
    }
   }
  ],
  "median_winning_pra": 61.0,
- "tie_rate": 0.061,
+ "tie_rate": 0.06,
  "players": [
   {
    "game_id": "401910064",
@@ -106,28 +105,13 @@
    "team": "LAL",
    "opp": "HOU",
    "tip": "2026-11-30T19:30:00-05:00",
-   "proj": 47.5,
-   "pts": 33.8,
+   "proj": 47.2,
+   "pts": 33.6,
    "reb": 6.1,
-   "ast": 7.6,
+   "ast": 7.5,
    "avg": 50.6,
    "out_team": [],
-   "chance": 0.2096
-  },
-  {
-   "game_id": "401910066",
-   "athlete_id": 5104157,
-   "name": "Victor Wembanyama",
-   "team": "SA",
-   "opp": "MIL",
-   "tip": "2026-11-30T20:00:00-05:00",
-   "proj": 46.8,
-   "pts": 30.5,
-   "reb": 13.0,
-   "ast": 3.3,
-   "avg": 46.2,
-   "out_team": [],
-   "chance": 0.1948
+   "chance": 0.2069
   },
   {
    "game_id": "401910062",
@@ -136,13 +120,30 @@
    "team": "DEN",
    "opp": "DET",
    "tip": "2026-11-30T19:00:00-05:00",
-   "proj": 44.8,
-   "pts": 24.0,
-   "reb": 11.6,
-   "ast": 9.2,
-   "avg": 44.3,
+   "proj": 46.4,
+   "pts": 25.1,
+   "reb": 11.9,
+   "ast": 9.4,
+   "avg": 43.9,
+   "out_team": [
+    "Spencer Jones"
+   ],
+   "chance": 0.1882
+  },
+  {
+   "game_id": "401910066",
+   "athlete_id": 5104157,
+   "name": "Victor Wembanyama",
+   "team": "SA",
+   "opp": "MIL",
+   "tip": "2026-11-30T20:00:00-05:00",
+   "proj": 46.1,
+   "pts": 30.2,
+   "reb": 12.6,
+   "ast": 3.3,
+   "avg": 46.6,
    "out_team": [],
-   "chance": 0.1479
+   "chance": 0.1814
   },
   {
    "game_id": "401910063",
@@ -155,11 +156,11 @@
    "pts": 32.9,
    "reb": 3.8,
    "ast": 5.8,
-   "avg": 40.7,
+   "avg": 40.6,
    "out_team": [
     "Aday Mara"
    ],
-   "chance": 0.1084
+   "chance": 0.1108
   },
   {
    "game_id": "401910065",
@@ -168,15 +169,15 @@
    "team": "BOS",
    "opp": "DAL",
    "tip": "2026-11-30T20:00:00-05:00",
-   "proj": 40.0,
-   "pts": 25.6,
-   "reb": 7.8,
-   "ast": 6.6,
-   "avg": 40.5,
+   "proj": 38.2,
+   "pts": 24.4,
+   "reb": 7.4,
+   "ast": 6.4,
+   "avg": 40.3,
    "out_team": [
     "Mitchell Robinson"
    ],
-   "chance": 0.0733
+   "chance": 0.0531
   },
   {
    "game_id": "401910067",
@@ -185,32 +186,13 @@
    "team": "SAC",
    "opp": "NO",
    "tip": "2026-11-30T22:00:00-05:00",
-   "proj": 37.0,
-   "pts": 25.8,
+   "proj": 36.0,
+   "pts": 25.2,
    "reb": 3.6,
-   "ast": 7.6,
-   "avg": 35.1,
-   "out_team": [
-    "Zach LaVine"
-   ],
-   "chance": 0.0411
-  },
-  {
-   "game_id": "401910067",
-   "athlete_id": 3155942,
-   "name": "Domantas Sabonis",
-   "team": "SAC",
-   "opp": "NO",
-   "tip": "2026-11-30T22:00:00-05:00",
-   "proj": 35.6,
-   "pts": 16.9,
-   "reb": 13.1,
-   "ast": 5.6,
-   "avg": 34.0,
-   "out_team": [
-    "Zach LaVine"
-   ],
-   "chance": 0.0311
+   "ast": 7.2,
+   "avg": 35.6,
+   "out_team": [],
+   "chance": 0.0349
   },
   {
    "game_id": "401910064",
@@ -219,30 +201,15 @@
    "team": "HOU",
    "opp": "LAL",
    "tip": "2026-11-30T19:30:00-05:00",
-   "proj": 34.9,
+   "proj": 34.8,
    "pts": 20.0,
    "reb": 8.3,
-   "ast": 6.6,
+   "ast": 6.5,
    "avg": 38.2,
    "out_team": [
     "Steven Adams"
    ],
-   "chance": 0.027
-  },
-  {
-   "game_id": "401910062",
-   "athlete_id": 3936299,
-   "name": "Jamal Murray",
-   "team": "DEN",
-   "opp": "DET",
-   "tip": "2026-11-30T19:00:00-05:00",
-   "proj": 34.6,
-   "pts": 24.4,
-   "reb": 4.5,
-   "ast": 5.7,
-   "avg": 36.6,
-   "out_team": [],
-   "chance": 0.0245
+   "chance": 0.0267
   },
   {
    "game_id": "401910065",
@@ -251,26 +218,68 @@
    "team": "DAL",
    "opp": "BOS",
    "tip": "2026-11-30T20:00:00-05:00",
-   "proj": 34.5,
-   "pts": 22.1,
+   "proj": 34.8,
+   "pts": 22.3,
    "reb": 6.5,
-   "ast": 5.9,
+   "ast": 6.0,
    "avg": 37.9,
    "out_team": [],
-   "chance": 0.0236
+   "chance": 0.0266
+  },
+  {
+   "game_id": "401910062",
+   "athlete_id": 3936299,
+   "name": "Jamal Murray",
+   "team": "DEN",
+   "opp": "DET",
+   "tip": "2026-11-30T19:00:00-05:00",
+   "proj": 34.8,
+   "pts": 24.6,
+   "reb": 4.5,
+   "ast": 5.7,
+   "avg": 35.9,
+   "out_team": [
+    "Spencer Jones"
+   ],
+   "chance": 0.0261
+  },
+  {
+   "game_id": "401910067",
+   "athlete_id": 3155942,
+   "name": "Domantas Sabonis",
+   "team": "SAC",
+   "opp": "NO",
+   "tip": "2026-11-30T22:00:00-05:00",
+   "proj": 33.3,
+   "pts": 15.6,
+   "reb": 12.5,
+   "ast": 5.2,
+   "avg": 34.2,
+   "out_team": [],
+   "chance": 0.0183
   }
  ],
  "record": {
-  "nights": 4,
+  "nights": 5,
   "top_pick_won": 0.0,
-  "expected": 0.95,
-  "leader_in_top10": 2,
+  "expected": 1.14,
+  "leader_in_top10": 3,
   "recent": [
+   {
+    "date": "2026-11-29",
+    "pick": "Luka Doncic",
+    "pick_chance": 0.1904,
+    "pick_pra": 51,
+    "leader": "Scottie Barnes",
+    "leader_pra": 55,
+    "won": 0.0,
+    "leader_rank": 10
+   },
    {
     "date": "2026-11-28",
     "pick": "Shai Gilgeous-Alexander",
     "pick_chance": 0.275,
-    "pick_pra": 40,
+    "pick_pra": 39,
     "leader": "Coby White / Kel'el Ware",
     "leader_pra": 44,
     "won": 0.0,
