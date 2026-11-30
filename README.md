@@ -271,3 +271,14 @@ measures (more accurate projections, better prop chances than without; still beh
 multiplied by grade ** 0.15 (`matchup.APPLY`), so the Players page, prop picks and King of the Court
 use them. Assists and threes are unchanged and their grades are display only. Recheck on the full
 2026-27 season; to switch it off, empty `APPLY`. Grades carry a **Not proven** tag on the page.
+
+### Shot zones (Nov 30, 2026)
+
+`nbamodel/shotzones.py` reads hoopR's ESPN play-by-play: every field-goal attempt this season, put in
+one of 10 zones (at the rim, paint, mid-range left / middle / right, corner 3s, wing 3s, top 3; left and
+right as the shooter faces the rim, by ESPN's shot-chart sides). The matchup feed gets each player's
+zones (shots a game, share, FG%, points per shot, last 10) and every defence's FG% allowed and shots
+allowed a game per zone, with ranks. **Shot-zone fit** (his mix at this defence's zone FG%, shrunk
+toward the league with 150 attempts, against the league's) is shown under "What adds up" labelled
+**not in the grade**: adding it needs its own pre-set test (plan: CFB/NFL Model project doc
+`claude/plan-nba-shot-zones-2026-11-30.md`).
