@@ -54,6 +54,9 @@ def clean_box(p: pd.DataFrame) -> pd.DataFrame:
     """hoopR player box rows -> one row per player who played, with the stats used here."""
     for c in ["minutes", "points", "rebounds", "assists", "three_point_field_goals_made"]:
         p[c] = pd.to_numeric(p[c], errors="coerce").fillna(0.0)
+    # three-point attempts: the NBA threes opponent adjustment is built from attempts allowed (see State)
+    p["tpa"] = pd.to_numeric(p["three_point_field_goals_attempted"], errors="coerce").fillna(0.0) \
+        if "three_point_field_goals_attempted" in p else 0.0
     p = p.rename(columns={"three_point_field_goals_made": "threes"})
     p = p[p.minutes > 0].dropna(subset=["athlete_id"])
     p["athlete_id"] = p.athlete_id.astype(int)
@@ -62,7 +65,7 @@ def clean_box(p: pd.DataFrame) -> pd.DataFrame:
     p["game_id"] = p.game_id.astype(str)
     p["date"] = pd.to_datetime(p.game_date)
     keep = ["game_id", "date", "team_id", "opponent_team_id", "home_away", "athlete_id", "athlete_display_name",
-            "team_abbreviation", "minutes"] + STATS
+            "team_abbreviation", "minutes", "tpa"] + STATS
     return p[keep].sort_values(["date", "game_id"]).reset_index(drop=True)
 
 
@@ -100,6 +103,10 @@ class State:
 
     def __init__(self, prev=None, team_min=240.0):
         self.team_min = team_min
+        # NBA only (240 team minutes): the threes opponent adjustment uses three-point attempts allowed,
+        # not makes, which carry the shooting luck. Pre-set test passed Nov 30, 2026 (CFB/NFL Model doc
+        # claude/nba-threes-attempts-opponent-test-results-2026-11-30.md); provisional, recheck on 2026-27.
+        self.threes_by_attempts = team_min == 240.0
         self.ewm = {a: {} for a in ALPHAS}                 # alpha -> athlete -> minutes average
         self.tot = defaultdict(lambda: defaultdict(float))  # athlete -> stat -> sum (and "minutes", "games")
         self.prev = prev or {}                              # athlete -> stat -> per-minute rate, plus "minutes"
@@ -126,6 +133,8 @@ class State:
         g = self.league["games"]
         if not g:
             return 1.0
+        if stat == "threes" and self.threes_by_attempts and self.league["tpa"] > 0:
+            stat = "tpa"
         lg = self.league[stat] / g
         a = self.allowed[tid]
         return (a[stat] + lg * OPP_GAMES) / ((a["games"] + OPP_GAMES) * lg)
@@ -173,8 +182,8 @@ class State:
             a = self.allowed[opp]
             a["games"] += 1
             self.league["games"] += 1
-            for s in STATS:
-                v = float(tp[s].sum())
+            for s in STATS + ["tpa"]:
+                v = float(tp[s].sum()) if s in tp else 0.0
                 a[s] += v
                 self.league[s] += v
             for r in tp.itertuples():

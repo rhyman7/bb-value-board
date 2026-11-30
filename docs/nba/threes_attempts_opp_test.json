@@ -1,0 +1,124 @@
+{
+ "rule": "claude/plan-nba-threes-attempts-opponent-test-2026-11-30.md",
+ "today_weight": 1.0,
+ "tuning_mae_by_weight": {
+  "today (makes, 1.0)": 0.86126,
+  "0.5": 0.86151,
+  "1.0": 0.86097,
+  "1.5": 0.86128,
+  "2.0": 0.86256
+ },
+ "mae": {
+  "tuning": {
+   "with_minus_without": -0.000293,
+   "se": 0.000154,
+   "n": 72444
+  },
+  "holdout": {
+   "with_minus_without": -0.000342,
+   "se": 0.000147,
+   "n": 76727
+  }
+ },
+ "brier_vs_today": {
+  "with_minus_without": -0.000186,
+  "se": 8.3e-05,
+  "n": 26112
+ },
+ "props_check": {
+  "2024": {
+   "overs_lowered_3pct": {
+    "n": 1172,
+    "win": 0.443,
+    "return": -0.145,
+    "return_se": 0.029
+   },
+   "unders_raised_3pct": {
+    "n": 1461,
+    "win": 0.519,
+    "return": -0.031,
+    "return_se": 0.025
+   },
+   "all_overs": {
+    "n": 8099,
+    "win": 0.468,
+    "return": -0.088,
+    "return_se": 0.011
+   },
+   "all_unders": {
+    "n": 8099,
+    "win": 0.532,
+    "return": -0.006,
+    "return_se": 0.011
+   }
+  },
+  "2025": {
+   "overs_lowered_3pct": {
+    "n": 739,
+    "win": 0.452,
+    "return": -0.105,
+    "return_se": 0.037
+   },
+   "unders_raised_3pct": {
+    "n": 851,
+    "win": 0.505,
+    "return": -0.063,
+    "return_se": 0.032
+   },
+   "all_overs": {
+    "n": 8206,
+    "win": 0.475,
+    "return": -0.059,
+    "return_se": 0.011
+   },
+   "all_unders": {
+    "n": 8206,
+    "win": 0.525,
+    "return": -0.025,
+    "return_se": 0.01
+   }
+  },
+  "2026": {
+   "overs_lowered_3pct": {
+    "n": 1050,
+    "win": 0.452,
+    "return": -0.104,
+    "return_se": 0.031
+   },
+   "unders_raised_3pct": {
+    "n": 1121,
+    "win": 0.548,
+    "return": 0.006,
+    "return_se": 0.028
+   },
+   "all_overs": {
+    "n": 9807,
+    "win": 0.458,
+    "return": -0.087,
+    "return_se": 0.01
+   },
+   "all_unders": {
+    "n": 9807,
+    "win": 0.542,
+    "return": -0.003,
+    "return_se": 0.009
+   }
+  }
+ },
+ "factor_spread": {
+  "makes_sd": 0.0575,
+  "attempts_sd": 0.05
+ },
+ "weight": 1.0,
+ "change_spread": {
+  "sd": 0.896
+ },
+ "kept": {
+  "checks": {
+   "mae_tuning_better": true,
+   "mae_holdout_1se": true,
+   "brier_holdout_1se": true
+  },
+  "kept": true
+ }
+}
