@@ -1,0 +1,500 @@
+{
+ "rule": "claude/plan-nba-matchup-grades-2026-11-30.md",
+ "gamma": {
+  "points": 0.15,
+  "rebounds": 0.15,
+  "assists": 0.1,
+  "threes": 0.15
+ },
+ "mae": {
+  "points": {
+   "tuning": {
+    "with_minus_without": -0.00337,
+    "se": 0.00054,
+    "n": 72444,
+    "mae_without": 4.5137
+   },
+   "holdout": {
+    "with_minus_without": -0.00186,
+    "se": 0.00056,
+    "n": 76727,
+    "mae_without": 4.5081
+   }
+  },
+  "rebounds": {
+   "tuning": {
+    "with_minus_without": -0.00129,
+    "se": 0.00021,
+    "n": 72444,
+    "mae_without": 1.8725
+   },
+   "holdout": {
+    "with_minus_without": -0.00117,
+    "se": 0.0002,
+    "n": 76727,
+    "mae_without": 1.8575
+   }
+  },
+  "assists": {
+   "tuning": {
+    "with_minus_without": -0.0002,
+    "se": 9e-05,
+    "n": 72444,
+    "mae_without": 1.2798
+   },
+   "holdout": {
+    "with_minus_without": 0.0,
+    "se": 0.0001,
+    "n": 76727,
+    "mae_without": 1.3296
+   }
+  },
+  "threes": {
+   "tuning": {
+    "with_minus_without": -0.00011,
+    "se": 7e-05,
+    "n": 72444,
+    "mae_without": 0.8613
+   },
+   "holdout": {
+    "with_minus_without": 0.00021,
+    "se": 7e-05,
+    "n": 76727,
+    "mae_without": 0.8804
+   }
+  }
+ },
+ "brier_vs_model": {
+  "points": {
+   "with_minus_without": -8.1e-05,
+   "se": 6.8e-05,
+   "n": 29828
+  },
+  "rebounds": {
+   "with_minus_without": -0.000129,
+   "se": 5.5e-05,
+   "n": 30586
+  },
+  "assists": {
+   "with_minus_without": -0.00015,
+   "se": 4.8e-05,
+   "n": 18581
+  },
+  "threes": {
+   "with_minus_without": -3.1e-05,
+   "se": 3.8e-05,
+   "n": 26112
+  }
+ },
+ "brier_vs_books": {
+  "points": {
+   "with_grade_minus_books": 0.011242,
+   "se": 0.00067,
+   "n": 29828,
+   "without_grade_minus_books": 0.011322
+  },
+  "rebounds": {
+   "with_grade_minus_books": 0.004845,
+   "se": 0.000531,
+   "n": 30586,
+   "without_grade_minus_books": 0.004974
+  },
+  "assists": {
+   "with_grade_minus_books": 0.007765,
+   "se": 0.000737,
+   "n": 18581,
+   "without_grade_minus_books": 0.007915
+  },
+  "threes": {
+   "with_grade_minus_books": 0.000941,
+   "se": 0.000439,
+   "n": 26112,
+   "without_grade_minus_books": 0.000972
+  }
+ },
+ "props_check": {
+  "points": {
+   "2024": {
+    "overs_sd_plus1": {
+     "n": 1250,
+     "win": 0.473,
+     "return": -0.094,
+     "return_se": 0.027
+    },
+    "unders_sd_minus1": {
+     "n": 1537,
+     "win": 0.521,
+     "return": -0.004,
+     "return_se": 0.024
+    },
+    "all_overs": {
+     "n": 8438,
+     "win": 0.482,
+     "return": -0.072,
+     "return_se": 0.01
+    },
+    "all_unders": {
+     "n": 8438,
+     "win": 0.518,
+     "return": -0.008,
+     "return_se": 0.01
+    }
+   },
+   "2025": {
+    "overs_sd_plus1": {
+     "n": 1383,
+     "win": 0.487,
+     "return": -0.064,
+     "return_se": 0.026
+    },
+    "unders_sd_minus1": {
+     "n": 1562,
+     "win": 0.521,
+     "return": -0.005,
+     "return_se": 0.024
+    },
+    "all_overs": {
+     "n": 9603,
+     "win": 0.497,
+     "return": -0.045,
+     "return_se": 0.01
+    },
+    "all_unders": {
+     "n": 9603,
+     "win": 0.503,
+     "return": -0.041,
+     "return_se": 0.01
+    }
+   },
+   "2026": {
+    "overs_sd_plus1": {
+     "n": 2268,
+     "win": 0.51,
+     "return": -0.023,
+     "return_se": 0.02
+    },
+    "unders_sd_minus1": {
+     "n": 1734,
+     "win": 0.519,
+     "return": -0.014,
+     "return_se": 0.023
+    },
+    "all_overs": {
+     "n": 11787,
+     "win": 0.488,
+     "return": -0.063,
+     "return_se": 0.009
+    },
+    "all_unders": {
+     "n": 11787,
+     "win": 0.512,
+     "return": -0.026,
+     "return_se": 0.009
+    }
+   },
+   "alt_rung_overs_sd_plus1_all_seasons": {
+    "n": 6422,
+    "win": 0.75,
+    "return": -0.0441,
+    "return_se": 0.0069
+   }
+  },
+  "rebounds": {
+   "2024": {
+    "overs_sd_plus1": {
+     "n": 1142,
+     "win": 0.48,
+     "return": -0.08,
+     "return_se": 0.028
+    },
+    "unders_sd_minus1": {
+     "n": 1775,
+     "win": 0.531,
+     "return": 0.015,
+     "return_se": 0.023
+    },
+    "all_overs": {
+     "n": 9071,
+     "win": 0.478,
+     "return": -0.076,
+     "return_se": 0.01
+    },
+    "all_unders": {
+     "n": 9071,
+     "win": 0.522,
+     "return": 0.001,
+     "return_se": 0.01
+    }
+   },
+   "2025": {
+    "overs_sd_plus1": {
+     "n": 1707,
+     "win": 0.488,
+     "return": -0.051,
+     "return_se": 0.024
+    },
+    "unders_sd_minus1": {
+     "n": 1929,
+     "win": 0.512,
+     "return": -0.033,
+     "return_se": 0.022
+    },
+    "all_overs": {
+     "n": 9914,
+     "win": 0.483,
+     "return": -0.06,
+     "return_se": 0.01
+    },
+    "all_unders": {
+     "n": 9914,
+     "win": 0.517,
+     "return": -0.02,
+     "return_se": 0.01
+    }
+   },
+   "2026": {
+    "overs_sd_plus1": {
+     "n": 1643,
+     "win": 0.503,
+     "return": -0.026,
+     "return_se": 0.024
+    },
+    "unders_sd_minus1": {
+     "n": 2732,
+     "win": 0.544,
+     "return": 0.023,
+     "return_se": 0.018
+    },
+    "all_overs": {
+     "n": 11601,
+     "win": 0.476,
+     "return": -0.076,
+     "return_se": 0.009
+    },
+    "all_unders": {
+     "n": 11601,
+     "win": 0.524,
+     "return": -0.013,
+     "return_se": 0.009
+    }
+   },
+   "alt_rung_overs_sd_plus1_all_seasons": {
+    "n": 5469,
+    "win": 0.764,
+    "return": -0.057,
+    "return_se": 0.0071
+   }
+  },
+  "assists": {
+   "2024": {
+    "overs_sd_plus1": {
+     "n": 1858,
+     "win": 0.52,
+     "return": 0.002,
+     "return_se": 0.023
+    },
+    "unders_sd_minus1": {
+     "n": 421,
+     "win": 0.539,
+     "return": 0.023,
+     "return_se": 0.047
+    },
+    "all_overs": {
+     "n": 6034,
+     "win": 0.495,
+     "return": -0.042,
+     "return_se": 0.013
+    },
+    "all_unders": {
+     "n": 6034,
+     "win": 0.505,
+     "return": -0.032,
+     "return_se": 0.012
+    }
+   },
+   "2025": {
+    "overs_sd_plus1": {
+     "n": 1189,
+     "win": 0.511,
+     "return": -0.014,
+     "return_se": 0.028
+    },
+    "unders_sd_minus1": {
+     "n": 808,
+     "win": 0.531,
+     "return": 0.024,
+     "return_se": 0.034
+    },
+    "all_overs": {
+     "n": 5660,
+     "win": 0.498,
+     "return": -0.033,
+     "return_se": 0.013
+    },
+    "all_unders": {
+     "n": 5660,
+     "win": 0.502,
+     "return": -0.042,
+     "return_se": 0.013
+    }
+   },
+   "2026": {
+    "overs_sd_plus1": {
+     "n": 1864,
+     "win": 0.499,
+     "return": -0.034,
+     "return_se": 0.023
+    },
+    "unders_sd_minus1": {
+     "n": 634,
+     "win": 0.538,
+     "return": 0.012,
+     "return_se": 0.038
+    },
+    "all_overs": {
+     "n": 6887,
+     "win": 0.485,
+     "return": -0.062,
+     "return_se": 0.012
+    },
+    "all_unders": {
+     "n": 6887,
+     "win": 0.515,
+     "return": -0.028,
+     "return_se": 0.011
+    }
+   },
+   "alt_rung_overs_sd_plus1_all_seasons": {
+    "n": 5868,
+    "win": 0.791,
+    "return": -0.0373,
+    "return_se": 0.0065
+   }
+  },
+  "threes": {
+   "2024": {
+    "overs_sd_plus1": {
+     "n": 1894,
+     "win": 0.483,
+     "return": -0.054,
+     "return_se": 0.023
+    },
+    "unders_sd_minus1": {
+     "n": 1124,
+     "win": 0.535,
+     "return": -0.007,
+     "return_se": 0.028
+    },
+    "all_overs": {
+     "n": 8099,
+     "win": 0.468,
+     "return": -0.088,
+     "return_se": 0.011
+    },
+    "all_unders": {
+     "n": 8099,
+     "win": 0.532,
+     "return": -0.006,
+     "return_se": 0.011
+    }
+   },
+   "2025": {
+    "overs_sd_plus1": {
+     "n": 1806,
+     "win": 0.485,
+     "return": -0.047,
+     "return_se": 0.024
+    },
+    "unders_sd_minus1": {
+     "n": 573,
+     "win": 0.531,
+     "return": -0.018,
+     "return_se": 0.039
+    },
+    "all_overs": {
+     "n": 8206,
+     "win": 0.475,
+     "return": -0.059,
+     "return_se": 0.011
+    },
+    "all_unders": {
+     "n": 8206,
+     "win": 0.525,
+     "return": -0.025,
+     "return_se": 0.01
+    }
+   },
+   "2026": {
+    "overs_sd_plus1": {
+     "n": 1802,
+     "win": 0.493,
+     "return": -0.018,
+     "return_se": 0.024
+    },
+    "unders_sd_minus1": {
+     "n": 1289,
+     "win": 0.568,
+     "return": 0.033,
+     "return_se": 0.026
+    },
+    "all_overs": {
+     "n": 9807,
+     "win": 0.458,
+     "return": -0.087,
+     "return_se": 0.01
+    },
+    "all_unders": {
+     "n": 9807,
+     "win": 0.542,
+     "return": -0.003,
+     "return_se": 0.009
+    }
+   },
+   "alt_rung_overs_sd_plus1_all_seasons": {
+    "n": 5968,
+    "win": 0.803,
+    "return": -0.0539,
+    "return_se": 0.0061
+   }
+  }
+ },
+ "kept": {
+  "points": {
+   "checks": {
+    "mae_tuning_better": true,
+    "mae_holdout_1se": true,
+    "brier_vs_model_1se": true,
+    "brier_vs_books_1se": false
+   },
+   "kept": false
+  },
+  "rebounds": {
+   "checks": {
+    "mae_tuning_better": true,
+    "mae_holdout_1se": true,
+    "brier_vs_model_1se": true,
+    "brier_vs_books_1se": false
+   },
+   "kept": false
+  },
+  "assists": {
+   "checks": {
+    "mae_tuning_better": true,
+    "mae_holdout_1se": false,
+    "brier_vs_model_1se": true,
+    "brier_vs_books_1se": false
+   },
+   "kept": false
+  },
+  "threes": {
+   "checks": {
+    "mae_tuning_better": true,
+    "mae_holdout_1se": false,
+    "brier_vs_model_1se": false,
+    "brier_vs_books_1se": false
+   },
+   "kept": false
+  }
+ },
+ "matched_main_lines": 105107
+}
