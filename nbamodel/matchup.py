@@ -34,6 +34,9 @@ STATS = P.STATS
 # hold far less than 3 games of a 25-point scorer. Weight = K expected counts of the prior.
 K_POS, K_ROLE, K_HIST = 150.0, 150.0, 250.0
 GOOD, FAIR = 20, 8
+# Applied to the board's projections (provisional, Ryan's call on the Nov 30, 2026 trade-off: points and
+# rebounds passed three of four measures; recheck on the full 2026-27 season). projection * grade ** gamma
+APPLY = {"points": 0.15, "rebounds": 0.15}
 OUT = P.OUT / "matchups.json"
 LABELS = [(1.0, "Strong"), (0.4, "Good"), (-0.4, "Neutral"), (-1.0, "Tough"), (-1e9, "Very tough")]
 SUPPORT = {"pos": "players at his position vs this defence", "role": "players of his role vs this defence",
@@ -164,15 +167,14 @@ def build(season, games, out_ids, abbr, today):
     proj = P.tonight(st, games, out_ids, abbr)
     k = propprob.load()
     box = P.box(season)
-    out_players, cards = [], []
+    out_players, cards, factors = [], [], {}
     for gid, hid, aid_ in games:
         for side, tid, opp in (("home", hid, aid_), ("away", aid_, hid)):
             game_pace = (team_pace.get(tid, lg_pace) + team_pace.get(opp, lg_pace)) / 2
             pace = game_pace / team_pace.get(tid, lg_pace)
             for p in proj[gid].get(side, []):
                 a = p["id"]
-                if p["minutes"] < 18:
-                    continue
+                show = p["minutes"] >= 18          # the pages list regulars; every player gets factors
                 mypos = pos.get(a, "F")
                 mine = box[box.athlete_id == a].sort_values("date")
                 rec = {"id": a, "name": p["name"], "team": p["team"], "opp": p["opp"], "pos": mypos,
@@ -184,14 +186,22 @@ def build(season, games, out_ids, abbr, today):
                     sd = pct / spread[s]
                     ev = "Good" if g["n_role"] >= GOOD else ("Fair" if g["n_role"] >= FAIR else "Thin")
                     sup = [key for key in ("role", "hist", "pace") if abs(g[key] - 1) >= 0.01 and (g[key] - 1) * pct > 0]
-                    mu = p[s]
+                    base = p[s]
+                    if s in APPLY:
+                        f_ = g["grade"] ** APPLY[s]
+                        factors.setdefault(str(a), {})[s] = round(f_, 4)
+                        mu = round(base * f_, 1)
+                    else:
+                        mu = base
+                    if not show:
+                        continue
                     rung = max(1, int(np.floor((p["avg"][s] or mu))))
                     c = propprob.cdf_table([mu], k[s])[0]
                     dist = [round(float(c[0]), 4)] + [round(float(c[i] - c[i - 1]), 4) for i in range(1, min(len(c), 61))]
                     last10 = [int(x) for x in mine[s].tail(10).tolist()]
                     season_vals = mine[s].tolist()
                     rec["stats"][s] = {
-                        "proj": mu, "avg": p["avg"][s], "pct": round(pct * 100, 1), "sd": round(sd, 2),
+                        "proj": mu, "proj_before_grade": base, "avg": p["avg"][s], "pct": round(pct * 100, 1), "sd": round(sd, 2),
                         "label": label(sd), "evidence": ev,
                         "parts": {kk: round((g[kk] - 1) * 100, 1) for kk in ("pos", "role", "hist", "pace")},
                         "n": {"pos": g["n_pos"], "role": g["n_role"], "hist": g["n_hist"]},
@@ -200,15 +210,16 @@ def build(season, games, out_ids, abbr, today):
                         "hits": sum(v >= rung for v in season_vals), "games": len(season_vals),
                         "last10": last10, "dist": dist,
                     }
-                    cards.append({"id": a, "name": p["name"], "team": p["team"], "opp": p["opp"], "stat": s,
-                                  "proj": mu, "avg": p["avg"][s], "pct": round(pct * 100, 1), "sd": round(sd, 2),
+                    cards.append({**({} if s not in APPLY else {"applied": True}),"id": a, "name": p["name"], "team": p["team"], "opp": p["opp"], "stat": s,
+                                  "proj": mu, "proj_before_grade": base, "avg": p["avg"][s], "pct": round(pct * 100, 1), "sd": round(sd, 2),
                                   "evidence": ev, "supports": rec["stats"][s]["supports"]})
-                rec["recent_vs"] = recent_vs(pg, st.names, abbr, opp, mypos)
-                out_players.append(rec)
+                if show:
+                    rec["recent_vs"] = recent_vs(pg, st.names, abbr, opp, mypos)
+                    out_players.append(rec)
     # what each defence allows, per position, per game, with ranks (1 = allows the most)
     allow = defence_tables(season)
     return {"generatedAt": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"), "date": today,
-            "spread": spread, "players": out_players, "cards": cards, "defence": allow,
+            "spread": spread, "applied": APPLY, "factors": factors, "players": out_players, "cards": cards, "defence": allow,
             "note": "Display only: not in the model's projections. Not proven until the pre-set test passes."}
 
 
@@ -262,7 +273,21 @@ def write(season, games, out_ids, abbr, today):
     feed = build(season, games, out_ids, abbr, today)
     feed["injuries"] = "injury report (Out or Doubtful)"
     OUT.write_text(json.dumps(feed, separators=(",", ":")))
-    return len(feed["cards"])
+    return feed
+
+
+def apply(proj, feed):
+    """Multiply today's points and rebounds projections by the grade factor, in place."""
+    n = 0
+    for entry in proj.values():
+        for side in ("home", "away"):
+            for r in entry.get(side, []) or []:
+                f = feed["factors"].get(str(r["id"]))
+                if f:
+                    for s, v in f.items():
+                        r[s] = round(r[s] * v, 1)
+                    n += 1
+    return n
 
 
 def main(day: str | None = None):

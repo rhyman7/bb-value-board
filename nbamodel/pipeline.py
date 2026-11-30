@@ -256,6 +256,16 @@ def run(do_backtest: bool = False):
         pid = {int(k): v for k, v in abbr.items()}
         proj = players.tonight(pst, [(x["id"], int(r.home_id), int(r.away_id)) for x, r in
                                      zip(games, sched.sort_values("et").itertuples())], set(inj or {}), pid)
+        try:    # matchup grades for today's games; points and rebounds projections take the grade (provisional,
+            # Nov 30, 2026: CFB/NFL Model docs claude/plan-nba-matchup-grades-2026-11-30.md and the results doc)
+            from . import matchup
+            tg = [(x["id"], int(r.home_id), int(r.away_id)) for x, r in zip(games, sched.sort_values("et").itertuples())
+                  if x["date"] == today.isoformat()]
+            if tg:
+                mfeed = matchup.write(season, tg, set(inj or {}), pid, today.isoformat())
+                print(f"matchup grades: {len(mfeed['cards'])} cards; projections adjusted for {matchup.apply(proj, mfeed)} players")
+        except Exception as e:  # projections stay as they were
+            print("matchup grades failed:", repr(e))
         todays = {k: v for k, v in proj.items() if any(x["id"] == k and x["date"] == today.isoformat() for x in games)}
         # games that have tipped are left alone: their logged projection, props and picks stay as they
         # were before tip (a later run would read live in-game lines; fixed 2026-11-20)
@@ -283,14 +293,6 @@ def run(do_backtest: bool = False):
             kotc.update(today, games, datetime.now(ET), players.NBA.box(season, refresh=False))
         except Exception as e:
             print("king of the court failed:", repr(e))
-        try:    # matchup grades: display only, beside the model (CFB/NFL Model doc claude/plan-nba-matchup-grades-2026-11-30.md)
-            from . import matchup
-            tg = [(x["id"], int(r.home_id), int(r.away_id)) for x, r in zip(games, sched.sort_values("et").itertuples())
-                  if x["date"] == today.isoformat()]
-            if tg:
-                print(f"matchup grades: {matchup.write(season, tg, set(inj or {}), pid, today.isoformat())} cards")
-        except Exception as e:
-            print("matchup grades failed:", repr(e))
         try:    # prop picks: only on the run that read prop lines; the morning run grades them
             from . import proppicks
             has_props = any(r.get("props") for e in todays.values() for sd in ("home", "away") for r in e.get(sd, []))
