@@ -1,326 +1,325 @@
 {
- "generatedAt": "2026-11-23",
+ "generatedAt": "2026-11-30",
  "season": 2027,
  "nba": {
-  "games": 32,
+  "games": 76,
   "side": {
-   "games": 32,
+   "games": 76,
    "mae": {
-    "model_at_open": 9.34,
-    "open": 8.94,
-    "close": 8.72
+    "model_at_open": 9.73,
+    "open": 9.62,
+    "close": 9.49
    },
    "by_gap": {
     "0+": {
      "record_at_open": {
-      "w": 14,
-      "l": 18,
+      "w": 39,
+      "l": 37,
       "p": 0,
-      "pct": 43.8,
-      "roi": -16.5,
-      "se": 8.8
+      "pct": 51.3,
+      "roi": -2.0,
+      "se": 5.7
      },
-     "line_moved_toward_model_pct": 78.9,
-     "avg_move_toward_model": 0.53
+     "line_moved_toward_model_pct": 55.3,
+     "avg_move_toward_model": 0.14
     },
     "2+": {
      "record_at_open": {
-      "w": 9,
-      "l": 9,
+      "w": 20,
+      "l": 15,
       "p": 0,
-      "pct": 50.0,
-      "roi": -4.5,
-      "se": 11.8
+      "pct": 57.1,
+      "roi": 9.1,
+      "se": 8.5
      },
-     "line_moved_toward_model_pct": 90.9,
-     "avg_move_toward_model": 0.83
+     "line_moved_toward_model_pct": 62.5,
+     "avg_move_toward_model": 0.26
     },
     "3+": {
      "record_at_open": {
-      "w": 6,
-      "l": 8,
-      "p": 0,
-      "pct": 42.9,
-      "roi": -18.2,
-      "se": 13.4
-     },
-     "line_moved_toward_model_pct": 87.5,
-     "avg_move_toward_model": 0.57
-    },
-    "4+": {
-     "record_at_open": {
-      "w": 3,
-      "l": 3,
+      "w": 11,
+      "l": 11,
       "p": 0,
       "pct": 50.0,
       "roi": -4.5,
-      "se": 20.4
+      "se": 10.7
      },
-     "line_moved_toward_model_pct": 100.0,
-     "avg_move_toward_model": 0.83
+     "line_moved_toward_model_pct": 63.6,
+     "avg_move_toward_model": 0.18
+    },
+    "4+": {
+     "record_at_open": {
+      "w": 6,
+      "l": 5,
+      "p": 0,
+      "pct": 54.5,
+      "roi": 4.1,
+      "se": 15.1
+     },
+     "line_moved_toward_model_pct": 66.7,
+     "avg_move_toward_model": 0.18
     },
     "6+": {
      "record_at_open": {
-      "w": 0,
+      "w": 1,
       "l": 1,
       "p": 0,
-      "pct": 0.0,
-      "roi": -100.0,
-      "se": 50.0
+      "pct": 50.0,
+      "roi": -4.5,
+      "se": 35.4
      },
      "line_moved_toward_model_pct": 100.0,
-     "avg_move_toward_model": 1.0
+     "avg_move_toward_model": 0.5
     }
    }
   },
   "total": {
-   "games": 32,
+   "games": 76,
    "mae": {
-    "model_at_open": 18.35,
-    "open": 16.16,
-    "close": 15.91
+    "model_at_open": 17.67,
+    "open": 15.66,
+    "close": 15.45
    },
    "by_gap": {
     "0+": {
      "record_at_open": {
-      "w": 14,
-      "l": 18,
+      "w": 32,
+      "l": 44,
       "p": 0,
-      "pct": 43.8,
-      "roi": -16.5,
-      "se": 8.8
+      "pct": 42.1,
+      "roi": -19.6,
+      "se": 5.7
      },
-     "line_moved_toward_model_pct": 50.0,
-     "avg_move_toward_model": 0.09
-    },
-    "3+": {
-     "record_at_open": {
-      "w": 7,
-      "l": 16,
-      "p": 0,
-      "pct": 30.4,
-      "roi": -41.9,
-      "se": 10.4
-     },
-     "line_moved_toward_model_pct": 55.6,
-     "avg_move_toward_model": 0.26
-    },
-    "5+": {
-     "record_at_open": {
-      "w": 6,
-      "l": 11,
-      "p": 0,
-      "pct": 35.3,
-      "roi": -32.6,
-      "se": 12.1
-     },
-     "line_moved_toward_model_pct": 58.3,
-     "avg_move_toward_model": 0.41
-    },
-    "7+": {
-     "record_at_open": {
-      "w": 3,
-      "l": 7,
-      "p": 0,
-      "pct": 30.0,
-      "roi": -42.7,
-      "se": 15.8
-     },
-     "line_moved_toward_model_pct": 71.4,
-     "avg_move_toward_model": 0.8
-    }
-   }
-  },
-  "moneyline": {
-   "games": 32,
-   "by_edge": {
-    "0%+": {
-     "bets": 32,
-     "won": 15,
-     "roi_pct": -33.4,
-     "roi_se": 13.5
-    },
-    "2%+": {
-     "bets": 25,
-     "won": 11,
-     "roi_pct": -35.9,
-     "roi_se": 15.7
-    },
-    "4%+": {
-     "bets": 20,
-     "won": 9,
-     "roi_pct": -38.4,
-     "roi_se": 15.7
-    },
-    "6%+": {
-     "bets": 17,
-     "won": 7,
-     "roi_pct": -42.0,
-     "roi_se": 17.4
-    }
-   }
-  },
-  "note": "only 32 finished games with a logged line; too early to read (wait for 300+)"
- },
- "cbb": {
-  "games": 187,
-  "side": {
-   "games": 187,
-   "mae": {
-    "model_at_open": 10.99,
-    "open": 10.38,
-    "close": 10.27
-   },
-   "by_gap": {
-    "0+": {
-     "record_at_open": {
-      "w": 86,
-      "l": 101,
-      "p": 0,
-      "pct": 46.0,
-      "roi": -12.2,
-      "se": 3.7
-     },
-     "line_moved_toward_model_pct": 65.2,
-     "avg_move_toward_model": 0.36
-    },
-    "2+": {
-     "record_at_open": {
-      "w": 45,
-      "l": 55,
-      "p": 0,
-      "pct": 45.0,
-      "roi": -14.1,
-      "se": 5.0
-     },
-     "line_moved_toward_model_pct": 63.3,
-     "avg_move_toward_model": 0.39
+     "line_moved_toward_model_pct": 37.7,
+     "avg_move_toward_model": -0.33
     },
     "3+": {
      "record_at_open": {
       "w": 22,
-      "l": 37,
+      "l": 34,
       "p": 0,
-      "pct": 37.3,
-      "roi": -28.8,
-      "se": 6.5
+      "pct": 39.3,
+      "roi": -25.0,
+      "se": 6.7
      },
-     "line_moved_toward_model_pct": 55.6,
-     "avg_move_toward_model": 0.36
-    },
-    "4+": {
-     "record_at_open": {
-      "w": 16,
-      "l": 24,
-      "p": 0,
-      "pct": 40.0,
-      "roi": -23.6,
-      "se": 7.9
-     },
-     "line_moved_toward_model_pct": 57.1,
-     "avg_move_toward_model": 0.42
-    },
-    "6+": {
-     "record_at_open": {
-      "w": 8,
-      "l": 8,
-      "p": 0,
-      "pct": 50.0,
-      "roi": -4.5,
-      "se": 12.5
-     },
-     "line_moved_toward_model_pct": 66.7,
-     "avg_move_toward_model": 0.75
-    }
-   }
-  },
-  "total": {
-   "games": 187,
-   "mae": {
-    "model_at_open": 12.81,
-    "open": 12.36,
-    "close": 12.25
-   },
-   "by_gap": {
-    "0+": {
-     "record_at_open": {
-      "w": 91,
-      "l": 96,
-      "p": 0,
-      "pct": 48.7,
-      "roi": -7.1,
-      "se": 3.7
-     },
-     "line_moved_toward_model_pct": 45.4,
-     "avg_move_toward_model": -0.16
-    },
-    "3+": {
-     "record_at_open": {
-      "w": 47,
-      "l": 44,
-      "p": 0,
-      "pct": 51.6,
-      "roi": -1.4,
-      "se": 5.2
-     },
-     "line_moved_toward_model_pct": 48.9,
-     "avg_move_toward_model": 0.04
+     "line_moved_toward_model_pct": 39.5,
+     "avg_move_toward_model": -0.32
     },
     "5+": {
      "record_at_open": {
-      "w": 26,
-      "l": 31,
+      "w": 17,
+      "l": 22,
       "p": 0,
-      "pct": 45.6,
-      "roi": -12.9,
-      "se": 6.6
+      "pct": 43.6,
+      "roi": -16.8,
+      "se": 8.0
      },
-     "line_moved_toward_model_pct": 40.6,
-     "avg_move_toward_model": -0.14
+     "line_moved_toward_model_pct": 48.0,
+     "avg_move_toward_model": 0.08
     },
     "7+": {
      "record_at_open": {
-      "w": 20,
-      "l": 13,
+      "w": 8,
+      "l": 14,
       "p": 0,
-      "pct": 60.6,
-      "roi": 15.7,
-      "se": 8.7
+      "pct": 36.4,
+      "roi": -30.6,
+      "se": 10.7
      },
-     "line_moved_toward_model_pct": 44.4,
-     "avg_move_toward_model": -0.12
+     "line_moved_toward_model_pct": 50.0,
+     "avg_move_toward_model": 0.18
     }
    }
   },
   "moneyline": {
-   "games": 164,
+   "games": 76,
    "by_edge": {
     "0%+": {
-     "bets": 164,
-     "won": 90,
-     "roi_pct": -15.1,
-     "roi_se": 7.4
+     "bets": 76,
+     "won": 37,
+     "roi_pct": -18.8,
+     "roi_se": 11.4
     },
     "2%+": {
-     "bets": 123,
-     "won": 65,
-     "roi_pct": -17.5,
-     "roi_se": 7.7
+     "bets": 61,
+     "won": 31,
+     "roi_pct": -15.3,
+     "roi_se": 12.7
     },
     "4%+": {
-     "bets": 89,
-     "won": 44,
-     "roi_pct": -17.6,
-     "roi_se": 9.6
+     "bets": 50,
+     "won": 26,
+     "roi_pct": -13.0,
+     "roi_se": 14.3
     },
     "6%+": {
-     "bets": 64,
-     "won": 32,
-     "roi_pct": -15.0,
-     "roi_se": 11.6
+     "bets": 36,
+     "won": 17,
+     "roi_pct": -28.2,
+     "roi_se": 13.3
     }
    }
   },
-  "note": "only 187 finished games with a logged line; too early to read (wait for 300+)"
+  "note": "only 76 finished games with a logged line; too early to read (wait for 300+)"
+ },
+ "cbb": {
+  "games": 512,
+  "side": {
+   "games": 511,
+   "mae": {
+    "model_at_open": 10.4,
+    "open": 9.93,
+    "close": 9.81
+   },
+   "by_gap": {
+    "0+": {
+     "record_at_open": {
+      "w": 253,
+      "l": 258,
+      "p": 0,
+      "pct": 49.5,
+      "roi": -5.5,
+      "se": 2.2
+     },
+     "line_moved_toward_model_pct": 62.9,
+     "avg_move_toward_model": 0.3
+    },
+    "2+": {
+     "record_at_open": {
+      "w": 123,
+      "l": 129,
+      "p": 0,
+      "pct": 48.8,
+      "roi": -6.8,
+      "se": 3.1
+     },
+     "line_moved_toward_model_pct": 64.9,
+     "avg_move_toward_model": 0.29
+    },
+    "3+": {
+     "record_at_open": {
+      "w": 65,
+      "l": 81,
+      "p": 0,
+      "pct": 44.5,
+      "roi": -15.0,
+      "se": 4.1
+     },
+     "line_moved_toward_model_pct": 56.5,
+     "avg_move_toward_model": 0.25
+    },
+    "4+": {
+     "record_at_open": {
+      "w": 42,
+      "l": 53,
+      "p": 0,
+      "pct": 44.2,
+      "roi": -15.6,
+      "se": 5.1
+     },
+     "line_moved_toward_model_pct": 54.0,
+     "avg_move_toward_model": 0.24
+    },
+    "6+": {
+     "record_at_open": {
+      "w": 13,
+      "l": 17,
+      "p": 0,
+      "pct": 43.3,
+      "roi": -17.3,
+      "se": 9.1
+     },
+     "line_moved_toward_model_pct": 53.3,
+     "avg_move_toward_model": 0.27
+    }
+   }
+  },
+  "total": {
+   "games": 512,
+   "mae": {
+    "model_at_open": 13.94,
+    "open": 13.17,
+    "close": 13.08
+   },
+   "by_gap": {
+    "0+": {
+     "record_at_open": {
+      "w": 248,
+      "l": 264,
+      "p": 0,
+      "pct": 48.4,
+      "roi": -7.5,
+      "se": 2.2
+     },
+     "line_moved_toward_model_pct": 46.9,
+     "avg_move_toward_model": -0.11
+    },
+    "3+": {
+     "record_at_open": {
+      "w": 134,
+      "l": 139,
+      "p": 0,
+      "pct": 49.1,
+      "roi": -6.3,
+      "se": 3.0
+     },
+     "line_moved_toward_model_pct": 49.3,
+     "avg_move_toward_model": -0.03
+    },
+    "5+": {
+     "record_at_open": {
+      "w": 74,
+      "l": 86,
+      "p": 0,
+      "pct": 46.2,
+      "roi": -11.7,
+      "se": 4.0
+     },
+     "line_moved_toward_model_pct": 48.7,
+     "avg_move_toward_model": -0.04
+    },
+    "7+": {
+     "record_at_open": {
+      "w": 45,
+      "l": 40,
+      "p": 0,
+      "pct": 52.9,
+      "roi": 1.1,
+      "se": 5.4
+     },
+     "line_moved_toward_model_pct": 54.8,
+     "avg_move_toward_model": 0.09
+    }
+   }
+  },
+  "moneyline": {
+   "games": 439,
+   "by_edge": {
+    "0%+": {
+     "bets": 439,
+     "won": 243,
+     "roi_pct": -7.1,
+     "roi_se": 5.3
+    },
+    "2%+": {
+     "bets": 346,
+     "won": 188,
+     "roi_pct": -10.2,
+     "roi_se": 5.0
+    },
+    "4%+": {
+     "bets": 254,
+     "won": 132,
+     "roi_pct": -10.1,
+     "roi_se": 6.0
+    },
+    "6%+": {
+     "bets": 195,
+     "won": 100,
+     "roi_pct": -11.2,
+     "roi_se": 6.8
+    }
+   }
+  }
  }
 }
