@@ -240,7 +240,8 @@ def main():
         bt = backtest.run(2027, verbose=False)["games"]
         if a.bt:
             pickle.dump(bt, open(a.bt, "wb"))
-    B.SEASONS["cbb"] = TUNE + HOLD + LIVE
+    # only seasons with an 11 AM odds file (2026-27 has none yet, so it is reported as empty)
+    B.SEASONS["cbb"] = [y for y in TUNE + HOLD + LIVE if (B.ODDS / f"cbb_{y}.csv.gz").exists()]
     x, m = B.load("cbb", bt)
     seg = segments(TUNE + HOLD + LIVE)
     x = x.merge(seg[["game_id", "small_conf", "early"]], on="game_id", how="left")
