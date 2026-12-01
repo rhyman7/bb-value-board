@@ -55,7 +55,8 @@ jobs:
           while [ "$(date -u +%s)" -lt "$stop" ]; do
             git pull -q --rebase origin main || true      # the board update may have changed the feed
             python -m nbamodel.pretip || echo "pre-tip run failed"
-            for f in docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json; do git add "$f" 2>/dev/null || true; done
+            python -m oddsapi.circa_log || echo "circa log failed"     # record-only Circa + Pinnacle lines, 6 credits
+            for f in docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa; do git add "$f" 2>/dev/null || true; done
             if ! git diff --staged --quiet; then
               git commit -q -m "Pre-tip update ($(date -u +%Y-%m-%dT%H:%MZ))"
               for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
