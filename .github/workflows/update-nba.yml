@@ -23,6 +23,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 60   # longest recent run 23 min (Monday backtest); a hung run would otherwise go 6 h
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
