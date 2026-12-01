@@ -1,0 +1,209 @@
+{
+ "rule": "claude/plan-nba-blowout-minutes-test-2026-12-01.md",
+ "nba": {
+  "league": "nba",
+  "sample_accounting": {
+   "2021": {
+    "walk_rows": 22241,
+    "played_rows": 22241,
+    "played_rows_with_spread": 22217,
+    "games": 1066,
+    "games_with_spread": 1065,
+    "odds_odds_events": 1090,
+    "odds_matched": 1090,
+    "share_games_with_spread": 0.999,
+    "flag_under_95pct": false
+   },
+   "2022": {
+    "walk_rows": 25135,
+    "played_rows": 25135,
+    "played_rows_with_spread": 25135,
+    "games": 1216,
+    "games_with_spread": 1216,
+    "odds_odds_events": 1236,
+    "odds_matched": 1236,
+    "share_games_with_spread": 1.0,
+    "flag_under_95pct": false
+   },
+   "2023": {
+    "walk_rows": 25068,
+    "played_rows": 25068,
+    "played_rows_with_spread": 25068,
+    "games": 1216,
+    "games_with_spread": 1216,
+    "odds_odds_events": 1235,
+    "odds_matched": 1235,
+    "share_games_with_spread": 1.0,
+    "flag_under_95pct": false
+   },
+   "2024": {
+    "walk_rows": 25507,
+    "played_rows": 25507,
+    "played_rows_with_spread": 25507,
+    "games": 1216,
+    "games_with_spread": 1216,
+    "odds_odds_events": 1232,
+    "odds_matched": 1232,
+    "share_games_with_spread": 1.0,
+    "flag_under_95pct": false
+   },
+   "2025": {
+    "walk_rows": 25445,
+    "played_rows": 25445,
+    "played_rows_with_spread": 25445,
+    "games": 1217,
+    "games_with_spread": 1217,
+    "odds_odds_events": 1233,
+    "odds_matched": 1233,
+    "share_games_with_spread": 1.0,
+    "flag_under_95pct": false
+   },
+   "2026": {
+    "walk_rows": 25775,
+    "played_rows": 25775,
+    "played_rows_with_spread": 25775,
+    "games": 1217,
+    "games_with_spread": 1217,
+    "odds_odds_events": 1235,
+    "odds_matched": 1235,
+    "share_games_with_spread": 1.0,
+    "flag_under_95pct": false
+   },
+   "2027": {
+    "walk_rows": 6216,
+    "played_rows": 6216,
+    "played_rows_with_spread": 0,
+    "games": 289,
+    "games_with_spread": 0,
+    "odds_odds_events": 0,
+    "odds_matched": 0,
+    "share_games_with_spread": 0.0,
+    "flag_under_95pct": true
+   }
+  },
+  "margin_sd": 12.5,
+  "versions": {
+   "A": {
+    "coef": [
+     -0.0234,
+     0.5253
+    ],
+    "tuning_minutes_mae": 4.8099,
+    "board_tuning_minutes_mae": 4.8037
+   },
+   "B": {
+    "coef": [
+     -0.055,
+     1.2502
+    ],
+    "tuning_minutes_mae": 4.8081,
+    "board_tuning_minutes_mae": 4.8037
+   }
+  },
+  "chosen": null,
+  "verdict": "not kept: neither version beats the board on tuning minutes MAE; holdout not read"
+ },
+ "cbb": {
+  "league": "cbb",
+  "sample_accounting": {
+   "2021": {
+    "walk_rows": 73075,
+    "played_rows": 73075,
+    "played_rows_with_spread": 68739,
+    "games": 3834,
+    "games_with_spread": 3605,
+    "odds_odds_events": 3987,
+    "odds_matched": 3712,
+    "share_games_with_spread": 0.94,
+    "flag_under_95pct": true
+   },
+   "2022": {
+    "walk_rows": 102286,
+    "played_rows": 102286,
+    "played_rows_with_spread": 94778,
+    "games": 5334,
+    "games_with_spread": 4944,
+    "odds_odds_events": 5363,
+    "odds_matched": 5082,
+    "share_games_with_spread": 0.927,
+    "flag_under_95pct": true
+   },
+   "2023": {
+    "walk_rows": 106751,
+    "played_rows": 106751,
+    "played_rows_with_spread": 101591,
+    "games": 5568,
+    "games_with_spread": 5300,
+    "odds_odds_events": 5703,
+    "odds_matched": 5450,
+    "share_games_with_spread": 0.952,
+    "flag_under_95pct": false
+   },
+   "2024": {
+    "walk_rows": 107091,
+    "played_rows": 107091,
+    "played_rows_with_spread": 102026,
+    "games": 5580,
+    "games_with_spread": 5317,
+    "odds_odds_events": 5722,
+    "odds_matched": 5465,
+    "share_games_with_spread": 0.953,
+    "flag_under_95pct": false
+   },
+   "2025": {
+    "walk_rows": 108258,
+    "played_rows": 108258,
+    "played_rows_with_spread": 103574,
+    "games": 5616,
+    "games_with_spread": 5377,
+    "odds_odds_events": 5764,
+    "odds_matched": 5523,
+    "share_games_with_spread": 0.957,
+    "flag_under_95pct": false
+   },
+   "2026": {
+    "walk_rows": 108111,
+    "played_rows": 108111,
+    "played_rows_with_spread": 104487,
+    "games": 5608,
+    "games_with_spread": 5420,
+    "odds_odds_events": 5757,
+    "odds_matched": 5569,
+    "share_games_with_spread": 0.966,
+    "flag_under_95pct": false
+   },
+   "2027": {
+    "walk_rows": 23101,
+    "played_rows": 23101,
+    "played_rows_with_spread": 0,
+    "games": 1153,
+    "games_with_spread": 0,
+    "odds_odds_events": 0,
+    "odds_matched": 0,
+    "share_games_with_spread": 0.0,
+    "flag_under_95pct": true
+   }
+  },
+  "margin_sd": 11.348,
+  "versions": {
+   "A": {
+    "coef": [
+     -0.036,
+     0.5213
+    ],
+    "tuning_minutes_mae": 4.8012,
+    "board_tuning_minutes_mae": 4.7892
+   },
+   "B": {
+    "coef": [
+     -0.1561,
+     2.2662
+    ],
+    "tuning_minutes_mae": 4.8011,
+    "board_tuning_minutes_mae": 4.7892
+   }
+  },
+  "chosen": null,
+  "verdict": "not kept: neither version beats the board on tuning minutes MAE; holdout not read"
+ }
+}
