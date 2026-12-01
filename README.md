@@ -27,6 +27,13 @@ Data: sportsdataverse's [hoopR NBA data](https://github.com/sportsdataverse/hoop
 and player box scores, schedules) and the consensus closing lines it publishes (The Odds API, from
 the 2020 restart on). No API key needed.
 
+**Circa log (record only, Nov 30, 2026):** `oddsapi/circa_log.py` stores Circa Sports' and
+Pinnacle's game lines (moneyline, spread, total) for the NBA and college basketball in
+`docs/lines/circa/`, only when a line or price changes. It runs with every pre-tip update and both
+daily board updates, at 6 credits a run. Nothing on the boards reads it: it is collected to compare
+Circa with Pinnacle as the sharp reference (the football boards log Circa the same way). The Odds
+API has no Circa history and no Circa player props, so this starts now.
+
 ## What it found (Nov 17, 2026)
 
 ### NBA: version 2, the market's own ratings

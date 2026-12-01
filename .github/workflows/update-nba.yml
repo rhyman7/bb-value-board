@@ -53,6 +53,10 @@ jobs:
             python -m cbbmodel.players
           fi
           python -m cbbmodel.pipeline
+      - name: Circa log (record only)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # Circa + Pinnacle game lines, NBA and college, 6 credits
+        run: python -m oddsapi.circa_log || echo "circa log failed"
       - name: Opening-line test (Mondays)
         if: ${{ inputs.backtest || github.event_name == 'schedule' }}
         run: |
