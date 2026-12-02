@@ -2,6 +2,13 @@
 // the page. LEAGUE ("nba" or "cbb") is set by the page. Nothing here is a bet signal: the backtests
 // show the model trailing the closing line, and the page says so before anything else.
 (function () {
+  // when a saved injury list was used (neither source could be read): "5:07 PM ET", or "Tue 5:07 PM ET" if it is from another day
+  function savedListTime(feed) {
+    if (feed.injurySource !== "saved list" || !feed.injuryListAsOf) return "";
+    const tz = "America/New_York", at = new Date(feed.injuryListAsOf), day = (d) => d.toLocaleDateString("en-US", { timeZone: tz });
+    const t = at.toLocaleTimeString("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }) + " ET";
+    return day(at) === day(new Date(feed.generatedAt)) ? t : at.toLocaleDateString("en-US", { timeZone: tz, weekday: "short" }) + " " + t;
+  }
   const L = window.LEAGUE;
   const BREAK_EVEN = 52.4;           // win rate needed at -110
   const $ = (s, el) => (el || document).querySelector(s);
@@ -112,7 +119,7 @@
     const state = { day: upcomingDay || days[days.length - 1] || null, sort: "time", q: "" };
     const withLine = games.filter((g) => g.mkt_spread != null).length;
     const notes = [`${games.length} games over ${days.length} day${days.length === 1 ? "" : "s"}`, `${withLine} with a market line`];
-    if (L === "nba") notes.push(feed.injuryReport ? "injury report read" : "injury report not read, so full rosters are assumed");
+    if (L === "nba") notes.push(savedListTime(feed) ? `injury list from ${savedListTime(feed)} (the latest could not be read)` : feed.injuryReport ? "injury report read" : "injury report not read, so full rosters are assumed");
     $("#games-counts").textContent = notes.join(" · ");
     $("#stamp").textContent = "Updated " + new Date(feed.generatedAt).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
 

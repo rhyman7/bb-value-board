@@ -158,7 +158,8 @@ names to athlete ids from this season's and last season's player box scores, and
 assignments and two-way players, as ESPN's list does. The feed's `injurySource` says which was used
 (`espn`, `nba official report`, `saved list` or null). If neither can be read, the last list a board
 build read is used again, if it is under 24 hours old (`docs/nba/injuries_last.json`; the feed's
-`injuryListAsOf` gives its time). It is wrong only for players whose status changed since. The pre-tip
+`injuryListAsOf` gives its time). The board, players and game pages then say "injury list from 5:07 PM ET
+(the latest could not be read)", with the weekday if it is from another day. It is wrong only for players whose status changed since. The pre-tip
 loop uses that file but does not write it. With no list that recent the build still runs with full
 rosters assumed, as before, and the log says so in capitals. The official report covers only teams with a
 game in the next day or so. The injury list is read at both daily board updates and every 30 minutes
