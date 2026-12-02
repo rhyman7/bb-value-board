@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from . import archive, availability, backtest, data, gamepage, impact, lines as line_log, market, model, players, ratings, soft
+from . import archive, availability, backtest, data, gamepage, guard, impact, lines as line_log, market, model, players, ratings, soft
 
 ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent.parent
@@ -160,11 +160,10 @@ def run(do_backtest: bool = False):
     sched = upcoming(season, today)
     inj = injuries()
     miss, miss_names, miss_detail = current_missing(g, season, inj)
-    try:   # impact ratings as of today and each team's lineup strength tonight (players listed out left off)
-        imp_str, imp_rating, imp_names = impact.today(season, set(inj or {}))
-    except Exception as e:
-        print("impact ratings failed:", repr(e))
-        imp_str, imp_rating, imp_names = {}, {}, {}
+    # impact ratings as of today and each team's lineup strength tonight (players listed out left off).
+    # A game-model input: once the season is under way a failure stops the build (guard.py).
+    imp_str, imp_rating, imp_names = guard.required(lambda: impact.today(season, set(inj or {})), "impact ratings",
+                                                    bool((pool.season == season).any()), ({}, {}, {}))
     lines = line_log.espn_lines("nba", sorted(set(sched.day)))
     fresh = {k for k, v in lines.items() if v[0] is not None or v[2] is not None}   # lines ESPN still posts
     lines = line_log.with_logged("nba", lines)    # games already under way keep their last line
@@ -350,7 +349,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backtest", action="store_true", help="rerun the full backtest first")
     args = ap.parse_args()
-    run(args.backtest)
+    try:
+        run(args.backtest)
+    except guard.BuildStop as e:                  # the Action stops here and commits nothing
+        raise SystemExit(guard.stop_message(e, "NBA"))
 
 
 if __name__ == "__main__":

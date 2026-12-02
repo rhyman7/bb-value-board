@@ -139,6 +139,18 @@ The **Update NBA and college boards** Action runs the projections twice a day in
 November to April) and the full backtests on Mondays. `docs/feed/nba.json` and `docs/feed/cbb.json` are the feeds the dashboards (rhyman7/nba,
 rhyman7/cbb) will read.
 
+**A missing model input stops the build (Dec 1, 2026; `nbamodel/guard.py`).** The downloads retry
+four times and fall back to the last saved copy (`data._get`). If a step the game numbers depend on
+still fails once the season is under way (NBA: impact ratings and lineup strength; college: missing
+players and lineup strength), the pipeline exits non-zero with a "Build stopped" line, the Action
+step fails and nothing is committed, so the last boards stay live and the run shows red. Before the
+season's first games those steps fall back as they always have. Both leagues are built and committed
+by the one Action, so a stop in either holds both until the next run (twice a day in season, or by
+hand). Why: on the football boards a build that carried on without an input published numbers up to
+2.7 points off. In the 34 runs before this none of these steps had failed. Not covered: the ESPN
+injury list when it can't be reached (the NBA build treats that as nobody out), and the player
+projection blocks, which are not game-model inputs and still skip with a line.
+
 ## The value board
 
 GitHub Pages serves this repo from its root: `index.html` is the hub (rhyman7.github.io/bb-value-board/),
