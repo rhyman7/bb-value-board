@@ -151,6 +151,12 @@ hand). Why: on the football boards a build that carried on without an input publ
 injury list when it can't be reached (the NBA build treats that as nobody out), and the player
 projection blocks, which are not game-model inputs and still skip with a line.
 
+**NBA injury source probe (Dec 2, 2026; by hand).** `experiments/nba_injury_source_probe.py` and the
+**NBA injury source probe** Action check whether the NBA's official injury report can be fetched from
+a GitHub runner and how well its player names match ESPN's, as a possible fallback for when ESPN's
+injury list can't be reached. It writes only `experiments/out/nba_injury_source_probe/` and feeds
+nothing. NBA.com's terms limit reuse of its materials; the report's own terms have not been read.
+
 ## The value board
 
 GitHub Pages serves this repo from its root: `index.html` is the hub (rhyman7.github.io/bb-value-board/),
