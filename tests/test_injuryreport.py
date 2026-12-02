@@ -38,19 +38,44 @@ def test_espn_is_tried_three_times_then_gives_up(capsys):
     assert "try 3 of 3" in capsys.readouterr().out
 
 
-def test_read_falls_back_only_when_espn_fails_or_is_empty(monkeypatch, capsys):
+def test_read_falls_back_only_when_espn_fails_or_is_empty(monkeypatch, capsys, tmp_path):
+    monkeypatch.setattr(IR, "LAST", tmp_path / "none.json")                    # no saved list in this test
+    monkeypatch.setattr(IR, "save", lambda *a, **k: None)
     monkeypatch.setattr(IR, "official", lambda season: {7: "out"})
     monkeypatch.setattr(IR, "espn", lambda: {1: "out"})
     assert IR.read(2027) == ({1: "out"}, "espn")
     monkeypatch.setattr(IR, "espn", lambda: None)
     assert IR.read(2027) == ({7: "out"}, "nba official report")
-    assert IR.read() == (None, None)                                           # no season given: no fallback, as before
+    assert IR.read() == (None, None)                                           # no season given: no official report
     monkeypatch.setattr(IR, "espn", lambda: {})
     assert IR.read(2027) == ({7: "out"}, "nba official report")               # an empty ESPN list in season is a failed read
     monkeypatch.setattr(IR, "official", lambda season: None)
     assert IR.read(2027) == ({}, "espn")                                       # nothing better: ESPN's empty list stands
     monkeypatch.setattr(IR, "espn", lambda: None)
-    assert IR.read(2027) == (None, None) and "NO INJURY LIST READ" in capsys.readouterr().out
+    assert IR.read(2027) == (None, None) and "full rosters assumed" in capsys.readouterr().out and IR.AS_OF is None
+
+
+def test_last_good_list_is_used_when_neither_source_can_be_read(monkeypatch, capsys, tmp_path):
+    from datetime import timedelta, timezone
+    monkeypatch.setattr(IR, "LAST", tmp_path / "nba" / "injuries_last.json")
+    monkeypatch.setattr(IR, "official", lambda season: None)
+    monkeypatch.setattr(IR, "espn", lambda: {9: "out"})
+    IR.read(2027, keep=False)
+    assert not IR.LAST.exists()                                                # the pre-tip loop does not save
+    monkeypatch.setattr(IR, "espn", lambda: {1: "out", 2: "doubtful"})
+    assert IR.read(2027) == ({1: "out", 2: "doubtful"}, "espn")                # a board build's good read is saved
+    first = IR.LAST.read_text()
+    for failed in (None, {}):                                                  # not read, or read empty
+        monkeypatch.setattr(IR, "espn", lambda failed=failed: failed)
+        assert IR.read(2027) == ({1: "out", 2: "doubtful"}, IR.SAVED)
+        assert "using the last list read" in capsys.readouterr().out and IR.AS_OF in first
+    assert IR.LAST.read_text() == first                                        # a reused list is not saved again as new
+    now = datetime.now(timezone.utc)
+    assert IR.saved(now + timedelta(hours=23)) is not None
+    assert IR.saved(now + timedelta(hours=25)) is None                         # over a day old: not used
+    monkeypatch.setattr(IR, "espn", lambda: {3: "out"})
+    IR.read(2027)
+    assert '"3": "out"' in IR.LAST.read_text()                                 # the next good read replaces it
 
 
 def test_report_times_start_at_the_latest_quarter_hour():

@@ -40,12 +40,13 @@ def _json(url):
 INJURY_SOURCE = None        # where the last injuries() read came from: 'espn', 'nba official report' or None
 
 
-def injuries(season=None):
+def injuries(season=None, keep=True):
     """{athlete_id: status} for players listed Out (or Doubtful). ESPN's list; if it can't be read and
-    a season is given, the NBA's official injury report (nbamodel/injuryreport.py). None when neither
-    can be read."""
+    a season is given, the NBA's official injury report; if that can't be read either, the last list a
+    board build read, if under a day old (nbamodel/injuryreport.py). None when there is none of these.
+    keep=False (the pre-tip loop) does not save the list read."""
     global INJURY_SOURCE
-    out, INJURY_SOURCE = injuryreport.read(season)
+    out, INJURY_SOURCE = injuryreport.read(season, keep)
     return out
 
 
@@ -307,6 +308,7 @@ def run(do_backtest: bool = False):
         "season": season,
         "injuryReport": inj is not None,
         "injurySource": INJURY_SOURCE,
+        "injuryListAsOf": injuryreport.AS_OF,
         "playerGrades": pgrade,
         "marketRatings": mk is not None,
         "marketWeight": {"side": round(w_side, 3), "total": round(w_total, 3)},

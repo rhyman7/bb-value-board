@@ -77,7 +77,7 @@ def run(now=None):
     if soon.empty:
         print("no games tipping in the next", WINDOW_HOURS, "hours")
         return 0
-    inj = injuries(season)
+    inj = injuries(season, keep=False)      # the board build saves the last good list; this loop only uses it
     if not inj:     # in season ESPN always lists someone; an empty report is a failed read
         print("injury report not read or empty; nothing logged")
         return 0

@@ -54,13 +54,14 @@ def test_espn_athlete_id_from_injury_links():
     assert espn_athlete_id({}) is None and espn_athlete_id(None) is None
 
 
-def test_injuries_parse_feed_without_athlete_id(monkeypatch):
+def test_injuries_parse_feed_without_athlete_id(monkeypatch, tmp_path):
     from nbamodel import pipeline
     feed = {"injuries": [{"id": "1", "injuries": [
         {"status": "Out", "athlete": {"links": [{"href": "https://www.espn.com/nba/player/_/id/111/a"}]}},
         {"status": "Day-To-Day", "athlete": {"links": [{"href": "https://www.espn.com/nba/player/_/id/222/b"}]}},
     ]}]}
     from nbamodel import injuryreport
+    monkeypatch.setattr(injuryreport, "LAST", tmp_path / "last.json")
     monkeypatch.setattr(injuryreport, "_json", lambda url: feed)      # the read moved to injuryreport.py (Dec 2, 2026)
     assert pipeline.injuries() == {111: "out"} and pipeline.INJURY_SOURCE == "espn"
 
