@@ -1,0 +1,644 @@
+[
+{
+"id": "None",
+"name": "Jock Landale",
+"team": "Atlanta Hawks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Asa Newell",
+"team": "Atlanta Hawks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "CJ McCollum",
+"team": "Atlanta Hawks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Mouhamed Gueye",
+"team": "Atlanta Hawks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Henri Veesaar",
+"team": "Atlanta Hawks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Moritz Wagner",
+"team": "Brooklyn Nets",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Nolan Traore",
+"team": "Brooklyn Nets",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Dennis Schroder",
+"team": "Charlotte Hornets",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Kon Knueppel",
+"team": "Charlotte Hornets",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Leonard Miller",
+"team": "Chicago Bulls",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Norman Powell",
+"team": "Chicago Bulls",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Caleb Wilson",
+"team": "Chicago Bulls",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "James Harden",
+"team": "Cleveland Cavaliers",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Norchad Omier",
+"team": "Cleveland Cavaliers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Nae'Qwan Tomlin",
+"team": "Cleveland Cavaliers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Evan Mobley",
+"team": "Cleveland Cavaliers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Tobi Lawal",
+"team": "Dallas Mavericks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Marcus Sasser",
+"team": "Dallas Mavericks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Tarik Biberovic",
+"team": "Dallas Mavericks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Caleb Martin",
+"team": "Dallas Mavericks",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Dereck Lively II",
+"team": "Dallas Mavericks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Sergio de Larrea",
+"team": "Dallas Mavericks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Christian Braun",
+"team": "Denver Nuggets",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Spencer Jones",
+"team": "Denver Nuggets",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Cade Cunningham",
+"team": "Detroit Pistons",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jalen Duren",
+"team": "Detroit Pistons",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Paul Reed",
+"team": "Detroit Pistons",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Kevin Huerter",
+"team": "Detroit Pistons",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Ebuka Okorie",
+"team": "Detroit Pistons",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Taurean Prince",
+"team": "Detroit Pistons",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Stephen Curry",
+"team": "Golden State Warriors",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Kristaps Porzingis",
+"team": "Golden State Warriors",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Moses Moody",
+"team": "Golden State Warriors",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jimmy Butler III",
+"team": "Golden State Warriors",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Fred VanVleet",
+"team": "Houston Rockets",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Isaiah Crawford",
+"team": "Houston Rockets",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Tyrese Haliburton",
+"team": "Indiana Pacers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "T.J. McConnell",
+"team": "Indiana Pacers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Johnny Furphy",
+"team": "Indiana Pacers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Ben Sheppard",
+"team": "Indiana Pacers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Yanic Konan Niederhauser",
+"team": "LA Clippers",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Bradley Beal",
+"team": "LA Clippers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jordan Miller",
+"team": "LA Clippers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Matisse Thybulle",
+"team": "Los Angeles Lakers",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Scotty Pippen Jr.",
+"team": "Memphis Grizzlies",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Cameron Boozer",
+"team": "Memphis Grizzlies",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jerami Grant",
+"team": "Memphis Grizzlies",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "GG Jackson",
+"team": "Memphis Grizzlies",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Richie Saunders",
+"team": "Memphis Grizzlies",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Cormac Ryan",
+"team": "Milwaukee Bucks",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Jaime Jaquez Jr.",
+"team": "Milwaukee Bucks",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Myles Turner",
+"team": "Milwaukee Bucks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "LaMelo Ball",
+"team": "Minnesota Timberwolves",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jaylen Clark",
+"team": "Minnesota Timberwolves",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Donte DiVincenzo",
+"team": "Minnesota Timberwolves",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Anthony Edwards",
+"team": "Minnesota Timberwolves",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Malik Dia",
+"team": "New Orleans Pelicans",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Yves Missi",
+"team": "New Orleans Pelicans",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Bennedict Mathurin",
+"team": "New Orleans Pelicans",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Trey Murphy III",
+"team": "New Orleans Pelicans",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Herbert Jones",
+"team": "New Orleans Pelicans",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Julian Reese",
+"team": "New Orleans Pelicans",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Dejounte Murray",
+"team": "New Orleans Pelicans",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Josh Hart",
+"team": "New York Knicks",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Jordan Clarkson",
+"team": "New York Knicks",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Andre Drummond",
+"team": "New York Knicks",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jaylin Williams",
+"team": "Oklahoma City Thunder",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jalen Williams",
+"team": "Oklahoma City Thunder",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Thomas Sorber",
+"team": "Oklahoma City Thunder",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Cason Wallace",
+"team": "Oklahoma City Thunder",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Chet Holmgren",
+"team": "Oklahoma City Thunder",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Paolo Banchero",
+"team": "Orlando Magic",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Izaiyah Nelson",
+"team": "Orlando Magic",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jonathan Isaac",
+"team": "Orlando Magic",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Noah Penda",
+"team": "Orlando Magic",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Dominick Barlow",
+"team": "Philadelphia 76ers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Dean Wade",
+"team": "Philadelphia 76ers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jaylen Brown",
+"team": "Philadelphia 76ers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Joel Embiid",
+"team": "Philadelphia 76ers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "LeBron James",
+"team": "Philadelphia 76ers",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Ariel Hukporti",
+"team": "Philadelphia 76ers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Mark Williams",
+"team": "Phoenix Suns",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Robert Williams III",
+"team": "Portland Trail Blazers",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Yang Hansen",
+"team": "Portland Trail Blazers",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Chris Youngblood",
+"team": "Portland Trail Blazers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Damian Lillard",
+"team": "Portland Trail Blazers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Vit Krejci",
+"team": "Portland Trail Blazers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Shaedon Sharpe",
+"team": "Portland Trail Blazers",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Zach LaVine",
+"team": "Sacramento Kings",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Ben Simmons",
+"team": "Sacramento Kings",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Stephon Castle",
+"team": "San Antonio Spurs",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Julian Champagnie",
+"team": "San Antonio Spurs",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Tobias Harris",
+"team": "San Antonio Spurs",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jayden Quaintance",
+"team": "San Antonio Spurs",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Collin Murray-Boyles",
+"team": "Toronto Raptors",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Immanuel Quickley",
+"team": "Toronto Raptors",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Scottie Barnes",
+"team": "Toronto Raptors",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Kawhi Leonard",
+"team": "Toronto Raptors",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "RJ Barrett",
+"team": "Toronto Raptors",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Svi Mykhailiuk",
+"team": "Utah Jazz",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Josh Green",
+"team": "Utah Jazz",
+"status": "Day-To-Day"
+},
+{
+"id": "None",
+"name": "Lauri Markkanen",
+"team": "Utah Jazz",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jaren Jackson Jr.",
+"team": "Utah Jazz",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Felix Okpara",
+"team": "Washington Wizards",
+"status": "Suspension"
+},
+{
+"id": "None",
+"name": "Tristan Vukcevic",
+"team": "Washington Wizards",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Justin Champagnie",
+"team": "Washington Wizards",
+"status": "Out"
+},
+{
+"id": "None",
+"name": "Jamir Watkins",
+"team": "Washington Wizards",
+"status": "Out"
+}
+]

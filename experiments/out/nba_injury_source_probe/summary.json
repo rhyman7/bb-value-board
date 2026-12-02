@@ -1,0 +1,131 @@
+{
+ "run_et": "2026-12-02T13:45:36-05:00",
+ "espn": {
+  "status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "bytes": 1198342,
+  "players": 107,
+  "by_status": {
+   "Day-To-Day": 27,
+   "Out": 79,
+   "Suspension": 1
+  }
+ },
+ "official_static": [
+  {
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_01PM.pdf",
+   "status": 403,
+   "content_type": "application/xml",
+   "bytes": 0,
+   "pdf": false
+  },
+  {
+   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_01_45PM.pdf",
+   "status": 200,
+   "content_type": "application/pdf",
+   "bytes": 99024,
+   "pdf": true
+  }
+ ],
+ "official_package": {
+  "import": "ok",
+  "tries": [
+   {
+    "time_et": "2026-12-02T13:45:00",
+    "ok": true,
+    "rows": 104,
+    "columns": [
+     "Game Date",
+     "Game Time",
+     "Matchup",
+     "Team",
+     "Player Name",
+     "Current Status",
+     "Reason"
+    ]
+   }
+  ],
+  "version": "1.1.1",
+  "functions": [
+   "PathLike",
+   "URLRetrievalError",
+   "check_reportvalid",
+   "datetime",
+   "gen_url",
+   "get_reportdata"
+  ],
+  "used_time_et": "2026-12-02T13:45:00"
+ },
+ "compare": {
+  "official_rows_with_a_player": 95,
+  "official_by_status": {
+   "Questionable": 13,
+   "Out": 77,
+   "Doubtful": 2,
+   "Available": 1,
+   "Probable": 2
+  },
+  "matched_by_status": {
+   "Questionable": 9,
+   "Out": 58,
+   "Doubtful": 2,
+   "Probable": 2
+  },
+  "out_or_doubtful": {
+   "official_out_espn_out": 53,
+   "official_out_espn_other_status": 7,
+   "official_out_not_on_espn": 19
+  },
+  "espn_out_or_doubtful": 79,
+  "espn_out_not_on_official_report": 26,
+  "espn_out_not_on_official_sample": [
+   "Jock Landale (Atlanta Hawks, Out)",
+   "Norman Powell (Chicago Bulls, Out)",
+   "Caleb Wilson (Chicago Bulls, Out)",
+   "Norchad Omier (Cleveland Cavaliers, Out)",
+   "Nae'Qwan Tomlin (Cleveland Cavaliers, Out)",
+   "Evan Mobley (Cleveland Cavaliers, Out)",
+   "Stephen Curry (Golden State Warriors, Out)",
+   "Kristaps Porzingis (Golden State Warriors, Out)",
+   "Moses Moody (Golden State Warriors, Out)",
+   "Jimmy Butler III (Golden State Warriors, Out)",
+   "Bradley Beal (LA Clippers, Out)",
+   "Jordan Miller (LA Clippers, Out)",
+   "LaMelo Ball (Minnesota Timberwolves, Out)",
+   "Jaylen Clark (Minnesota Timberwolves, Out)",
+   "Donte DiVincenzo (Minnesota Timberwolves, Out)",
+   "Anthony Edwards (Minnesota Timberwolves, Out)",
+   "Mark Williams (Phoenix Suns, Out)",
+   "Chris Youngblood (Portland Trail Blazers, Out)",
+   "Damian Lillard (Portland Trail Blazers, Out)",
+   "Vit Krejci (Portland Trail Blazers, Out)",
+   "Shaedon Sharpe (Portland Trail Blazers, Out)",
+   "Lauri Markkanen (Utah Jazz, Out)",
+   "Jaren Jackson Jr. (Utah Jazz, Out)",
+   "Tristan Vukcevic (Washington Wizards, Out)",
+   "Justin Champagnie (Washington Wizards, Out)"
+  ],
+  "official_out_unmatched_sample": [
+   "Holmes II, DaRon (Denver Nuggets, Out)",
+   "Hopkins, Bryce (Denver Nuggets, Out)",
+   "Whitmore, Cam (Denver Nuggets, Out)",
+   "Lopez, Karim (Memphis Grizzlies, Out)",
+   "Onyenso, Ugonna (Detroit Pistons, Out)",
+   "Ajayi, Michael (Charlotte Hornets, Out)",
+   "Boswell, Kylan (Charlotte Hornets, Out)",
+   "Hall, PJ (Charlotte Hornets, Out)",
+   "Carter, Devin (Boston Celtics, Out)",
+   "Mitchell, Dillon (Boston Celtics, Out)",
+   "Jefferson, Joshua (Brooklyn Nets, Out)",
+   "Powell, Drake (Brooklyn Nets, Out)",
+   "Saraf, Ben (Brooklyn Nets, Out)",
+   "James, Bronny (Los Angeles Lakers, Out)",
+   "Jakucionis, Kasparas (Milwaukee Bucks, Out)",
+   "Castleton, Colin (Orlando Magic, Out)",
+   "Karaban, Alex (Sacramento Kings, Out)",
+   "Mogbo, Jonathan (Sacramento Kings, Out)",
+   "Pedulla, Sean (Sacramento Kings, Out)"
+  ],
+  "note": "ESPN lists long-term absences that the official report only carries for teams playing in the next day or two, so 'ESPN out, not on the official report' is expected to be large; the reverse number is the one that matters."
+ }
+}
