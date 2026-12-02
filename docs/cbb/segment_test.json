@@ -1,0 +1,595 @@
+{
+ "rule": "claude/plan-cbb-small-conf-early-season-test-2026-12-01.md",
+ "sd_total_from_T4": 16.733,
+ "sample_accounting": {
+  "2021": {
+   "schedule_games": 4285,
+   "d1_v_d1": 3947,
+   "small_conf_games": 2746,
+   "early_games": 1589,
+   "home_court_games_with_11am_line_and_model": 3296,
+   "with_line_small_conf": 2301,
+   "with_line_early": 1359,
+   "share_d1_with_line": 0.835
+  },
+  "2022": {
+   "schedule_games": 5976,
+   "d1_v_d1": 5485,
+   "small_conf_games": 3890,
+   "early_games": 1551,
+   "home_court_games_with_11am_line_and_model": 4537,
+   "with_line_small_conf": 3248,
+   "with_line_early": 1217,
+   "share_d1_with_line": 0.827
+  },
+  "2023": {
+   "schedule_games": 6261,
+   "d1_v_d1": 5749,
+   "small_conf_games": 4136,
+   "early_games": 1567,
+   "home_court_games_with_11am_line_and_model": 4850,
+   "with_line_small_conf": 3552,
+   "with_line_early": 1193,
+   "share_d1_with_line": 0.844
+  },
+  "2024": {
+   "schedule_games": 6249,
+   "d1_v_d1": 5731,
+   "small_conf_games": 4030,
+   "early_games": 1550,
+   "home_court_games_with_11am_line_and_model": 4901,
+   "with_line_small_conf": 3511,
+   "with_line_early": 1210,
+   "share_d1_with_line": 0.855
+  },
+  "2025": {
+   "schedule_games": 6299,
+   "d1_v_d1": 5769,
+   "small_conf_games": 4090,
+   "early_games": 1554,
+   "home_court_games_with_11am_line_and_model": 4932,
+   "with_line_small_conf": 3567,
+   "with_line_early": 1212,
+   "share_d1_with_line": 0.855
+  },
+  "2026": {
+   "schedule_games": 6318,
+   "d1_v_d1": 5767,
+   "small_conf_games": 4086,
+   "early_games": 1568,
+   "home_court_games_with_11am_line_and_model": 4977,
+   "with_line_small_conf": 3600,
+   "with_line_early": 1262,
+   "share_d1_with_line": 0.863
+  },
+  "2027": {
+   "schedule_games": 6076,
+   "d1_v_d1": 5471,
+   "small_conf_games": 3889,
+   "early_games": 1562,
+   "home_court_games_with_11am_line_and_model": 0,
+   "with_line_small_conf": 0,
+   "with_line_early": 0,
+   "share_d1_with_line": 0.0
+  }
+ },
+ "pieces": {
+  "small_conf | R1 model 5+ | spreads": {
+   "tuning": {
+    "segment": {
+     "n": 415,
+     "win": 0.5349,
+     "roi": 0.0381,
+     "roi_se": 0.0467
+    },
+    "rest": {
+     "n": 237,
+     "win": 0.5021,
+     "roi": -0.0197,
+     "roi_se": 0.0619
+    },
+    "bets_per_week": 9.9
+   },
+   "holdout": {
+    "segment": {
+     "n": 341,
+     "win": 0.4575,
+     "roi": -0.118,
+     "roi_se": 0.0519
+    },
+    "rest": {
+     "n": 339,
+     "win": 0.4956,
+     "roi": -0.0457,
+     "roi_se": 0.0524
+    },
+    "bets_per_week": 9.5
+   },
+   "2026_27_to_date": {
+    "segment": {
+     "n": 0
+    },
+    "rest": {
+     "n": 0
+    },
+    "bets_per_week": 0
+   },
+   "lead": false
+  },
+  "early | R1 model 5+ | spreads": {
+   "tuning": {
+    "segment": {
+     "n": 542,
+     "win": 0.5221,
+     "roi": 0.0136,
+     "roi_se": 0.0409
+    },
+    "rest": {
+     "n": 110,
+     "win": 0.5273,
+     "roi": 0.0343,
+     "roi_se": 0.0912
+    },
+    "bets_per_week": 22.6
+   },
+   "holdout": {
+    "segment": {
+     "n": 546,
+     "win": 0.4799,
+     "roi": -0.0751,
+     "roi_se": 0.0411
+    },
+    "rest": {
+     "n": 134,
+     "win": 0.4627,
+     "roi": -0.1098,
+     "roi_se": 0.0832
+    },
+    "bets_per_week": 26.0
+   },
+   "2026_27_to_date": {
+    "segment": {
+     "n": 0
+    },
+    "rest": {
+     "n": 0
+    },
+    "bets_per_week": 0
+   },
+   "lead": false
+  },
+  "small_conf | R1 model 5+ | totals": {
+   "tuning": {
+    "segment": {
+     "n": 1223,
+     "win": 0.4751,
+     "roi": -0.0828,
+     "roi_se": 0.0273
+    },
+    "rest": {
+     "n": 581,
+     "win": 0.5026,
+     "roi": -0.0263,
+     "roi_se": 0.0396
+    },
+    "bets_per_week": 24.5
+   },
+   "holdout": {
+    "segment": {
+     "n": 1799,
+     "win": 0.4819,
+     "roi": -0.0702,
+     "roi_se": 0.0226
+    },
+    "rest": {
+     "n": 730,
+     "win": 0.5205,
+     "roi": 0.0047,
+     "roi_se": 0.0355
+    },
+    "bets_per_week": 29.0
+   },
+   "2026_27_to_date": {
+    "segment": {
+     "n": 0
+    },
+    "rest": {
+     "n": 0
+    },
+    "bets_per_week": 0
+   },
+   "lead": false
+  },
+  "early | R1 model 5+ | totals": {
+   "tuning": {
+    "segment": {
+     "n": 906,
+     "win": 0.4823,
+     "roi": -0.0674,
+     "roi_se": 0.0317
+    },
+    "rest": {
+     "n": 898,
+     "win": 0.4855,
+     "roi": -0.0618,
+     "roi_se": 0.0319
+    },
+    "bets_per_week": 34.8
+   },
+   "holdout": {
+    "segment": {
+     "n": 969,
+     "win": 0.4788,
+     "roi": -0.0771,
+     "roi_se": 0.0308
+    },
+    "rest": {
+     "n": 1560,
+     "win": 0.5019,
+     "roi": -0.0309,
+     "roi_se": 0.0243
+    },
+    "bets_per_week": 46.1
+   },
+   "2026_27_to_date": {
+    "segment": {
+     "n": 0
+    },
+    "rest": {
+     "n": 0
+    },
+    "bets_per_week": 0
+   },
+   "lead": false
+  },
+  "small_conf | R2 DK/FD price beats Pinnacle 2%+ | spreads": {
+   "tuning": {
+    "segment": {
+     "n": 181,
+     "win": 0.5028,
+     "roi": -0.0435,
+     "roi_se": 0.0703
+    },
+    "rest": {
+     "n": 67,
+     "win": 0.5821,
+     "roi": 0.1142,
+     "roi_se": 0.1163
+    },
+    "bets_per_week": 3.9
+   },
+   "holdout": {
+    "segment": {
+     "n": 249,
+     "win": 0.494,
+     "roi": -0.0675,
+     "roi_se": 0.0596
+    },
+    "rest": {
+     "n": 98,
+     "win": 0.449,
+     "roi": -0.1495,
+     "roi_se": 0.0957
+    },
+    "bets_per_week": 4.5
+   },
+   "2026_27_to_date": {
+    "segment": {
+     "n": 0
+    },
+    "rest": {
+     "n": 0
+    },
+    "bets_per_week": 0
+   },
+   "lead": false
+  },
+  "early | R2 DK/FD price beats Pinnacle 2%+ | spreads": {
+   "tuning": {
+    "segment": {
+     "n": 99,
+     "win": 0.6061,
+     "roi": 0.1634,
+     "roi_se": 0.0948
+    },
+    "rest": {
+     "n": 149,
+     "win": 0.4698,
+     "roi": -0.1101,
+     "roi_se": 0.0769
+    },
+    "bets_per_week": 4.7
+   },
+   "holdout": {
+    "segment": {
+     "n": 91,
+     "win": 0.5055,
+     "roi": -0.0382,
+     "roi_se": 0.1003
+    },
+    "rest": {
+     "n": 256,
+     "win": 0.4727,
+     "roi": -0.1093,
+     "roi_se": 0.0586
+    },
+    "bets_per_week": 5.1
+   },
+   "2026_27_to_date": {
+    "segment": {
+     "n": 0
+    },
+    "rest": {
+     "n": 0
+    },
+    "bets_per_week": 0
+   },
+   "lead": false
+  },
+  "small_conf | R2 DK/FD price beats Pinnacle 2%+ | totals": {
+   "tuning": {
+    "segment": {
+     "n": 226,
+     "win": 0.5265,
+     "roi": 0.0199,
+     "roi_se": 0.0632
+    },
+    "rest": {
+     "n": 97,
+     "win": 0.4742,
+     "roi": -0.0912,
+     "roi_se": 0.0977
+    },
+    "bets_per_week": 4.5
+   },
+   "holdout": {
+    "segment": {
+     "n": 377,
+     "win": 0.5013,
+     "roi": -0.035,
+     "roi_se": 0.0494
+    },
+    "rest": {
+     "n": 154,
+     "win": 0.5065,
+     "roi": -0.0224,
+     "roi_se": 0.0773
+    },
+    "bets_per_week": 6.9
+   },
+   "2026_27_to_date": {
+    "segment": {
+     "n": 0
+    },
+    "rest": {
+     "n": 0
+    },
+    "bets_per_week": 0
+   },
+   "lead": false
+  },
+  "early | R2 DK/FD price beats Pinnacle 2%+ | totals": {
+   "tuning": {
+    "segment": {
+     "n": 113,
+     "win": 0.4336,
+     "roi": -0.161,
+     "roi_se": 0.0894
+    },
+    "rest": {
+     "n": 210,
+     "win": 0.5524,
+     "roi": 0.0659,
+     "roi_se": 0.0654
+    },
+    "bets_per_week": 5.4
+   },
+   "holdout": {
+    "segment": {
+     "n": 187,
+     "win": 0.4866,
+     "roi": -0.0663,
+     "roi_se": 0.0703
+    },
+    "rest": {
+     "n": 344,
+     "win": 0.5116,
+     "roi": -0.0124,
+     "roi_se": 0.0516
+    },
+    "bets_per_week": 10.4
+   },
+   "2026_27_to_date": {
+    "segment": {
+     "n": 0
+    },
+    "rest": {
+     "n": 0
+    },
+    "bets_per_week": 0
+   },
+   "lead": false
+  }
+ },
+ "line_accuracy": {
+  "small_conf": {
+   "2021": {
+    "segment": {
+     "games": 2297,
+     "spread_miss": 8.99,
+     "total_miss": 12.91
+    },
+    "rest": {
+     "games": 990,
+     "spread_miss": 9.44,
+     "total_miss": 13.25
+    }
+   },
+   "2022": {
+    "segment": {
+     "games": 3244,
+     "spread_miss": 8.51,
+     "total_miss": 12.98
+    },
+    "rest": {
+     "games": 1288,
+     "spread_miss": 8.88,
+     "total_miss": 12.94
+    }
+   },
+   "2023": {
+    "segment": {
+     "games": 3548,
+     "spread_miss": 8.6,
+     "total_miss": 13.11
+    },
+    "rest": {
+     "games": 1297,
+     "spread_miss": 9.17,
+     "total_miss": 12.6
+    }
+   },
+   "2024": {
+    "segment": {
+     "games": 3507,
+     "spread_miss": 8.73,
+     "total_miss": 12.9
+    },
+    "rest": {
+     "games": 1390,
+     "spread_miss": 8.91,
+     "total_miss": 12.75
+    }
+   },
+   "2025": {
+    "segment": {
+     "games": 3564,
+     "spread_miss": 8.7,
+     "total_miss": 12.74
+    },
+    "rest": {
+     "games": 1365,
+     "spread_miss": 9.3,
+     "total_miss": 12.71
+    }
+   },
+   "2026": {
+    "segment": {
+     "games": 3599,
+     "spread_miss": 8.8,
+     "total_miss": 13.67
+    },
+    "rest": {
+     "games": 1377,
+     "spread_miss": 9.27,
+     "total_miss": 13.09
+    }
+   }
+  },
+  "early": {
+   "2021": {
+    "segment": {
+     "games": 1351,
+     "spread_miss": 9.35,
+     "total_miss": 13.22
+    },
+    "rest": {
+     "games": 1936,
+     "spread_miss": 8.97,
+     "total_miss": 12.87
+    }
+   },
+   "2022": {
+    "segment": {
+     "games": 1216,
+     "spread_miss": 9.15,
+     "total_miss": 13.29
+    },
+    "rest": {
+     "games": 3316,
+     "spread_miss": 8.42,
+     "total_miss": 12.85
+    }
+   },
+   "2023": {
+    "segment": {
+     "games": 1189,
+     "spread_miss": 9.15,
+     "total_miss": 13.51
+    },
+    "rest": {
+     "games": 3656,
+     "spread_miss": 8.62,
+     "total_miss": 12.8
+    }
+   },
+   "2024": {
+    "segment": {
+     "games": 1208,
+     "spread_miss": 9.02,
+     "total_miss": 12.99
+    },
+    "rest": {
+     "games": 3689,
+     "spread_miss": 8.7,
+     "total_miss": 12.81
+    }
+   },
+   "2025": {
+    "segment": {
+     "games": 1210,
+     "spread_miss": 9.4,
+     "total_miss": 12.65
+    },
+    "rest": {
+     "games": 3719,
+     "spread_miss": 8.7,
+     "total_miss": 12.75
+    }
+   },
+   "2026": {
+    "segment": {
+     "games": 1262,
+     "spread_miss": 9.24,
+     "total_miss": 13.85
+    },
+    "rest": {
+     "games": 3714,
+     "spread_miss": 8.83,
+     "total_miss": 13.39
+    }
+   }
+  }
+ },
+ "night_to_11am_move_toward_R1": {
+  "small_conf": {
+   "segment": {
+    "n": 492,
+    "win": 0.1545,
+    "roi": -0.9553,
+    "roi_se": 0.0604
+   },
+   "rest": {
+    "n": 479,
+    "win": 0.1294,
+    "roi": -1.1686,
+    "roi_se": 0.0687
+   }
+  },
+  "early": {
+   "segment": {
+    "n": 790,
+    "win": 0.157,
+    "roi": -0.9772,
+    "roi_se": 0.0502
+   },
+   "rest": {
+    "n": 181,
+    "win": 0.0773,
+    "roi": -1.424,
+    "roi_se": 0.1069
+   }
+  }
+ },
+ "leads": []
+}
