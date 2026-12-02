@@ -1,6 +1,6 @@
 {
  "date": "2026-12-02",
- "generated": "2026-12-02T13:49:52+00:00",
+ "generated": "2026-12-02T17:27:33+00:00",
  "first_tip": "2026-12-02T19:00:00-05:00",
  "games": [
   {
@@ -11,7 +11,6 @@
    "out": {
     "away": [
      "Cameron Boozer",
-     "Zach Edey",
      "Jerami Grant",
      "GG Jackson"
     ],
@@ -64,13 +63,10 @@
    "tip": "2026-12-02T20:00:00-05:00",
    "out": {
     "away": [
-     "Josh Hart",
-     "Andre Drummond",
-     "Jordan Clarkson"
+     "Andre Drummond"
     ],
     "home": [
-     "Myles Turner",
-     "Kasparas Jakucionis"
+     "Myles Turner"
     ]
    }
   },
@@ -147,14 +143,12 @@
      "LaMelo Ball",
      "Jaylen Clark"
     ],
-    "home": [
-     "Yanic Konan Niederhauser"
-    ]
+    "home": []
    }
   }
  ],
- "median_winning_pra": 63.0,
- "tie_rate": 0.065,
+ "median_winning_pra": 62.0,
+ "tie_rate": 0.064,
  "players": [
   {
    "game_id": "401910081",
@@ -169,7 +163,7 @@
    "ast": 8.0,
    "avg": 49.8,
    "out_team": [],
-   "chance": 0.2424
+   "chance": 0.2477
   },
   {
    "game_id": "401910077",
@@ -186,7 +180,7 @@
    "out_team": [
     "Spencer Jones"
    ],
-   "chance": 0.1578
+   "chance": 0.1619
   },
   {
    "game_id": "401910082",
@@ -201,7 +195,7 @@
    "ast": 5.7,
    "avg": 40.8,
    "out_team": [],
-   "chance": 0.085
+   "chance": 0.0886
   },
   {
    "game_id": "401910088",
@@ -218,7 +212,7 @@
    "out_team": [
     "Stephon Castle"
    ],
-   "chance": 0.0692
+   "chance": 0.0701
   },
   {
    "game_id": "401910080",
@@ -227,36 +221,15 @@
    "team": "NY",
    "opp": "MIL",
    "tip": "2026-12-02T20:00:00-05:00",
-   "proj": 40.8,
-   "pts": 23.0,
-   "reb": 13.6,
-   "ast": 4.2,
+   "proj": 39.2,
+   "pts": 22.1,
+   "reb": 13.1,
+   "ast": 4.0,
    "avg": 39.1,
    "out_team": [
-    "Josh Hart",
-    "Andre Drummond",
-    "Jordan Clarkson"
+    "Andre Drummond"
    ],
-   "chance": 0.0644
-  },
-  {
-   "game_id": "401910080",
-   "athlete_id": 3934672,
-   "name": "Jalen Brunson",
-   "team": "NY",
-   "opp": "MIL",
-   "tip": "2026-12-02T20:00:00-05:00",
-   "proj": 37.6,
-   "pts": 27.7,
-   "reb": 3.4,
-   "ast": 6.5,
-   "avg": 34.9,
-   "out_team": [
-    "Josh Hart",
-    "Andre Drummond",
-    "Jordan Clarkson"
-   ],
-   "chance": 0.0363
+   "chance": 0.0497
   },
   {
    "game_id": "401910078",
@@ -271,7 +244,7 @@
    "ast": 6.3,
    "avg": 40.2,
    "out_team": [],
-   "chance": 0.0343
+   "chance": 0.0341
   },
   {
    "game_id": "401910085",
@@ -288,7 +261,7 @@
    "out_team": [
     "CJ McCollum"
    ],
-   "chance": 0.0319
+   "chance": 0.0327
   },
   {
    "game_id": "401910079",
@@ -303,7 +276,7 @@
    "ast": 6.7,
    "avg": 39.2,
    "out_team": [],
-   "chance": 0.0301
+   "chance": 0.0311
   },
   {
    "game_id": "401910083",
@@ -320,7 +293,25 @@
    "out_team": [
     "Zach LaVine"
    ],
-   "chance": 0.0293
+   "chance": 0.031
+  },
+  {
+   "game_id": "401910077",
+   "athlete_id": 3059318,
+   "name": "Joel Embiid",
+   "team": "PHI",
+   "opp": "DEN",
+   "tip": "2026-12-02T19:00:00-05:00",
+   "proj": 36.4,
+   "pts": 23.2,
+   "reb": 8.6,
+   "ast": 4.6,
+   "avg": 33.2,
+   "out_team": [
+    "Jaylen Brown",
+    "Dean Wade"
+   ],
+   "chance": 0.028
   }
  ],
  "record": {
