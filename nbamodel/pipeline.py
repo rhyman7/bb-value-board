@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from . import archive, availability, backtest, data, gamepage, guard, impact, lines as line_log, market, model, players, ratings, soft
+from . import archive, availability, backtest, data, gamepage, guard, impact, injuryreport, lines as line_log, market, model, players, ratings, soft
 
 ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,20 +37,15 @@ def _json(url):
         return json.load(r)
 
 
-def injuries():
-    """{athlete_id: status} for players ESPN lists Out (or Doubtful). None when unreachable."""
-    try:
-        js = _json(ESPN_INJURIES)
-    except Exception:
-        return None
-    out = {}
-    for team in js.get("injuries", []):
-        for it in team.get("injuries", []):
-            st = (it.get("status") or "").lower()
-            ath = it.get("athlete") or {}
-            aid = availability.espn_athlete_id(ath)
-            if aid and st in ("out", "doubtful"):
-                out[int(aid)] = st
+INJURY_SOURCE = None        # where the last injuries() read came from: 'espn', 'nba official report' or None
+
+
+def injuries(season=None):
+    """{athlete_id: status} for players listed Out (or Doubtful). ESPN's list; if it can't be read and
+    a season is given, the NBA's official injury report (nbamodel/injuryreport.py). None when neither
+    can be read."""
+    global INJURY_SOURCE
+    out, INJURY_SOURCE = injuryreport.read(season)
     return out
 
 
@@ -158,7 +153,7 @@ def run(do_backtest: bool = False):
     R, mean, hca, pmean = ratings.rate_day(pool, day, season, s)
 
     sched = upcoming(season, today)
-    inj = injuries()
+    inj = injuries(season)
     miss, miss_names, miss_detail = current_missing(g, season, inj)
     # impact ratings as of today and each team's lineup strength tonight (players listed out left off).
     # A game-model input: once the season is under way a failure stops the build (guard.py).
@@ -311,6 +306,7 @@ def run(do_backtest: bool = False):
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "season": season,
         "injuryReport": inj is not None,
+        "injurySource": INJURY_SOURCE,
         "playerGrades": pgrade,
         "marketRatings": mk is not None,
         "marketWeight": {"side": round(w_side, 3), "total": round(w_total, 3)},
