@@ -147,9 +147,19 @@ step fails and nothing is committed, so the last boards stay live and the run sh
 season's first games those steps fall back as they always have. Both leagues are built and committed
 by the one Action, so a stop in either holds both until the next run (twice a day in season, or by
 hand). Why: on the football boards a build that carried on without an input published numbers up to
-2.7 points off. In the 34 runs before this none of these steps had failed. Not covered: the ESPN
-injury list when it can't be reached (the NBA build treats that as nobody out), and the player
+2.7 points off. In the 34 runs before this none of these steps had failed. Not covered: the player
 projection blocks, which are not game-model inputs and still skip with a line.
+
+**Injury list: ESPN, then the NBA's official report (Dec 2, 2026; `nbamodel/injuryreport.py`).** The
+NBA build and the pre-tip updates read ESPN's injury list (three tries). If it can't be read, or comes
+back empty, they read the NBA's official injury report through the `nbainjuries` package (needs Java;
+both workflows install it, and carry on without it if the install fails), match its "Last, First"
+names to athlete ids from this season's and last season's player box scores, and leave out G League
+assignments and two-way players, as ESPN's list does. The feed's `injurySource` says which was used
+(`espn`, `nba official report` or null). If neither can be read the build still runs with full rosters
+assumed, as before, and the log now says so in capitals. The official report covers only teams with a
+game in the next day or so. The injury list is read at both daily board updates and every 30 minutes
+in the pre-tip loop (about 5 PM to 11:30 PM Eastern on NBA nights).
 
 **NBA injury source probe (Dec 2, 2026; by hand).** `experiments/nba_injury_source_probe.py` and the
 **NBA injury source probe** Action check whether the NBA's official injury report can be fetched from

@@ -40,6 +40,13 @@ jobs:
           key: hoopr-${{ github.run_id }}
           restore-keys: hoopr-
       - run: pip install -r requirements.txt
+      # fallback injury source (nbamodel/injuryreport.py): the NBA's official report, read only when ESPN's list fails.
+      # Optional: if it does not install, the build runs as before.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install nbainjuries || echo "nbainjuries did not install; no fallback injury source this run"
       - name: Pre-tip updates every 30 minutes until the end time
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}

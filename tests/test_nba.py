@@ -60,8 +60,9 @@ def test_injuries_parse_feed_without_athlete_id(monkeypatch):
         {"status": "Out", "athlete": {"links": [{"href": "https://www.espn.com/nba/player/_/id/111/a"}]}},
         {"status": "Day-To-Day", "athlete": {"links": [{"href": "https://www.espn.com/nba/player/_/id/222/b"}]}},
     ]}]}
-    monkeypatch.setattr(pipeline, "_json", lambda url: feed)
-    assert pipeline.injuries() == {111: "out"}
+    from nbamodel import injuryreport
+    monkeypatch.setattr(injuryreport, "_json", lambda url: feed)      # the read moved to injuryreport.py (Dec 2, 2026)
+    assert pipeline.injuries() == {111: "out"} and pipeline.INJURY_SOURCE == "espn"
 
 
 def test_median_price_stays_a_price():
