@@ -1625,3 +1625,438 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-02 17:32,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,pinnacle,spreads,away,14.5,-110,2026-12-02T17:31:57Z
 2026-12-02 17:32,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,pinnacle,totals,over,151.0,-110,2026-12-02T17:31:57Z
 2026-12-02 17:32,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,pinnacle,totals,under,151.0,-110,2026-12-02T17:31:57Z
+2026-12-02 22:06,cbb,dff2d965dcd6eaf286ec34a1be7bb4ec,2026-12-02T23:00:00Z,New Hampshire Wildcats,Harvard Crimson,circasports,h2h,away,,-245,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dff2d965dcd6eaf286ec34a1be7bb4ec,2026-12-02T23:00:00Z,New Hampshire Wildcats,Harvard Crimson,circasports,h2h,home,,210,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dff2d965dcd6eaf286ec34a1be7bb4ec,2026-12-02T23:00:00Z,New Hampshire Wildcats,Harvard Crimson,circasports,spreads,away,-6.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dff2d965dcd6eaf286ec34a1be7bb4ec,2026-12-02T23:00:00Z,New Hampshire Wildcats,Harvard Crimson,circasports,spreads,home,6.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dff2d965dcd6eaf286ec34a1be7bb4ec,2026-12-02T23:00:00Z,New Hampshire Wildcats,Harvard Crimson,pinnacle,h2h,away,,-226,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dff2d965dcd6eaf286ec34a1be7bb4ec,2026-12-02T23:00:00Z,New Hampshire Wildcats,Harvard Crimson,pinnacle,h2h,home,,190,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dff2d965dcd6eaf286ec34a1be7bb4ec,2026-12-02T23:00:00Z,New Hampshire Wildcats,Harvard Crimson,pinnacle,spreads,away,-5.5,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dff2d965dcd6eaf286ec34a1be7bb4ec,2026-12-02T23:00:00Z,New Hampshire Wildcats,Harvard Crimson,pinnacle,spreads,home,5.5,-104,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dff2d965dcd6eaf286ec34a1be7bb4ec,2026-12-02T23:00:00Z,New Hampshire Wildcats,Harvard Crimson,pinnacle,totals,over,132.0,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dff2d965dcd6eaf286ec34a1be7bb4ec,2026-12-02T23:00:00Z,New Hampshire Wildcats,Harvard Crimson,pinnacle,totals,under,132.0,-115,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,circasports,h2h,home,,-130,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,circasports,h2h,away,,110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,circasports,spreads,home,-2.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,circasports,spreads,away,2.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,circasports,totals,over,134.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,circasports,totals,under,134.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,pinnacle,h2h,home,,-128,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,pinnacle,h2h,away,,110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,pinnacle,spreads,home,-2.0,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,pinnacle,spreads,away,2.0,-109,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,pinnacle,totals,over,134.5,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9f136a9fcf18819aeff46dcb5b9e7f70,2026-12-02T23:30:00Z,Eastern Michigan Eagles,Massachusetts Minutemen,pinnacle,totals,under,134.5,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,f5438bb89413a7003f18396e7b62179d,2026-12-02T23:30:00Z,Georgetown Hoyas,UMass Lowell River Hawks,circasports,h2h,home,,-2800,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,f5438bb89413a7003f18396e7b62179d,2026-12-02T23:30:00Z,Georgetown Hoyas,UMass Lowell River Hawks,circasports,h2h,away,,1350,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,f5438bb89413a7003f18396e7b62179d,2026-12-02T23:30:00Z,Georgetown Hoyas,UMass Lowell River Hawks,pinnacle,spreads,home,-19.0,-109,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,f5438bb89413a7003f18396e7b62179d,2026-12-02T23:30:00Z,Georgetown Hoyas,UMass Lowell River Hawks,pinnacle,spreads,away,19.0,-107,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,f5438bb89413a7003f18396e7b62179d,2026-12-02T23:30:00Z,Georgetown Hoyas,UMass Lowell River Hawks,pinnacle,totals,over,148.5,-112,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,f5438bb89413a7003f18396e7b62179d,2026-12-02T23:30:00Z,Georgetown Hoyas,UMass Lowell River Hawks,pinnacle,totals,under,148.5,-108,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,8bc9422a52aff7c8b1c861e4132f98bb,2026-12-02T23:30:00Z,IUPUI Jaguars,Robert Morris Colonials,circasports,totals,over,151.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,8bc9422a52aff7c8b1c861e4132f98bb,2026-12-02T23:30:00Z,IUPUI Jaguars,Robert Morris Colonials,circasports,totals,under,151.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,8bc9422a52aff7c8b1c861e4132f98bb,2026-12-02T23:30:00Z,IUPUI Jaguars,Robert Morris Colonials,pinnacle,h2h,home,,-134,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,8bc9422a52aff7c8b1c861e4132f98bb,2026-12-02T23:30:00Z,IUPUI Jaguars,Robert Morris Colonials,pinnacle,spreads,home,-2.5,-106,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,8bc9422a52aff7c8b1c861e4132f98bb,2026-12-02T23:30:00Z,IUPUI Jaguars,Robert Morris Colonials,pinnacle,spreads,away,2.5,-110,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,8bc9422a52aff7c8b1c861e4132f98bb,2026-12-02T23:30:00Z,IUPUI Jaguars,Robert Morris Colonials,pinnacle,totals,over,150.5,-110,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,8bc9422a52aff7c8b1c861e4132f98bb,2026-12-02T23:30:00Z,IUPUI Jaguars,Robert Morris Colonials,pinnacle,totals,under,150.5,-110,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,circasports,h2h,home,,-365,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,circasports,h2h,away,,300,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,circasports,spreads,home,-8.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,circasports,spreads,away,8.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,circasports,totals,over,137.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,circasports,totals,under,137.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,pinnacle,h2h,home,,-379,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,pinnacle,h2h,away,,304,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,pinnacle,spreads,home,-8.0,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,pinnacle,spreads,away,8.0,-109,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,pinnacle,totals,over,137.5,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,69a0e178740a6c0a9a4eddaed77ed36e,2026-12-02T23:30:00Z,Michigan St Spartans,Minnesota Golden Gophers,pinnacle,totals,under,137.5,-108,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd9b3a82467c5f4d4ad71f10c55f788c,2026-12-02T23:31:00Z,Stony Brook Seawolves,Maryland-Eastern Shore Hawks,circasports,totals,over,131.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bd9b3a82467c5f4d4ad71f10c55f788c,2026-12-02T23:31:00Z,Stony Brook Seawolves,Maryland-Eastern Shore Hawks,circasports,totals,under,131.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bd9b3a82467c5f4d4ad71f10c55f788c,2026-12-02T23:31:00Z,Stony Brook Seawolves,Maryland-Eastern Shore Hawks,pinnacle,h2h,away,,1059,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd9b3a82467c5f4d4ad71f10c55f788c,2026-12-02T23:31:00Z,Stony Brook Seawolves,Maryland-Eastern Shore Hawks,pinnacle,h2h,home,,-1991,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd9b3a82467c5f4d4ad71f10c55f788c,2026-12-02T23:31:00Z,Stony Brook Seawolves,Maryland-Eastern Shore Hawks,pinnacle,spreads,away,16.5,-104,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd9b3a82467c5f4d4ad71f10c55f788c,2026-12-02T23:31:00Z,Stony Brook Seawolves,Maryland-Eastern Shore Hawks,pinnacle,spreads,home,-16.5,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd9b3a82467c5f4d4ad71f10c55f788c,2026-12-02T23:31:00Z,Stony Brook Seawolves,Maryland-Eastern Shore Hawks,pinnacle,totals,over,131.5,-104,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd9b3a82467c5f4d4ad71f10c55f788c,2026-12-02T23:31:00Z,Stony Brook Seawolves,Maryland-Eastern Shore Hawks,pinnacle,totals,under,131.5,-116,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,circasports,h2h,home,,-800,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,circasports,h2h,away,,575,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,circasports,spreads,home,-12.5,-105,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,circasports,spreads,away,12.5,-115,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,circasports,totals,over,137.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,circasports,totals,under,137.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,pinnacle,h2h,home,,-834,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,pinnacle,h2h,away,,587,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,pinnacle,spreads,home,-12.5,-104,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,pinnacle,spreads,away,12.5,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,pinnacle,totals,over,138.5,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,879ba90885cce758963da331d6a64a78,2026-12-03T00:00:00Z,Akron Zips,Ball State Cardinals,pinnacle,totals,under,138.5,-113,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,17e921ac3bef34d4e93377818dabf5db,2026-12-03T00:00:00Z,Maryland Terrapins,American Eagles,pinnacle,spreads,away,18.5,-114,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,17e921ac3bef34d4e93377818dabf5db,2026-12-03T00:00:00Z,Maryland Terrapins,American Eagles,pinnacle,spreads,home,-18.5,-102,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,17e921ac3bef34d4e93377818dabf5db,2026-12-03T00:00:00Z,Maryland Terrapins,American Eagles,pinnacle,totals,over,144.0,-116,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,17e921ac3bef34d4e93377818dabf5db,2026-12-03T00:00:00Z,Maryland Terrapins,American Eagles,pinnacle,totals,under,144.0,-104,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,b505e44f4a7cb3dde6d95d2b9cb31b3f,2026-12-03T00:00:00Z,Kent State Golden Flashes,Bowling Green Falcons,circasports,totals,over,145.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,b505e44f4a7cb3dde6d95d2b9cb31b3f,2026-12-03T00:00:00Z,Kent State Golden Flashes,Bowling Green Falcons,circasports,totals,under,145.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,b505e44f4a7cb3dde6d95d2b9cb31b3f,2026-12-03T00:00:00Z,Kent State Golden Flashes,Bowling Green Falcons,pinnacle,h2h,away,,152,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,b505e44f4a7cb3dde6d95d2b9cb31b3f,2026-12-03T00:00:00Z,Kent State Golden Flashes,Bowling Green Falcons,pinnacle,spreads,away,3.5,-101,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,b505e44f4a7cb3dde6d95d2b9cb31b3f,2026-12-03T00:00:00Z,Kent State Golden Flashes,Bowling Green Falcons,pinnacle,totals,over,145.5,-108,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,b505e44f4a7cb3dde6d95d2b9cb31b3f,2026-12-03T00:00:00Z,Kent State Golden Flashes,Bowling Green Falcons,pinnacle,totals,under,145.5,-112,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,a88adc4133d4b970a3f4204dd388a8e7,2026-12-03T00:00:00Z,Delaware Blue Hens,Bucknell Bison,circasports,h2h,away,,220,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,a88adc4133d4b970a3f4204dd388a8e7,2026-12-03T00:00:00Z,Delaware Blue Hens,Bucknell Bison,circasports,h2h,home,,-260,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,a88adc4133d4b970a3f4204dd388a8e7,2026-12-03T00:00:00Z,Delaware Blue Hens,Bucknell Bison,circasports,spreads,away,6.0,-105,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,a88adc4133d4b970a3f4204dd388a8e7,2026-12-03T00:00:00Z,Delaware Blue Hens,Bucknell Bison,circasports,spreads,home,-6.0,-115,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,a88adc4133d4b970a3f4204dd388a8e7,2026-12-03T00:00:00Z,Delaware Blue Hens,Bucknell Bison,pinnacle,h2h,away,,210,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,a88adc4133d4b970a3f4204dd388a8e7,2026-12-03T00:00:00Z,Delaware Blue Hens,Bucknell Bison,pinnacle,h2h,home,,-252,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,a88adc4133d4b970a3f4204dd388a8e7,2026-12-03T00:00:00Z,Delaware Blue Hens,Bucknell Bison,pinnacle,spreads,away,6.0,-111,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,a88adc4133d4b970a3f4204dd388a8e7,2026-12-03T00:00:00Z,Delaware Blue Hens,Bucknell Bison,pinnacle,spreads,home,-6.0,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,a88adc4133d4b970a3f4204dd388a8e7,2026-12-03T00:00:00Z,Delaware Blue Hens,Bucknell Bison,pinnacle,totals,over,139.5,-103,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,a88adc4133d4b970a3f4204dd388a8e7,2026-12-03T00:00:00Z,Delaware Blue Hens,Bucknell Bison,pinnacle,totals,under,139.5,-118,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,circasports,h2h,away,,245,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,circasports,h2h,home,,-290,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,circasports,spreads,away,6.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,circasports,spreads,home,-6.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,circasports,totals,over,147.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,circasports,totals,under,147.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,pinnacle,h2h,away,,250,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,pinnacle,h2h,home,,-304,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,pinnacle,spreads,away,7.0,-116,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,pinnacle,spreads,home,-7.0,-101,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,pinnacle,totals,over,147.0,-113,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,8ec7138a8be130e3cbf0dc167bdceb75,2026-12-03T00:00:00Z,Western Michigan Broncos,Buffalo Bulls,pinnacle,totals,under,147.0,-108,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,57ac4483f93f8c12e069ea02cd7d420e,2026-12-03T00:00:00Z,Butler Bulldogs,Presbyterian Blue Hose,pinnacle,spreads,home,-18.5,-109,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,57ac4483f93f8c12e069ea02cd7d420e,2026-12-03T00:00:00Z,Butler Bulldogs,Presbyterian Blue Hose,pinnacle,spreads,away,18.5,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,57ac4483f93f8c12e069ea02cd7d420e,2026-12-03T00:00:00Z,Butler Bulldogs,Presbyterian Blue Hose,pinnacle,totals,over,153.0,-108,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,57ac4483f93f8c12e069ea02cd7d420e,2026-12-03T00:00:00Z,Butler Bulldogs,Presbyterian Blue Hose,pinnacle,totals,under,153.0,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,f0fc451e9cc2990ef9b5a6e6e97a6957,2026-12-03T00:00:00Z,Longwood Lancers,Campbell Fighting Camels,circasports,totals,over,155.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,f0fc451e9cc2990ef9b5a6e6e97a6957,2026-12-03T00:00:00Z,Longwood Lancers,Campbell Fighting Camels,circasports,totals,under,155.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,f0fc451e9cc2990ef9b5a6e6e97a6957,2026-12-03T00:00:00Z,Longwood Lancers,Campbell Fighting Camels,pinnacle,spreads,home,-1.5,-101,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,f0fc451e9cc2990ef9b5a6e6e97a6957,2026-12-03T00:00:00Z,Longwood Lancers,Campbell Fighting Camels,pinnacle,totals,over,154.0,-115,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,f0fc451e9cc2990ef9b5a6e6e97a6957,2026-12-03T00:00:00Z,Longwood Lancers,Campbell Fighting Camels,pinnacle,totals,under,154.0,-106,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,934842dfca07f15d9f8561414cb25e93,2026-12-03T00:00:00Z,Miami (OH) RedHawks,Central Michigan Chippewas,circasports,spreads,away,13.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,934842dfca07f15d9f8561414cb25e93,2026-12-03T00:00:00Z,Miami (OH) RedHawks,Central Michigan Chippewas,circasports,spreads,home,-13.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,934842dfca07f15d9f8561414cb25e93,2026-12-03T00:00:00Z,Miami (OH) RedHawks,Central Michigan Chippewas,circasports,totals,over,156.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,934842dfca07f15d9f8561414cb25e93,2026-12-03T00:00:00Z,Miami (OH) RedHawks,Central Michigan Chippewas,circasports,totals,under,156.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,934842dfca07f15d9f8561414cb25e93,2026-12-03T00:00:00Z,Miami (OH) RedHawks,Central Michigan Chippewas,pinnacle,h2h,away,,692,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,934842dfca07f15d9f8561414cb25e93,2026-12-03T00:00:00Z,Miami (OH) RedHawks,Central Michigan Chippewas,pinnacle,h2h,home,,-1039,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,934842dfca07f15d9f8561414cb25e93,2026-12-03T00:00:00Z,Miami (OH) RedHawks,Central Michigan Chippewas,pinnacle,spreads,away,13.5,-117,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,934842dfca07f15d9f8561414cb25e93,2026-12-03T00:00:00Z,Miami (OH) RedHawks,Central Michigan Chippewas,pinnacle,spreads,home,-13.5,100,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,934842dfca07f15d9f8561414cb25e93,2026-12-03T00:00:00Z,Miami (OH) RedHawks,Central Michigan Chippewas,pinnacle,totals,over,154.5,-118,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,934842dfca07f15d9f8561414cb25e93,2026-12-03T00:00:00Z,Miami (OH) RedHawks,Central Michigan Chippewas,pinnacle,totals,under,154.5,-102,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,b3b2791fca30b2e6a6a69b33b530e35f,2026-12-03T00:00:00Z,Cincinnati Bearcats,Monmouth Hawks,pinnacle,spreads,home,-25.5,-111,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,b3b2791fca30b2e6a6a69b33b530e35f,2026-12-03T00:00:00Z,Cincinnati Bearcats,Monmouth Hawks,pinnacle,spreads,away,25.5,-105,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,b3b2791fca30b2e6a6a69b33b530e35f,2026-12-03T00:00:00Z,Cincinnati Bearcats,Monmouth Hawks,pinnacle,totals,over,148.0,-104,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,b3b2791fca30b2e6a6a69b33b530e35f,2026-12-03T00:00:00Z,Cincinnati Bearcats,Monmouth Hawks,pinnacle,totals,under,148.0,-117,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,b96984fd07b1e7133c9b2e688ed870a0,2026-12-03T00:00:00Z,Cleveland St Vikings,Youngstown St Penguins,circasports,totals,over,145.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,b96984fd07b1e7133c9b2e688ed870a0,2026-12-03T00:00:00Z,Cleveland St Vikings,Youngstown St Penguins,circasports,totals,under,145.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,b96984fd07b1e7133c9b2e688ed870a0,2026-12-03T00:00:00Z,Cleveland St Vikings,Youngstown St Penguins,pinnacle,h2h,home,,-118,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,b96984fd07b1e7133c9b2e688ed870a0,2026-12-03T00:00:00Z,Cleveland St Vikings,Youngstown St Penguins,pinnacle,totals,over,145.0,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,b96984fd07b1e7133c9b2e688ed870a0,2026-12-03T00:00:00Z,Cleveland St Vikings,Youngstown St Penguins,pinnacle,totals,under,145.0,-108,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,31c1e98a02f489f37ce6a70685e5e085,2026-12-03T00:00:00Z,Queens University Royals,Coastal Carolina Chanticleers,circasports,h2h,away,,170,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31c1e98a02f489f37ce6a70685e5e085,2026-12-03T00:00:00Z,Queens University Royals,Coastal Carolina Chanticleers,circasports,h2h,home,,-195,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31c1e98a02f489f37ce6a70685e5e085,2026-12-03T00:00:00Z,Queens University Royals,Coastal Carolina Chanticleers,circasports,spreads,away,4.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31c1e98a02f489f37ce6a70685e5e085,2026-12-03T00:00:00Z,Queens University Royals,Coastal Carolina Chanticleers,circasports,spreads,home,-4.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31c1e98a02f489f37ce6a70685e5e085,2026-12-03T00:00:00Z,Queens University Royals,Coastal Carolina Chanticleers,circasports,totals,over,158.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31c1e98a02f489f37ce6a70685e5e085,2026-12-03T00:00:00Z,Queens University Royals,Coastal Carolina Chanticleers,circasports,totals,under,158.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31c1e98a02f489f37ce6a70685e5e085,2026-12-03T00:00:00Z,Queens University Royals,Coastal Carolina Chanticleers,pinnacle,spreads,away,4.5,-106,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,31c1e98a02f489f37ce6a70685e5e085,2026-12-03T00:00:00Z,Queens University Royals,Coastal Carolina Chanticleers,pinnacle,spreads,home,-4.5,-110,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,31c1e98a02f489f37ce6a70685e5e085,2026-12-03T00:00:00Z,Queens University Royals,Coastal Carolina Chanticleers,pinnacle,totals,over,158.0,-117,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,31c1e98a02f489f37ce6a70685e5e085,2026-12-03T00:00:00Z,Queens University Royals,Coastal Carolina Chanticleers,pinnacle,totals,under,158.0,-103,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,f13f259e5da189c34f3cce02c303fdc2,2026-12-03T00:00:00Z,LIU Sharks,Cornell Big Red,circasports,spreads,away,0.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,f13f259e5da189c34f3cce02c303fdc2,2026-12-03T00:00:00Z,LIU Sharks,Cornell Big Red,circasports,spreads,home,0.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,f13f259e5da189c34f3cce02c303fdc2,2026-12-03T00:00:00Z,LIU Sharks,Cornell Big Red,circasports,totals,over,160.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,f13f259e5da189c34f3cce02c303fdc2,2026-12-03T00:00:00Z,LIU Sharks,Cornell Big Red,circasports,totals,under,160.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,f13f259e5da189c34f3cce02c303fdc2,2026-12-03T00:00:00Z,LIU Sharks,Cornell Big Red,pinnacle,h2h,away,,-106,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,f13f259e5da189c34f3cce02c303fdc2,2026-12-03T00:00:00Z,LIU Sharks,Cornell Big Red,pinnacle,h2h,home,,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,f13f259e5da189c34f3cce02c303fdc2,2026-12-03T00:00:00Z,LIU Sharks,Cornell Big Red,pinnacle,spreads,away,1.5,-114,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,f13f259e5da189c34f3cce02c303fdc2,2026-12-03T00:00:00Z,LIU Sharks,Cornell Big Red,pinnacle,spreads,home,-1.5,-103,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,f13f259e5da189c34f3cce02c303fdc2,2026-12-03T00:00:00Z,LIU Sharks,Cornell Big Red,pinnacle,totals,over,158.5,-119,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,f13f259e5da189c34f3cce02c303fdc2,2026-12-03T00:00:00Z,LIU Sharks,Cornell Big Red,pinnacle,totals,under,158.5,-102,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,circasports,h2h,away,,875,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,circasports,h2h,home,,-1400,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,circasports,spreads,away,14.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,circasports,spreads,home,-14.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,circasports,totals,over,138.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,circasports,totals,under,138.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,pinnacle,h2h,away,,856,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,pinnacle,h2h,home,,-1412,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,pinnacle,spreads,away,14.5,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,pinnacle,spreads,home,-14.5,-109,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,pinnacle,totals,over,140.0,100,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3b72be1a28004e8b48b2a4f50ebe5d7a,2026-12-03T00:00:00Z,Davidson Wildcats,Dartmouth Big Green,pinnacle,totals,under,140.0,-121,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,61b5939257ad361b67d57a8cdb49c231,2026-12-03T00:00:00Z,Dayton Flyers,Loyola (MD) Greyhounds,pinnacle,spreads,home,-23.0,-101,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,61b5939257ad361b67d57a8cdb49c231,2026-12-03T00:00:00Z,Dayton Flyers,Loyola (MD) Greyhounds,pinnacle,spreads,away,23.0,-116,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,61b5939257ad361b67d57a8cdb49c231,2026-12-03T00:00:00Z,Dayton Flyers,Loyola (MD) Greyhounds,pinnacle,totals,over,139.5,-111,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,61b5939257ad361b67d57a8cdb49c231,2026-12-03T00:00:00Z,Dayton Flyers,Loyola (MD) Greyhounds,pinnacle,totals,under,139.5,-109,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,circasports,h2h,away,,530,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,circasports,h2h,home,,-720,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,circasports,spreads,away,11.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,circasports,spreads,home,-11.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,circasports,totals,over,156.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,circasports,totals,under,156.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,pinnacle,h2h,away,,521,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,pinnacle,h2h,home,,-716,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,pinnacle,spreads,away,11.5,-109,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,pinnacle,spreads,home,-11.5,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,pinnacle,totals,over,155.0,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,749305b68ed1c25245131da31a6544c1,2026-12-03T00:00:00Z,Fort Wayne Mastodons,Detroit Mercy Titans,pinnacle,totals,under,155.0,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,circasports,h2h,home,,150,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,circasports,h2h,away,,-170,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,circasports,spreads,home,3.5,-115,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,circasports,spreads,away,-3.5,-105,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,circasports,totals,over,147.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,circasports,totals,under,147.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,pinnacle,h2h,home,,147,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,pinnacle,h2h,away,,-173,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,pinnacle,spreads,home,3.5,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,pinnacle,spreads,away,-3.5,-111,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,pinnacle,totals,over,147.0,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bd94fd24280497ffbe8a2915cfefbf97,2026-12-03T00:00:00Z,Eastern Kentucky Colonels,Tenn-Martin Skyhawks,pinnacle,totals,under,147.0,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,circasports,h2h,away,,100,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,circasports,h2h,home,,-120,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,circasports,spreads,away,1.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,circasports,spreads,home,-1.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,circasports,totals,over,164.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,circasports,totals,under,164.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,pinnacle,h2h,away,,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,pinnacle,h2h,home,,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,pinnacle,spreads,away,1.5,-115,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,pinnacle,spreads,home,-1.5,-102,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,pinnacle,totals,over,164.5,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,73e6d3e2546693421662af1b420c83ca,2026-12-03T00:00:00Z,Florida Int'l Golden Panthers,Florida Atlantic Owls,pinnacle,totals,under,164.5,-113,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,5846bfa8bdc8537f95d434dece96e9db,2026-12-03T00:00:00Z,High Point Panthers,George Mason Patriots,pinnacle,spreads,away,4.0,-104,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,5846bfa8bdc8537f95d434dece96e9db,2026-12-03T00:00:00Z,High Point Panthers,George Mason Patriots,pinnacle,spreads,home,-4.0,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,fdb89ea5bfff1603e946a37a0b78e10d,2026-12-03T00:00:00Z,Northeastern Huskies,Holy Cross Crusaders,circasports,totals,over,155.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,fdb89ea5bfff1603e946a37a0b78e10d,2026-12-03T00:00:00Z,Northeastern Huskies,Holy Cross Crusaders,circasports,totals,under,155.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,fdb89ea5bfff1603e946a37a0b78e10d,2026-12-03T00:00:00Z,Northeastern Huskies,Holy Cross Crusaders,pinnacle,h2h,away,,812,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,fdb89ea5bfff1603e946a37a0b78e10d,2026-12-03T00:00:00Z,Northeastern Huskies,Holy Cross Crusaders,pinnacle,h2h,home,,-1306,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,fdb89ea5bfff1603e946a37a0b78e10d,2026-12-03T00:00:00Z,Northeastern Huskies,Holy Cross Crusaders,pinnacle,spreads,away,14.0,-102,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,fdb89ea5bfff1603e946a37a0b78e10d,2026-12-03T00:00:00Z,Northeastern Huskies,Holy Cross Crusaders,pinnacle,spreads,home,-14.0,-114,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,fdb89ea5bfff1603e946a37a0b78e10d,2026-12-03T00:00:00Z,Northeastern Huskies,Holy Cross Crusaders,pinnacle,totals,over,154.5,-111,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,fdb89ea5bfff1603e946a37a0b78e10d,2026-12-03T00:00:00Z,Northeastern Huskies,Holy Cross Crusaders,pinnacle,totals,under,154.5,-109,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,cfc0f1d190a30be50c8e16e61194e395,2026-12-03T00:00:00Z,Indiana St Sycamores,SIU-Edwardsville Cougars,pinnacle,h2h,home,,-191,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,cfc0f1d190a30be50c8e16e61194e395,2026-12-03T00:00:00Z,Indiana St Sycamores,SIU-Edwardsville Cougars,pinnacle,h2h,away,,161,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,cfc0f1d190a30be50c8e16e61194e395,2026-12-03T00:00:00Z,Indiana St Sycamores,SIU-Edwardsville Cougars,pinnacle,spreads,home,-5.0,100,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,cfc0f1d190a30be50c8e16e61194e395,2026-12-03T00:00:00Z,Indiana St Sycamores,SIU-Edwardsville Cougars,pinnacle,spreads,away,5.0,-117,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,cfc0f1d190a30be50c8e16e61194e395,2026-12-03T00:00:00Z,Indiana St Sycamores,SIU-Edwardsville Cougars,pinnacle,totals,over,137.5,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,cfc0f1d190a30be50c8e16e61194e395,2026-12-03T00:00:00Z,Indiana St Sycamores,SIU-Edwardsville Cougars,pinnacle,totals,under,137.5,-108,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,ee847772b19f78893a19acaebdfd4906,2026-12-03T00:00:00Z,Lamar Cardinals,UL Monroe Warhawks,circasports,h2h,home,,-1900,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,ee847772b19f78893a19acaebdfd4906,2026-12-03T00:00:00Z,Lamar Cardinals,UL Monroe Warhawks,circasports,h2h,away,,1150,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,ee847772b19f78893a19acaebdfd4906,2026-12-03T00:00:00Z,Lamar Cardinals,UL Monroe Warhawks,circasports,spreads,home,-16.5,-115,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,ee847772b19f78893a19acaebdfd4906,2026-12-03T00:00:00Z,Lamar Cardinals,UL Monroe Warhawks,circasports,spreads,away,16.5,-105,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,ee847772b19f78893a19acaebdfd4906,2026-12-03T00:00:00Z,Lamar Cardinals,UL Monroe Warhawks,circasports,totals,over,164.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,ee847772b19f78893a19acaebdfd4906,2026-12-03T00:00:00Z,Lamar Cardinals,UL Monroe Warhawks,circasports,totals,under,164.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,ede5e9b82fd414576185d27d58022d35,2026-12-03T00:00:00Z,Manhattan Jaspers,Saint Peter's Peacocks,circasports,h2h,home,,-165,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,ede5e9b82fd414576185d27d58022d35,2026-12-03T00:00:00Z,Manhattan Jaspers,Saint Peter's Peacocks,circasports,h2h,away,,145,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,ede5e9b82fd414576185d27d58022d35,2026-12-03T00:00:00Z,Manhattan Jaspers,Saint Peter's Peacocks,circasports,spreads,home,-3.5,-105,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,ede5e9b82fd414576185d27d58022d35,2026-12-03T00:00:00Z,Manhattan Jaspers,Saint Peter's Peacocks,circasports,spreads,away,3.5,-115,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,ede5e9b82fd414576185d27d58022d35,2026-12-03T00:00:00Z,Manhattan Jaspers,Saint Peter's Peacocks,pinnacle,h2h,home,,-154,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,ede5e9b82fd414576185d27d58022d35,2026-12-03T00:00:00Z,Manhattan Jaspers,Saint Peter's Peacocks,pinnacle,h2h,away,,131,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,ede5e9b82fd414576185d27d58022d35,2026-12-03T00:00:00Z,Manhattan Jaspers,Saint Peter's Peacocks,pinnacle,spreads,home,-3.5,-101,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,ede5e9b82fd414576185d27d58022d35,2026-12-03T00:00:00Z,Manhattan Jaspers,Saint Peter's Peacocks,pinnacle,spreads,away,3.5,-115,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,ede5e9b82fd414576185d27d58022d35,2026-12-03T00:00:00Z,Manhattan Jaspers,Saint Peter's Peacocks,pinnacle,totals,over,129.5,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,ede5e9b82fd414576185d27d58022d35,2026-12-03T00:00:00Z,Manhattan Jaspers,Saint Peter's Peacocks,pinnacle,totals,under,129.5,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,71a2a535dcef24543ec9ee4c52cb97c5,2026-12-03T00:00:00Z,Marshall Thundering Herd,UNC Wilmington Seahawks,circasports,h2h,home,,130,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,71a2a535dcef24543ec9ee4c52cb97c5,2026-12-03T00:00:00Z,Marshall Thundering Herd,UNC Wilmington Seahawks,circasports,h2h,away,,-150,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,71a2a535dcef24543ec9ee4c52cb97c5,2026-12-03T00:00:00Z,Marshall Thundering Herd,UNC Wilmington Seahawks,circasports,spreads,home,3.0,-115,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,71a2a535dcef24543ec9ee4c52cb97c5,2026-12-03T00:00:00Z,Marshall Thundering Herd,UNC Wilmington Seahawks,circasports,spreads,away,-3.0,-105,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,71a2a535dcef24543ec9ee4c52cb97c5,2026-12-03T00:00:00Z,Marshall Thundering Herd,UNC Wilmington Seahawks,pinnacle,h2h,home,,123,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,71a2a535dcef24543ec9ee4c52cb97c5,2026-12-03T00:00:00Z,Marshall Thundering Herd,UNC Wilmington Seahawks,pinnacle,h2h,away,,-143,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,71a2a535dcef24543ec9ee4c52cb97c5,2026-12-03T00:00:00Z,Marshall Thundering Herd,UNC Wilmington Seahawks,pinnacle,spreads,home,3.0,-115,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,71a2a535dcef24543ec9ee4c52cb97c5,2026-12-03T00:00:00Z,Marshall Thundering Herd,UNC Wilmington Seahawks,pinnacle,spreads,away,-3.0,-101,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,71a2a535dcef24543ec9ee4c52cb97c5,2026-12-03T00:00:00Z,Marshall Thundering Herd,UNC Wilmington Seahawks,pinnacle,totals,over,156.5,-107,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,71a2a535dcef24543ec9ee4c52cb97c5,2026-12-03T00:00:00Z,Marshall Thundering Herd,UNC Wilmington Seahawks,pinnacle,totals,under,156.5,-113,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,e1a30cd5b553a0af53f3049fb4a5234e,2026-12-03T00:00:00Z,NJIT Highlanders,Navy Midshipmen,circasports,h2h,away,,115,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,e1a30cd5b553a0af53f3049fb4a5234e,2026-12-03T00:00:00Z,NJIT Highlanders,Navy Midshipmen,circasports,h2h,home,,-135,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,e1a30cd5b553a0af53f3049fb4a5234e,2026-12-03T00:00:00Z,NJIT Highlanders,Navy Midshipmen,circasports,spreads,away,2.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,e1a30cd5b553a0af53f3049fb4a5234e,2026-12-03T00:00:00Z,NJIT Highlanders,Navy Midshipmen,circasports,spreads,home,-2.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,e1a30cd5b553a0af53f3049fb4a5234e,2026-12-03T00:00:00Z,NJIT Highlanders,Navy Midshipmen,pinnacle,h2h,away,,114,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,e1a30cd5b553a0af53f3049fb4a5234e,2026-12-03T00:00:00Z,NJIT Highlanders,Navy Midshipmen,pinnacle,h2h,home,,-133,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,e1a30cd5b553a0af53f3049fb4a5234e,2026-12-03T00:00:00Z,NJIT Highlanders,Navy Midshipmen,pinnacle,spreads,away,2.5,-114,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,e1a30cd5b553a0af53f3049fb4a5234e,2026-12-03T00:00:00Z,NJIT Highlanders,Navy Midshipmen,pinnacle,spreads,home,-2.5,-102,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,e1a30cd5b553a0af53f3049fb4a5234e,2026-12-03T00:00:00Z,NJIT Highlanders,Navy Midshipmen,pinnacle,totals,over,132.0,-115,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,e1a30cd5b553a0af53f3049fb4a5234e,2026-12-03T00:00:00Z,NJIT Highlanders,Navy Midshipmen,pinnacle,totals,under,132.0,-105,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,9296e15dcfe98d3cb7d3e894564d45fc,2026-12-03T00:00:00Z,Oakland Golden Grizzlies,Northern Kentucky Norse,pinnacle,h2h,away,,221,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9296e15dcfe98d3cb7d3e894564d45fc,2026-12-03T00:00:00Z,Oakland Golden Grizzlies,Northern Kentucky Norse,pinnacle,h2h,home,,-266,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9296e15dcfe98d3cb7d3e894564d45fc,2026-12-03T00:00:00Z,Oakland Golden Grizzlies,Northern Kentucky Norse,pinnacle,spreads,away,6.0,-102,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9296e15dcfe98d3cb7d3e894564d45fc,2026-12-03T00:00:00Z,Oakland Golden Grizzlies,Northern Kentucky Norse,pinnacle,spreads,home,-6.0,-114,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9296e15dcfe98d3cb7d3e894564d45fc,2026-12-03T00:00:00Z,Oakland Golden Grizzlies,Northern Kentucky Norse,pinnacle,totals,over,147.5,-120,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9296e15dcfe98d3cb7d3e894564d45fc,2026-12-03T00:00:00Z,Oakland Golden Grizzlies,Northern Kentucky Norse,pinnacle,totals,under,147.5,-101,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,circasports,h2h,home,,-145,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,circasports,h2h,away,,125,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,circasports,spreads,home,-2.5,-115,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,circasports,spreads,away,2.5,-105,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,circasports,totals,over,161.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,circasports,totals,under,161.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,pinnacle,h2h,home,,-142,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,pinnacle,h2h,away,,121,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,pinnacle,spreads,home,-2.5,-112,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,pinnacle,spreads,away,2.5,-104,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,pinnacle,totals,over,160.0,-114,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,d845347b8ec51713726e8f590e777646,2026-12-03T00:00:00Z,Ohio Bobcats,Toledo Rockets,pinnacle,totals,under,160.0,-106,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,c7c88c00f1e94265471ff291a2c303b3,2026-12-03T00:00:00Z,South Carolina St Bulldogs,Winthrop Eagles,pinnacle,h2h,away,,-117,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,c7c88c00f1e94265471ff291a2c303b3,2026-12-03T00:00:00Z,South Carolina St Bulldogs,Winthrop Eagles,pinnacle,spreads,home,1.0,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,c7c88c00f1e94265471ff291a2c303b3,2026-12-03T00:00:00Z,South Carolina St Bulldogs,Winthrop Eagles,pinnacle,spreads,away,-1.0,-111,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,c7c88c00f1e94265471ff291a2c303b3,2026-12-03T00:00:00Z,South Carolina St Bulldogs,Winthrop Eagles,pinnacle,totals,over,157.5,-115,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,c7c88c00f1e94265471ff291a2c303b3,2026-12-03T00:00:00Z,South Carolina St Bulldogs,Winthrop Eagles,pinnacle,totals,under,157.5,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,4bb466f1b4def30c3ccc09cf39df5685,2026-12-03T00:00:00Z,South Florida Bulls,West Florida Argonauts,circasports,spreads,home,-18.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,4bb466f1b4def30c3ccc09cf39df5685,2026-12-03T00:00:00Z,South Florida Bulls,West Florida Argonauts,circasports,spreads,away,18.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,4bb466f1b4def30c3ccc09cf39df5685,2026-12-03T00:00:00Z,South Florida Bulls,West Florida Argonauts,pinnacle,spreads,home,-18.0,-109,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,4bb466f1b4def30c3ccc09cf39df5685,2026-12-03T00:00:00Z,South Florida Bulls,West Florida Argonauts,pinnacle,spreads,away,18.0,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,4bb466f1b4def30c3ccc09cf39df5685,2026-12-03T00:00:00Z,South Florida Bulls,West Florida Argonauts,pinnacle,totals,over,155.5,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,4bb466f1b4def30c3ccc09cf39df5685,2026-12-03T00:00:00Z,South Florida Bulls,West Florida Argonauts,pinnacle,totals,under,155.5,-113,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,4971ffdbb67c046fdc7350b3d25a2b6d,2026-12-03T00:00:00Z,Xavier Musketeers,Texas Southern Tigers,circasports,spreads,away,36.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,4971ffdbb67c046fdc7350b3d25a2b6d,2026-12-03T00:00:00Z,Xavier Musketeers,Texas Southern Tigers,circasports,spreads,home,-36.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,4971ffdbb67c046fdc7350b3d25a2b6d,2026-12-03T00:00:00Z,Xavier Musketeers,Texas Southern Tigers,circasports,totals,over,156.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,4971ffdbb67c046fdc7350b3d25a2b6d,2026-12-03T00:00:00Z,Xavier Musketeers,Texas Southern Tigers,circasports,totals,under,156.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,4971ffdbb67c046fdc7350b3d25a2b6d,2026-12-03T00:00:00Z,Xavier Musketeers,Texas Southern Tigers,pinnacle,spreads,away,36.5,-116,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,4971ffdbb67c046fdc7350b3d25a2b6d,2026-12-03T00:00:00Z,Xavier Musketeers,Texas Southern Tigers,pinnacle,spreads,home,-36.5,100,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,4971ffdbb67c046fdc7350b3d25a2b6d,2026-12-03T00:00:00Z,Xavier Musketeers,Texas Southern Tigers,pinnacle,totals,over,158.5,-103,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,4971ffdbb67c046fdc7350b3d25a2b6d,2026-12-03T00:00:00Z,Xavier Musketeers,Texas Southern Tigers,pinnacle,totals,under,158.5,-118,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,6dc78ff8cc0da7ff4ed0f912601182e7,2026-12-03T00:00:00Z,UIC Flames,Valparaiso Beacons,pinnacle,h2h,home,,-177,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,6dc78ff8cc0da7ff4ed0f912601182e7,2026-12-03T00:00:00Z,UIC Flames,Valparaiso Beacons,pinnacle,totals,over,141.0,-116,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,6dc78ff8cc0da7ff4ed0f912601182e7,2026-12-03T00:00:00Z,UIC Flames,Valparaiso Beacons,pinnacle,totals,under,141.0,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,58a732181e67d5b8c7f3e3b84ed9d67e,2026-12-03T00:15:00Z,Virginia Cavaliers,Kentucky Wildcats,pinnacle,h2h,away,,701,2026-12-02T21:59:26Z
+2026-12-02 22:06,cbb,58a732181e67d5b8c7f3e3b84ed9d67e,2026-12-03T00:15:00Z,Virginia Cavaliers,Kentucky Wildcats,pinnacle,h2h,home,,-1058,2026-12-02T21:59:26Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,circasports,h2h,home,,190,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,circasports,h2h,away,,-220,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,circasports,spreads,home,5.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,circasports,spreads,away,-5.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,circasports,totals,over,152.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,circasports,totals,under,152.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,pinnacle,h2h,home,,188,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,pinnacle,h2h,away,,-224,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,pinnacle,spreads,home,5.5,-117,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,pinnacle,spreads,away,-5.5,100,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,pinnacle,totals,over,152.0,-108,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,31277fb3307563a7e2da97160dacf3c0,2026-12-03T00:15:00Z,Notre Dame Fighting Irish,Vanderbilt Commodores,pinnacle,totals,under,152.0,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bf56194af100779d2ac0434d18dc2440,2026-12-03T00:45:00Z,Morehead St Eagles,Bellarmine Knights,pinnacle,h2h,away,,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bf56194af100779d2ac0434d18dc2440,2026-12-03T00:45:00Z,Morehead St Eagles,Bellarmine Knights,pinnacle,h2h,home,,-106,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bf56194af100779d2ac0434d18dc2440,2026-12-03T00:45:00Z,Morehead St Eagles,Bellarmine Knights,pinnacle,spreads,away,1.0,-115,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bf56194af100779d2ac0434d18dc2440,2026-12-03T00:45:00Z,Morehead St Eagles,Bellarmine Knights,pinnacle,spreads,home,-1.0,-101,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bf56194af100779d2ac0434d18dc2440,2026-12-03T00:45:00Z,Morehead St Eagles,Bellarmine Knights,pinnacle,totals,over,142.5,-117,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bf56194af100779d2ac0434d18dc2440,2026-12-03T00:45:00Z,Morehead St Eagles,Bellarmine Knights,pinnacle,totals,under,142.5,-104,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9ccc03026b48141f15323e992e49cd75,2026-12-03T01:00:00Z,Saint Louis Billikens,Arkansas-Pine Bluff Golden Lions,circasports,spreads,away,44.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,9ccc03026b48141f15323e992e49cd75,2026-12-03T01:00:00Z,Saint Louis Billikens,Arkansas-Pine Bluff Golden Lions,circasports,spreads,home,-44.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,9ccc03026b48141f15323e992e49cd75,2026-12-03T01:00:00Z,Saint Louis Billikens,Arkansas-Pine Bluff Golden Lions,pinnacle,spreads,away,44.0,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9ccc03026b48141f15323e992e49cd75,2026-12-03T01:00:00Z,Saint Louis Billikens,Arkansas-Pine Bluff Golden Lions,pinnacle,spreads,home,-44.0,-106,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9ccc03026b48141f15323e992e49cd75,2026-12-03T01:00:00Z,Saint Louis Billikens,Arkansas-Pine Bluff Golden Lions,pinnacle,totals,over,161.5,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,9ccc03026b48141f15323e992e49cd75,2026-12-03T01:00:00Z,Saint Louis Billikens,Arkansas-Pine Bluff Golden Lions,pinnacle,totals,under,161.5,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,38618008e60d76ba209eeedb21173447,2026-12-03T01:00:00Z,Houston Cougars,Central Arkansas Bears,circasports,totals,over,142.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,38618008e60d76ba209eeedb21173447,2026-12-03T01:00:00Z,Houston Cougars,Central Arkansas Bears,circasports,totals,under,142.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,38618008e60d76ba209eeedb21173447,2026-12-03T01:00:00Z,Houston Cougars,Central Arkansas Bears,pinnacle,spreads,away,32.0,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,38618008e60d76ba209eeedb21173447,2026-12-03T01:00:00Z,Houston Cougars,Central Arkansas Bears,pinnacle,spreads,home,-32.0,-104,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,38618008e60d76ba209eeedb21173447,2026-12-03T01:00:00Z,Houston Cougars,Central Arkansas Bears,pinnacle,totals,over,142.0,-109,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,38618008e60d76ba209eeedb21173447,2026-12-03T01:00:00Z,Houston Cougars,Central Arkansas Bears,pinnacle,totals,under,142.0,-111,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,0fcde0500d94b558d9ab2fb09820952e,2026-12-03T01:00:00Z,Murray St Racers,Chicago St Cougars,pinnacle,spreads,away,28.0,-108,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,0fcde0500d94b558d9ab2fb09820952e,2026-12-03T01:00:00Z,Murray St Racers,Chicago St Cougars,pinnacle,spreads,home,-28.0,-108,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,0fcde0500d94b558d9ab2fb09820952e,2026-12-03T01:00:00Z,Murray St Racers,Chicago St Cougars,pinnacle,totals,over,150.0,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,0fcde0500d94b558d9ab2fb09820952e,2026-12-03T01:00:00Z,Murray St Racers,Chicago St Cougars,pinnacle,totals,under,150.0,-114,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,00c2b680896ce5300f62dfb56da08ae3,2026-12-03T01:00:00Z,Eastern Illinois Panthers,Illinois St Redbirds,pinnacle,spreads,home,17.5,-106,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,00c2b680896ce5300f62dfb56da08ae3,2026-12-03T01:00:00Z,Eastern Illinois Panthers,Illinois St Redbirds,pinnacle,spreads,away,-17.5,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,00c2b680896ce5300f62dfb56da08ae3,2026-12-03T01:00:00Z,Eastern Illinois Panthers,Illinois St Redbirds,pinnacle,totals,over,140.0,-108,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,00c2b680896ce5300f62dfb56da08ae3,2026-12-03T01:00:00Z,Eastern Illinois Panthers,Illinois St Redbirds,pinnacle,totals,under,140.0,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,df028bd806f6aa270febcfb5c4142d74,2026-12-03T01:00:00Z,Oklahoma St Cowboys,Grand Canyon Antelopes,pinnacle,h2h,away,,190,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,df028bd806f6aa270febcfb5c4142d74,2026-12-03T01:00:00Z,Oklahoma St Cowboys,Grand Canyon Antelopes,pinnacle,h2h,home,,-227,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,df028bd806f6aa270febcfb5c4142d74,2026-12-03T01:00:00Z,Oklahoma St Cowboys,Grand Canyon Antelopes,pinnacle,spreads,away,5.5,-115,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,df028bd806f6aa270febcfb5c4142d74,2026-12-03T01:00:00Z,Oklahoma St Cowboys,Grand Canyon Antelopes,pinnacle,spreads,home,-5.5,-102,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,df028bd806f6aa270febcfb5c4142d74,2026-12-03T01:00:00Z,Oklahoma St Cowboys,Grand Canyon Antelopes,pinnacle,totals,over,163.5,-108,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,df028bd806f6aa270febcfb5c4142d74,2026-12-03T01:00:00Z,Oklahoma St Cowboys,Grand Canyon Antelopes,pinnacle,totals,under,163.5,-112,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,circasports,h2h,away,,110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,circasports,h2h,home,,-130,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,circasports,spreads,away,2.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,circasports,spreads,home,-2.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,circasports,totals,over,128.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,circasports,totals,under,128.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,pinnacle,h2h,away,,113,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,pinnacle,h2h,home,,-133,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,pinnacle,spreads,away,2.5,-116,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,pinnacle,spreads,home,-2.5,-101,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,pinnacle,totals,over,129.5,-109,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,dd384d568ec7a3b3d2346ee81b5077af,2026-12-03T01:00:00Z,Louisiana Ragin' Cajuns,Houston Christian Huskies,pinnacle,totals,under,129.5,-111,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,3df6ca1b311fd2979f6503990efc3fb7,2026-12-03T01:00:00Z,Lipscomb Bisons,UNC Asheville Bulldogs,circasports,totals,over,160.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3df6ca1b311fd2979f6503990efc3fb7,2026-12-03T01:00:00Z,Lipscomb Bisons,UNC Asheville Bulldogs,circasports,totals,under,160.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3df6ca1b311fd2979f6503990efc3fb7,2026-12-03T01:00:00Z,Lipscomb Bisons,UNC Asheville Bulldogs,pinnacle,h2h,home,,-349,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3df6ca1b311fd2979f6503990efc3fb7,2026-12-03T01:00:00Z,Lipscomb Bisons,UNC Asheville Bulldogs,pinnacle,h2h,away,,283,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3df6ca1b311fd2979f6503990efc3fb7,2026-12-03T01:00:00Z,Lipscomb Bisons,UNC Asheville Bulldogs,pinnacle,spreads,home,-7.5,-115,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3df6ca1b311fd2979f6503990efc3fb7,2026-12-03T01:00:00Z,Lipscomb Bisons,UNC Asheville Bulldogs,pinnacle,spreads,away,7.5,-101,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3df6ca1b311fd2979f6503990efc3fb7,2026-12-03T01:00:00Z,Lipscomb Bisons,UNC Asheville Bulldogs,pinnacle,totals,over,159.0,-113,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3df6ca1b311fd2979f6503990efc3fb7,2026-12-03T01:00:00Z,Lipscomb Bisons,UNC Asheville Bulldogs,pinnacle,totals,under,159.0,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,b2964a40c3da5b5249820ce8f6797cff,2026-12-03T01:00:00Z,Texas State Bobcats,Louisiana Tech Bulldogs,circasports,h2h,away,,440,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,b2964a40c3da5b5249820ce8f6797cff,2026-12-03T01:00:00Z,Texas State Bobcats,Louisiana Tech Bulldogs,circasports,h2h,home,,-575,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,b2964a40c3da5b5249820ce8f6797cff,2026-12-03T01:00:00Z,Texas State Bobcats,Louisiana Tech Bulldogs,circasports,spreads,away,9.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,b2964a40c3da5b5249820ce8f6797cff,2026-12-03T01:00:00Z,Texas State Bobcats,Louisiana Tech Bulldogs,circasports,spreads,home,-9.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bf315790dcd58cba0c9302282215b439,2026-12-03T01:30:00Z,Southern Miss Golden Eagles,Tulane Green Wave,circasports,totals,over,148.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bf315790dcd58cba0c9302282215b439,2026-12-03T01:30:00Z,Southern Miss Golden Eagles,Tulane Green Wave,circasports,totals,under,148.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,bf315790dcd58cba0c9302282215b439,2026-12-03T01:30:00Z,Southern Miss Golden Eagles,Tulane Green Wave,pinnacle,spreads,home,-2.5,-102,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bf315790dcd58cba0c9302282215b439,2026-12-03T01:30:00Z,Southern Miss Golden Eagles,Tulane Green Wave,pinnacle,totals,over,149.0,-114,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,bf315790dcd58cba0c9302282215b439,2026-12-03T01:30:00Z,Southern Miss Golden Eagles,Tulane Green Wave,pinnacle,totals,under,149.0,-106,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,221eee6f882cfef32ec1dfc3b0ba780c,2026-12-03T02:00:00Z,Wyoming Cowboys,Austin Peay Governors,circasports,totals,over,149.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,221eee6f882cfef32ec1dfc3b0ba780c,2026-12-03T02:00:00Z,Wyoming Cowboys,Austin Peay Governors,circasports,totals,under,149.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,221eee6f882cfef32ec1dfc3b0ba780c,2026-12-03T02:00:00Z,Wyoming Cowboys,Austin Peay Governors,pinnacle,h2h,away,,746,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,221eee6f882cfef32ec1dfc3b0ba780c,2026-12-03T02:00:00Z,Wyoming Cowboys,Austin Peay Governors,pinnacle,h2h,home,,-1154,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,221eee6f882cfef32ec1dfc3b0ba780c,2026-12-03T02:00:00Z,Wyoming Cowboys,Austin Peay Governors,pinnacle,spreads,away,14.0,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,221eee6f882cfef32ec1dfc3b0ba780c,2026-12-03T02:00:00Z,Wyoming Cowboys,Austin Peay Governors,pinnacle,spreads,home,-14.0,-109,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,221eee6f882cfef32ec1dfc3b0ba780c,2026-12-03T02:00:00Z,Wyoming Cowboys,Austin Peay Governors,pinnacle,totals,over,149.0,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3acd5ec39419a358617ff6c83ffd146d,2026-12-03T02:00:00Z,Utah Utes,California Golden Bears,circasports,h2h,away,,-105,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3acd5ec39419a358617ff6c83ffd146d,2026-12-03T02:00:00Z,Utah Utes,California Golden Bears,circasports,h2h,home,,-115,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3acd5ec39419a358617ff6c83ffd146d,2026-12-03T02:00:00Z,Utah Utes,California Golden Bears,circasports,spreads,away,1.0,-115,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3acd5ec39419a358617ff6c83ffd146d,2026-12-03T02:00:00Z,Utah Utes,California Golden Bears,circasports,spreads,home,-1.0,-105,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,3acd5ec39419a358617ff6c83ffd146d,2026-12-03T02:00:00Z,Utah Utes,California Golden Bears,pinnacle,h2h,away,,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3acd5ec39419a358617ff6c83ffd146d,2026-12-03T02:00:00Z,Utah Utes,California Golden Bears,pinnacle,h2h,home,,-111,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3acd5ec39419a358617ff6c83ffd146d,2026-12-03T02:00:00Z,Utah Utes,California Golden Bears,pinnacle,spreads,away,1.0,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,3acd5ec39419a358617ff6c83ffd146d,2026-12-03T02:00:00Z,Utah Utes,California Golden Bears,pinnacle,spreads,home,-1.0,-106,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,313873fe11a1d53d5bd7012191be870b,2026-12-03T02:15:00Z,Miami Hurricanes,Alabama Crimson Tide,pinnacle,h2h,away,,211,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,313873fe11a1d53d5bd7012191be870b,2026-12-03T02:15:00Z,Miami Hurricanes,Alabama Crimson Tide,pinnacle,spreads,away,5.5,-101,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,313873fe11a1d53d5bd7012191be870b,2026-12-03T02:15:00Z,Miami Hurricanes,Alabama Crimson Tide,pinnacle,spreads,home,-5.5,-111,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,313873fe11a1d53d5bd7012191be870b,2026-12-03T02:15:00Z,Miami Hurricanes,Alabama Crimson Tide,pinnacle,totals,over,168.5,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,313873fe11a1d53d5bd7012191be870b,2026-12-03T02:15:00Z,Miami Hurricanes,Alabama Crimson Tide,pinnacle,totals,under,168.5,-113,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,c901d08d08f0da33f21fa3237f6dc2af,2026-12-03T02:15:00Z,Mississippi St Bulldogs,Georgia Tech Yellow Jackets,pinnacle,h2h,away,,722,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,c901d08d08f0da33f21fa3237f6dc2af,2026-12-03T02:15:00Z,Mississippi St Bulldogs,Georgia Tech Yellow Jackets,pinnacle,h2h,home,,-1102,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,c901d08d08f0da33f21fa3237f6dc2af,2026-12-03T02:15:00Z,Mississippi St Bulldogs,Georgia Tech Yellow Jackets,pinnacle,spreads,away,14.0,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,c901d08d08f0da33f21fa3237f6dc2af,2026-12-03T02:15:00Z,Mississippi St Bulldogs,Georgia Tech Yellow Jackets,pinnacle,spreads,home,-14.0,-106,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,c901d08d08f0da33f21fa3237f6dc2af,2026-12-03T02:15:00Z,Mississippi St Bulldogs,Georgia Tech Yellow Jackets,pinnacle,totals,under,160.5,-118,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,20caafb28642d5facde418736bf29eee,2026-12-03T02:15:00Z,Texas A&M Aggies,Stanford Cardinal,circasports,totals,over,155.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,20caafb28642d5facde418736bf29eee,2026-12-03T02:15:00Z,Texas A&M Aggies,Stanford Cardinal,circasports,totals,under,155.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,20caafb28642d5facde418736bf29eee,2026-12-03T02:15:00Z,Texas A&M Aggies,Stanford Cardinal,pinnacle,h2h,away,,499,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,20caafb28642d5facde418736bf29eee,2026-12-03T02:15:00Z,Texas A&M Aggies,Stanford Cardinal,pinnacle,h2h,home,,-678,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,20caafb28642d5facde418736bf29eee,2026-12-03T02:15:00Z,Texas A&M Aggies,Stanford Cardinal,pinnacle,totals,over,155.5,-117,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,20caafb28642d5facde418736bf29eee,2026-12-03T02:15:00Z,Texas A&M Aggies,Stanford Cardinal,pinnacle,totals,under,155.5,-103,2026-12-02T22:06:25Z
+2026-12-02 22:06,cbb,dd8d5ceab13a05b5987d0ca0b9eda3a7,2026-12-03T03:00:00Z,Santa Clara Broncos,Fresno St Bulldogs,circasports,h2h,away,,575,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dd8d5ceab13a05b5987d0ca0b9eda3a7,2026-12-03T03:00:00Z,Santa Clara Broncos,Fresno St Bulldogs,circasports,h2h,home,,-800,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dd8d5ceab13a05b5987d0ca0b9eda3a7,2026-12-03T03:00:00Z,Santa Clara Broncos,Fresno St Bulldogs,circasports,totals,over,162.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dd8d5ceab13a05b5987d0ca0b9eda3a7,2026-12-03T03:00:00Z,Santa Clara Broncos,Fresno St Bulldogs,circasports,totals,under,162.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,dd8d5ceab13a05b5987d0ca0b9eda3a7,2026-12-03T03:00:00Z,Santa Clara Broncos,Fresno St Bulldogs,pinnacle,h2h,away,,595,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dd8d5ceab13a05b5987d0ca0b9eda3a7,2026-12-03T03:00:00Z,Santa Clara Broncos,Fresno St Bulldogs,pinnacle,h2h,home,,-849,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dd8d5ceab13a05b5987d0ca0b9eda3a7,2026-12-03T03:00:00Z,Santa Clara Broncos,Fresno St Bulldogs,pinnacle,spreads,away,12.5,-106,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dd8d5ceab13a05b5987d0ca0b9eda3a7,2026-12-03T03:00:00Z,Santa Clara Broncos,Fresno St Bulldogs,pinnacle,spreads,home,-12.5,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dd8d5ceab13a05b5987d0ca0b9eda3a7,2026-12-03T03:00:00Z,Santa Clara Broncos,Fresno St Bulldogs,pinnacle,totals,over,161.0,-116,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,dd8d5ceab13a05b5987d0ca0b9eda3a7,2026-12-03T03:00:00Z,Santa Clara Broncos,Fresno St Bulldogs,pinnacle,totals,under,161.0,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,b907929fdd00ef3bb1cc03617b96f91b,2026-12-03T03:00:00Z,Nevada Wolf Pack,Pacific Tigers,pinnacle,h2h,home,,-732,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,b907929fdd00ef3bb1cc03617b96f91b,2026-12-03T03:00:00Z,Nevada Wolf Pack,Pacific Tigers,pinnacle,h2h,away,,530,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,b907929fdd00ef3bb1cc03617b96f91b,2026-12-03T03:00:00Z,Nevada Wolf Pack,Pacific Tigers,pinnacle,spreads,home,-11.5,-111,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,b907929fdd00ef3bb1cc03617b96f91b,2026-12-03T03:00:00Z,Nevada Wolf Pack,Pacific Tigers,pinnacle,spreads,away,11.5,-105,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,b907929fdd00ef3bb1cc03617b96f91b,2026-12-03T03:00:00Z,Nevada Wolf Pack,Pacific Tigers,pinnacle,totals,over,140.0,-113,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,b907929fdd00ef3bb1cc03617b96f91b,2026-12-03T03:00:00Z,Nevada Wolf Pack,Pacific Tigers,pinnacle,totals,under,140.0,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,731b34ee84e8f0c21c88545e287b0fd9,2026-12-03T03:00:00Z,San Francisco Dons,UNLV Rebels,circasports,h2h,home,,100,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,731b34ee84e8f0c21c88545e287b0fd9,2026-12-03T03:00:00Z,San Francisco Dons,UNLV Rebels,circasports,h2h,away,,-120,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,731b34ee84e8f0c21c88545e287b0fd9,2026-12-03T03:00:00Z,San Francisco Dons,UNLV Rebels,circasports,spreads,home,1.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,731b34ee84e8f0c21c88545e287b0fd9,2026-12-03T03:00:00Z,San Francisco Dons,UNLV Rebels,circasports,spreads,away,-1.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,731b34ee84e8f0c21c88545e287b0fd9,2026-12-03T03:00:00Z,San Francisco Dons,UNLV Rebels,circasports,totals,over,152.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,731b34ee84e8f0c21c88545e287b0fd9,2026-12-03T03:00:00Z,San Francisco Dons,UNLV Rebels,circasports,totals,under,152.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,731b34ee84e8f0c21c88545e287b0fd9,2026-12-03T03:00:00Z,San Francisco Dons,UNLV Rebels,pinnacle,h2h,home,,-109,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,731b34ee84e8f0c21c88545e287b0fd9,2026-12-03T03:00:00Z,San Francisco Dons,UNLV Rebels,pinnacle,h2h,away,,-107,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,731b34ee84e8f0c21c88545e287b0fd9,2026-12-03T03:00:00Z,San Francisco Dons,UNLV Rebels,pinnacle,spreads,home,-1.0,-103,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,731b34ee84e8f0c21c88545e287b0fd9,2026-12-03T03:00:00Z,San Francisco Dons,UNLV Rebels,pinnacle,spreads,away,1.0,-113,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,circasports,h2h,home,,-1100,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,circasports,h2h,away,,725,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,circasports,spreads,home,-13.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,circasports,spreads,away,13.5,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,circasports,totals,over,150.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,circasports,totals,under,150.0,-110,2026-12-02T22:06:36Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,pinnacle,h2h,home,,-1255,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,pinnacle,h2h,away,,791,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,pinnacle,spreads,home,-14.0,-106,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,pinnacle,spreads,away,14.0,-110,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,pinnacle,totals,over,150.5,-104,2026-12-02T22:06:24Z
+2026-12-02 22:06,cbb,74ac3126d3063f0454ed283c8db033ad,2026-12-03T03:30:00Z,USC Trojans,Washington Huskies,pinnacle,totals,under,150.5,-116,2026-12-02T22:06:24Z
