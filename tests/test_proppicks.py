@@ -48,7 +48,7 @@ def test_pick_at_another_book_carries_the_price_at_ryans_books():
     assert len(out) == 1
     p = out[0]
     assert (p["book"], p["price"], p["my_book"], p["my_price"]) == ("Circa", 120, "DraftKings", 112)
-    assert 0 < p["my_edge"] < p["edge"]
+    assert p["my_edge"] is not None and p["my_edge"] < p["edge"]      # the same chance at a shorter price
     assert set(proppicks.COLS) >= {"my_price", "my_book", "my_edge"}
     assert "2%+" in proppicks.BACKTEST_NOTE and "0.6871" in proppicks.BACKTEST_NOTE
 
@@ -123,3 +123,36 @@ def test_the_earlier_of_two_listed_games_between_the_same_teams_is_tonights():
           {"id": "x", "home_team": "Utah Jazz", "away_team": "Miami Heat", "commence_time": "2026-12-04T02:00:00Z"}]
     assert event_ids(ev) == {("Miami Heat", "Chicago Bulls"): "wed", ("Utah Jazz", "Miami Heat"): "x"}
     assert event_ids(list(reversed(ev)))[("Miami Heat", "Chicago Bulls")] == "wed" and event_ids([]) == {}
+
+
+def test_vig_is_removed_by_the_power_method():
+    """proppicks.no_vig_power: even prices stay at one half; on a lopsided market the favourite
+    keeps more than dividing by the sum gave it (that method overstated the longshot)."""
+    from nbamodel.proppicks import _dec, no_vig_power
+    assert abs(no_vig_power(-110, -110) - 0.5) < 1e-9
+    for over, under in ((-300, 240), (-140, 110), (240, -300)):
+        a, b = 1 / _dec(over), 1 / _dec(under)
+        pw, mult = no_vig_power(over, under), a / (a + b)
+        assert abs(pw + no_vig_power(under, over) - 1) < 1e-9
+        assert (pw > mult) == (a > b) and abs(pw - mult) < 0.03
+
+
+def test_a_push_makes_the_edge_smaller_on_a_whole_number_line():
+    """On a whole line the stake comes back on a push, so the edge is (1 - push) x what it was
+    computed as; on a half line nothing changes."""
+    from nbamodel.proppicks import _dec
+    po, pu, pp = (float(v[0]) for v in propprob.chances(np.array([5.4]), np.array([5.0]), 0.05))
+    assert pp > 0.05
+    c = 0.55
+    true = propprob.edge(c * (1 - pp), pp, _dec(-105))
+    assert abs(true - (1 - pp) * (c * _dec(-105) - 1)) < 1e-12 and true < c * _dec(-105) - 1
+    row = lambda line: {"id": 1, "name": "A", "team": "NY", "opp": "BOS", "points": 20.0, "rebounds": 5.4, "assists": 3.0, "threes": 2.0,
+                        "props": {"rebounds": {"line": line, "over": -110, "under": -110, "books": 7, "best_over": 125, "best_over_book": "fanduel",
+                                               "best_under": 125, "best_under_book": "fanduel"}}}
+    whole = proppicks.picks(date(2026, 11, 19), {"1": {"home": [row(5.0)], "away": []}})
+    for p in whole:
+        cond = p["chance"] * _dec(p["price"]) - 1
+        assert p["edge"] < cond - 1e-4                                   # smaller than the no-push figure
+    half = proppicks.picks(date(2026, 11, 19), {"1": {"home": [row(5.5)], "away": []}})
+    for p in half:
+        assert abs(p["edge"] - (p["chance"] * _dec(p["price"]) - 1)) < 2e-3   # no push on a half line (rounding only)

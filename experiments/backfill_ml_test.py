@@ -26,6 +26,8 @@ def run(league, bt):
     us = us[~us.book.isin(T.EXCLUDE)].dropna(subset=["home_ml", "away_ml"])
     usg = {k: g for k, g in us.groupby(["event_id", "snapshot_day"])}
     rows = []
+    from oddsapi.snapshots import last_day_per_event
+    pin = last_day_per_event(pin)      # one snapshot day a game: a re-listed game was graded twice
     for (eid, day), pg in pin.groupby(["event_id", "snapshot_day"]):
         g = usg.get((eid, day))
         if g is None or eid not in ids.index:

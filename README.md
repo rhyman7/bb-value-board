@@ -181,6 +181,25 @@ best price at those two for the same bet (`my_price`, `my_book`, `my_edge`, from
 `mine_*` fields), and a **My books only** switch keeps the picks that clear the bar there, at that
 price. The record is split the same way (`record.by_books`). The blend and the 3% bar are unchanged;
 
+**Small fixes from the outside review (Dec 3, 2026; `tests/test_small_fixes.py`, `tests/test_proppicks.py`).**
+- **Vig on the prop picks is removed by the power method** (`proppicks.no_vig_power`, as football does):
+  dividing each side by their sum overstated long underdogs by 1.6 to 2.4 points. Even prices are
+  unchanged; fewer lopsided picks clear the bar.
+- **A push counts in a pick's edge** (`propprob.edge`): on a whole-number line the edge is smaller by the
+  chance of a push. No logged pick had a whole line.
+- **Downloads** (`nbamodel/data._get`, `cbbmodel/data._get`) are written to `<name>.part` and renamed when
+  whole, and a fall-back to the saved copy now prints a line.
+- **College build:** `roster.prior_shift(strict=season)` and `lineup.history(strict=True)` raise when the
+  live season's player box scores can't be loaded, and `cbbmodel/pipeline.run` passes that through
+  `guard.required`: once the season is under way the build stops and the last board stays up. Before
+  it they fall back as they always have. Earlier seasons are still skipped quietly.
+- **Look-back scripts** (`experiments/backfill_5m_tests.py`, `cbb_segment_test.py`, `backfill_ml_test.py`)
+  read each game on its last snapshot day only (`oddsapi/snapshots.last_day_per_event`): 117 NBA and
+  551 college games were in the Pinnacle pulls on two days and were graded twice. The published
+  results of those tests have not been re-run.
+- **Left alone:** the NBA build still carries on with full rosters when no injury list can be read
+  (Ryan's Dec 2 call, with the log line in capitals).
+
 **Prop lines: name matching and the game lookup (Dec 3, 2026; `oddsapi/props.py`; outside review F-12).**
 `_norm` removed "jr." only with its period, so ESPN's "Michael Porter Jr." never met the feed's
 "Michael Porter Jr": since Nov 20, players ending in "Jr." got a prop line in 55% of their games
