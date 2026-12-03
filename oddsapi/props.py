@@ -10,7 +10,9 @@ run inside the six hours before its tip (`due`), so a full slate costs roughly 4
 """
 from __future__ import annotations
 
+import re
 import statistics
+import unicodedata
 from datetime import datetime, timezone
 
 from . import client
@@ -43,8 +45,31 @@ def due(tips, now, hours=WINDOW_HOURS):
     return out
 
 
+SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v"}
+
+
 def _norm(name):
-    return "".join(c for c in name.lower().replace("jr.", "").replace("sr.", "").replace("iii", "").replace("ii", "") if c.isalnum())
+    """A player's name as a matching key: accents folded, punctuation dropped, a trailing Jr, Sr,
+    II, III, IV or V removed with or without its period. Until Dec 3, 2026 only "jr." with the
+    period was removed, so ESPN's "Michael Porter Jr." never met the feed's "Michael Porter Jr" and
+    six regulars had no prop line in any game; "ii" was also cut out of the middle of names."""
+    s = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
+    words = re.sub(r"[^a-z0-9 ]", "", s.replace("-", " ")).split()
+    while len(words) > 1 and words[-1] in SUFFIXES:
+        words.pop()
+    return "".join(words)
+
+
+def event_ids(events) -> dict:
+    """{(home, away): event id} for the listed games. When the same two teams meet twice at the
+    same arena inside the list, the earlier game is the one kept: the later one used to overwrite
+    it, so tonight's game was read with the next game's prop lines."""
+    out, when = {}, {}
+    for e in events or []:
+        k, t = (e.get("home_team"), e.get("away_team")), str(e.get("commence_time") or "")
+        if k not in out or t < when[k]:
+            out[k], when[k] = e.get("id"), t
+    return out
 
 
 def today_props(game_teams, day_iso):
@@ -53,10 +78,7 @@ def today_props(game_teams, day_iso):
     "best_over_book", "best_under", "best_under_book"}}}}. The best prices are the best a US-regulated
     book offers at the consensus line (offshore books left out)."""
     events, _ = client.get(f"/sports/{client.SPORTS['nba']}/events")
-    by_teams = {}
-    for e in events:
-        d = datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")).astimezone(timezone.utc)
-        by_teams[(e["home_team"], e["away_team"])] = e["id"]
+    by_teams = event_ids(events)
     out = {}
     for gid, (home, away) in game_teams.items():
         eid = by_teams.get((home, away))

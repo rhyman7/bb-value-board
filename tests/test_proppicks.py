@@ -101,3 +101,25 @@ def test_kalshi_joins_only_at_its_rungs_and_after_its_fee():
     no_mine = {k_: v for k_, v in base(7.5).items() if not k_.startswith("mine_")}
     assert OP.with_kalshi(no_mine, rungs)["mine_under_book"] == "kalshi"                      # the only one of his books with a price
     assert proppicks.BOOKS["kalshi"] == "Kalshi" and "Kalshi" in proppicks.MY_BOOKS
+
+
+def test_prop_names_match_whatever_the_suffix_period_or_accent():
+    """oddsapi.props._norm: ESPN's "Michael Porter Jr." and the feed's "Michael Porter Jr" are one
+    player (they were not, and six regulars never got a prop line)."""
+    from oddsapi.props import _norm
+    for espn, feed in (("Michael Porter Jr.", "Michael Porter Jr"), ("Jabari Smith Jr.", "Jabari Smith Jr"), ("Wendell Carter Jr.", "Wendell Carter"),
+                       ("Jaime Jaquez Jr.", "Jaime Jaquez Jr."), ("Walter Clayton Jr.", "WALTER CLAYTON JR"), ("Morez Johnson Jr.", "Morez Johnson, Jr."),
+                       ("Trey Murphy III", "Trey Murphy"), ("Ron Holland II", "Ron Holland II"), ("Luka Dončić", "Luka Doncic"),
+                       ("P.J. Washington", "PJ Washington"), ("Shai Gilgeous-Alexander", "Shai Gilgeous Alexander"), ("Kelly Oubre Jr.", "Kelly Oubre Sr")):
+        assert _norm(espn) == _norm(feed), (espn, feed)
+    assert _norm("Torii Hunter") == "toriihunter"             # "ii" inside a name stays
+    assert _norm("Jaren Jackson Jr.") != _norm("Jaren Johnson Jr.") and _norm("V") == "v" and _norm(None) == ""
+
+
+def test_the_earlier_of_two_listed_games_between_the_same_teams_is_tonights():
+    from oddsapi.props import event_ids
+    ev = [{"id": "fri", "home_team": "Miami Heat", "away_team": "Chicago Bulls", "commence_time": "2026-12-05T00:40:00Z"},
+          {"id": "wed", "home_team": "Miami Heat", "away_team": "Chicago Bulls", "commence_time": "2026-12-03T00:40:00Z"},
+          {"id": "x", "home_team": "Utah Jazz", "away_team": "Miami Heat", "commence_time": "2026-12-04T02:00:00Z"}]
+    assert event_ids(ev) == {("Miami Heat", "Chicago Bulls"): "wed", ("Utah Jazz", "Miami Heat"): "x"}
+    assert event_ids(list(reversed(ev)))[("Miami Heat", "Chicago Bulls")] == "wed" and event_ids([]) == {}
