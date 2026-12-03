@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from . import archive, availability, backtest, data, gamepage, impact, lines as line_log, market, model, players, ratings, soft
+from . import archive, availability, backtest, data, gamepage, guard, impact, injuryreport, lines as line_log, market, model, players, ratings, soft
 
 ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,20 +37,15 @@ def _json(url):
         return json.load(r)
 
 
-def injuries():
-    """{athlete_id: status} for players ESPN lists Out (or Doubtful). None when unreachable."""
-    try:
-        js = _json(ESPN_INJURIES)
-    except Exception:
-        return None
-    out = {}
-    for team in js.get("injuries", []):
-        for it in team.get("injuries", []):
-            st = (it.get("status") or "").lower()
-            ath = it.get("athlete") or {}
-            aid = availability.espn_athlete_id(ath)
-            if aid and st in ("out", "doubtful"):
-                out[int(aid)] = st
+INJURY_SOURCE = None        # where the last injuries() read came from: 'espn', 'nba official report' or None
+
+
+def injuries(season=None):
+    """{athlete_id: status} for players listed Out (or Doubtful). ESPN's list; if it can't be read and
+    a season is given, the NBA's official injury report (nbamodel/injuryreport.py). None when neither
+    can be read."""
+    global INJURY_SOURCE
+    out, INJURY_SOURCE = injuryreport.read(season)
     return out
 
 
@@ -83,11 +78,43 @@ def upcoming(season, today):
     return s
 
 
-def current_missing(g, season, inj):
+def injury_returns() -> dict:
+    """{athlete_id: date} ESPN expects each listed player back, from the list injuries() last read."""
+    return dict(injuryreport.LAST_RETURNS)
+
+
+LINEUP_WINDOW_MIN = 90      # how close to tip a game's starting lineup is looked for
+
+
+def game_outs(sched, inj, returns, now, starters=None) -> dict:
+    """Who counts as out for each scheduled game (Dec 3, 2026; Ryan's choice B):
+    {game_id: {"out": {athlete_id: status}, "started": [athlete ids], "later": bool}}.
+
+    A listed player is out unless a check shows him in the starting lineup: for a game tipping
+    within LINEUP_WINDOW_MIN, a listed player in ESPN's posted starting five is taken off
+    (`started`). For a game on a later day (`later`), a player ESPN expects back by then is left
+    off (injuryreport.out_for_day). With no injury list every entry's `out` is None."""
+    starters = starters or injuryreport.starters
+    today = now.date()
+    res = {}
+    for x in sched.itertuples():
+        gid, gday = str(x.game_id), x.day
+        out = injuryreport.out_for_day(inj, returns, gday, today)
+        started = []
+        mins = (x.et - now).total_seconds() / 60
+        if out and gday <= today and 0 < mins <= LINEUP_WINDOW_MIN:
+            five = starters(gid)
+            started = sorted(a for a in out if a in five)
+            out = {a: s for a, s in out.items() if a not in five}
+        res[gid] = {"out": out, "started": started, "later": gday > today}
+    return res
+
+
+def current_missing(g, season, inj, refresh: bool = True):
     """Missing value per team id for today, from the injury report, valued like the backtest."""
     if inj is None:
         return {}, {}, {}
-    pb = availability.player_box(season, refresh=True)
+    pb = availability.player_box(season, refresh=refresh)
     played = pb[pb.minutes > 0].sort_values("date")
     try:
         prev = availability.player_box(season - 1)
@@ -120,6 +147,21 @@ def current_missing(g, season, inj):
     return miss, names, detail
 
 
+# How far the projection moves from the market spread toward the model's margin. The backtest
+# measures 0.123 +/- 0.065 (docs/nba/backtest.json, market_weight.side), but its lineup strength
+# and missing-player inputs know who actually played each game, which the live board cannot, and
+# the 2026-27 live record against the spread was 41-47 on Dec 2, 2026. So the live weight is 0
+# until a backtest without that hindsight earns one (Dec 3, 2026; outside review F-01). The
+# backtest figure is still written to backtest.json and shown, labelled, on the Model record.
+LIVE_SIDE_WEIGHT = 0.0
+
+
+def projection(model: float, line, weight: float) -> float:
+    """The board's projection: the market line moved `weight` of the way to the model's number;
+    the model's own number when no line is posted."""
+    return model if line is None else line + weight * (model - line)
+
+
 def run(do_backtest: bool = False):
     now = datetime.now(ET)
     today = now.date()
@@ -149,7 +191,7 @@ def run(do_backtest: bool = False):
         bt_path.write_text(json.dumps(bt_summary, indent=1))
     elif bt_path.exists():
         bt_summary = json.loads(bt_path.read_text())
-    w_side = max(0.0, (bt_summary or {}).get("market_weight", {}).get("side", 0.0) or 0.0)
+    w_side = LIVE_SIDE_WEIGHT
     w_total = max(0.0, min(0.3, (bt_summary or {}).get("market_weight", {}).get("total", 0.0) or 0.0))
 
     # today's ratings
@@ -158,13 +200,22 @@ def run(do_backtest: bool = False):
     R, mean, hca, pmean = ratings.rate_day(pool, day, season, s)
 
     sched = upcoming(season, today)
-    inj = injuries()
-    miss, miss_names, miss_detail = current_missing(g, season, inj)
-    try:   # impact ratings as of today and each team's lineup strength tonight (players listed out left off)
-        imp_str, imp_rating, imp_names = impact.today(season, set(inj or {}))
-    except Exception as e:
-        print("impact ratings failed:", repr(e))
-        imp_str, imp_rating, imp_names = {}, {}, {}
+    inj = injuries(season)
+    # who is out is settled per game (game_outs): the list as read for tonight, less anyone in a
+    # posted starting five, and for later days less anyone expected back by then. The two inputs
+    # that depend on it are worked out once per distinct list.
+    outs = game_outs(sched, inj, injury_returns(), now)
+    out_keys = {frozenset(v["out"] or {}) for v in outs.values()} | {frozenset(inj or {})}
+    miss_by = {}
+    for n_key, k in enumerate(sorted(out_keys, key=sorted)):
+        miss_by[k] = current_missing(g, season, None if inj is None else {a: inj.get(a, "out") for a in k}, refresh=n_key == 0)
+    # impact ratings as of today and each team's lineup strength (players counted out left off).
+    # A game-model input: once the season is under way a failure stops the build (guard.py).
+    imp_by, imp_rating, imp_names = guard.required(lambda: impact.today_by(season, {k: set(k) for k in out_keys}), "impact ratings",
+                                                   bool((pool.season == season).any()), ({}, {}, {}))
+    n_started = sum(len(v["started"]) for v in outs.values())
+    n_back = sum(len(inj or {}) - len(v["out"] or {}) for v in outs.values() if v["later"])
+    print(f"injuries by game: {n_started} listed players found in a starting lineup; {n_back} left off later-day games as expected back")
     lines = line_log.espn_lines("nba", sorted(set(sched.day)))
     fresh = {k for k, v in lines.items() if v[0] is not None or v[2] is not None}   # lines ESPN still posts
     lines = line_log.with_logged("nba", lines)    # games already under way keep their last line
@@ -191,6 +242,10 @@ def run(do_backtest: bool = False):
             ds = [d for d in this[(this.home_id == tid) | (this.away_id == tid)].date if 0 < (gday - d).days <= 6]
             return len(ds)
         rh, ra = R.get(hid, (0, 0, 0)), R.get(aid, (0, 0, 0))
+        og = outs.get(str(x.game_id)) or {"out": inj, "started": [], "later": False}
+        ok = frozenset(og["out"] or {})
+        miss, miss_names, miss_detail = miss_by.get(ok, ({}, {}, {}))
+        imp_str = imp_by.get(ok, {})
         row = pd.DataFrame([{
             "off_h": rh[0], "def_h": rh[1], "pace_h": rh[2], "off_a": ra[0], "def_a": ra[1], "pace_a": ra[2],
             "lg_eff": mean, "lg_hca": hca, "lg_pace": pmean, "neutral": bool(x.neutral_site),
@@ -206,8 +261,8 @@ def run(do_backtest: bool = False):
         build = gamepage.build(row, coef, x.home_abbreviation, x.away_abbreviation,
                                {"h": miss_detail.get(hid, []), "a": miss_detail.get(aid, [])}, bool(row.has_mk))
         mkt_spread, mkt_total, ml_h, ml_a = lines.get(gid, (None, None, None, None))
-        proj = float(row.m_margin) if mkt_spread is None else mkt_spread + w_side * (float(row.m_margin) - mkt_spread)
-        projt = float(row.m_total) if mkt_total is None else mkt_total + w_total * (float(row.m_total) - mkt_total)
+        proj = projection(float(row.m_margin), mkt_spread, w_side)
+        projt = projection(float(row.m_total), mkt_total, w_total)
         games.append({
             "id": gid, "date": x.day.isoformat(), "tip": x.et.isoformat(), "away": x.away_abbreviation, "home": x.home_abbreviation,
             "margin": round(float(row.m_margin), 1), "total": round(float(row.m_total), 1),
@@ -221,7 +276,10 @@ def run(do_backtest: bool = False):
             "imp": {"home": None if row.imp_h is None or pd.isna(row.imp_h) else round(float(row.imp_h), 3),
                     "away": None if row.imp_a is None or pd.isna(row.imp_a) else round(float(row.imp_a), 3)},
             "missing": {"away": round(float(row.miss_a), 1), "home": round(float(row.miss_h), 1),
-                        "away_names": miss_names.get(aid, []), "home_names": miss_names.get(hid, [])},
+                        "away_names": miss_names.get(aid, []), "home_names": miss_names.get(hid, []),
+                        # how the out list for this game was settled (game_outs), for the card's note
+                        "later_day": bool(og["later"]),
+                        "started": [imp_names.get(a, str(a)) for a in og["started"]]},
         })
 
     teams = {}
@@ -272,13 +330,19 @@ def run(do_backtest: bool = False):
         tip = {str(r.game_id): r.et for r in sched.itertuples()}
         now_et = datetime.now(ET)
         todays = {k: v for k, v in todays.items() if k not in tip or tip[k] > now_et}
-        # prop lines for today's games still to tip, on the late-afternoon and late runs (about 6 credits a game)
-        if os.environ.get("ODDS_API_KEY") and now.hour >= 16 and todays:
+        # prop lines for today's games inside the six hours before their tip (oddsapi.props.due; about 6
+        # credits a game). The rule was "4 PM or later" until Dec 2, 2026, which a late-starting build missed.
+        try:
+            from oddsapi import props as oprops
+            due = oprops.due({k: tip.get(k) for k in todays}, now_et)
+        except Exception as e:
+            due = set()
+            print("props window failed:", repr(e))
+        if os.environ.get("ODDS_API_KEY") and due:
             try:
-                from oddsapi import props as oprops
                 full = {}
                 for r in sched.itertuples():
-                    if str(r.game_id) in todays:
+                    if str(r.game_id) in due:
                         full[str(r.game_id)] = (TEAM_NAME.get(r.home_display_name, r.home_display_name), TEAM_NAME.get(r.away_display_name, r.away_display_name))
                 n_props = oprops.attach(todays, oprops.today_props(full, today.isoformat()))
                 print(f"prop lines attached for {n_props} players")
@@ -312,6 +376,7 @@ def run(do_backtest: bool = False):
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "season": season,
         "injuryReport": inj is not None,
+        "injurySource": INJURY_SOURCE,
         "playerGrades": pgrade,
         "marketRatings": mk is not None,
         "marketWeight": {"side": round(w_side, 3), "total": round(w_total, 3)},
@@ -350,7 +415,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backtest", action="store_true", help="rerun the full backtest first")
     args = ap.parse_args()
-    run(args.backtest)
+    try:
+        run(args.backtest)
+    except guard.BuildStop as e:                  # the Action stops here and commits nothing
+        raise SystemExit(guard.stop_message(e, "NBA"))
 
 
 if __name__ == "__main__":

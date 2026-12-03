@@ -33,7 +33,7 @@ import numpy as np
 import pandas as pd
 
 from . import impact
-from .pipeline import ET, FEED, TEAM_NAME, current_missing, injuries, upcoming
+from .pipeline import ET, FEED, TEAM_NAME, current_missing, game_outs, injuries, injury_returns, upcoming
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "docs" / "lines" / "nba_pretip.csv"
@@ -77,16 +77,19 @@ def run(now=None):
     if soon.empty:
         print("no games tipping in the next", WINDOW_HOURS, "hours")
         return 0
-    inj = injuries()
+    inj = injuries(season)
     if not inj:     # in season ESPN always lists someone; an empty report is a failed read
         print("injury report not read or empty; nothing logged")
         return 0
-    miss, names, _ = current_missing(None, season, inj)
+    # who is out, per game: the list, less anyone in a posted starting five (pipeline.game_outs)
+    outs = game_outs(soon, inj, injury_returns(), now)
+    keys = sorted({frozenset(v["out"] or {}) for v in outs.values()}, key=sorted)
+    miss_by = {k: current_missing(None, season, {a: inj.get(a, "out") for a in k}, refresh=i == 0) for i, k in enumerate(keys)}
     try:
-        strength, _, _ = impact.today(season, set(inj))
+        strength_by, _, pnames = impact.today_by(season, {k: set(k) for k in keys})
     except Exception as e:
         print("impact ratings failed:", repr(e))
-        strength = {}
+        strength_by, pnames = {}, {}
     out_hash = _hash(inj)
     prev = pd.read_csv(LOG, dtype={"game_id": str}) if LOG.exists() else pd.DataFrame(columns=COLUMNS)
     last_hash = prev.out_hash.iloc[-1] if len(prev) else None
@@ -95,6 +98,12 @@ def run(now=None):
     for x in soon.itertuples():
         g = by_id[str(x.game_id)]
         hid, aid = int(x.home_id), int(x.away_id)
+        og = outs[str(x.game_id)]
+        miss, names, _ = miss_by[frozenset(og["out"] or {})]
+        strength = strength_by.get(frozenset(og["out"] or {}), {})
+        if og["started"]:
+            print(f"{x.away_abbreviation} @ {x.home_abbreviation}: listed out but in the starting lineup, counted as playing: "
+                  + ", ".join(pnames.get(a, str(a)) for a in og["started"]))
         has_mk = g.get("market_ratings_margin") is not None
         cm = coef.get("margin" if has_mk else "margin_base", coef.get("margin", {}))
         old_miss = (g.get("missing") or {}).get("home", 0.0) - (g.get("missing") or {}).get("away", 0.0)

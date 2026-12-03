@@ -62,23 +62,26 @@
     return `<div class="eb-screen eb-kp">${top.map((p) => `<div class="r">${chip(p.team, "sm")}<div><b>${esc(p.name)}</b><small>${f1(p.proj)} projected (${f1(p.pts)}/${f1(p.reb)}/${f1(p.ast)}), season ${f1(p.avg)} · vs ${esc(p.opp)}</small><div class="eb-bar"><i style="width:${(100 * p.chance / mx).toFixed(1)}%"></i></div></div><span class="pc">${pct(p.chance)}</span></div>`).join("")}</div>`;
   }
 
-  // Prop picks: one card each, with True prob, Fair odds, the price and EV per $1.
+  // Prop picks: one card each, with the blend's chance, the price and the claimed edge. Until
+  // Dec 3, 2026 these read "True prob", "Fair odds" and "EV per $1"; the picks had won 50% where
+  // the blend said 54%, so the labels now say what the numbers are.
   const STAT = { points: "points", rebounds: "rebounds", assists: "assists", threes: "3-pointers" };
   function pickCard(p) {
     return `<article class="eb-pk"><div class="h">${chip(p.team, "sm")}<div><b>${esc(p.name)}</b><small>${esc(p.team)} vs ${esc(p.opp)} · projected ${f1(p.projection)}</small></div></div>
-      <div class="bet">${p.side === "over" ? "Over" : "Under"} ${f1(p.line)} ${STAT[p.stat] || esc(p.stat)}<small>${am(p.price)} ${esc(p.book || "")}</small></div>
-      <div class="nums"><div><span>True prob</span><b>${Math.round(100 * p.chance)}%</b></div><div><span>Fair odds</span><b>${fair(p.chance)}</b></div><div><span>Price</span><b>${am(p.price)}</b></div><div><span>EV per $1</span><b class="pos">+$${p.edge.toFixed(2)}</b></div></div>
-      <div class="src">Model ${Math.round(100 * p.model_chance)}%, market ${Math.round(100 * p.market_chance)}%</div></article>`;
+      <div class="bet">${p.side === "over" ? "Over" : "Under"} ${f1(p.line)} ${STAT[p.stat] || esc(p.stat)}<small>${am(p.price)} ${esc(p.book || "")}${p.book === "Kalshi" ? " after fee" : ""}</small></div>
+      ${p.mine === false ? `<div class="src"><span class="eb-tag warn">Not your book</span> ${p.my_price != null ? `${esc(p.my_book)} has it at ${am(p.my_price)}${p.my_book === "Kalshi" ? " after fee" : ""}` : "No price at DraftKings, FanDuel or Kalshi"}</div>` : ""}
+      <div class="nums n3"><div><span>Blend</span><b>${Math.round(100 * p.chance)}%</b></div><div><span>Price</span><b>${am(p.price)}</b></div><div><span>Claimed edge</span><b>+${(100 * p.edge).toFixed(1)}%</b></div></div>
+      <div class="src">Blend = 30% model (${Math.round(100 * p.model_chance)}%) + 70% market (${Math.round(100 * p.market_chance)}%)</div></article>`;
   }
   function picks(pp, box) {
     if (!EDGE || !pp || !(pp.tonight || []).length) return;
     const t = pp.tonight, SHOW = 6, s = pp.record && pp.record.season;
     const wrap = document.createElement("div");
     wrap.className = "eb-screen";
-    wrap.innerHTML = `${s && s.picks ? `<p class="eb-rec">This season: <b>${s.w}-${s.l}${s.p ? "-" + s.p : ""}</b>, ${s.roi >= 0 ? "+" : MINUS}${Math.abs(s.roi).toFixed(1)}% over ${s.picks} picks. <span class="eb-tag warn">Not proven</span></p>` : ""}
+    wrap.innerHTML = `${s && s.picks ? `<p class="eb-rec">This season: <b>${s.w}-${s.l}${s.p ? "-" + s.p : ""}</b>, ${s.roi >= 0 ? "+" : MINUS}${Math.abs(s.roi).toFixed(1)}% over ${s.picks} picks.${s.said != null && s.won != null ? ` The blend said ${Math.round(100 * s.said)}%; they won ${Math.round(100 * s.won)}%; the market said ${Math.round(100 * s.market)}%.` : ""} <span class="eb-tag warn">Not proven</span></p>` : ""}
       <div class="eb-picks">${t.slice(0, SHOW).map(pickCard).join("")}</div>
       ${t.length > SHOW ? `<button type="button" class="eb-btn">Show all ${t.length} picks</button>` : ""}`;
-    const note = box.querySelector("p.note");
+    const note = box.querySelector("#picks-switch") || box.querySelector("p.note");   // the cards sit under the My books only switch
     if (note) note.after(wrap); else box.prepend(wrap);
     const b = wrap.querySelector(".eb-btn");
     if (b) b.addEventListener("click", () => { wrap.querySelector(".eb-picks").innerHTML = t.map(pickCard).join(""); b.remove(); });

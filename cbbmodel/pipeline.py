@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from nbamodel import archive, gamepage, lines as line_log, players
+from nbamodel import archive, gamepage, guard, lines as line_log, players
 from nbamodel.ratings import rating_projection
 
 from . import availability, backtest, blend, data, lineup, players as cbb_players, ratings, roster, spots
@@ -81,11 +81,18 @@ def run():
     season = today.year + 1 if today.month >= 8 else today.year
     g = data.all_games(season)
     g_done = g[g.date < pd.Timestamp(today)]
-    shifts = roster.prior_shift(range(backtest.FIRST_RATED, season + 1))
     seasons = list(range(backtest.FIRST_RATED, season + 1))
+    # Two game-model inputs that used to drop the live season without a word when its player box
+    # scores could not be loaded. Once the season is under way that stops the build (Dec 3, 2026).
+    under_way = bool((g_done.season == season).any())
+    shifts = guard.required(lambda: roster.prior_shift(seasons, strict=season), "roster prior", under_way, None)
+    if shifts is None:
+        shifts = roster.prior_shift(seasons)
     rated, final = ratings.walk_forward(g_done, backtest.SETTINGS, seasons=seasons, shifts=shifts, return_final=True)
     rated = rated.merge(availability.missing_value(g_done, seasons)[["game_id", "miss_h", "miss_a"]], on="game_id", how="left")
-    rated = rated.merge(lineup.history(g_done, seasons, current=season)[["game_id", "lineup_diff"]], on="game_id", how="left")
+    lh = guard.required(lambda: lineup.history(g_done, seasons, current=season, strict=True), "lineup history", under_way, None)
+    lh = lineup.history(g_done, seasons, current=season) if lh is None else lh
+    rated = rated.merge(lh[["game_id", "lineup_diff"]], on="game_id", how="left")
     rated = backtest.add_features(rating_projection(rated))
     rated = rated.merge(spots.spots(g_done, rated), on="game_id", how="left")
     rated["far_road_diff"] = rated.far_road_diff.fillna(0.0)
@@ -112,17 +119,13 @@ def run():
     # who is out: no college injury report, so regulars who sat their last 2 games, plus anyone ESPN
     # lists Out or Doubtful for today's games (ESPN's college coverage is thin)
     espn_out, espn_note = availability.espn_injuries([str(x) for x in s[s.day == today].game_id])
-    try:
-        miss, miss_detail, out_ids = availability.current(season, espn_out)
-    except Exception as e:
-        print("missing players failed:", repr(e))
-        miss, miss_detail, out_ids = {}, {}, set()
+    # game-model inputs: once the season is under way a failure stops the build (nbamodel/guard.py)
+    miss, miss_detail, out_ids = guard.required(lambda: availability.current(season, espn_out), "missing players",
+                                                n_this > 0, ({}, {}, set()))
     print(espn_note, f"; {len(out_ids)} regulars counted out")
-    try:   # expected lineup strength tonight (players counted out left off)
-        lin = lineup.today(season, out_ids | {int(a) for a in espn_out if str(a).isdigit()})
-    except Exception as e:
-        print("lineup strength failed:", repr(e))
-        lin = {}
+    # expected lineup strength tonight (players counted out left off)
+    lin = guard.required(lambda: lineup.today(season, out_ids | {int(a) for a in espn_out if str(a).isdigit()}),
+                         "lineup strength", n_this > 0, {})
     tags, far = upcoming_spots(g_done, rated, sched, d1, final, today, lines)
     games = []
     for x in s.sort_values("et").itertuples():
@@ -217,4 +220,7 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    try:
+        run()
+    except guard.BuildStop as e:                  # the Action stops here and commits nothing
+        raise SystemExit(guard.stop_message(e, "college basketball"))

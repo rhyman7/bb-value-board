@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-03",
  "tonight": [],
  "record": {
   "season": {
@@ -8,7 +8,10 @@
    "l": 220,
    "p": 0,
    "units": -5.43,
-   "roi": -1.2
+   "roi": -1.2,
+   "said": 0.539,
+   "market": 0.497,
+   "won": 0.5
   },
   "last_night": {
    "picks": 40,
@@ -16,9 +19,36 @@
    "l": 15,
    "p": 0,
    "units": 8.62,
-   "roi": 21.5
+   "roi": 21.5,
+   "said": 0.547,
+   "market": 0.505,
+   "won": 0.625
   },
   "last_night_date": "2026-11-29",
+  "by_books": {
+   "mine": {
+    "picks": 203,
+    "w": 106,
+    "l": 97,
+    "p": 0,
+    "units": 4.6,
+    "roi": 2.3,
+    "said": 0.542,
+    "market": 0.496,
+    "won": 0.522
+   },
+   "other": {
+    "picks": 237,
+    "w": 114,
+    "l": 123,
+    "p": 0,
+    "units": -10.02,
+    "roi": -4.2,
+    "said": 0.535,
+    "market": 0.498,
+    "won": 0.481
+   }
+  },
   "by_stat": {
    "assists": {
     "picks": 81,
@@ -26,7 +56,10 @@
     "l": 46,
     "p": 0,
     "units": -8.47,
-    "roi": -10.5
+    "roi": -10.5,
+    "said": 0.523,
+    "market": 0.485,
+    "won": 0.432
    },
    "points": {
     "picks": 184,
@@ -34,7 +67,10 @@
     "l": 90,
     "p": 0,
     "units": -2.82,
-    "roi": -1.5
+    "roi": -1.5,
+    "said": 0.551,
+    "market": 0.503,
+    "won": 0.511
    },
    "rebounds": {
     "picks": 96,
@@ -42,7 +78,10 @@
     "l": 44,
     "p": 0,
     "units": 6.02,
-    "roi": 6.3
+    "roi": 6.3,
+    "said": 0.545,
+    "market": 0.507,
+    "won": 0.542
    },
    "threes": {
     "picks": 79,
@@ -50,7 +89,10 @@
     "l": 40,
     "p": 0,
     "units": -0.16,
-    "roi": -0.2
+    "roi": -0.2,
+    "said": 0.516,
+    "market": 0.481,
+    "won": 0.494
    }
   },
   "last_night_picks": [
@@ -536,6 +578,12 @@
    }
   ]
  },
- "method": "Chance = 30% model + 70% market (no vig); a pick needs 3%+ edge at the best US-regulated price.",
- "backtest": "Past props, 2024-25 and 2025-26: every positive-edge side broke even, +0.1% \u00b1 2.6% over 1,541 bets. Tracked, not proven."
+ "min_edge": 0.03,
+ "my_books": [
+  "DraftKings",
+  "FanDuel",
+  "Kalshi"
+ ],
+ "method": "Blend = 30% model + 70% market (no vig, power method); a pick needs a 3%+ claimed edge at the best US-regulated price.",
+ "backtest": "Past props, 2024-25 and 2025-26: betting every side with a 2%+ claimed edge returned \u22121.2% \u00b1 3.2% over 994 bets, and 4%+ returned \u22123.0% \u00b1 4.3% over 585. The blend scored slightly worse than the market's own number (log loss 0.6871 against 0.6859). Tracked, not proven."
 }

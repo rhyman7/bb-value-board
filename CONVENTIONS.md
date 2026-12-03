@@ -1,0 +1,97 @@
+# Conventions: basketball value boards (bb-value-board)
+
+The rules for working in this repo. `README.md` is the long record of what each piece does and what
+each test found; this file is the short list of rules that must hold. Read it before changing
+anything, and update it in the same pull request when a rule changes. Started Dec 3, 2026 (the
+outside review found basketball had no rules file, keep rule or list of provisional changes).
+
+## How work is done
+
+- **Ask Ryan first** before anything that changes what a live board shows, uses up most of the
+  Odds API allowance, or can't be undone. A short plan before building anything that touches the
+  boards; a mockup before a visual change goes live.
+- **Everything goes through a pull request** that Ryan merges. A merge is the approval.
+- **Report plainly**, including when a test keeps nothing and when something could not be run.
+- This is one **Sports Prediction Model** with the football boards (`rhyman7/fb-value-board`). A
+  change that applies to both sports is made in both, or the pull request says why not.
+
+## The keep rule
+
+A model change (anything that moves a projection, a chance, a pick or a stake) is tested before it
+is applied:
+
+1. **The test is written down before the run**: the measures, the tuning seasons, the holdout and
+   what counts as passing. The plan goes in the CFB/NFL Model project docs (`claude/plan-...`).
+2. **Kept only if better on every measure** on both the tuning seasons and the holdout, the holdout
+   by **at least 1 standard error**.
+3. **Anything kept is provisional** and is rechecked on the next full season it has not seen.
+4. **A mixed result goes to Ryan as a trade-off.** If he applies it anyway it is provisional and is
+   listed as his call.
+5. **Every model test includes a props check** where the change can reach a player prop.
+6. A correction to how an input is read or a number is computed (a bug) is a fix, not a model
+   change. If it moves what a board shows, Ryan still approves it first.
+
+## What's live
+
+- **One list of every provisional change:** `data/whats_live.json`. Each row has what the change
+  is, where its setting lives, how to turn it off, the stretch it is judged on and the rule that
+  decides it.
+- **Add a row in the same pull request that applies a provisional change.** Remove or move it when
+  the recheck decides it.
+- `python scripts/whats_live.py` prints the list with each setting's current value read from the
+  code. `--check` fails if a listed setting is no longer in the code, or if a file under
+  `nbamodel/`, `cbbmodel/` or `oddsapi/` says "provisional" and no row names it.
+  `tests/test_whats_live.py` runs the same check.
+- There is no What's live page for basketball yet. It needs a mockup first.
+
+## Betting rules the boards follow
+
+- **Ryan's books are DraftKings, FanDuel and Kalshi**, $10 units. Every book is still shown on the
+  prop picks; a pick at another book is marked "Not your book" (`proppicks.MY_BOOKS`).
+- **Kalshi prices are always after its fee** (`oddsapi.props.kalshi_net`). Kalshi's NBA player props
+  exist only as alternate lines, so it is compared only where a player's line is one of its rungs.
+  It is a place to bet and is never part of the consensus line or the market's no-vig chance.
+- **Vig is removed by the power method** on the prop picks (`proppicks.no_vig_power`).
+- **The NBA board gives the model no weight against the spread** (`pipeline.LIVE_SIDE_WEIGHT = 0`):
+  where a line is posted the projection is the line. The backtest's weight comes from a backtest
+  that knows who played. Don't raise it without a backtest that only knows the injury report.
+- **Prop picks are labelled as a blend with a claimed edge**, never "true probability" or "EV",
+  while the blend has not beaten the market's own number.
+
+## Injuries
+
+- The list is ESPN's, then the NBA's official report (`nbamodel/injuryreport.py`). If neither can
+  be read the NBA build carries on with full rosters and says so in capitals in the log (Ryan,
+  Dec 2, 2026).
+- **Who counts as out is settled game by game** (`pipeline.game_outs`): tonight, everyone listed
+  Out or Doubtful, less anyone in a posted starting five for a game tipping within 90 minutes;
+  for a later day, less anyone ESPN expects back by then. Both inputs follow that list: missing
+  players and lineup strength.
+
+## Builds
+
+- **When:** the NBA and college boards are built by the Update NBA board Action at 16:07 and
+  22:07 UTC, October to June. GitHub's scheduler runs late, so the **Watchdog** Action starts a
+  build that is overdue and restarts itself (`scripts/watchdog.py`; set the repo variable
+  `WATCHDOG_CHAIN=off` to stop it). The **Pre-tip updates** Action runs every 30 minutes before
+  tips.
+- **Prop lines are read within six hours of tip** (`oddsapi.props.WINDOW_HOURS`); the pre-tip loop
+  starts a build when a game is within three hours of tip with no line logged
+  (`scripts/props_backstop.py`).
+- **A build that can't load an input stops** once the season is under way (`nbamodel/guard.py`):
+  nothing is committed, the last board stays live and the Action shows red. A stale but correct
+  board beats a fresh one built without an input.
+- **The tests run before every build** (`python -m pytest -q`). A failing test stops the board.
+- **Odds API credits:** the main prop read is 6 credits a game and the Kalshi read 4. Ask before
+  adding a call that runs on every build.
+
+## Files
+
+- **Logs are append-only and written by the Actions only:** `docs/lines/*.csv`,
+  `docs/players/*_log.csv`. Never edit or delete a row by hand, and a local run must not commit
+  its rows.
+- **Built files under `docs/` are rewritten by the builds.** Change the code or the page scripts,
+  not the built JSON.
+- **Research scripts live in `experiments/`** and never change a board. A look-back over the stored
+  odds reads each game on its last snapshot day (`oddsapi/snapshots.last_day_per_event`).
+- **Downloads** are written to `<name>.part` and renamed when whole (`data._get`).

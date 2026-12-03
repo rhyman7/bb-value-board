@@ -22,9 +22,17 @@ K_FG = 150.0          # attempts of league FG% mixed into a defence's zone FG%
 
 def shots(season: int, refresh: bool = False) -> pd.DataFrame:
     f = _get(f"pbp/parquet/play_by_play_{season}.parquet", CACHE / f"nba_pbp_{season}.parquet", refresh)
-    cols = ["game_id", "game_date", "season_type", "type_text", "shooting_play", "scoring_play", "points_attempted",
+    import pyarrow.parquet as pq
+    have = set(pq.ParquetFile(f).schema.names)
+    cols = ["game_id", "game_date", "season_type", "type_text", "text", "shooting_play", "scoring_play", "points_attempted",
             "athlete_id_1", "team_id", "home_team_id", "away_team_id", "coordinate_x", "coordinate_y", "coordinate_x_raw"]
-    d = pd.read_parquet(f, columns=cols)
+    d = pd.read_parquet(f, columns=[c for c in cols if c in have])
+    # older seasons leave points_attempted blank: a three is named in the play text
+    # (the play text or the spot beyond the arc; agrees with the column on 99.8% of 2026-27 shots)
+    depth = 47.0 - d.coordinate_x.abs()
+    beyond = ((depth <= 14) & (d.coordinate_y.abs() >= 22)) | ((depth > 14) & (np.sqrt((d.coordinate_x.abs() - 41.75) ** 2 + d.coordinate_y ** 2) >= 23.75))
+    from_text = np.where(d.text.fillna("").str.contains("three point", case=False) | beyond, 3, 2)
+    d["points_attempted"] = d["points_attempted"].fillna(pd.Series(from_text, index=d.index)) if "points_attempted" in d else from_text
     d = d[(d.season_type == 2) & d.shooting_play.fillna(False).astype(bool)
           & ~d.type_text.fillna("").str.contains("Free Throw") & d.athlete_id_1.notna() & d.coordinate_x.notna()].copy()
     d = d[d.points_attempted.isin([2, 3])]

@@ -1,0 +1,229 @@
+{
+ "date": "2026-12-01",
+ "games": {
+  "401910069": {
+   "id": "401910069",
+   "date": "2026-12-01",
+   "tip": "2026-12-01T19:00:00-05:00",
+   "away": "MEM",
+   "home": "PHI",
+   "neutral": null,
+   "margin": -1.1,
+   "total": 231.6,
+   "win_prob": 0.462,
+   "projection": 4.7,
+   "mkt_spread": 5.5,
+   "mkt_total": 226.5,
+   "mkt_ml_home": -217.0,
+   "mkt_ml_away": 180.0,
+   "frozenAt": "2026-12-01T05:48-05:00",
+   "final": {
+    "home": 103,
+    "away": 97
+   },
+   "su": "L",
+   "ats": "L",
+   "ou": "L",
+   "err": {
+    "model": 7.1,
+    "line": 0.5
+   }
+  },
+  "401910068": {
+   "id": "401910068",
+   "date": "2026-12-01",
+   "tip": "2026-12-01T19:00:00-05:00",
+   "away": "IND",
+   "home": "CLE",
+   "neutral": null,
+   "margin": 7.0,
+   "total": 235.3,
+   "win_prob": 0.732,
+   "projection": 3.9,
+   "mkt_spread": 3.5,
+   "mkt_total": 238.5,
+   "mkt_ml_home": -155.0,
+   "mkt_ml_away": 130.0,
+   "frozenAt": "2026-12-01T05:48-05:00",
+   "final": {
+    "home": 107,
+    "away": 124
+   },
+   "su": "L",
+   "ats": "L",
+   "ou": "W",
+   "err": {
+    "model": 24.0,
+    "line": 20.5
+   }
+  },
+  "401910070": {
+   "id": "401910070",
+   "date": "2026-12-01",
+   "tip": "2026-12-01T19:30:00-05:00",
+   "away": "ATL",
+   "home": "MIA",
+   "neutral": null,
+   "margin": 3.1,
+   "total": 241.1,
+   "win_prob": 0.609,
+   "projection": 2.6,
+   "mkt_spread": 2.5,
+   "mkt_total": 235.5,
+   "mkt_ml_home": -135.0,
+   "mkt_ml_away": 114.0,
+   "frozenAt": "2026-12-01T05:48-05:00",
+   "final": {
+    "home": 105,
+    "away": 100
+   },
+   "su": "W",
+   "ats": "W",
+   "ou": "L",
+   "err": {
+    "model": 1.9,
+    "line": 2.5
+   }
+  },
+  "401910071": {
+   "id": "401910071",
+   "date": "2026-12-01",
+   "tip": "2026-12-01T20:00:00-05:00",
+   "away": "NY",
+   "home": "CHI",
+   "neutral": null,
+   "margin": -9.6,
+   "total": 229.6,
+   "win_prob": 0.202,
+   "projection": -8.6,
+   "mkt_spread": -8.5,
+   "mkt_total": 221.5,
+   "mkt_ml_home": 261.0,
+   "mkt_ml_away": -324.0,
+   "frozenAt": "2026-12-01T05:48-05:00",
+   "final": {
+    "home": 123,
+    "away": 117
+   },
+   "su": "L",
+   "ats": "L",
+   "ou": "W",
+   "err": {
+    "model": 15.6,
+    "line": 14.5
+   }
+  },
+  "401910072": {
+   "id": "401910072",
+   "date": "2026-12-01",
+   "tip": "2026-12-01T20:30:00-05:00",
+   "away": "TOR",
+   "home": "HOU",
+   "neutral": null,
+   "margin": 10.5,
+   "total": 225.5,
+   "win_prob": 0.818,
+   "projection": 6.1,
+   "mkt_spread": 5.5,
+   "mkt_total": 217.5,
+   "mkt_ml_home": -222.0,
+   "mkt_ml_away": 184.0,
+   "frozenAt": "2026-12-01T05:48-05:00",
+   "final": {
+    "home": 119,
+    "away": 114
+   },
+   "su": "W",
+   "ats": "L",
+   "ou": "W",
+   "err": {
+    "model": 5.5,
+    "line": 0.5
+   }
+  },
+  "401910073": {
+   "id": "401910073",
+   "date": "2026-12-01",
+   "tip": "2026-12-01T21:00:00-05:00",
+   "away": "LAC",
+   "home": "PHX",
+   "neutral": null,
+   "margin": 4.1,
+   "total": 226.2,
+   "win_prob": 0.641,
+   "projection": 6.2,
+   "mkt_spread": 6.5,
+   "mkt_total": 221.5,
+   "mkt_ml_home": -245.0,
+   "mkt_ml_away": 202.0,
+   "frozenAt": "2026-12-01T05:48-05:00",
+   "final": {
+    "home": 94,
+    "away": 104
+   },
+   "su": "L",
+   "ats": "W",
+   "ou": "L",
+   "err": {
+    "model": 14.1,
+    "line": 16.5
+   }
+  },
+  "401910075": {
+   "id": "401910075",
+   "date": "2026-12-01",
+   "tip": "2026-12-01T22:00:00-05:00",
+   "away": "UTAH",
+   "home": "GS",
+   "neutral": null,
+   "margin": 3.0,
+   "total": 228.7,
+   "win_prob": 0.605,
+   "projection": 3.4,
+   "mkt_spread": 3.5,
+   "mkt_total": 215.5,
+   "mkt_ml_home": -162.0,
+   "mkt_ml_away": 136.0,
+   "frozenAt": "2026-12-01T05:48-05:00",
+   "final": {
+    "home": 110,
+    "away": 114
+   },
+   "su": "L",
+   "ats": "W",
+   "ou": "W",
+   "err": {
+    "model": 7.0,
+    "line": 7.5
+   }
+  },
+  "401910074": {
+   "id": "401910074",
+   "date": "2026-12-01",
+   "tip": "2026-12-01T23:00:00-05:00",
+   "away": "MIN",
+   "home": "POR",
+   "neutral": null,
+   "margin": -0.3,
+   "total": 226.9,
+   "win_prob": 0.489,
+   "projection": 2.2,
+   "mkt_spread": 2.5,
+   "mkt_total": 219.5,
+   "mkt_ml_home": -141.0,
+   "mkt_ml_away": 119.0,
+   "frozenAt": "2026-12-01T05:48-05:00",
+   "final": {
+    "home": 104,
+    "away": 113
+   },
+   "su": "W",
+   "ats": "W",
+   "ou": "L",
+   "err": {
+    "model": 8.7,
+    "line": 11.5
+   }
+  }
+ }
+}

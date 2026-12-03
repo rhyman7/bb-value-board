@@ -160,6 +160,8 @@ def sharp(league, x, m, sd_total):
     us = us[~us.book.isin(EXCLUDE)]
     ids = x.set_index("event_id")
     rows = []
+    from oddsapi.snapshots import last_day_per_event
+    pin = last_day_per_event(pin)      # one snapshot day a game: a re-listed game was graded twice
     for (eid, day), pg in pin.groupby(["event_id", "snapshot_day"]):
         if eid not in ids.index:
             continue

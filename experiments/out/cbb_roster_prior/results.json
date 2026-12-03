@@ -1,0 +1,541 @@
+{
+ "plan": "claude/plan-cbb-roster-prior-bet-time-test-2026-12-03.md",
+ "tuning": [
+  2016,
+  2017,
+  2018
+ ],
+ "holdout": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023
+ ],
+ "later": [
+  2024,
+  2025,
+  2026
+ ],
+ "harness_max_diff": 3.019806626980426e-14,
+ "versions": {
+  "current": {
+   "settings": {
+    "carry": 0.85,
+    "roster_k": 0.3
+   },
+   "tuning": {
+    "games": 5539,
+    "mae": {
+     "n": 8.92236641911966,
+     "cand": 8.908487498675111,
+     "diff": -0.01387892044455001,
+     "se": 0.011138002531616493
+    },
+    "rmse": {
+     "n": 11.34076978048068,
+     "cand": 11.32177154645894,
+     "diff_mse": -0.43054826365655396,
+     "se_mse": 0.34384103696731944
+    },
+    "mae_nov_dec": {
+     "games": 2226,
+     "n": 9.30122811652434,
+     "cand": 9.275035055354971,
+     "diff": -0.026193061169369158,
+     "se": 0.027115917266617377
+    },
+    "bets": {
+     "lined_games": 1088,
+     "n_cand": 325,
+     "n_n": 320,
+     "roi_cand": 0.0025174825174825236,
+     "roi_n": -0.029545454545454534,
+     "se_cand": 0.059147091509438914,
+     "diff_units_per_game": 0.028144458281444584,
+     "se_diff": 0.02001062652720142
+    }
+   },
+   "tuning_better": {
+    "mae": true,
+    "rmse": true,
+    "mae_nov_dec": true,
+    "bets": true
+   },
+   "to_holdout": true,
+   "holdout": {
+    "games": 26064,
+    "mae": {
+     "n": 8.978864780988657,
+     "cand": 8.967716817126947,
+     "diff": -0.011147963861709262,
+     "se": 0.003583339234602183
+    },
+    "rmse": {
+     "n": 11.401728005437699,
+     "cand": 11.387202191884914,
+     "diff_mse": -0.331027751113714,
+     "se_mse": 0.09082532466534701
+    },
+    "mae_nov_dec": {
+     "games": 9561,
+     "n": 9.443307992517381,
+     "cand": 9.415485478777075,
+     "diff": -0.02782251374030578,
+     "se": 0.008645113505575206
+    },
+    "bets": {
+     "lined_games": 7363,
+     "n_cand": 2447,
+     "n_n": 2524,
+     "roi_cand": -0.01890998253891592,
+     "roi_n": -0.014875378187581037,
+     "se_cand": 0.019096936393535612,
+     "diff_units_per_game": -0.0031280547409579676,
+     "se_diff": 0.008472603146768487
+    }
+   },
+   "holdout_better_by_1se": {
+    "mae": true,
+    "rmse": true,
+    "mae_nov_dec": true,
+    "bets": false
+   },
+   "later": {
+    "games": 17234,
+    "mae": {
+     "n": 9.078858170915169,
+     "cand": 9.057874463280644,
+     "diff": -0.02098370763452386,
+     "se": 0.006522937833294887
+    },
+    "rmse": {
+     "n": 11.531822552518612,
+     "cand": 11.48912123901732,
+     "diff_mse": -0.9830245379379693,
+     "se_mse": 0.25000876492792135
+    },
+    "mae_nov_dec": {
+     "games": 6502,
+     "n": 9.550214729775929,
+     "cand": 9.49337281819475,
+     "diff": -0.05684191158117774,
+     "se": 0.015840166434355017
+    }
+   },
+   "kept": false
+  },
+  "A": {
+   "settings": {
+    "carry": 0.95,
+    "roster_k": 0.45
+   },
+   "grid": [
+    {
+     "carry": 0.95,
+     "roster_k": 0.45,
+     "mae": 8.814889516328211,
+     "games": 16486
+    },
+    {
+     "carry": 0.95,
+     "roster_k": 0.3,
+     "mae": 8.816390591068336,
+     "games": 16486
+    },
+    {
+     "carry": 0.95,
+     "roster_k": 0.6,
+     "mae": 8.8175413258327,
+     "games": 16486
+    },
+    {
+     "carry": 0.95,
+     "roster_k": 0.15,
+     "mae": 8.82188577442821,
+     "games": 16486
+    },
+    {
+     "carry": 0.85,
+     "roster_k": 0.3,
+     "mae": 8.825279150976932,
+     "games": 16486
+    },
+    {
+     "carry": 0.85,
+     "roster_k": 0.45,
+     "mae": 8.827008802822368,
+     "games": 16486
+    },
+    {
+     "carry": 0.85,
+     "roster_k": 0.15,
+     "mae": 8.82760292143431,
+     "games": 16486
+    },
+    {
+     "carry": 0.85,
+     "roster_k": 0.6,
+     "mae": 8.83326893492142,
+     "games": 16486
+    },
+    {
+     "carry": 0.75,
+     "roster_k": 0.15,
+     "mae": 8.844670097391461,
+     "games": 16486
+    },
+    {
+     "carry": 0.75,
+     "roster_k": 0.3,
+     "mae": 8.845622374554853,
+     "games": 16486
+    },
+    {
+     "carry": 0.75,
+     "roster_k": 0.45,
+     "mae": 8.851611094122822,
+     "games": 16486
+    },
+    {
+     "carry": 0.75,
+     "roster_k": 0.6,
+     "mae": 8.861828631411898,
+     "games": 16486
+    }
+   ],
+   "tuning": {
+    "games": 5539,
+    "mae": {
+     "n": 8.92236641911966,
+     "cand": 8.906486990487414,
+     "diff": -0.01587942863224701,
+     "se": 0.008908234867201208
+    },
+    "rmse": {
+     "n": 11.34076978048068,
+     "cand": 11.328892020563488,
+     "diff_mse": -0.26926480027674615,
+     "se_mse": 0.21398180075439133
+    },
+    "mae_nov_dec": {
+     "games": 2226,
+     "n": 9.30122811652434,
+     "cand": 9.271488374246584,
+     "diff": -0.029739742277756574,
+     "se": 0.021114377670060042
+    },
+    "bets": {
+     "lined_games": 1088,
+     "n_cand": 315,
+     "n_n": 320,
+     "roi_cand": -0.03549783549783549,
+     "roi_n": -0.029545454545454534,
+     "se_cand": 0.05966469635449762,
+     "diff_units_per_game": -0.004719324391455539,
+     "se_diff": 0.020738422164919484
+    }
+   },
+   "tuning_better": {
+    "mae": true,
+    "rmse": true,
+    "mae_nov_dec": true,
+    "bets": false
+   },
+   "to_holdout": false,
+   "kept": false
+  },
+  "B": {
+   "settings": {
+    "carry": 0.95,
+    "roster_k": 0.45
+   },
+   "grid": [
+    {
+     "carry": 0.95,
+     "roster_k": 0.45,
+     "mae": 8.82116318962775,
+     "games": 16486
+    },
+    {
+     "carry": 0.95,
+     "roster_k": 0.3,
+     "mae": 8.822269593431127,
+     "games": 16486
+    },
+    {
+     "carry": 0.95,
+     "roster_k": 0.6,
+     "mae": 8.822327850696862,
+     "games": 16486
+    },
+    {
+     "carry": 0.95,
+     "roster_k": 0.15,
+     "mae": 8.825850029953077,
+     "games": 16486
+    },
+    {
+     "carry": 0.85,
+     "roster_k": 0.3,
+     "mae": 8.829002388121426,
+     "games": 16486
+    },
+    {
+     "carry": 0.85,
+     "roster_k": 0.45,
+     "mae": 8.830121048327559,
+     "games": 16486
+    },
+    {
+     "carry": 0.85,
+     "roster_k": 0.15,
+     "mae": 8.830322273209488,
+     "games": 16486
+    },
+    {
+     "carry": 0.85,
+     "roster_k": 0.6,
+     "mae": 8.833833259003026,
+     "games": 16486
+    },
+    {
+     "carry": 0.75,
+     "roster_k": 0.15,
+     "mae": 8.84594952097972,
+     "games": 16486
+    },
+    {
+     "carry": 0.75,
+     "roster_k": 0.3,
+     "mae": 8.847055761057243,
+     "games": 16486
+    },
+    {
+     "carry": 0.75,
+     "roster_k": 0.45,
+     "mae": 8.850990547221853,
+     "games": 16486
+    },
+    {
+     "carry": 0.75,
+     "roster_k": 0.6,
+     "mae": 8.857196009323452,
+     "games": 16486
+    }
+   ],
+   "tuning": {
+    "games": 5539,
+    "mae": {
+     "n": 8.92236641911966,
+     "cand": 8.907051661233812,
+     "diff": -0.01531475788584702,
+     "se": 0.007273442995331621
+    },
+    "rmse": {
+     "n": 11.34076978048068,
+     "cand": 11.329325898933869,
+     "diff_mse": -0.25943388961011876,
+     "se_mse": 0.1532658070441249
+    },
+    "mae_nov_dec": {
+     "games": 2226,
+     "n": 9.30122811652434,
+     "cand": 9.27154295368291,
+     "diff": -0.029685162841429476,
+     "se": 0.016606080763497677
+    },
+    "bets": {
+     "lined_games": 1088,
+     "n_cand": 310,
+     "n_n": 320,
+     "roi_cand": -0.007624633431085032,
+     "roi_n": -0.029545454545454534,
+     "se_cand": 0.06274743157541139,
+     "diff_units_per_game": 0.020087561164048418,
+     "se_diff": 0.021068427695891675
+    }
+   },
+   "tuning_better": {
+    "mae": true,
+    "rmse": true,
+    "mae_nov_dec": true,
+    "bets": true
+   },
+   "to_holdout": true,
+   "holdout": {
+    "games": 26064,
+    "mae": {
+     "n": 8.978864780988657,
+     "cand": 8.965263515457272,
+     "diff": -0.013601265531385973,
+     "se": 0.0034879950604858206
+    },
+    "rmse": {
+     "n": 11.401728005437699,
+     "cand": 11.380886502013626,
+     "diff_mse": -0.4748239382663278,
+     "se_mse": 0.08878149593906765
+    },
+    "mae_nov_dec": {
+     "games": 9561,
+     "n": 9.443307992517381,
+     "cand": 9.41778562626624,
+     "diff": -0.025522366251141997,
+     "se": 0.008049855263413778
+    },
+    "bets": {
+     "lined_games": 7363,
+     "n_cand": 2351,
+     "n_n": 2524,
+     "roi_cand": -0.017942074939097472,
+     "roi_n": -0.014875378187581037,
+     "se_cand": 0.02180676848526968,
+     "diff_units_per_game": -0.0016737774860518544,
+     "se_diff": 0.00907645887457034
+    }
+   },
+   "holdout_better_by_1se": {
+    "mae": true,
+    "rmse": true,
+    "mae_nov_dec": true,
+    "bets": false
+   },
+   "later": {
+    "games": 17234,
+    "mae": {
+     "n": 9.078858170915169,
+     "cand": 9.048846405373883,
+     "diff": -0.030011765541284863,
+     "se": 0.005575346895676759
+    },
+    "rmse": {
+     "n": 11.531822552518612,
+     "cand": 11.484490302081069,
+     "diff_mse": -1.0894138841827437,
+     "se_mse": 0.14850564433868108
+    },
+    "mae_nov_dec": {
+     "games": 6502,
+     "n": 9.550214729775929,
+     "cand": 9.481705361679431,
+     "diff": -0.06850936809649812,
+     "se": 0.012476744835832575
+    }
+   },
+   "kept": false
+  }
+ },
+ "accounting": [
+  {
+   "season": 2016,
+   "d1_games": 5461,
+   "with_espn_spread": 3755,
+   "team_games": 10922,
+   "team_games_5plus_valued_players": 10447,
+   "team_games_roster_differs_A": 2924,
+   "mean_players_missing_A": 0.780534700604285,
+   "team_games_before_4th_game_B": 904
+  },
+  {
+   "season": 2017,
+   "d1_games": 5486,
+   "with_espn_spread": 3710,
+   "team_games": 10972,
+   "team_games_5plus_valued_players": 10637,
+   "team_games_roster_differs_A": 2851,
+   "mean_players_missing_A": 0.7548304775792928,
+   "team_games_before_4th_game_B": 896
+  },
+  {
+   "season": 2018,
+   "d1_games": 5539,
+   "with_espn_spread": 3914,
+   "team_games": 11078,
+   "team_games_5plus_valued_players": 10445,
+   "team_games_roster_differs_A": 2759,
+   "mean_players_missing_A": 0.7770355659866401,
+   "team_games_before_4th_game_B": 907
+  },
+  {
+   "season": 2019,
+   "d1_games": 5603,
+   "with_espn_spread": 5012,
+   "team_games": 11206,
+   "team_games_5plus_valued_players": 10483,
+   "team_games_roster_differs_A": 2956,
+   "mean_players_missing_A": 0.7643226842762806,
+   "team_games_before_4th_game_B": 892
+  },
+  {
+   "season": 2020,
+   "d1_games": 5326,
+   "with_espn_spread": 5017,
+   "team_games": 10652,
+   "team_games_5plus_valued_players": 10148,
+   "team_games_roster_differs_A": 2952,
+   "mean_players_missing_A": 0.8251032669921141,
+   "team_games_before_4th_game_B": 912
+  },
+  {
+   "season": 2021,
+   "d1_games": 3946,
+   "with_espn_spread": 3706,
+   "team_games": 7892,
+   "team_games_5plus_valued_players": 7416,
+   "team_games_roster_differs_A": 3164,
+   "mean_players_missing_A": 1.3108210846426762,
+   "team_games_before_4th_game_B": 923
+  },
+  {
+   "season": 2022,
+   "d1_games": 5475,
+   "with_espn_spread": 5292,
+   "team_games": 10950,
+   "team_games_5plus_valued_players": 10630,
+   "team_games_roster_differs_A": 3103,
+   "mean_players_missing_A": 0.886027397260274,
+   "team_games_before_4th_game_B": 909
+  },
+  {
+   "season": 2023,
+   "d1_games": 5714,
+   "with_espn_spread": 5510,
+   "team_games": 11428,
+   "team_games_5plus_valued_players": 11101,
+   "team_games_roster_differs_A": 3171,
+   "mean_players_missing_A": 0.7956772838641932,
+   "team_games_before_4th_game_B": 897
+  },
+  {
+   "season": 2024,
+   "d1_games": 5723,
+   "with_espn_spread": 0,
+   "team_games": 11446,
+   "team_games_5plus_valued_players": 11206,
+   "team_games_roster_differs_A": 3150,
+   "mean_players_missing_A": 0.8003669404158658,
+   "team_games_before_4th_game_B": 901
+  },
+  {
+   "season": 2025,
+   "d1_games": 5759,
+   "with_espn_spread": 0,
+   "team_games": 11518,
+   "team_games_5plus_valued_players": 11163,
+   "team_games_roster_differs_A": 2893,
+   "mean_players_missing_A": 0.7474387914568501,
+   "team_games_before_4th_game_B": 888
+  },
+  {
+   "season": 2026,
+   "d1_games": 5752,
+   "with_espn_spread": 0,
+   "team_games": 11504,
+   "team_games_5plus_valued_players": 11233,
+   "team_games_roster_differs_A": 2399,
+   "mean_players_missing_A": 0.6537726008344924,
+   "team_games_before_4th_game_B": 904
+  }
+ ]
+}

@@ -23,6 +23,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 60   # longest recent run 23 min (Monday backtest); a hung run would otherwise go 6 h
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,6 +35,13 @@ jobs:
           key: hoopr-${{ github.run_id }}
           restore-keys: hoopr-
       - run: pip install -r requirements.txt
+      # fallback injury source (nbamodel/injuryreport.py): the NBA's official report, read only when ESPN's list fails.
+      # Optional: if it does not install, the build runs as before.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install nbainjuries || echo "nbainjuries did not install; no fallback injury source this run"
       - run: python -m pytest -q
       - name: Projections
         env:
@@ -53,6 +61,10 @@ jobs:
             python -m cbbmodel.players
           fi
           python -m cbbmodel.pipeline
+      - name: Circa log (record only)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # Circa + Pinnacle game lines, NBA and college, 6 credits
+        run: python -m oddsapi.circa_log || echo "circa log failed"
       - name: Opening-line test (Mondays)
         if: ${{ inputs.backtest || github.event_name == 'schedule' }}
         run: |

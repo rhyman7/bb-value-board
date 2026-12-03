@@ -81,6 +81,8 @@
       if (g.missing.away_names && g.missing.away_names.length) out.push(`${esc(g.away)}: ${g.missing.away_names.map(esc).join(", ")}`);
       if (g.missing.home_names && g.missing.home_names.length) out.push(`${esc(g.home)}: ${g.missing.home_names.map(esc).join(", ")}`);
       if (out.length) foot.push(`<span class="out">Out: ${out.join("; ")}</span>`);
+      if (g.missing.started && g.missing.started.length) foot.push(`<span class="out">Listed out but in the starting lineup, counted as playing: ${g.missing.started.map(esc).join(", ")}</span>`);
+      if (g.missing.later_day) foot.push(`<span class="out">Injuries as of today's report. Players expected back by this game are counted as playing.</span>`);
     }
     if (g.spots && g.spots.length) foot.push(`<ul class="spots" aria-label="Situational spots">${g.spots.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`);
     return `
@@ -96,6 +98,23 @@
       </div>
       <div class="bug-foot">${foot.join("")}<span class="go">Game page &rarr;</span></div>
     </a>`;
+  }
+
+
+  // Shown only when the board is out of date: built more than 4 hours ago with a game still to tip
+  // (GitHub started the builds 13 to 22 hours late from Nov 30 to Dec 2, 2026 and the page gave no sign).
+  function staleNote(feed) {
+    const old = document.getElementById("stale-note");
+    if (old) old.remove();
+    const built = Date.parse(feed.generatedAt), now = Date.now();
+    const toTip = (feed.games || []).some((g) => g.tip && Date.parse(g.tip) > now);
+    if (!(now - built > 4 * 3600e3) || !toTip) return;
+    const et = { timeZone: "America/New_York" };
+    const d = new Date(built);
+    const sameDay = d.toLocaleDateString("en-US", et) === new Date(now).toLocaleDateString("en-US", et);
+    const when = (sameDay ? "" : d.toLocaleDateString("en-US", { ...et, weekday: "short" }) + " ") +
+      d.toLocaleTimeString("en-US", { ...et, hour: "numeric", minute: "2-digit" }) + " ET";
+    $("#stamp").insertAdjacentHTML("afterend", `<p class="stamp" id="stale-note"><strong>Board last built ${when}.</strong> Injuries and lines may have changed since. Props are read within six hours of tip.</p>`);
   }
 
   function drawGames(feed) {
@@ -115,6 +134,7 @@
     if (L === "nba") notes.push(feed.injuryReport ? "injury report read" : "injury report not read, so full rosters are assumed");
     $("#games-counts").textContent = notes.join(" · ");
     $("#stamp").textContent = "Updated " + new Date(feed.generatedAt).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    if (L === "nba") staleNote(feed);
 
     const daySeg = $("#day-seg");
     daySeg.innerHTML = days.map((d) => `<button type="button" data-day="${d}">${dayLabel(d)}</button>`).join("") + '<button type="button" data-day="">All</button>';
@@ -176,7 +196,7 @@
       <div><h3>By season</h3><div class="tbl-wrap"><table>
         <thead><tr><th>Season</th><th>Games</th><th>Model miss</th><th>Close miss</th><th>ATS W-L-P</th><th>Win %</th></tr></thead>
         <tbody>${season}</tbody></table></div></div>
-      <p class="note">The market weight is how much of the gap between the model and the close is worth taking: ${minus(bt.market_weight.side.toFixed(2))} on spreads (±${bt.market_weight.side_se.toFixed(2)}) and ${minus(bt.market_weight.total.toFixed(2))} on totals (±${bt.market_weight.total_se.toFixed(2)}). Zero or below means the best guess is the market's number on its own.</p>`;
+      <p class="note">The market weight is how much of the gap between the model and the close is worth taking: ${minus(bt.market_weight.side.toFixed(2))} on spreads (±${bt.market_weight.side_se.toFixed(2)}) and ${minus(bt.market_weight.total.toFixed(2))} on totals (±${bt.market_weight.total_se.toFixed(2)}). Zero or below means the best guess is the market's number on its own. The spread figure comes from a backtest that knows who played each game, so the live board does not use it: where a line is posted, the projection is the line.</p>`;
   }
 
   // Ryan's situational spots, each tested against the line on its own
@@ -343,6 +363,16 @@
 
   // NBA only: tonight's prop picks and their record (nbamodel/proppicks.py)
   const STAT = { points: "points", rebounds: "rebounds", assists: "assists", threes: "3-pointers" };
+  // A pick as shown: at its best price anywhere, or (My books only) at DraftKings' or FanDuel's price
+  // when that still clears the bar. `mine` says whether the price shown is at one of his books.
+  let PICKS_MINE_ONLY = false;
+  function pickView(p, pp, mineOnly) {
+    const my = pp.my_books || ["DraftKings", "FanDuel", "Kalshi"], bar = pp.min_edge == null ? 0.03 : pp.min_edge;
+    if (my.includes(p.book)) return { ...p, mine: true };
+    if (!mineOnly) return { ...p, mine: false };
+    if (p.my_price == null || p.my_edge == null || p.my_edge < bar) return null;
+    return { ...p, price: p.my_price, book: p.my_book, edge: p.my_edge, mine: true };
+  }
   function drawPicks(pp) {
     const box = $("#picks-body");
     if (!box) return;
@@ -351,23 +381,29 @@
     const pct = (x) => (100 * x).toFixed(0) + "%";
     const row = (r) => `<tr><td><b>${esc(r.name)}</b> <span class="muted">${esc(r.team)} vs ${esc(r.opp)}</span></td>
       <td><b>${r.side === "over" ? "Over" : "Under"} ${f1(r.line)}</b> ${STAT[r.stat] || esc(r.stat)}</td>
-      <td>${price(r.price)} <span class="muted">${esc(r.book || "")}</span></td>
+      <td>${price(r.price)} <span class="muted">${esc(r.book || "")}${r.book === "Kalshi" ? " after fee" : ""}</span>${r.mine ? "" : ` <span class="muted">(not your book${r.my_price != null ? "; " + esc(r.my_book) + " " + price(r.my_price) : ""})</span>`}</td>
       <td>${pct(r.chance)} <span class="muted">model ${pct(r.model_chance)}, market ${pct(r.market_chance)}</span></td>
       <td><b>+${(100 * r.edge).toFixed(1)}%</b></td><td>${f1(r.projection)}</td></tr>`;
-    const t = pp.tonight || [];
-    const head = `<thead><tr><th>Player</th><th>Bet</th><th>Best price</th><th>Chance</th><th>Edge</th><th>Projection</th></tr></thead>`;
+    const all = pp.tonight || [];
+    const t = all.map((p) => pickView(p, pp, PICKS_MINE_ONLY)).filter(Boolean).sort((a, b) => b.edge - a.edge);
+    const sw = all.length ? `<p class="note" id="picks-switch"><label><input type="checkbox" id="picks-mine"${PICKS_MINE_ONLY ? " checked" : ""}> My books only (DraftKings, FanDuel and Kalshi)</label>${PICKS_MINE_ONLY ? ` <span class="muted">${t.length} of ${all.length} clear the bar there</span>` : ""}</p>` : "";
+    const head = `<thead><tr><th>Player</th><th>Bet</th><th>Best price</th><th>Blend</th><th>Claimed edge</th><th>Projection</th></tr></thead>`;
     const SHOW = 15;
     const tonight = t.length ? `<h3>${esc(dayLabel(pp.generated, true))}: ${t.length} pick${t.length === 1 ? "" : "s"}</h3>
       <div class="tbl-wrap"><table>${head}<tbody id="picks-rows">${t.slice(0, SHOW).map(row).join("")}</tbody></table></div>
       ${t.length > SHOW ? `<p><button type="button" id="picks-more">Show all ${t.length}</button></p>` : ""}`
-      : `<p class="empty">No picks for ${esc(dayLabel(pp.generated, true))} yet. They post on the late-afternoon update, once prop lines are read.</p>`;
+      : all.length ? `<p class="empty">No pick clears the bar at DraftKings, FanDuel or Kalshi.</p>`
+      : `<p class="empty">No picks for ${esc(dayLabel(pp.generated, true))} yet. They post once prop lines are read, within six hours of tip.</p>`;
     const rc = pp.record, line = (x) => x && x.picks ? `${x.w}-${x.l}${x.p ? "-" + x.p : ""}, ${x.units >= 0 ? "+" : "−"}${Math.abs(x.units).toFixed(2)} units (${minus(x.roi.toFixed(1))}%)` : "none yet";
     const record = rc ? `<div class="tbl-wrap"><table><thead><tr><th>Record (1 unit a pick)</th><th>W-L-P, units, return</th></tr></thead><tbody>
         <tr><td>Season</td><td>${line(rc.season)}</td></tr>
+        ${rc.by_books ? `<tr><td>At DraftKings, FanDuel or Kalshi</td><td>${line(rc.by_books.mine)}</td></tr><tr><td>At other books</td><td>${line(rc.by_books.other)}</td></tr>` : ""}
         <tr><td>Last night (${esc(rc.last_night_date)})</td><td>${line(rc.last_night)}</td></tr>
         ${Object.entries(rc.by_stat || {}).map(([s, x]) => `<tr><td>${esc((STAT[s] || s).replace(/^./, (c) => c.toUpperCase()))}</td><td>${line(x)}</td></tr>`).join("")}</tbody></table></div>`
       : `<p class="note">No graded picks yet.</p>`;
-    box.innerHTML = `<p class="note"><strong>Not proven.</strong> ${esc(pp.backtest)}</p>${tonight}<h3 style="margin-top:20px">Record</h3>${record}`;
+    box.innerHTML = `<p class="note"><strong>Not proven.</strong> ${esc(pp.backtest)}</p>${sw}${tonight}<h3 style="margin-top:20px">Record</h3>${record}`;
+    const mineBox = $("#picks-mine");
+    if (mineBox) mineBox.addEventListener("change", () => { PICKS_MINE_ONLY = mineBox.checked; drawPicks(pp); });
     const more = $("#picks-more");
     if (more) more.addEventListener("click", () => { $("#picks-rows").innerHTML = t.map(row).join(""); more.remove(); });
     if (window.BBEDGE && window.BBEDGE.on && t.length) {
@@ -375,7 +411,7 @@
       const tw = box.querySelector(".tbl-wrap"); if (tw) tw.classList.add("eb-print-only");
       if (more) more.parentElement.classList.add("eb-print-only");
       const h = box.querySelector("h3"); if (h) h.classList.add("eb-print-only");
-      window.BBEDGE.picks(pp, box);
+      window.BBEDGE.picks({ ...pp, tonight: t }, box);
     }
   }
 

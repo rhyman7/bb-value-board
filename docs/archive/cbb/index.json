@@ -1,35 +1,35 @@
 {
- "generatedAt": "2026-11-30T18:41:06+00:00",
+ "generatedAt": "2026-12-03T18:04:00+00:00",
  "seasonStart": "2026-10-01",
  "season": {
-  "games": 307,
-  "graded": 297,
+  "games": 447,
+  "graded": 358,
   "su": {
-   "w": 212,
-   "l": 85,
+   "w": 264,
+   "l": 94,
    "p": 0,
-   "pct": 71.4
+   "pct": 73.7
   },
   "ats": {
-   "w": 131,
-   "l": 160,
+   "w": 160,
+   "l": 191,
    "p": 0,
-   "pct": 45.0
+   "pct": 45.6
   },
   "ou": {
-   "w": 143,
-   "l": 152,
+   "w": 167,
+   "l": 189,
    "p": 0,
-   "pct": 48.5
+   "pct": 46.9
   },
-  "model_mae": 10.34,
-  "line_mae": 9.69,
-  "with_line": 297
+  "model_mae": 9.99,
+  "line_mae": 9.48,
+  "with_line": 357
  },
  "nights": [
   {
-   "date": "2026-11-30",
-   "games": 10,
+   "date": "2026-12-03",
+   "games": 24,
    "graded": 0,
    "su": {
     "w": 0,
@@ -52,6 +52,84 @@
    "model_mae": null,
    "line_mae": null,
    "with_line": 0
+  },
+  {
+   "date": "2026-12-02",
+   "games": 63,
+   "graded": 0,
+   "su": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": null
+   },
+   "ats": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": null
+   },
+   "ou": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pct": null
+   },
+   "model_mae": null,
+   "line_mae": null,
+   "with_line": 0
+  },
+  {
+   "date": "2026-12-01",
+   "games": 53,
+   "graded": 52,
+   "su": {
+    "w": 43,
+    "l": 9,
+    "p": 0,
+    "pct": 82.7
+   },
+   "ats": {
+    "w": 26,
+    "l": 25,
+    "p": 0,
+    "pct": 51.0
+   },
+   "ou": {
+    "w": 18,
+    "l": 34,
+    "p": 0,
+    "pct": 34.6
+   },
+   "model_mae": 8.65,
+   "line_mae": 8.87,
+   "with_line": 51
+  },
+  {
+   "date": "2026-11-30",
+   "games": 10,
+   "graded": 9,
+   "su": {
+    "w": 9,
+    "l": 0,
+    "p": 0,
+    "pct": 100.0
+   },
+   "ats": {
+    "w": 3,
+    "l": 6,
+    "p": 0,
+    "pct": 33.3
+   },
+   "ou": {
+    "w": 6,
+    "l": 3,
+    "p": 0,
+    "pct": 66.7
+   },
+   "model_mae": 6.13,
+   "line_mae": 5.83,
+   "with_line": 9
   },
   {
    "date": "2026-11-29",

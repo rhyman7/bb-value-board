@@ -8,6 +8,7 @@ Division I teams are kept. Season numbers are the year the season ends (2026-27 
 """
 from __future__ import annotations
 
+import os
 import time
 import urllib.request
 from pathlib import Path
@@ -28,11 +29,15 @@ def _get(rel: str, dest: Path, refresh: bool) -> Path:
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
-                dest.write_bytes(r.read())
+                body = r.read()
+            tmp = dest.with_name(dest.name + ".part")     # whole before it takes the real name
+            tmp.write_bytes(body)
+            os.replace(tmp, dest)
             return dest
-        except Exception:
+        except Exception as e:
             if attempt == 3:
                 if dest.exists():
+                    print(f"download failed ({e!r}): using the saved copy of {rel}")
                     return dest
                 raise
             time.sleep(10 * (attempt + 1))

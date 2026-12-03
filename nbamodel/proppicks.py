@@ -26,14 +26,42 @@ ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "docs" / "lines" / "nba_prop_picks.csv"
 OUT = ROOT / "docs" / "nba" / "prop_picks.json"
 COLS = ["date", "game_id", "athlete_id", "name", "team", "opp", "stat", "side", "line", "price", "book", "chance",
-        "model_chance", "market_chance", "edge", "projection"]
+        "model_chance", "market_chance", "edge", "projection", "my_price", "my_book", "my_edge"]
+MY_BOOKS = ("DraftKings", "FanDuel", "Kalshi")   # where Ryan bets props; every book is still shown, marked (Dec 3, 2026).
+                                                 # A Kalshi price is after its fee (oddsapi.props.kalshi_net)
 BOOKS = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "williamhill_us": "Caesars",
          "betrivers": "BetRivers", "fanatics": "Fanatics", "espnbet": "ESPN BET", "hardrockbet": "Hard Rock",
-         "ballybet": "Bally Bet", "pointsbetus": "PointsBet", "unibet_us": "Unibet", "betparx": "betPARX"}
+         "ballybet": "Bally Bet", "pointsbetus": "PointsBet", "unibet_us": "Unibet", "betparx": "betPARX",
+         "circasports": "Circa", "kalshi": "Kalshi"}
+
+
+# The page's blurb. It quoted only the every-positive-edge result (+0.1%) until Dec 3, 2026, though
+# a pick needs 3%+; the bars either side of that are quoted now, with the blend against the market
+# (docs/nba/props_value.json, blend.value_bets_test_2025_26 and blend.test_logloss).
+BACKTEST_NOTE = ("Past props, 2024-25 and 2025-26: betting every side with a 2%+ claimed edge returned −1.2% ± 3.2% over 994 bets, "
+                 "and 4%+ returned −3.0% ± 4.3% over 585. The blend scored slightly worse than the market's own number "
+                 "(log loss 0.6871 against 0.6859). Tracked, not proven.")
 
 
 def _dec(p):
     return 1 + (p / 100 if p > 0 else 100 / -p)
+
+
+def no_vig_power(over, under) -> float:
+    """The market's chance of the over with the books' margin removed by the power method: the k
+    with a^k + b^k = 1, as the football boards do it. Dividing each side by their sum (the method
+    here until Dec 3, 2026) leaves too much of the margin on the favourite, so it overstated long
+    underdogs by 1.6 to 2.4 points on basketball moneylines (outside review F-09). Even prices are
+    unchanged."""
+    a, b = 1 / _dec(over), 1 / _dec(under)
+    lo, hi = 0.2, 5.0
+    for _ in range(60):
+        k = (lo + hi) / 2
+        if a ** k + b ** k > 1:
+            lo = k
+        else:
+            hi = k
+    return a ** ((lo + hi) / 2)
 
 
 def params():
@@ -53,19 +81,23 @@ def picks(day, todays):
                         continue
                     po, pu, pp = (float(v[0]) for v in propprob.chances(np.array([r[s]]), np.array([p["line"]]), k[s]))
                     model = po / max(1 - pp, 1e-9)                       # chance of over, given no push
-                    a, b = 1 / _dec(p["over"]), 1 / _dec(p["under"])
-                    market = a / (a + b)
+                    market = no_vig_power(p["over"], p["under"])
                     ch = w * model + (1 - w) * market
                     for sd, c, price, book in (("over", ch, p["best_over"], p.get("best_over_book")),
                                                ("under", 1 - ch, p["best_under"], p.get("best_under_book"))):
-                        ev = c * _dec(price) - 1
+                        # a push returns the stake: on a whole-number line the edge is smaller by the
+                        # chance of a push (propprob.edge). It was computed as if a push could not happen.
+                        ev = propprob.edge(c * (1 - pp), pp, _dec(price))
+                        mp, mb = p.get(f"mine_{sd}"), p.get(f"mine_{sd}_book")      # the same bet at DraftKings or FanDuel
                         if ev >= min_edge:
                             rows.append({"date": day.isoformat(), "game_id": str(gid), "athlete_id": r["id"], "name": r["name"],
                                          "team": r["team"], "opp": r["opp"], "stat": s, "side": sd, "line": p["line"],
                                          "price": int(price), "book": BOOKS.get(book, book), "chance": round(c, 3),
                                          "model_chance": round(model if sd == "over" else 1 - model, 3),
                                          "market_chance": round(market if sd == "over" else 1 - market, 3),
-                                         "edge": round(ev, 3), "projection": round(float(r[s]), 1)})
+                                         "edge": round(ev, 3), "projection": round(float(r[s]), 1),
+                                         "my_price": int(mp) if mp else None, "my_book": BOOKS.get(mb, mb) if mp else None,
+                                         "my_edge": round(propprob.edge(c * (1 - pp), pp, _dec(mp)), 3) if mp else None})
     return sorted(rows, key=lambda x: -x["edge"])
 
 
@@ -87,14 +119,21 @@ def _record(x):
         return {"picks": 0}
     w, l, p = int((x.res > 0).sum()), int((x.res < 0).sum()), int((x.res == 0).sum())
     return {"picks": n, "w": w, "l": l, "p": p, "units": round(float(x.profit.sum()), 2),
-            "roi": round(100 * float(x.profit.mean()), 1)}
+            "roi": round(100 * float(x.profit.mean()), 1),
+            # what the cards said against what happened: the blend's average chance, the market's own
+            # no-vig chance for the same picks, and the share that won
+            "said": round(float(x.chance.mean()), 3), "market": round(float(x.market_chance.mean()), 3),
+            "won": round(w / (w + l), 3) if w + l else None}
 
 
 def grade(season, day, tonight):
     """Grade logged picks against the box scores; write tonight's list and the record."""
-    out = {"generated": day.isoformat(), "tonight": tonight, "record": None,
-           "method": "Chance = 30% model + 70% market (no vig); a pick needs 3%+ edge at the best US-regulated price.",
-           "backtest": "Past props, 2024-25 and 2025-26: every positive-edge side broke even, +0.1% ± 2.6% over 1,541 bets. Tracked, not proven."}
+    # tonight's rows come back from the CSV, where a pick with no DraftKings or FanDuel price has
+    # blanks: blanks become null, or the strict JSON write below would fail and drop the whole file
+    tonight = [{k: (None if isinstance(v, float) and np.isnan(v) else v) for k, v in r.items()} for r in tonight]
+    out = {"generated": day.isoformat(), "tonight": tonight, "record": None, "min_edge": params()[2], "my_books": list(MY_BOOKS),
+           "method": "Blend = 30% model + 70% market (no vig, power method); a pick needs a 3%+ claimed edge at the best US-regulated price.",
+           "backtest": BACKTEST_NOTE}
     if LOG.exists():
         lg = pd.read_csv(LOG, dtype={"game_id": str})
         b = NBA.box(season, refresh=False)
@@ -105,7 +144,9 @@ def grade(season, day, tonight):
             m["res"] = np.where(m.side == "over", np.sign(m.actual - m.line), np.sign(m.line - m.actual))
             m["profit"] = np.where(m.res > 0, m.price.map(_dec) - 1, np.where(m.res < 0, -1.0, 0.0))
             last = m.date.max()
+            mine = m.book.isin(MY_BOOKS)
             out["record"] = {"season": _record(m), "last_night": _record(m[m.date == last]), "last_night_date": last,
+                             "by_books": {"mine": _record(m[mine]), "other": _record(m[~mine])},
                              "by_stat": {s: _record(g) for s, g in m.groupby("stat")},
                              "last_night_picks": m[m.date == last][["name", "team", "stat", "side", "line", "price", "book",
                                                                    "edge", "actual", "res"]].to_dict("records")}

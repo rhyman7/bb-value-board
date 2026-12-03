@@ -67,8 +67,10 @@ def _season_rows(season, prev, refresh=False):
     return out, {a: (v[0], v[1]) for a, v in tot.items()}, (tot, recent, usual)
 
 
-def history(g, seasons, current=None):
-    """lineup_diff for every game of `g` in `seasons` (home minus away; NaN when unknown)."""
+def history(g, seasons, current=None, strict=False):
+    """lineup_diff for every game of `g` in `seasons` (home minus away; NaN when unknown). A season
+    that can't be loaded is left out; with `strict`, a failure on `current` is raised so the build
+    can stop (nbamodel/guard.py)."""
     prev = {}
     try:
         _, prev, _ = _season_rows(min(seasons) - 1, {})
@@ -79,6 +81,8 @@ def history(g, seasons, current=None):
         try:
             rows, final, _ = _season_rows(s, prev, refresh=(s == current))
         except Exception:
+            if strict and s == current:
+                raise
             continue
         st.update(rows)
         prev = final

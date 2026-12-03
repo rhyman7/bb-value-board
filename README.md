@@ -4,6 +4,9 @@ The basketball version of [rhyman7/fb-value-board](https://github.com/rhyman7/fb
 model that rates teams, projects every game and compares it with the betting market. NBA (`nbamodel/`) and men's college
 (`cbbmodel/`).
 
+**Rules for working in this repo are in `CONVENTIONS.md`** (the keep rule, the What's live list of
+provisional changes, betting and build rules). This file is the long record.
+
 ## NBA: what it does
 
 1. **Team ratings** (`nbamodel/ratings.py`). Offense and defense in points per 100 possessions and
@@ -27,6 +30,13 @@ Data: sportsdataverse's [hoopR NBA data](https://github.com/sportsdataverse/hoop
 and player box scores, schedules) and the consensus closing lines it publishes (The Odds API, from
 the 2020 restart on). No API key needed.
 
+**Circa log (record only, Nov 30, 2026):** `oddsapi/circa_log.py` stores Circa Sports' and
+Pinnacle's game lines (moneyline, spread, total) for the NBA and college basketball in
+`docs/lines/circa/`, only when a line or price changes. It runs with every pre-tip update and both
+daily board updates, at 6 credits a run. Nothing on the boards reads it: it is collected to compare
+Circa with Pinnacle as the sharp reference (the football boards log Circa the same way). The Odds
+API has no Circa history and no Circa player props, so this starts now.
+
 ## What it found (Nov 17, 2026)
 
 ### NBA: version 2, the market's own ratings
@@ -37,19 +47,27 @@ two team ratings, recency-weighted (30-day half-life), with the players who sat 
 so each team's number is its full-strength rating as the market priced it. The game model blends it
 with the box-score ratings, rest, back-to-backs and tonight's missing players.
 
-Walk-forward, 2021 through 2026, 7,221 games, graded at the consensus close (`docs/nba/backtest.json`):
+Walk-forward, 2021 through 2026, 7,221 games, graded at the consensus close (`docs/nba/backtest.json`).
+These are the current model's numbers, with lineup strength in it; the table here used to show
+an earlier version (10.74, and a weight of −0.04):
 
-| | Version 2 | Version 1 | Closing line |
-|---|---|---|---|
-| Average miss on the margin | 10.74 pts | 10.79 pts | 10.49 pts |
-| Average miss on the total | 14.85 pts | 14.82 pts | 14.25 pts |
-| Picks the winner | 66.6% | 66.4% | 68.1% |
-| Bet the model's side, every game | 49.2% (−6.0%) | 50.2% (−4.2%) | |
-| Model 3+ points off the close | 47.7% (−8.7%) | 48.8% (−6.6%) | |
+| | Model | Closing line |
+|---|---|---|
+| Average miss on the margin | 10.67 pts | 10.49 pts |
+| Average miss on the total | 14.85 pts | 14.25 pts |
+| Picks the winner | 66.7% | 68.1% |
+| Bet the model's side, every game | 50.4% (−3.7%) | |
+| Model 3+ points off the close | 50.7% (−3.2%) | |
 
-**It still trails the closing line, now by 0.25 points a game, and earns no weight against it**
-(side −0.04 ± 0.06). On the margin the model learns to lean mostly on the market's ratings (0.84)
-and a little on the box score (0.41). Totals are still anti-predictive (−0.13 ± 0.05): when the
+**It still trails the closing line, by 0.18 points a game.** The backtest gives the model a small
+weight against the close on spreads (0.12 ± 0.07), but **the live board does not use it: the
+weight is 0** (`pipeline.LIVE_SIDE_WEIGHT`, Dec 3, 2026). The backtest's lineup strength and
+missing-player inputs know who actually played each game, which nobody knows before tip-off, so
+that weight is not evidence the live model beats the line; this season's live record against the
+spread was 41-47 on Dec 2. Where a line is posted the board's projection is the line, and the
+model's own number is shown beside it. A backtest that only knows what the injury report said is
+the test that could earn a weight. On the margin the model leans mostly on the market's ratings
+(0.72) and a little on the box score (0.14). Totals are still anti-predictive (−0.13 ± 0.05): when the
 model's total is off the close, the close is right more often. That is a real pattern, but
 fading it hasn't been tested for a keep and it isn't on the board.
 
@@ -131,6 +149,122 @@ python -m pytest -q
 The **Update NBA and college boards** Action runs the projections twice a day in season (college
 November to April) and the full backtests on Mondays. `docs/feed/nba.json` and `docs/feed/cbb.json` are the feeds the dashboards (rhyman7/nba,
 rhyman7/cbb) will read.
+
+**A missing model input stops the build (Dec 1, 2026; `nbamodel/guard.py`).** The downloads retry
+four times and fall back to the last saved copy (`data._get`). If a step the game numbers depend on
+still fails once the season is under way (NBA: impact ratings and lineup strength; college: missing
+players and lineup strength), the pipeline exits non-zero with a "Build stopped" line, the Action
+step fails and nothing is committed, so the last boards stay live and the run shows red. Before the
+season's first games those steps fall back as they always have. Both leagues are built and committed
+by the one Action, so a stop in either holds both until the next run (twice a day in season, or by
+hand). Why: on the football boards a build that carried on without an input published numbers up to
+2.7 points off. In the 34 runs before this none of these steps had failed. Not covered: the player
+projection blocks, which are not game-model inputs and still skip with a line.
+
+**Injury list: ESPN, then the NBA's official report (Dec 2, 2026; `nbamodel/injuryreport.py`).** The
+NBA build and the pre-tip updates read ESPN's injury list (three tries). If it can't be read, or comes
+back empty, they read the NBA's official injury report through the `nbainjuries` package (needs Java;
+both workflows install it, and carry on without it if the install fails), match its "Last, First"
+names to athlete ids from this season's and last season's player box scores, and leave out G League
+assignments and two-way players, as ESPN's list does. The feed's `injurySource` says which was used
+(`espn`, `nba official report` or null). If neither can be read the build still runs with full rosters
+assumed, as before, and the log now says so in capitals. The official report covers only teams with a
+game in the next day or so. The injury list is read at both daily board updates and every 30 minutes
+in the pre-tip loop (about 5 PM to 11:30 PM Eastern on NBA nights).
+
+**NBA prop picks: labels and books (Dec 3, 2026; Ryan's choices 1A and 2B; `nbamodel/proppicks.py`).**
+Through Dec 1 the 440 graded picks were 220-220 (−1.2% a unit): the cards said they would win 53.9%,
+they won 50.0%, and the market's own no-vig chance for them was 49.7%. So the cards no longer say
+"True prob", "Fair odds" and "EV per $1". They show **Blend** (30% model + 70% market, with both
+parts), the price, and **Claimed edge**; the line above them gives the record with what the blend
+said, what won and what the market said (`record.season.said`, `won`, `market`); and the blurb
+quotes the backtest at the bars either side of the 3% a pick needs (`BACKTEST_NOTE`). Every book is
+still shown. A pick at a book other than DraftKings or FanDuel is marked "Not your book" with the
+best price at those two for the same bet (`my_price`, `my_book`, `my_edge`, from `oddsapi.props._best`'s
+`mine_*` fields), and a **My books only** switch keeps the picks that clear the bar there, at that
+price. The record is split the same way (`record.by_books`). The blend and the 3% bar are unchanged;
+
+**Small fixes from the outside review (Dec 3, 2026; `tests/test_small_fixes.py`, `tests/test_proppicks.py`).**
+- **Vig on the prop picks is removed by the power method** (`proppicks.no_vig_power`, as football does):
+  dividing each side by their sum overstated long underdogs by 1.6 to 2.4 points. Even prices are
+  unchanged; fewer lopsided picks clear the bar.
+- **A push counts in a pick's edge** (`propprob.edge`): on a whole-number line the edge is smaller by the
+  chance of a push. No logged pick had a whole line.
+- **Downloads** (`nbamodel/data._get`, `cbbmodel/data._get`) are written to `<name>.part` and renamed when
+  whole, and a fall-back to the saved copy now prints a line.
+- **College build:** `roster.prior_shift(strict=season)` and `lineup.history(strict=True)` raise when the
+  live season's player box scores can't be loaded, and `cbbmodel/pipeline.run` passes that through
+  `guard.required`: once the season is under way the build stops and the last board stays up. Before
+  it they fall back as they always have. Earlier seasons are still skipped quietly.
+- **Look-back scripts** (`experiments/backfill_5m_tests.py`, `cbb_segment_test.py`, `backfill_ml_test.py`)
+  read each game on its last snapshot day only (`oddsapi/snapshots.last_day_per_event`): 117 NBA and
+  551 college games were in the Pinnacle pulls on two days and were graded twice. The published
+  results of those tests have not been re-run.
+- **Left alone:** the NBA build still carries on with full rosters when no injury list can be read
+  (Ryan's Dec 2 call, with the log line in capitals).
+
+**Prop lines: name matching and the game lookup (Dec 3, 2026; `oddsapi/props.py`; outside review F-12).**
+`_norm` removed "jr." only with its period, so ESPN's "Michael Porter Jr." never met the feed's
+"Michael Porter Jr": since Nov 20, players ending in "Jr." got a prop line in 55% of their games
+against 93% for everyone else, and six regulars in none. It now folds accents, drops punctuation and
+removes a trailing Jr, Sr, II, III, IV or V with or without the period, on both sides and for
+Kalshi's lines. `event_ids` keeps the earlier game when the same two teams meet twice at one arena
+inside the feed's list; the later one used to overwrite it.
+
+**Kalshi on the prop picks (Dec 3, 2026; Ryan asked for it; `oddsapi/props.py`).** The Odds API
+carries Kalshi's NBA player props only as alternate lines (probe:
+`claude/kalshi-nba-props-probe-2026-12-03.md` in the project docs): points every 5 (4.5, 9.5, ...),
+rebounds and assists every 2, threes every 1, both sides priced. Each prop read makes one more call
+per game naming Kalshi alone (4 credits; the main read is 6). Kalshi is a place to bet, not part of
+the consensus: the line and the market's no-vig chance still come from the sportsbooks. Where a
+player's consensus line is one of Kalshi's rungs, its price after the taker fee (`kalshi_net`,
+0.07 x price x (1 - price) per $1 contract) is kept as `kalshi_over` / `kalshi_under` and becomes
+the best price, or the best at Ryan's books (now DraftKings, FanDuel and Kalshi), wherever it
+beats what is there. Elsewhere there is no Kalshi price for the same bet. A pick at Kalshi is
+logged and graded at the after-fee price. Nothing is known about the size available at a Kalshi
+price. If the Kalshi call fails the picks are made without it.
+
+**Who counts as out, game by game (Dec 3, 2026; Ryan's choice B; `pipeline.game_outs`).** The list
+used to be applied whole to every game for the next three days, so a star resting one night of a
+back-to-back was still counted out two days later (Philadelphia at Atlanta on Dec 4 sat 13 points
+from its line). Now a listed player is out unless a check shows otherwise:
+- **Tonight's games:** everyone listed Out or Doubtful. For a game tipping within 90 minutes, the
+  build and the pre-tip updates read ESPN's game summary; a listed player in the posted starting
+  five (both teams must show five) is counted as playing for that game, and the card says so.
+  If the page can't be read or the lineups aren't posted, the list stands.
+- **Later days:** a player ESPN expects back on or before the game's date (`details.returnDate`)
+  is left off; a player with no return date, and everyone when the list came from the official
+  report (which has none), stays out. The card says "Injuries as of today's report."
+Both inputs follow the per-game list: missing players and lineup strength (`impact.today_by` fits
+the ratings once). Return dates are estimates and are often the next game, so a player still hurt
+can be counted as playing a day ahead until the list updates. Tonight's player projections still
+use the whole list. Whether ESPN posts starters before tip has not been seen from here: the build
+log's "injuries by game" line and the pre-tip log show when the check fires.
+
+## When the boards are built, and the Watchdog
+
+The NBA and college boards are built twice a day, at about 11 AM and 5 PM Eastern
+(`.github/workflows/update-nba.yml`). GitHub starts timed runs when it gets to them: in late
+November 2026 they started 5 to 7 hours late, and from Nov 30 to Dec 2 they started 13 to 22 hours
+late, so no board was built in the evening and no NBA prop lines were read for three nights. Three
+things now cover that (Dec 2, 2026):
+
+- **Watchdog** (`.github/workflows/watchdog.yml`, rules in `scripts/watchdog.py`): from 20 minutes
+  to 4 hours after each scheduled time, if no build has been created and none is running, it starts
+  one. It chains itself, like the football repo's Watchdog; set the repository variable
+  `WATCHDOG_CHAIN` to `off` to stop it. It never edits files.
+- **Props by time to tip** (`oddsapi.props.due`): a build reads a game's prop lines when the tip is
+  no more than six hours away. The old rule was "4 PM Eastern or later", which a build that started
+  at the wrong hour failed. Afternoon games now get props from the morning build.
+- **Props backstop** (`scripts/props_backstop.py`, run by the pre-tip loop every 30 minutes): if a
+  game tips within three hours and today's player log has no prop line for it, it starts one build,
+  unless one is running or was created in the last 2.5 hours.
+
+**NBA injury source probe (Dec 2, 2026; by hand).** `experiments/nba_injury_source_probe.py` and the
+**NBA injury source probe** Action check whether the NBA's official injury report can be fetched from
+a GitHub runner and how well its player names match ESPN's, as a possible fallback for when ESPN's
+injury list can't be reached. It writes only `experiments/out/nba_injury_source_probe/` and feeds
+nothing. NBA.com's terms limit reuse of its materials; the report's own terms have not been read.
 
 ## The value board
 
@@ -291,6 +425,56 @@ NBA threes projections use the opponent's three-point **attempts** allowed a gam
 `claude/nba-threes-attempts-opponent-test-results-2026-11-30.md`; script
 `experiments/threes_attempts_opp_test.py`). Provisional; recheck on the full 2026-27 season. College
 unchanged. Off switch: `State.threes_by_attempts` in `nbamodel/players.py`.
+
+## Bet-time tests of the two hindsight inputs (Dec 3, 2026)
+
+From the outside review (Dec 2). Plans and amendments were written before any scoring (Project docs
+`claude/plan-nba-bet-time-weight-test-2026-12-03.md`, `claude/plan-cbb-roster-prior-bet-time-test-2026-12-03.md`
+and their amendments). Nothing on the boards changed. Result files: `experiments/out/nba_bettime/`,
+`experiments/out/cbb_roster_prior/`.
+
+### NBA: no weight earned against the closing line (`experiments/nba_bettime_test.py`)
+
+The backtest's lineup-strength and missing-player inputs know who played. Version A rebuilds lineup
+strength the way the live board does (the last five games' rotation, nobody taken out) and sets missing
+players to zero. One weight per piece is fitted on 2021-23 and held at zero or above.
+
+| Version | Piece | Weight fitted on 2021-23 | Result |
+|---|---|---|---|
+| Current (knows who played) | Spread | 0.112 ± 0.089 | Fails tuning: 2 of 4 (average miss +0.0004, bets at 2+ points 708-651, -0.5%). Holdout 2024-26, shown for reference: no measure better by 1 SE |
+| Current | Total | -0.196 ± 0.071, held at 0 | No weight |
+| A (rotation only) | Spread | -0.000 ± 0.066, held at 0 | No weight; the holdout was not read |
+| A | Total | -0.110 ± 0.067, held at 0 | No weight; the holdout was not read |
+
+**Not kept. The live spread weight stays 0** (`pipeline.LIVE_SIDE_WEIGHT`). Even with hindsight the model does
+not beat the closing spread on any measure by one standard error. Version B (players the official injury
+report listed Out or Doubtful an hour before tip, `experiments/nba_report_outs.py`) **was not run**: the
+report reader crashed on GitHub's runners after about 15 minutes on every attempt, so no season's inputs
+were completed. It sits between A and the current version in what it knows.
+
+### College: the roster prior at bet time is a trade-off, nothing kept (`experiments/cbb_roster_prior_test.py`)
+
+`roster.py` reads a season's roster from the whole season's box scores. A uses only players seen in the
+team's earlier games; B the same from a team's fourth game. Both took `carry` 0.95 and `roster_k` 0.45 from
+the 2016-18 grid. Candidate minus no roster prior (N), the board's blended margin; negative is better
+except bets.
+
+| | Average miss | Squared miss | Average miss Nov-Dec | Bets at 3+ points, Nov-Dec, units per game |
+|---|---|---|---|---|
+| A, tuning 2016-18 | -0.0159 | -0.269 | -0.0297 | -0.0047 (worse) |
+| B, tuning | -0.0153 | -0.259 | -0.0297 | +0.0201 |
+| B, holdout 2019-23 | -0.0136 ± 0.0035 | -0.475 ± 0.089 | -0.0255 ± 0.0080 | -0.0017 ± 0.0091 (not better) |
+| Current full-season roster, holdout (reference) | -0.0111 ± 0.0036 | -0.331 ± 0.091 | -0.0278 ± 0.0086 | -0.0031 ± 0.0085 |
+
+- **A: not kept** (3 of 4 on tuning, so the holdout was not read).
+- **B: trade-off, 7 of 8.** More accurate than no prior on every miss measure (3 to 5 standard errors on the
+  holdout); no better as a bet against ESPN's spread.
+- The hindsight in the current roster did not flatter the backtest: the bet-time version is as accurate.
+- After the fact, not part of the rule: A and B changed `carry` as well as the roster, and N did not. Against
+  no roster prior at the same `carry` 0.95, B's holdout gains are -0.0041 ± 0.0033, -0.192 ± 0.083,
+  -0.0094 ± 0.0076 and bets +0.0093 ± 0.0082. So about two thirds of B's gain over N came from `carry`.
+  2024-26 (no ESPN spread; reported only): average miss -0.0156 ± 0.0044.
+- The day-by-day code reproduces the board's backtest when given the whole season (largest difference 3e-14).
 
 ### Prop Ladder sweet spot with the model agreeing (Nov 30, 2026): not kept
 

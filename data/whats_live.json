@@ -1,0 +1,35 @@
+{
+  "_about": "Every basketball model change that is live but provisional, with where its setting is and the rule that decides it. scripts/whats_live.py --check reads each setting's current value from the code. Add a row here in the same pull request that applies a provisional change, and remove or move it when the recheck decides it. CONVENTIONS.md, \"What's live\".",
+  "recheck": {"when": "After the 2026-27 NBA season", "reads": ["claude/nba-matchup-grades-test-results-2026-11-30.md", "claude/nba-threes-attempts-opponent-test-results-2026-11-30.md"]},
+  "applied": [
+    {
+      "id": "nba-matchup-adjustment", "league": "NBA", "area": "Player projections", "since": "2026-11-30",
+      "title": "Matchup grade in points and rebounds",
+      "basis": "Ryan's call; not kept under the rule (three of four measures)",
+      "what": "Tonight's points and rebounds projections are multiplied by the player's matchup grade to the power 0.15. The Players page, prop picks and King of the Court use them. Assists and threes are unchanged; their grades are display only.",
+      "settings": [
+        {"label": "matchup.APPLY", "file": "nbamodel/matchup.py", "regex": "^APPLY = (\\{[^}]*\\})"}
+      ],
+      "off": "Empty matchup.APPLY.",
+      "unseen": "The full 2026-27 season.",
+      "rule": "Comes off for a stat if the adjusted projection is worse than the unadjusted one on the full 2026-27 season on any of the test's four measures. A mixed result goes to Ryan.",
+      "code": ["nbamodel/matchup.py", "nbamodel/pipeline.py"],
+      "docs": ["claude/plan-nba-matchup-grades-2026-11-30.md", "claude/nba-matchup-grades-test-results-2026-11-30.md", "README.md: Matchup grades"]
+    },
+    {
+      "id": "nba-threes-by-attempts", "league": "NBA", "area": "Player projections", "since": "2026-11-30",
+      "title": "Threes opponent adjustment from attempts",
+      "basis": "Kept under the rule",
+      "what": "NBA threes projections use the opponent's three-point attempts allowed a game against the league's, not threes made, which carry the shooting luck. College is unchanged.",
+      "settings": [
+        {"label": "State.threes_by_attempts", "file": "nbamodel/players.py", "regex": "^        self\\.threes_by_attempts = ([^\\n]+)"}
+      ],
+      "off": "Set State.threes_by_attempts = False in nbamodel/players.py.",
+      "unseen": "The full 2026-27 season.",
+      "rule": "Goes back to threes made if the attempts version is worse on the full 2026-27 season on the test's measures.",
+      "code": ["nbamodel/players.py"],
+      "docs": ["claude/plan-nba-threes-attempts-opponent-test-2026-11-30.md", "claude/nba-threes-attempts-opponent-test-results-2026-11-30.md", "README.md: Threes opponent adjustment from attempts"]
+    }
+  ],
+  "waiting": []
+}
