@@ -69,6 +69,13 @@ def today_props(game_teams, day_iso):
             print("  props failed for", home, away, repr(ex))
             continue
         GAME_LINES[gid] = _game_lines(ev, home)
+        try:                                          # Kalshi's rungs for the same game; the picks go on without them
+            kev, _ = client.get(f"/sports/{client.SPORTS['nba']}/events/{eid}/odds", bookmakers=KALSHI,
+                                markets=",".join(ALT_MARKETS), oddsFormat="american")
+            kalshi = parse_kalshi(kev)
+        except Exception as ex:
+            print("  Kalshi props not read for", home, away, repr(ex))
+            kalshi = {}
         quotes = {}
         for bk in ev.get("bookmakers", []):
             for m in bk.get("markets", []):
@@ -90,14 +97,74 @@ def today_props(game_teams, day_iso):
             if not any(q[0] == line for q in qs):        # median between two lines: the more common one
                 line = statistics.mode(q[0] for q in qs)
             at = [q for q in qs if q[0] == line]
-            g.setdefault(who, {})[stat] = {"line": line, "over": median_price(q[1] for q in at),
-                                           "under": median_price(q[2] for q in at), "books": len(qs), **_best(at)}
+            g.setdefault(who, {})[stat] = with_kalshi({"line": line, "over": median_price(q[1] for q in at),
+                                                       "under": median_price(q[2] for q in at), "books": len(qs), **_best(at)},
+                                                      kalshi.get((who, stat)))
         out[gid] = g
     return out
 
 
 OFFSHORE = {"betonlineag", "bovada", "mybookieag", "betus", "lowvig"}
-MY_BOOKS = ("draftkings", "fanduel")       # where Ryan bets props (Kalshi's player props are not read here)
+MY_BOOKS = ("draftkings", "fanduel", "kalshi")   # where Ryan bets props
+
+# ---- Kalshi (Dec 3, 2026; Ryan asked for it after the probe in claude/kalshi-nba-props-probe-2026-12-03.md)
+# The Odds API carries Kalshi's NBA player props only as alternate lines: points every 5 (4.5,
+# 9.5, ...), rebounds and assists every 2 (1.5, 3.5, ...), threes every 1, both sides priced. One
+# more call per game, naming Kalshi alone (4 markets x 1 = 4 credits; the main read is 6). Kalshi
+# is a place to bet, not part of the consensus: the line and the market's no-vig chance still
+# come from the sportsbooks, and Kalshi joins only where the consensus line is one of its rungs.
+# Its prices are taken after its fee.
+KALSHI = "kalshi"
+KALSHI_TAKER = 0.07                              # fee per $1 contract: 0.07 x price x (1 - price), as on the football boards
+ALT_MARKETS = {k + "_alternate": v for k, v in MARKETS.items()}
+
+
+def kalshi_net(price) -> int:
+    """An American price at Kalshi after the taker fee: the contract price plus the fee is what a
+    $1 payout costs, so -150 (60 cents) is about -161."""
+    p = 1 / _dec(float(price))
+    cost = min(max(p + KALSHI_TAKER * p * (1 - p), 1e-6), 1 - 1e-6)
+    return int(round(-100 * cost / (1 - cost) if cost >= 0.5 else 100 * (1 - cost) / cost))
+
+
+def parse_kalshi(ev: dict) -> dict:
+    """{(normalized player, stat): {line: {"over": net price, "under": net price}}} from an event's
+    alternate prop markets, Kalshi's rows only."""
+    out = {}
+    for bk in (ev or {}).get("bookmakers", []):
+        if bk.get("key") != KALSHI:
+            continue
+        for m in bk.get("markets", []):
+            stat = ALT_MARKETS.get(m.get("key"))
+            if not stat:
+                continue
+            for o in m.get("outcomes", []):
+                side, who = str(o.get("name", "")).lower(), o.get("description") or ""
+                if side not in ("over", "under") or o.get("point") is None or o.get("price") is None or not who:
+                    continue
+                out.setdefault((_norm(who), stat), {}).setdefault(float(o["point"]), {})[side] = kalshi_net(o["price"])
+    return out
+
+
+def with_kalshi(entry: dict, rungs: dict | None) -> dict:
+    """Add Kalshi to one player-stat entry when it prices the consensus line: `kalshi_over` and
+    `kalshi_under` (after the fee), and Kalshi as the best price, or the best at Ryan's books,
+    wherever it beats what is there. Nothing changes when Kalshi has no rung at the line."""
+    at = (rungs or {}).get(float(entry["line"])) if entry.get("line") is not None else None
+    if not at:
+        return entry
+    for side in ("over", "under"):
+        k = at.get(side)
+        if k is None:
+            continue
+        entry[f"kalshi_{side}"] = k
+        for pre in ("best", "mine"):
+            cur = entry.get(f"{pre}_{side}")
+            if pre == "best" and cur is None:
+                continue                       # no sportsbook price at all: the entry is not a pick candidate
+            if cur is None or _dec(k) > _dec(cur):
+                entry[f"{pre}_{side}"], entry[f"{pre}_{side}_book"] = k, KALSHI
+    return entry
 
 
 def _dec(p):

@@ -27,11 +27,12 @@ LOG = ROOT / "docs" / "lines" / "nba_prop_picks.csv"
 OUT = ROOT / "docs" / "nba" / "prop_picks.json"
 COLS = ["date", "game_id", "athlete_id", "name", "team", "opp", "stat", "side", "line", "price", "book", "chance",
         "model_chance", "market_chance", "edge", "projection", "my_price", "my_book", "my_edge"]
-MY_BOOKS = ("DraftKings", "FanDuel")        # where Ryan bets props; every book is still shown, marked (Dec 3, 2026)
+MY_BOOKS = ("DraftKings", "FanDuel", "Kalshi")   # where Ryan bets props; every book is still shown, marked (Dec 3, 2026).
+                                                 # A Kalshi price is after its fee (oddsapi.props.kalshi_net)
 BOOKS = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "williamhill_us": "Caesars",
          "betrivers": "BetRivers", "fanatics": "Fanatics", "espnbet": "ESPN BET", "hardrockbet": "Hard Rock",
          "ballybet": "Bally Bet", "pointsbetus": "PointsBet", "unibet_us": "Unibet", "betparx": "betPARX",
-         "circasports": "Circa"}
+         "circasports": "Circa", "kalshi": "Kalshi"}
 
 
 # The page's blurb. It quoted only the every-positive-edge result (+0.1%) until Dec 3, 2026, though
