@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write     # scripts/props_backstop.py may start one board build when a game near tip has no prop lines
 
 concurrency:
   group: pretip
@@ -50,6 +51,7 @@ jobs:
       - name: Pre-tip updates every 30 minutes until the end time
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -63,6 +65,7 @@ jobs:
             git pull -q --rebase origin main || true      # the board update may have changed the feed
             python -m nbamodel.pretip || echo "pre-tip run failed"
             python -m oddsapi.circa_log || echo "circa log failed"     # record-only Circa + Pinnacle lines, 6 credits
+            python scripts/props_backstop.py || echo "props backstop failed"   # starts a board build if a game near tip has no prop lines
             for f in docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa; do git add "$f" 2>/dev/null || true; done
             if ! git diff --staged --quiet; then
               git commit -q -m "Pre-tip update ($(date -u +%Y-%m-%dT%H:%MZ))"

@@ -5,8 +5,8 @@ the median over and under prices at it).
 Since 2026-11-18 the same call also asks for first-half spreads and totals (Ryan chose to log them
 live rather than buy history), reduced the same way to one consensus line per game.
 
-Cost: about 6 credits per game (one per market returned). The pipeline calls it once a day, on the
-late-afternoon run, so a full slate costs roughly 40 to 90 credits.
+Cost: about 6 credits per game (one per market returned). The pipeline reads a game's props on any
+run inside the six hours before its tip (`due`), so a full slate costs roughly 40 to 90 credits a run.
 """
 from __future__ import annotations
 
@@ -18,6 +18,29 @@ from . import client
 MARKETS = {"player_points": "points", "player_rebounds": "rebounds", "player_assists": "assists", "player_threes": "threes"}
 GAME_MARKETS = ["spreads_h1", "totals_h1"]
 GAME_LINES = {}     # filled by today_props: {game_id: {"h1_spread", "h1_spread_home_price", ...}}
+WINDOW_HOURS = 6    # a game's props are read on runs inside this many hours before its tip
+
+
+def due(tips, now, hours=WINDOW_HOURS):
+    """The games whose props this run should read: tip still ahead and no more than `hours` away.
+
+    tips: {game_id: tip time or None}; now: the same clock (both timezone-aware). A game with no tip
+    time falls back to the old clock rule (4 PM New York time or later).
+
+    Until Dec 2, 2026 the rule was the clock alone ("4 PM or later"). GitHub started the scheduled
+    builds at 1:45 AM, 8:55 AM and 12:30 PM for three days, each one failed that test, and no props
+    were read. Keyed to the tip, a build at any hour does the right thing, afternoon games included.
+    """
+    out = set()
+    for gid, tip in tips.items():
+        if tip is None or tip != tip:                      # missing or NaT
+            if now.hour >= 16:
+                out.add(gid)
+            continue
+        ahead = (tip - now).total_seconds()
+        if 0 < ahead <= hours * 3600:
+            out.add(gid)
+    return out
 
 
 def _norm(name):
