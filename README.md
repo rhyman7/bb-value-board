@@ -180,7 +180,19 @@ still shown. A pick at a book other than DraftKings or FanDuel is marked "Not yo
 best price at those two for the same bet (`my_price`, `my_book`, `my_edge`, from `oddsapi.props._best`'s
 `mine_*` fields), and a **My books only** switch keeps the picks that clear the bar there, at that
 price. The record is split the same way (`record.by_books`). The blend and the 3% bar are unchanged;
-Kalshi's player props are not read.
+
+**Kalshi on the prop picks (Dec 3, 2026; Ryan asked for it; `oddsapi/props.py`).** The Odds API
+carries Kalshi's NBA player props only as alternate lines (probe:
+`claude/kalshi-nba-props-probe-2026-12-03.md` in the project docs): points every 5 (4.5, 9.5, ...),
+rebounds and assists every 2, threes every 1, both sides priced. Each prop read makes one more call
+per game naming Kalshi alone (4 credits; the main read is 6). Kalshi is a place to bet, not part of
+the consensus: the line and the market's no-vig chance still come from the sportsbooks. Where a
+player's consensus line is one of Kalshi's rungs, its price after the taker fee (`kalshi_net`,
+0.07 x price x (1 - price) per $1 contract) is kept as `kalshi_over` / `kalshi_under` and becomes
+the best price, or the best at Ryan's books (now DraftKings, FanDuel and Kalshi), wherever it
+beats what is there. Elsewhere there is no Kalshi price for the same bet. A pick at Kalshi is
+logged and graded at the after-fee price. Nothing is known about the size available at a Kalshi
+price. If the Kalshi call fails the picks are made without it.
 
 **Who counts as out, game by game (Dec 3, 2026; Ryan's choice B; `pipeline.game_outs`).** The list
 used to be applied whole to every game for the next three days, so a star resting one night of a

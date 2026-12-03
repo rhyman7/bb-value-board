@@ -68,8 +68,8 @@
   const STAT = { points: "points", rebounds: "rebounds", assists: "assists", threes: "3-pointers" };
   function pickCard(p) {
     return `<article class="eb-pk"><div class="h">${chip(p.team, "sm")}<div><b>${esc(p.name)}</b><small>${esc(p.team)} vs ${esc(p.opp)} · projected ${f1(p.projection)}</small></div></div>
-      <div class="bet">${p.side === "over" ? "Over" : "Under"} ${f1(p.line)} ${STAT[p.stat] || esc(p.stat)}<small>${am(p.price)} ${esc(p.book || "")}</small></div>
-      ${p.mine === false ? `<div class="src"><span class="eb-tag warn">Not your book</span> ${p.my_price != null ? `${esc(p.my_book)} has it at ${am(p.my_price)}` : "No price at DraftKings or FanDuel"}</div>` : ""}
+      <div class="bet">${p.side === "over" ? "Over" : "Under"} ${f1(p.line)} ${STAT[p.stat] || esc(p.stat)}<small>${am(p.price)} ${esc(p.book || "")}${p.book === "Kalshi" ? " after fee" : ""}</small></div>
+      ${p.mine === false ? `<div class="src"><span class="eb-tag warn">Not your book</span> ${p.my_price != null ? `${esc(p.my_book)} has it at ${am(p.my_price)}${p.my_book === "Kalshi" ? " after fee" : ""}` : "No price at DraftKings, FanDuel or Kalshi"}</div>` : ""}
       <div class="nums n3"><div><span>Blend</span><b>${Math.round(100 * p.chance)}%</b></div><div><span>Price</span><b>${am(p.price)}</b></div><div><span>Claimed edge</span><b>+${(100 * p.edge).toFixed(1)}%</b></div></div>
       <div class="src">Blend = 30% model (${Math.round(100 * p.model_chance)}%) + 70% market (${Math.round(100 * p.market_chance)}%)</div></article>`;
   }

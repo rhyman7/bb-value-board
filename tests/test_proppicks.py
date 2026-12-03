@@ -69,4 +69,35 @@ def test_tonights_picks_survive_the_csv_round_trip(tmp_path, monkeypatch):
     proppicks.grade(2027, date(2026, 12, 3), tonight)
     out = json.loads((tmp_path / "out.json").read_text())
     assert out["tonight"][0]["my_price"] is None and out["tonight"][0]["price"] == 120
-    assert out["my_books"] == ["DraftKings", "FanDuel"] and out["min_edge"] > 0
+    assert out["my_books"] == ["DraftKings", "FanDuel", "Kalshi"] and out["min_edge"] > 0
+
+
+def test_kalshi_joins_only_at_its_rungs_and_after_its_fee():
+    """oddsapi.props: Kalshi's alternate rungs, priced after the taker fee, become the best price
+    (and the best at Ryan's books) only where the consensus line is one of them."""
+    from oddsapi import props as OP
+    assert OP.kalshi_net(-150) == -161 and OP.kalshi_net(100) == -107 and OP.kalshi_net(400) < 400
+    ev = {"bookmakers": [
+        {"key": "kalshi", "markets": [{"key": "player_assists_alternate", "outcomes": [
+            {"name": "Over", "description": "Trae Young", "point": 7.5, "price": 130},
+            {"name": "Under", "description": "Trae Young", "point": 7.5, "price": -150},
+            {"name": "Over", "description": "Trae Young", "point": 9.5, "price": 300}]},
+            {"key": "player_points", "outcomes": [{"name": "Over", "description": "Trae Young", "point": 24.5, "price": 100}]}]},
+        {"key": "draftkings", "markets": [{"key": "player_assists_alternate", "outcomes": [
+            {"name": "Over", "description": "Trae Young", "point": 7.5, "price": 500}]}]}]}
+    k = OP.parse_kalshi(ev)
+    assert set(k) == {("traeyoung", "assists")} and set(k[("traeyoung", "assists")]) == {7.5, 9.5}
+    rungs = k[("traeyoung", "assists")]
+    base = lambda line: {"line": line, "over": -110, "under": -110, "books": 5, "best_over": 105, "best_over_book": "betmgm",
+                         "best_under": -105, "best_under_book": "fanduel", "mine_over": -112, "mine_over_book": "fanduel",
+                         "mine_under": -105, "mine_under_book": "fanduel"}
+    e = OP.with_kalshi(base(7.5), rungs)
+    assert e["kalshi_over"] == OP.kalshi_net(130) and e["kalshi_under"] == OP.kalshi_net(-150)
+    assert (e["best_over"], e["best_over_book"]) == (OP.kalshi_net(130), "kalshi")         # +118 after the fee beats +105
+    assert (e["mine_over"], e["mine_over_book"]) == (OP.kalshi_net(130), "kalshi")
+    assert (e["best_under"], e["best_under_book"], e["mine_under_book"]) == (-105, "fanduel", "fanduel")   # -161 does not beat -105
+    assert OP.with_kalshi(base(8.5), rungs) == base(8.5)                                      # not one of Kalshi's rungs
+    assert OP.with_kalshi(base(7.5), None) == base(7.5)
+    no_mine = {k_: v for k_, v in base(7.5).items() if not k_.startswith("mine_")}
+    assert OP.with_kalshi(no_mine, rungs)["mine_under_book"] == "kalshi"                      # the only one of his books with a price
+    assert proppicks.BOOKS["kalshi"] == "Kalshi" and "Kalshi" in proppicks.MY_BOOKS
