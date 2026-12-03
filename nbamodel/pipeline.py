@@ -78,11 +78,43 @@ def upcoming(season, today):
     return s
 
 
-def current_missing(g, season, inj):
+def injury_returns() -> dict:
+    """{athlete_id: date} ESPN expects each listed player back, from the list injuries() last read."""
+    return dict(injuryreport.LAST_RETURNS)
+
+
+LINEUP_WINDOW_MIN = 90      # how close to tip a game's starting lineup is looked for
+
+
+def game_outs(sched, inj, returns, now, starters=None) -> dict:
+    """Who counts as out for each scheduled game (Dec 3, 2026; Ryan's choice B):
+    {game_id: {"out": {athlete_id: status}, "started": [athlete ids], "later": bool}}.
+
+    A listed player is out unless a check shows him in the starting lineup: for a game tipping
+    within LINEUP_WINDOW_MIN, a listed player in ESPN's posted starting five is taken off
+    (`started`). For a game on a later day (`later`), a player ESPN expects back by then is left
+    off (injuryreport.out_for_day). With no injury list every entry's `out` is None."""
+    starters = starters or injuryreport.starters
+    today = now.date()
+    res = {}
+    for x in sched.itertuples():
+        gid, gday = str(x.game_id), x.day
+        out = injuryreport.out_for_day(inj, returns, gday, today)
+        started = []
+        mins = (x.et - now).total_seconds() / 60
+        if out and gday <= today and 0 < mins <= LINEUP_WINDOW_MIN:
+            five = starters(gid)
+            started = sorted(a for a in out if a in five)
+            out = {a: s for a, s in out.items() if a not in five}
+        res[gid] = {"out": out, "started": started, "later": gday > today}
+    return res
+
+
+def current_missing(g, season, inj, refresh: bool = True):
     """Missing value per team id for today, from the injury report, valued like the backtest."""
     if inj is None:
         return {}, {}, {}
-    pb = availability.player_box(season, refresh=True)
+    pb = availability.player_box(season, refresh=refresh)
     played = pb[pb.minutes > 0].sort_values("date")
     try:
         prev = availability.player_box(season - 1)
@@ -169,11 +201,21 @@ def run(do_backtest: bool = False):
 
     sched = upcoming(season, today)
     inj = injuries(season)
-    miss, miss_names, miss_detail = current_missing(g, season, inj)
-    # impact ratings as of today and each team's lineup strength tonight (players listed out left off).
+    # who is out is settled per game (game_outs): the list as read for tonight, less anyone in a
+    # posted starting five, and for later days less anyone expected back by then. The two inputs
+    # that depend on it are worked out once per distinct list.
+    outs = game_outs(sched, inj, injury_returns(), now)
+    out_keys = {frozenset(v["out"] or {}) for v in outs.values()} | {frozenset(inj or {})}
+    miss_by = {}
+    for n_key, k in enumerate(sorted(out_keys, key=sorted)):
+        miss_by[k] = current_missing(g, season, None if inj is None else {a: inj.get(a, "out") for a in k}, refresh=n_key == 0)
+    # impact ratings as of today and each team's lineup strength (players counted out left off).
     # A game-model input: once the season is under way a failure stops the build (guard.py).
-    imp_str, imp_rating, imp_names = guard.required(lambda: impact.today(season, set(inj or {})), "impact ratings",
-                                                    bool((pool.season == season).any()), ({}, {}, {}))
+    imp_by, imp_rating, imp_names = guard.required(lambda: impact.today_by(season, {k: set(k) for k in out_keys}), "impact ratings",
+                                                   bool((pool.season == season).any()), ({}, {}, {}))
+    n_started = sum(len(v["started"]) for v in outs.values())
+    n_back = sum(len(inj or {}) - len(v["out"] or {}) for v in outs.values() if v["later"])
+    print(f"injuries by game: {n_started} listed players found in a starting lineup; {n_back} left off later-day games as expected back")
     lines = line_log.espn_lines("nba", sorted(set(sched.day)))
     fresh = {k for k, v in lines.items() if v[0] is not None or v[2] is not None}   # lines ESPN still posts
     lines = line_log.with_logged("nba", lines)    # games already under way keep their last line
@@ -200,6 +242,10 @@ def run(do_backtest: bool = False):
             ds = [d for d in this[(this.home_id == tid) | (this.away_id == tid)].date if 0 < (gday - d).days <= 6]
             return len(ds)
         rh, ra = R.get(hid, (0, 0, 0)), R.get(aid, (0, 0, 0))
+        og = outs.get(str(x.game_id)) or {"out": inj, "started": [], "later": False}
+        ok = frozenset(og["out"] or {})
+        miss, miss_names, miss_detail = miss_by.get(ok, ({}, {}, {}))
+        imp_str = imp_by.get(ok, {})
         row = pd.DataFrame([{
             "off_h": rh[0], "def_h": rh[1], "pace_h": rh[2], "off_a": ra[0], "def_a": ra[1], "pace_a": ra[2],
             "lg_eff": mean, "lg_hca": hca, "lg_pace": pmean, "neutral": bool(x.neutral_site),
@@ -230,7 +276,10 @@ def run(do_backtest: bool = False):
             "imp": {"home": None if row.imp_h is None or pd.isna(row.imp_h) else round(float(row.imp_h), 3),
                     "away": None if row.imp_a is None or pd.isna(row.imp_a) else round(float(row.imp_a), 3)},
             "missing": {"away": round(float(row.miss_a), 1), "home": round(float(row.miss_h), 1),
-                        "away_names": miss_names.get(aid, []), "home_names": miss_names.get(hid, [])},
+                        "away_names": miss_names.get(aid, []), "home_names": miss_names.get(hid, []),
+                        # how the out list for this game was settled (game_outs), for the card's note
+                        "later_day": bool(og["later"]),
+                        "started": [imp_names.get(a, str(a)) for a in og["started"]]},
         })
 
     teams = {}

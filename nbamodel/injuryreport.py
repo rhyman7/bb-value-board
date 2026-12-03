@@ -58,11 +58,76 @@ def parse_espn(js: dict) -> dict:
     return out
 
 
+def parse_espn_returns(js: dict) -> dict:
+    """{athlete_id: date} ESPN expects each Out or Doubtful player back (details.returnDate); players
+    with no date are left out."""
+    out = {}
+    for team in js.get("injuries", []):
+        for it in team.get("injuries", []):
+            st = (it.get("status") or "").lower()
+            aid = availability.espn_athlete_id(it.get("athlete") or {})
+            raw = str(((it.get("details") or {}).get("returnDate")) or "")[:10]
+            if not (aid and st in OUT_LIKE and raw):
+                continue
+            try:
+                out[int(aid)] = datetime.strptime(raw, "%Y-%m-%d").date()
+            except ValueError:
+                pass
+    return out
+
+
+# The return dates of the last list read() returned: {} when it came from the official report,
+# which has none. pipeline.injury_returns() hands them to the build.
+LAST_RETURNS: dict = {}
+
+
+def out_for_day(inj: dict | None, returns: dict | None, game_day, today) -> dict | None:
+    """Who counts as out for a game on `game_day` (Dec 3, 2026; Ryan's choice B). Tonight's games:
+    everyone on the list. A later day: a player ESPN expects back on or before that day is left
+    off, so one night's rest does not carry to the next game; a player with no return date stays
+    out. Before this the whole list was applied to every game for three days."""
+    if inj is None:
+        return None
+    if game_day <= today:
+        return dict(inj)
+    returns = returns or {}
+    return {a: s for a, s in inj.items() if returns.get(a) is None or returns[a] > game_day}
+
+
+ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={}"
+
+
+def parse_starters(js: dict) -> set:
+    """Athlete ids flagged `starter` in ESPN's game summary (boxscore.players[].statistics[0]
+    .athletes[]). Empty unless both teams show exactly five: a lineup that is not posted yet, or
+    half posted, is no evidence."""
+    teams = []
+    for t in ((js.get("boxscore") or {}).get("players") or []):
+        ath = ((t.get("statistics") or [{}])[0] or {}).get("athletes") or []
+        five = {int(a["athlete"]["id"]) for a in ath if a.get("starter") and (a.get("athlete") or {}).get("id")}
+        teams.append(five)
+    if len(teams) != 2 or any(len(f) != 5 for f in teams):
+        return set()
+    return teams[0] | teams[1]
+
+
+def starters(game_id, fetch=None) -> set:
+    """The posted starting ten for one game; empty when not posted or the page can't be read."""
+    try:
+        return parse_starters((fetch or _json)(ESPN_SUMMARY.format(game_id)))
+    except Exception as e:  # noqa: BLE001
+        print(f"starting lineup not read for {game_id}: {e!r}")
+        return set()
+
+
 def espn(tries: int = ESPN_TRIES, wait: float = ESPN_WAIT, fetch=None, sleep=time.sleep):
     """{athlete_id: status} for players ESPN lists Out or Doubtful; None if it can't be read."""
+    global LAST_RETURNS
     for i in range(1, tries + 1):
         try:
-            return parse_espn((fetch or _json)(ESPN_INJURIES))
+            js = (fetch or _json)(ESPN_INJURIES)
+            LAST_RETURNS = parse_espn_returns(js)
+            return parse_espn(js)
         except Exception as e:  # noqa: BLE001
             print(f"ESPN injury list not read, try {i} of {tries}: {e!r}")
             if i < tries:
@@ -155,6 +220,8 @@ def read(season: int | None = None):
         print("ESPN injury list " + ("came back empty" if inj is not None else "could not be read") + ": trying the NBA's official injury report")
         alt = official(season)
         if alt is not None:
+            global LAST_RETURNS
+            LAST_RETURNS = {}                    # the official report has no return dates
             return alt, "nba official report"
     if inj is not None:
         return inj, "espn"

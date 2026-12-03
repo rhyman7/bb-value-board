@@ -81,6 +81,8 @@
       if (g.missing.away_names && g.missing.away_names.length) out.push(`${esc(g.away)}: ${g.missing.away_names.map(esc).join(", ")}`);
       if (g.missing.home_names && g.missing.home_names.length) out.push(`${esc(g.home)}: ${g.missing.home_names.map(esc).join(", ")}`);
       if (out.length) foot.push(`<span class="out">Out: ${out.join("; ")}</span>`);
+      if (g.missing.started && g.missing.started.length) foot.push(`<span class="out">Listed out but in the starting lineup, counted as playing: ${g.missing.started.map(esc).join(", ")}</span>`);
+      if (g.missing.later_day) foot.push(`<span class="out">Injuries as of today's report. Players expected back by this game are counted as playing.</span>`);
     }
     if (g.spots && g.spots.length) foot.push(`<ul class="spots" aria-label="Situational spots">${g.spots.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`);
     return `

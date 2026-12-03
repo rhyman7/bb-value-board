@@ -1,5 +1,5 @@
 """Injury list: ESPN first, the NBA's official report as the fallback (nbamodel/injuryreport.py)."""
-from datetime import datetime
+from datetime import date, datetime
 
 from nbamodel import injuryreport as IR
 
@@ -67,3 +67,72 @@ def test_real_report_from_the_probe_matches_by_name():
     names = {IR.norm(p["name"]): i for i, p in enumerate(json.loads((d / "espn_players.json").read_text()))}    # the probe kept names, not ids
     out, n = IR.from_official(rows, names)
     assert n["listed"] == 58 and n["matched"] == 58 and n["g_league"] == 21 and not n["unmatched"]
+
+
+# ---- who counts as out for each game (Dec 3, 2026): return dates for later days, starting lineups tonight
+
+def _espn_item(aid, status, back=None):
+    it = {"status": status, "athlete": {"links": [{"href": f"https://www.espn.com/nba/player/_/id/{aid}/x"}]}, "details": {}}
+    if back:
+        it["details"]["returnDate"] = back
+    return it
+
+
+def test_return_dates_are_read_for_out_and_doubtful_players_only():
+    js = {"injuries": [{"injuries": [_espn_item(1, "Out", "2026-12-19"), _espn_item(2, "Day-To-Day", "2026-12-04"),
+                                     _espn_item(3, "Doubtful"), _espn_item(4, "Out", "not a date")]}]}
+    assert IR.parse_espn(js) == {1: "out", 3: "doubtful", 4: "out"}
+    assert IR.parse_espn_returns(js) == {1: date(2026, 12, 19)}
+    IR.espn(fetch=lambda url: js)
+    assert IR.LAST_RETURNS == {1: date(2026, 12, 19)}
+
+
+def test_later_day_games_leave_off_players_expected_back():
+    inj = {1: "out", 2: "out", 3: "doubtful"}
+    back = {1: date(2026, 12, 19), 2: date(2026, 12, 4)}          # 3 has no date: he stays out
+    today = date(2026, 12, 3)
+    assert IR.out_for_day(inj, back, today, today) == inj                          # tonight: the whole list
+    assert set(IR.out_for_day(inj, back, date(2026, 12, 4), today)) == {1, 3}      # back that day: counted as playing
+    assert set(IR.out_for_day(inj, back, date(2026, 12, 5), today)) == {1, 3}
+    assert set(IR.out_for_day(inj, {}, date(2026, 12, 5), today)) == {1, 2, 3}     # no dates (official report): all stay out
+    assert IR.out_for_day(None, back, today, today) is None
+
+
+def _summary(home, away):
+    team = lambda ids, n: {"statistics": [{"athletes": [{"starter": i < n, "athlete": {"id": str(a)}} for i, a in enumerate(ids)]}]}
+    return {"boxscore": {"players": [team(*away), team(*home)]}}
+
+
+def test_starting_lineup_counts_only_when_both_fives_are_posted():
+    full = _summary((range(10, 18), 5), (range(20, 28), 5))
+    assert IR.parse_starters(full) == set(range(10, 15)) | set(range(20, 25))
+    assert IR.parse_starters(_summary((range(10, 18), 5), (range(20, 28), 0))) == set()      # one side not posted
+    assert IR.parse_starters({}) == set() and IR.parse_starters({"boxscore": {}}) == set()
+    assert IR.starters("g", fetch=lambda url: full) == IR.parse_starters(full)
+    def boom(url):
+        raise OSError("down")
+    assert IR.starters("g", fetch=boom) == set()                                            # unreadable: the list stands
+
+
+def test_out_list_is_settled_per_game():
+    """pipeline.game_outs: a listed player in tonight's posted starting five is taken off for that
+    game only; later-day games use return dates and are never lineup-checked."""
+    import pandas as pd
+    from datetime import datetime, timedelta
+    from nbamodel import pipeline as P
+    now = datetime(2026, 12, 3, 18, 30, tzinfo=P.ET)
+    sched = pd.DataFrame({"game_id": ["soon", "late", "fri"],
+                          "et": [now + timedelta(minutes=30), now + timedelta(hours=4), now + timedelta(days=1)]})
+    sched["day"] = sched.et.dt.date
+    inj, back = {1: "out", 2: "doubtful", 3: "out"}, {3: date(2026, 12, 4)}
+    asked = []
+    def starters(gid):
+        asked.append(gid)
+        return {2, 50, 51, 52, 53, 60, 61, 62, 63, 64}
+    o = P.game_outs(sched, inj, back, now, starters=starters)
+    assert asked == ["soon"]                                                    # only a game about to tip is checked
+    assert set(o["soon"]["out"]) == {1, 3} and o["soon"]["started"] == [2] and not o["soon"]["later"]
+    assert set(o["late"]["out"]) == {1, 2, 3} and o["late"]["started"] == []
+    assert set(o["fri"]["out"]) == {1, 2} and o["fri"]["later"]
+    none = P.game_outs(sched, None, {}, now, starters=starters)
+    assert all(v["out"] is None for v in none.values())
