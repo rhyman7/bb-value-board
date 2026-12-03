@@ -1,0 +1,595 @@
+{
+ "plan": "claude/plan-nba-bet-time-weight-test-2026-12-03.md",
+ "tuning": [
+  2021,
+  2022,
+  2023
+ ],
+ "holdout": [
+  2024,
+  2025,
+  2026
+ ],
+ "versions": {
+  "current": {
+   "tuning_seasons": [
+    2021,
+    2022,
+    2023
+   ],
+   "sd_total": 18.1,
+   "pieces": {
+    "spread": {
+     "w": 0.112,
+     "w_raw": 0.112,
+     "w_se": 0.0885,
+     "tuning": {
+      "games": 3528,
+      "w": 0.112,
+      "mae": {
+       "line": 10.351119614512472,
+       "blend": 10.351553268916074,
+       "diff": 0.00043365440360361825,
+       "se": 0.004844504787463208
+      },
+      "rmse": {
+       "line": 13.229499098613928,
+       "blend": 13.226495722953558,
+       "diff_mse": -0.07945729091798658,
+       "se_mse": 0.12671357203340924
+      },
+      "brier": {
+       "line": 0.25,
+       "blend": 0.24997007192677617,
+       "diff": -2.9928073223807564e-05,
+       "se": 0.0001577285968617372,
+       "n": 3466,
+       "murphy": {
+        "current": {
+         "n": 3466,
+         "brier": 0.25,
+         "reliability": 3e-05,
+         "resolution": 0.0,
+         "uncertainty": 0.24997,
+         "within": 0.0,
+         "bins": [
+          [
+           0.5,
+           0.6,
+           3466,
+           0.5,
+           0.4945
+          ]
+         ]
+        },
+        "candidate": {
+         "n": 3466,
+         "brier": 0.24997,
+         "reliability": 2e-05,
+         "resolution": 6e-05,
+         "uncertainty": 0.24997,
+         "within": 4e-05,
+         "bins": [
+          [
+           0.4,
+           0.5,
+           1944,
+           0.4929,
+           0.4877
+          ],
+          [
+           0.5,
+           0.6,
+           1522,
+           0.5069,
+           0.5033
+          ]
+         ]
+        },
+        "change": {
+         "brier": -3e-05,
+         "reliability": -1e-05,
+         "resolution": 6e-05,
+         "within": 4e-05
+        }
+       }
+      },
+      "bets": {
+       "n": 1379,
+       "w": 708,
+       "l": 651,
+       "p": 20,
+       "roi": -0.005339837827147469,
+       "se": 0.025599848460542026
+      }
+     },
+     "tuning_better": {
+      "mae": false,
+      "rmse": true,
+      "brier": true,
+      "bets": false
+     },
+     "to_holdout": false,
+     "holdout": {
+      "games": 3693,
+      "w": 0.112,
+      "mae": {
+       "line": 10.626523151909018,
+       "blend": 10.626273475709798,
+       "diff": -0.0002496761992188883,
+       "se": 0.004292766089465724
+      },
+      "rmse": {
+       "line": 13.67396573362592,
+       "blend": 13.67032307710964,
+       "diff_mse": -0.09960585181951397,
+       "se_mse": 0.11939800979449625
+      },
+      "brier": {
+       "line": 0.25,
+       "blend": 0.24995477535201371,
+       "diff": -4.52246479862707e-05,
+       "se": 0.00013623209021877152,
+       "n": 3644,
+       "murphy": {
+        "current": {
+         "n": 3644,
+         "brier": 0.25,
+         "reliability": 0.0,
+         "resolution": 0.0,
+         "uncertainty": 0.25,
+         "within": 0.0,
+         "bins": [
+          [
+           0.5,
+           0.6,
+           3644,
+           0.5,
+           0.5014
+          ]
+         ]
+        },
+        "candidate": {
+         "n": 3644,
+         "brier": 0.24995,
+         "reliability": 4e-05,
+         "resolution": 0.0,
+         "uncertainty": 0.25,
+         "within": -9e-05,
+         "bins": [
+          [
+           0.4,
+           0.5,
+           2005,
+           0.4934,
+           0.5012
+          ],
+          [
+           0.5,
+           0.6,
+           1639,
+           0.5063,
+           0.5015
+          ]
+         ]
+        },
+        "change": {
+         "brier": -5e-05,
+         "reliability": 4e-05,
+         "resolution": 0.0,
+         "within": -9e-05
+        }
+       }
+      },
+      "bets": {
+       "n": 1291,
+       "w": 660,
+       "l": 614,
+       "p": 17,
+       "roi": -0.010844306738962039,
+       "se": 0.02704938479150587
+      }
+     },
+     "holdout_better_by_1se": {
+      "mae": false,
+      "rmse": false,
+      "brier": false,
+      "bets": false
+     },
+     "kept": false
+    },
+    "total": {
+     "w": 0.0,
+     "w_raw": -0.1957,
+     "w_se": 0.0714,
+     "tuning": {
+      "games": 3528,
+      "w": 0.0,
+      "mae": {
+       "line": 14.20734126984127,
+       "blend": 14.20734126984127,
+       "diff": 0.0,
+       "se": 0.0
+      },
+      "rmse": {
+       "line": 18.104271124143825,
+       "blend": 18.104271124143825,
+       "diff_mse": 0.0,
+       "se_mse": 0.0
+      },
+      "brier": {
+       "line": 0.25,
+       "blend": 0.25,
+       "diff": 0.0,
+       "se": 0.0,
+       "n": 3481,
+       "murphy": {
+        "current": {
+         "n": 3481,
+         "brier": 0.25,
+         "reliability": 4e-05,
+         "resolution": 0.0,
+         "uncertainty": 0.24996,
+         "within": 0.0,
+         "bins": [
+          [
+           0.5,
+           0.6,
+           3481,
+           0.5,
+           0.5065
+          ]
+         ]
+        },
+        "candidate": {
+         "n": 3481,
+         "brier": 0.25,
+         "reliability": 4e-05,
+         "resolution": 0.0,
+         "uncertainty": 0.24996,
+         "within": 0.0,
+         "bins": [
+          [
+           0.5,
+           0.6,
+           3481,
+           0.5,
+           0.5065
+          ]
+         ]
+        },
+        "change": {
+         "brier": 0.0,
+         "reliability": 0.0,
+         "resolution": 0.0,
+         "within": 0.0
+        }
+       }
+      },
+      "bets": {
+       "n": 1591,
+       "w": 740,
+       "l": 837,
+       "p": 14,
+       "roi": -0.10325124278612649,
+       "se": 0.02389305830812958
+      }
+     },
+     "tuning_better": {
+      "mae": false,
+      "rmse": false,
+      "brier": false,
+      "bets": false
+     },
+     "to_holdout": false,
+     "holdout": {
+      "games": 3693,
+      "w": 0.0,
+      "mae": {
+       "line": 14.294679122664501,
+       "blend": 14.294679122664501,
+       "diff": 0.0,
+       "se": 0.0
+      },
+      "rmse": {
+       "line": 17.879914950902393,
+       "blend": 17.879914950902393,
+       "diff_mse": 0.0,
+       "se_mse": 0.0
+      },
+      "brier": {
+       "line": 0.25,
+       "blend": 0.25,
+       "diff": 0.0,
+       "se": 0.0,
+       "n": 3658,
+       "murphy": {
+        "current": {
+         "n": 3658,
+         "brier": 0.25,
+         "reliability": 2e-05,
+         "resolution": 0.0,
+         "uncertainty": 0.24998,
+         "within": 0.0,
+         "bins": [
+          [
+           0.5,
+           0.6,
+           3658,
+           0.5,
+           0.5046
+          ]
+         ]
+        },
+        "candidate": {
+         "n": 3658,
+         "brier": 0.25,
+         "reliability": 2e-05,
+         "resolution": 0.0,
+         "uncertainty": 0.24998,
+         "within": 0.0,
+         "bins": [
+          [
+           0.5,
+           0.6,
+           3658,
+           0.5,
+           0.5046
+          ]
+         ]
+        },
+        "change": {
+         "brier": 0.0,
+         "reliability": 0.0,
+         "resolution": 0.0,
+         "within": 0.0
+        }
+       }
+      },
+      "bets": {
+       "n": 2004,
+       "w": 964,
+       "l": 1022,
+       "p": 18,
+       "roi": -0.07267283614589003,
+       "se": 0.021678151431234614
+      }
+     },
+     "holdout_better_by_1se": {
+      "mae": false,
+      "rmse": false,
+      "brier": false,
+      "bets": false
+     },
+     "kept": false
+    }
+   }
+  },
+  "A": {
+   "tuning_seasons": [
+    2021,
+    2022,
+    2023
+   ],
+   "sd_total": 18.09,
+   "pieces": {
+    "spread": {
+     "w": 0.0,
+     "w_raw": -0.0,
+     "w_se": 0.0659,
+     "tuning": {
+      "games": 3481,
+      "w": 0.0,
+      "mae": {
+       "line": 10.349324906636024,
+       "blend": 10.349324906636024,
+       "diff": 0.0,
+       "se": 0.0
+      },
+      "rmse": {
+       "line": 13.2227765571133,
+       "blend": 13.2227765571133,
+       "diff_mse": 0.0,
+       "se_mse": 0.0
+      },
+      "brier": {
+       "line": 0.25,
+       "blend": 0.25,
+       "diff": 0.0,
+       "se": 0.0,
+       "n": 3419,
+       "murphy": {
+        "current": {
+         "n": 3419,
+         "brier": 0.25,
+         "reliability": 2e-05,
+         "resolution": 0.0,
+         "uncertainty": 0.24998,
+         "within": 0.0,
+         "bins": [
+          [
+           0.5,
+           0.6,
+           3419,
+           0.5,
+           0.4952
+          ]
+         ]
+        },
+        "candidate": {
+         "n": 3419,
+         "brier": 0.25,
+         "reliability": 2e-05,
+         "resolution": 0.0,
+         "uncertainty": 0.24998,
+         "within": 0.0,
+         "bins": [
+          [
+           0.5,
+           0.6,
+           3419,
+           0.5,
+           0.4952
+          ]
+         ]
+        },
+        "change": {
+         "brier": 0.0,
+         "reliability": 0.0,
+         "resolution": 0.0,
+         "within": 0.0
+        }
+       }
+      },
+      "bets": {
+       "n": 1803,
+       "w": 861,
+       "l": 910,
+       "p": 32,
+       "roi": -0.07058942167095245,
+       "se": 0.022536042481600245
+      }
+     },
+     "tuning_better": {
+      "mae": false,
+      "rmse": false,
+      "brier": false,
+      "bets": false
+     },
+     "to_holdout": false,
+     "kept": false
+    },
+    "total": {
+     "w": 0.0,
+     "w_raw": -0.1102,
+     "w_se": 0.0672,
+     "tuning": {
+      "games": 3481,
+      "w": 0.0,
+      "mae": {
+       "line": 14.20590347601264,
+       "blend": 14.20590347601264,
+       "diff": 0.0,
+       "se": 0.0
+      },
+      "rmse": {
+       "line": 18.093084884183153,
+       "blend": 18.093084884183153,
+       "diff_mse": 0.0,
+       "se_mse": 0.0
+      },
+      "brier": {
+       "line": 0.25,
+       "blend": 0.25,
+       "diff": 0.0,
+       "se": 0.0,
+       "n": 3435,
+       "murphy": {
+        "current": {
+         "n": 3435,
+         "brier": 0.25,
+         "reliability": 6e-05,
+         "resolution": 0.0,
+         "uncertainty": 0.24994,
+         "within": 0.0,
+         "bins": [
+          [
+           0.5,
+           0.6,
+           3435,
+           0.5,
+           0.5074
+          ]
+         ]
+        },
+        "candidate": {
+         "n": 3435,
+         "brier": 0.25,
+         "reliability": 6e-05,
+         "resolution": 0.0,
+         "uncertainty": 0.24994,
+         "within": 0.0,
+         "bins": [
+          [
+           0.5,
+           0.6,
+           3435,
+           0.5,
+           0.5074
+          ]
+         ]
+        },
+        "change": {
+         "brier": 0.0,
+         "reliability": 0.0,
+         "resolution": 0.0,
+         "within": 0.0
+        }
+       }
+      },
+      "bets": {
+       "n": 1728,
+       "w": 826,
+       "l": 885,
+       "p": 17,
+       "roi": -0.07759890572390571,
+       "se": 0.021910138714989195
+      }
+     },
+     "tuning_better": {
+      "mae": false,
+      "rmse": false,
+      "brier": false,
+      "bets": false
+     },
+     "to_holdout": false,
+     "kept": false
+    }
+   }
+  }
+ },
+ "accounting": [
+  {
+   "version": "A",
+   "season": 2021,
+   "games": 1080,
+   "with_close": 1070,
+   "with_strength_both": 1055
+  },
+  {
+   "version": "A",
+   "season": 2022,
+   "games": 1230,
+   "with_close": 1229,
+   "with_strength_both": 1213
+  },
+  {
+   "version": "A",
+   "season": 2023,
+   "games": 1230,
+   "with_close": 1229,
+   "with_strength_both": 1213
+  },
+  {
+   "version": "A",
+   "season": 2024,
+   "games": 1231,
+   "with_close": 1231,
+   "with_strength_both": 1216
+  },
+  {
+   "version": "A",
+   "season": 2025,
+   "games": 1231,
+   "with_close": 1231,
+   "with_strength_both": 1215
+  },
+  {
+   "version": "A",
+   "season": 2026,
+   "games": 1231,
+   "with_close": 1231,
+   "with_strength_both": 1215
+  }
+ ]
+}

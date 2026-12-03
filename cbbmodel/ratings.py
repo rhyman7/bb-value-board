@@ -67,9 +67,11 @@ def _solve_pace(hi, ai, poss, w, n, prior_pace, s):
     return np.linalg.solve(A, b + s.ridge_pace * prior_pace), mean
 
 
-def walk_forward(g: pd.DataFrame, s: Settings | None = None, seasons=None, return_final=False, shifts=None):
+def walk_forward(g: pd.DataFrame, s: Settings | None = None, seasons=None, return_final=False, shifts=None, day_shifts=None):
     """Pre-game ratings for every game in `seasons`. Each season's prior is the previous season's
-    final ratings times `carry`."""
+    final ratings times `carry`. day_shifts: {season: f(day, teams) -> roster shift per team as known
+    before that day (day None = the season's end)}, used in place of `shifts` for that season (the
+    bet-time roster test, experiments/cbb_roster_prior_test.py)."""
     s = s or Settings()
     seasons = seasons or sorted(g.season.unique())
     rows = []
@@ -82,7 +84,7 @@ def walk_forward(g: pd.DataFrame, s: Settings | None = None, seasons=None, retur
         po = np.array([s.carry * final.get(t, (0, 0, 0))[0] for t in teams])
         pd_ = np.array([s.carry * final.get(t, (0, 0, 0))[1] for t in teams])
         pp = np.array([s.carry * final.get(t, (0, 0, 0))[2] for t in teams])
-        if shifts and season in shifts and s.roster_k:
+        if shifts and season in shifts and s.roster_k and not (day_shifts and season in day_shifts):
             sh = np.array([shifts[season].get(t, 0.0) for t in teams])
             sh = s.roster_k * (sh - sh.mean())
             po, pd_ = po + sh / 2, pd_ + sh / 2
@@ -100,8 +102,13 @@ def walk_forward(g: pd.DataFrame, s: Settings | None = None, seasons=None, retur
         for day in list(days) + [None]:
             mask = dates < day if day is not None else np.ones(len(dates), bool)
             k = int(mask.sum())
+            po_d, pd_d = po, pd_
+            if day_shifts and season in day_shifts and s.roster_k:
+                sh = np.asarray(day_shifts[season](day, teams), float)
+                sh = s.roster_k * (sh - sh.mean())
+                po_d, pd_d = po + sh / 2, pd_ + sh / 2
             if k < 30:
-                off, dfn, hca, mean = po, pd_, s.hca, mean_prev[0]
+                off, dfn, hca, mean = po_d, pd_d, s.hca, mean_prev[0]
                 pace, pmean = pp, mean_prev[1]
             else:
                 age = ((day if day is not None else dates.max()) - dates[mask]) / np.timedelta64(1, "D")
@@ -109,7 +116,7 @@ def walk_forward(g: pd.DataFrame, s: Settings | None = None, seasons=None, retur
                 hi, ai, site = hi_all[mask], ai_all[mask], site_all[mask]
                 H = np.concatenate([hi, ai]); A_ = np.concatenate([ai, hi])
                 S = np.concatenate([site, -site]); Y = np.concatenate([ph[mask], pa[mask]]); W = np.concatenate([w, w])
-                off, dfn, hca, mean = _solve_eff(H, A_, S, Y, W, n, po, pd_, s)
+                off, dfn, hca, mean = _solve_eff(H, A_, S, Y, W, n, po_d, pd_d, s)
                 pace, pmean = _solve_pace(hi, ai, poss[mask], w, n, pp, s)
             if day is None:
                 last = (off, dfn, pace, mean, pmean)
