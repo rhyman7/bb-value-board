@@ -94,4 +94,11 @@ is applied:
   not the built JSON.
 - **Research scripts live in `experiments/`** and never change a board. A look-back over the stored
   odds reads each game on its last snapshot day (`oddsapi/snapshots.last_day_per_event`).
+- **Referee log (from Dec 3, 2026; moved here from rhyman7/prop-ladder):** `scripts/refs_log.py`, Action
+  **Referee log** (daily 15:50 UTC; a by-hand `backfill` mode fills past NBA seasons). ESPN's free API, no
+  Odds API credits, touches no board. Appends to `data/refs/`: `nba_games.csv` and `ncaab_games.csv`
+  (officials, score, team fouls and free-throw attempts; `date` is the UTC start date), `nba_players.csv.gz`
+  and `ncaab_players.csv.gz` (minutes, points, free throws, fouls), and `nba_assignments.csv` (every row of
+  official.nba.com/referee-assignments as posted, with `fetched_at`, so a test can use only crews known
+  before tip). Data for research only; using it on a board needs the keep rule and Ryan's OK.
 - **Downloads** are written to `<name>.part` and renamed when whole (`data._get`).
