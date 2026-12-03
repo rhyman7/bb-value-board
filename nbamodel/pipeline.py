@@ -266,13 +266,19 @@ def run(do_backtest: bool = False):
         tip = {str(r.game_id): r.et for r in sched.itertuples()}
         now_et = datetime.now(ET)
         todays = {k: v for k, v in todays.items() if k not in tip or tip[k] > now_et}
-        # prop lines for today's games still to tip, on the late-afternoon and late runs (about 6 credits a game)
-        if os.environ.get("ODDS_API_KEY") and now.hour >= 16 and todays:
+        # prop lines for today's games inside the six hours before their tip (oddsapi.props.due; about 6
+        # credits a game). The rule was "4 PM or later" until Dec 2, 2026, which a late-starting build missed.
+        try:
+            from oddsapi import props as oprops
+            due = oprops.due({k: tip.get(k) for k in todays}, now_et)
+        except Exception as e:
+            due = set()
+            print("props window failed:", repr(e))
+        if os.environ.get("ODDS_API_KEY") and due:
             try:
-                from oddsapi import props as oprops
                 full = {}
                 for r in sched.itertuples():
-                    if str(r.game_id) in todays:
+                    if str(r.game_id) in due:
                         full[str(r.game_id)] = (TEAM_NAME.get(r.home_display_name, r.home_display_name), TEAM_NAME.get(r.away_display_name, r.away_display_name))
                 n_props = oprops.attach(todays, oprops.today_props(full, today.isoformat()))
                 print(f"prop lines attached for {n_props} players")

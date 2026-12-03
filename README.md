@@ -161,6 +161,25 @@ assumed, as before, and the log now says so in capitals. The official report cov
 game in the next day or so. The injury list is read at both daily board updates and every 30 minutes
 in the pre-tip loop (about 5 PM to 11:30 PM Eastern on NBA nights).
 
+## When the boards are built, and the Watchdog
+
+The NBA and college boards are built twice a day, at about 11 AM and 5 PM Eastern
+(`.github/workflows/update-nba.yml`). GitHub starts timed runs when it gets to them: in late
+November 2026 they started 5 to 7 hours late, and from Nov 30 to Dec 2 they started 13 to 22 hours
+late, so no board was built in the evening and no NBA prop lines were read for three nights. Three
+things now cover that (Dec 2, 2026):
+
+- **Watchdog** (`.github/workflows/watchdog.yml`, rules in `scripts/watchdog.py`): from 20 minutes
+  to 4 hours after each scheduled time, if no build has been created and none is running, it starts
+  one. It chains itself, like the football repo's Watchdog; set the repository variable
+  `WATCHDOG_CHAIN` to `off` to stop it. It never edits files.
+- **Props by time to tip** (`oddsapi.props.due`): a build reads a game's prop lines when the tip is
+  no more than six hours away. The old rule was "4 PM Eastern or later", which a build that started
+  at the wrong hour failed. Afternoon games now get props from the morning build.
+- **Props backstop** (`scripts/props_backstop.py`, run by the pre-tip loop every 30 minutes): if a
+  game tips within three hours and today's player log has no prop line for it, it starts one build,
+  unless one is running or was created in the last 2.5 hours.
+
 **NBA injury source probe (Dec 2, 2026; by hand).** `experiments/nba_injury_source_probe.py` and the
 **NBA injury source probe** Action check whether the NBA's official injury report can be fetched from
 a GitHub runner and how well its player names match ESPN's, as a possible fallback for when ESPN's
