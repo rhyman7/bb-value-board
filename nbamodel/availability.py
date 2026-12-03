@@ -57,11 +57,13 @@ def player_box(season: int, refresh: bool = False) -> pd.DataFrame:
     return p[["game_id", "season", "date", "team_id", "athlete_id", "athlete_display_name", "minutes", "gmsc", "starter"]]
 
 
-def missing_value(g: pd.DataFrame, seasons, box_fn=None, infer_k=None) -> pd.DataFrame:
+def missing_value(g: pd.DataFrame, seasons, box_fn=None, infer_k=None, listed=None) -> pd.DataFrame:
     """Missing value for home and away in each game of `g` (columns miss_h, miss_a, plus the names).
     box_fn: the player box loader (NBA by default). infer_k: when set, a regular counts as missing
     only if he has sat the team's last infer_k games in a row (what can be known with no injury
-    report), instead of whether he actually played."""
+    report), instead of whether he actually played. listed: when given, {(game_id, team_id): ids
+    listed out before tip}; a regular counts as missing only if he is in that set (what the board
+    knows from an injury report), whether or not he went on to play."""
     rows = []
     prev_rate = {}   # athlete -> (gmsc, minutes) last season
     box_fn = box_fn or player_box
@@ -103,7 +105,10 @@ def missing_value(g: pd.DataFrame, seasons, box_fn=None, infer_k=None) -> pd.Dat
                     for aid, ms in mins.items():
                         if last_team.get(aid) != tid:
                             continue
-                        if (streak[aid] < infer_k) if infer_k else (aid in here):
+                        if listed is not None:
+                            if aid not in listed.get((x.game_id, int(tid)), ()):
+                                continue
+                        elif (streak[aid] < infer_k) if infer_k else (aid in here):
                             continue
                         role = float(np.mean(ms))  # minutes when he plays
                         share = len(ms) / max(len(games), 1)
