@@ -194,7 +194,7 @@
       <div><h3>By season</h3><div class="tbl-wrap"><table>
         <thead><tr><th>Season</th><th>Games</th><th>Model miss</th><th>Close miss</th><th>ATS W-L-P</th><th>Win %</th></tr></thead>
         <tbody>${season}</tbody></table></div></div>
-      <p class="note">The market weight is how much of the gap between the model and the close is worth taking: ${minus(bt.market_weight.side.toFixed(2))} on spreads (±${bt.market_weight.side_se.toFixed(2)}) and ${minus(bt.market_weight.total.toFixed(2))} on totals (±${bt.market_weight.total_se.toFixed(2)}). Zero or below means the best guess is the market's number on its own.</p>`;
+      <p class="note">The market weight is how much of the gap between the model and the close is worth taking: ${minus(bt.market_weight.side.toFixed(2))} on spreads (±${bt.market_weight.side_se.toFixed(2)}) and ${minus(bt.market_weight.total.toFixed(2))} on totals (±${bt.market_weight.total_se.toFixed(2)}). Zero or below means the best guess is the market's number on its own. The spread figure comes from a backtest that knows who played each game, so the live board does not use it: where a line is posted, the projection is the line.</p>`;
   }
 
   // Ryan's situational spots, each tested against the line on its own
