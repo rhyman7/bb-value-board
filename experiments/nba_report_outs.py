@@ -82,6 +82,7 @@ def main(season: int):
             pb = availability.player_box(s)
         except Exception:
             continue
+        pb = pb.dropna(subset=["athlete_id", "team_id", "athlete_display_name"])
         for a, n, t in zip(pb.athlete_id, pb.athlete_display_name, pb.team_id):
             by_name[norm(n)].add(int(a))
             if s in (season - 1, season):
