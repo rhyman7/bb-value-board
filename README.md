@@ -484,3 +484,14 @@ except bets.
   -0.0094 ± 0.0076 and bets +0.0093 ± 0.0082. So about two thirds of B's gain over N came from `carry`.
   2024-26 (no ESPN spread; reported only): average miss -0.0156 ± 0.0044.
 - The day-by-day code reproduces the board's backtest when given the whole season (largest difference 3e-14).
+
+### The win chance on the cards (Dec 3, 2026): nothing kept (`experiments/win_chance_scale_test.py`)
+
+Plan and amendments: Project docs `claude/plan-basketball-win-chance-scale-test-2026-12-03.md` (+ amendments);
+results `claude/basketball-win-chance-scale-results-2026-12-03.md`, `experiments/out/win_chance_scale/`.
+The cards compute the win chance from the raw model margin with a fixed scale (7.0 NBA, 6.5 college).
+Fitted walk-forward the scales land at 7.0-7.45 and 6.4-6.5, so the scales are fine. **NBA: a trade-off, 5 of
+6** for each version that reads the card's own projection instead of the raw margin: holdout 2024-26 Brier
+-0.0027 to -0.0030 (about 3 SE), log loss -0.0061 to -0.0067, largest calibration gap not better by 1 SE.
+**College: not kept** (the card already shows the model margin; the fitted scale changes nothing).
+Nothing on the cards changed.
