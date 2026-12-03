@@ -426,6 +426,15 @@ NBA threes projections use the opponent's three-point **attempts** allowed a gam
 `experiments/threes_attempts_opp_test.py`). Provisional; recheck on the full 2026-27 season. College
 unchanged. Off switch: `State.threes_by_attempts` in `nbamodel/players.py`.
 
+### Prop Ladder sweet spot with the model agreeing (Nov 30, 2026): not kept
+
+Pre-set test (CFB/NFL Model project docs `claude/plan-nba-sweet-spot-model-agrees-test-2026-11-30.md` and
+`claude/nba-sweet-spot-model-agrees-results-2026-11-30.md`; script `experiments/sweet_spot_model_agrees_test.py`,
+output `docs/nba/sweet_spot_model_agrees_test.json`). Taking Prop Ladder's NBA sweet-spot plays only when the
+model's own chance also beats the price (the version chosen on 2023-24 and 2024-25, +1.7% ± 2.0%) returned
+−6.7% ± 2.2% on 2025-26, worse than the plays it dropped (−2.5%). No piece passed; every version lost on the
+holdout. Nothing on the board, Prop Ladder or the hourly report changed.
+
 ## Bet-time tests of the two hindsight inputs (Dec 3, 2026)
 
 From the outside review (Dec 2). Plans and amendments were written before any scoring (Project docs
