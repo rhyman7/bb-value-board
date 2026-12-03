@@ -97,6 +97,7 @@ def today_props(game_teams, day_iso):
 
 
 OFFSHORE = {"betonlineag", "bovada", "mybookieag", "betus", "lowvig"}
+MY_BOOKS = ("draftkings", "fanduel")       # where Ryan bets props (Kalshi's player props are not read here)
 
 
 def _dec(p):
@@ -110,7 +111,12 @@ def _best(at):
         return {}
     o = max(legal, key=lambda q: _dec(q[1]))
     u = max(legal, key=lambda q: _dec(q[2]))
-    return {"best_over": o[1], "best_over_book": o[3], "best_under": u[2], "best_under_book": u[3]}
+    out = {"best_over": o[1], "best_over_book": o[3], "best_under": u[2], "best_under_book": u[3]}
+    mine = [q for q in at if q[3] in MY_BOOKS]          # the best price where Ryan bets, beside the best anywhere
+    if mine:
+        mo, mu = max(mine, key=lambda q: _dec(q[1])), max(mine, key=lambda q: _dec(q[2]))
+        out.update({"mine_over": mo[1], "mine_over_book": mo[3], "mine_under": mu[2], "mine_under_book": mu[3]})
+    return out
 
 
 def median_price(prices):

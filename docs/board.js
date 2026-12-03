@@ -363,6 +363,16 @@
 
   // NBA only: tonight's prop picks and their record (nbamodel/proppicks.py)
   const STAT = { points: "points", rebounds: "rebounds", assists: "assists", threes: "3-pointers" };
+  // A pick as shown: at its best price anywhere, or (My books only) at DraftKings' or FanDuel's price
+  // when that still clears the bar. `mine` says whether the price shown is at one of his books.
+  let PICKS_MINE_ONLY = false;
+  function pickView(p, pp, mineOnly) {
+    const my = pp.my_books || ["DraftKings", "FanDuel"], bar = pp.min_edge == null ? 0.03 : pp.min_edge;
+    if (my.includes(p.book)) return { ...p, mine: true };
+    if (!mineOnly) return { ...p, mine: false };
+    if (p.my_price == null || p.my_edge == null || p.my_edge < bar) return null;
+    return { ...p, price: p.my_price, book: p.my_book, edge: p.my_edge, mine: true };
+  }
   function drawPicks(pp) {
     const box = $("#picks-body");
     if (!box) return;
@@ -371,23 +381,29 @@
     const pct = (x) => (100 * x).toFixed(0) + "%";
     const row = (r) => `<tr><td><b>${esc(r.name)}</b> <span class="muted">${esc(r.team)} vs ${esc(r.opp)}</span></td>
       <td><b>${r.side === "over" ? "Over" : "Under"} ${f1(r.line)}</b> ${STAT[r.stat] || esc(r.stat)}</td>
-      <td>${price(r.price)} <span class="muted">${esc(r.book || "")}</span></td>
+      <td>${price(r.price)} <span class="muted">${esc(r.book || "")}</span>${r.mine ? "" : ` <span class="muted">(not your book${r.my_price != null ? "; " + esc(r.my_book) + " " + price(r.my_price) : ""})</span>`}</td>
       <td>${pct(r.chance)} <span class="muted">model ${pct(r.model_chance)}, market ${pct(r.market_chance)}</span></td>
       <td><b>+${(100 * r.edge).toFixed(1)}%</b></td><td>${f1(r.projection)}</td></tr>`;
-    const t = pp.tonight || [];
-    const head = `<thead><tr><th>Player</th><th>Bet</th><th>Best price</th><th>Chance</th><th>Edge</th><th>Projection</th></tr></thead>`;
+    const all = pp.tonight || [];
+    const t = all.map((p) => pickView(p, pp, PICKS_MINE_ONLY)).filter(Boolean).sort((a, b) => b.edge - a.edge);
+    const sw = all.length ? `<p class="note" id="picks-switch"><label><input type="checkbox" id="picks-mine"${PICKS_MINE_ONLY ? " checked" : ""}> My books only (DraftKings and FanDuel)</label>${PICKS_MINE_ONLY ? ` <span class="muted">${t.length} of ${all.length} clear the bar there</span>` : ""}</p>` : "";
+    const head = `<thead><tr><th>Player</th><th>Bet</th><th>Best price</th><th>Blend</th><th>Claimed edge</th><th>Projection</th></tr></thead>`;
     const SHOW = 15;
     const tonight = t.length ? `<h3>${esc(dayLabel(pp.generated, true))}: ${t.length} pick${t.length === 1 ? "" : "s"}</h3>
       <div class="tbl-wrap"><table>${head}<tbody id="picks-rows">${t.slice(0, SHOW).map(row).join("")}</tbody></table></div>
       ${t.length > SHOW ? `<p><button type="button" id="picks-more">Show all ${t.length}</button></p>` : ""}`
+      : all.length ? `<p class="empty">No pick clears the bar at DraftKings or FanDuel.</p>`
       : `<p class="empty">No picks for ${esc(dayLabel(pp.generated, true))} yet. They post once prop lines are read, within six hours of tip.</p>`;
     const rc = pp.record, line = (x) => x && x.picks ? `${x.w}-${x.l}${x.p ? "-" + x.p : ""}, ${x.units >= 0 ? "+" : "−"}${Math.abs(x.units).toFixed(2)} units (${minus(x.roi.toFixed(1))}%)` : "none yet";
     const record = rc ? `<div class="tbl-wrap"><table><thead><tr><th>Record (1 unit a pick)</th><th>W-L-P, units, return</th></tr></thead><tbody>
         <tr><td>Season</td><td>${line(rc.season)}</td></tr>
+        ${rc.by_books ? `<tr><td>At DraftKings or FanDuel</td><td>${line(rc.by_books.mine)}</td></tr><tr><td>At other books</td><td>${line(rc.by_books.other)}</td></tr>` : ""}
         <tr><td>Last night (${esc(rc.last_night_date)})</td><td>${line(rc.last_night)}</td></tr>
         ${Object.entries(rc.by_stat || {}).map(([s, x]) => `<tr><td>${esc((STAT[s] || s).replace(/^./, (c) => c.toUpperCase()))}</td><td>${line(x)}</td></tr>`).join("")}</tbody></table></div>`
       : `<p class="note">No graded picks yet.</p>`;
-    box.innerHTML = `<p class="note"><strong>Not proven.</strong> ${esc(pp.backtest)}</p>${tonight}<h3 style="margin-top:20px">Record</h3>${record}`;
+    box.innerHTML = `<p class="note"><strong>Not proven.</strong> ${esc(pp.backtest)}</p>${sw}${tonight}<h3 style="margin-top:20px">Record</h3>${record}`;
+    const mineBox = $("#picks-mine");
+    if (mineBox) mineBox.addEventListener("change", () => { PICKS_MINE_ONLY = mineBox.checked; drawPicks(pp); });
     const more = $("#picks-more");
     if (more) more.addEventListener("click", () => { $("#picks-rows").innerHTML = t.map(row).join(""); more.remove(); });
     if (window.BBEDGE && window.BBEDGE.on && t.length) {
@@ -395,7 +411,7 @@
       const tw = box.querySelector(".tbl-wrap"); if (tw) tw.classList.add("eb-print-only");
       if (more) more.parentElement.classList.add("eb-print-only");
       const h = box.querySelector("h3"); if (h) h.classList.add("eb-print-only");
-      window.BBEDGE.picks(pp, box);
+      window.BBEDGE.picks({ ...pp, tonight: t }, box);
     }
   }
 
