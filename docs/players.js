@@ -33,10 +33,28 @@
       <thead><tr><th>Stat</th><th>Projection vs line</th><th>Record</th><th>Won</th><th>Return</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   }
 
+
+  // Shown only when the board is out of date: built more than 4 hours ago with a game still to tip
+  // (GitHub started the builds 13 to 22 hours late from Nov 30 to Dec 2, 2026 and the page gave no sign).
+  function staleNote(feed) {
+    const old = document.getElementById("stale-note");
+    if (old) old.remove();
+    const built = Date.parse(feed.generatedAt), now = Date.now();
+    const toTip = (feed.games || []).some((g) => g.tip && Date.parse(g.tip) > now);
+    if (!(now - built > 4 * 3600e3) || !toTip) return;
+    const et = { timeZone: "America/New_York" };
+    const d = new Date(built);
+    const sameDay = d.toLocaleDateString("en-US", et) === new Date(now).toLocaleDateString("en-US", et);
+    const when = (sameDay ? "" : d.toLocaleDateString("en-US", { ...et, weekday: "short" }) + " ") +
+      d.toLocaleTimeString("en-US", { ...et, hour: "numeric", minute: "2-digit" }) + " ET";
+    $("#stamp").insertAdjacentHTML("afterend", `<p class="stamp" id="stale-note"><strong>Board last built ${when}.</strong> Injuries and lines may have changed since. Props are read within six hours of tip.</p>`);
+  }
+
   function drawTonight(feed) {
     const box = $("#tonight-body");
     if (!feed || !feed.games) { box.innerHTML = '<p class="empty">The projections feed could not be loaded.</p>'; return; }
     $("#stamp").textContent = "Updated " + new Date(feed.generatedAt).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    if (L === "nba") staleNote(feed);
     const rows = [];
     for (const g of feed.games) {
       if (!g.players) continue;

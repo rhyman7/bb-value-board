@@ -98,6 +98,23 @@
     </a>`;
   }
 
+
+  // Shown only when the board is out of date: built more than 4 hours ago with a game still to tip
+  // (GitHub started the builds 13 to 22 hours late from Nov 30 to Dec 2, 2026 and the page gave no sign).
+  function staleNote(feed) {
+    const old = document.getElementById("stale-note");
+    if (old) old.remove();
+    const built = Date.parse(feed.generatedAt), now = Date.now();
+    const toTip = (feed.games || []).some((g) => g.tip && Date.parse(g.tip) > now);
+    if (!(now - built > 4 * 3600e3) || !toTip) return;
+    const et = { timeZone: "America/New_York" };
+    const d = new Date(built);
+    const sameDay = d.toLocaleDateString("en-US", et) === new Date(now).toLocaleDateString("en-US", et);
+    const when = (sameDay ? "" : d.toLocaleDateString("en-US", { ...et, weekday: "short" }) + " ") +
+      d.toLocaleTimeString("en-US", { ...et, hour: "numeric", minute: "2-digit" }) + " ET";
+    $("#stamp").insertAdjacentHTML("afterend", `<p class="stamp" id="stale-note"><strong>Board last built ${when}.</strong> Injuries and lines may have changed since. Props are read within six hours of tip.</p>`);
+  }
+
   function drawGames(feed) {
     const box = $("#games-body");
     if (!feed || !feed.games) {
@@ -115,6 +132,7 @@
     if (L === "nba") notes.push(feed.injuryReport ? "injury report read" : "injury report not read, so full rosters are assumed");
     $("#games-counts").textContent = notes.join(" · ");
     $("#stamp").textContent = "Updated " + new Date(feed.generatedAt).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    if (L === "nba") staleNote(feed);
 
     const daySeg = $("#day-seg");
     daySeg.innerHTML = days.map((d) => `<button type="button" data-day="${d}">${dayLabel(d)}</button>`).join("") + '<button type="button" data-day="">All</button>';
@@ -360,7 +378,7 @@
     const tonight = t.length ? `<h3>${esc(dayLabel(pp.generated, true))}: ${t.length} pick${t.length === 1 ? "" : "s"}</h3>
       <div class="tbl-wrap"><table>${head}<tbody id="picks-rows">${t.slice(0, SHOW).map(row).join("")}</tbody></table></div>
       ${t.length > SHOW ? `<p><button type="button" id="picks-more">Show all ${t.length}</button></p>` : ""}`
-      : `<p class="empty">No picks for ${esc(dayLabel(pp.generated, true))} yet. They post on the late-afternoon update, once prop lines are read.</p>`;
+      : `<p class="empty">No picks for ${esc(dayLabel(pp.generated, true))} yet. They post once prop lines are read, within six hours of tip.</p>`;
     const rc = pp.record, line = (x) => x && x.picks ? `${x.w}-${x.l}${x.p ? "-" + x.p : ""}, ${x.units >= 0 ? "+" : "−"}${Math.abs(x.units).toFixed(2)} units (${minus(x.roi.toFixed(1))}%)` : "none yet";
     const record = rc ? `<div class="tbl-wrap"><table><thead><tr><th>Record (1 unit a pick)</th><th>W-L-P, units, return</th></tr></thead><tbody>
         <tr><td>Season</td><td>${line(rc.season)}</td></tr>
