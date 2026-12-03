@@ -425,3 +425,53 @@ NBA threes projections use the opponent's three-point **attempts** allowed a gam
 `claude/nba-threes-attempts-opponent-test-results-2026-11-30.md`; script
 `experiments/threes_attempts_opp_test.py`). Provisional; recheck on the full 2026-27 season. College
 unchanged. Off switch: `State.threes_by_attempts` in `nbamodel/players.py`.
+
+## Bet-time tests of the two hindsight inputs (Dec 3, 2026)
+
+From the outside review (Dec 2). Plans and amendments were written before any scoring (Project docs
+`claude/plan-nba-bet-time-weight-test-2026-12-03.md`, `claude/plan-cbb-roster-prior-bet-time-test-2026-12-03.md`
+and their amendments). Nothing on the boards changed. Result files: `experiments/out/nba_bettime/`,
+`experiments/out/cbb_roster_prior/`.
+
+### NBA: no weight earned against the closing line (`experiments/nba_bettime_test.py`)
+
+The backtest's lineup-strength and missing-player inputs know who played. Version A rebuilds lineup
+strength the way the live board does (the last five games' rotation, nobody taken out) and sets missing
+players to zero. One weight per piece is fitted on 2021-23 and held at zero or above.
+
+| Version | Piece | Weight fitted on 2021-23 | Result |
+|---|---|---|---|
+| Current (knows who played) | Spread | 0.112 ± 0.089 | Fails tuning: 2 of 4 (average miss +0.0004, bets at 2+ points 708-651, -0.5%). Holdout 2024-26, shown for reference: no measure better by 1 SE |
+| Current | Total | -0.196 ± 0.071, held at 0 | No weight |
+| A (rotation only) | Spread | -0.000 ± 0.066, held at 0 | No weight; the holdout was not read |
+| A | Total | -0.110 ± 0.067, held at 0 | No weight; the holdout was not read |
+
+**Not kept. The live spread weight stays 0** (`pipeline.LIVE_SIDE_WEIGHT`). Even with hindsight the model does
+not beat the closing spread on any measure by one standard error. Version B (players the official injury
+report listed Out or Doubtful an hour before tip, `experiments/nba_report_outs.py`) **was not run**: the
+report reader crashed on GitHub's runners after about 15 minutes on every attempt, so no season's inputs
+were completed. It sits between A and the current version in what it knows.
+
+### College: the roster prior at bet time is a trade-off, nothing kept (`experiments/cbb_roster_prior_test.py`)
+
+`roster.py` reads a season's roster from the whole season's box scores. A uses only players seen in the
+team's earlier games; B the same from a team's fourth game. Both took `carry` 0.95 and `roster_k` 0.45 from
+the 2016-18 grid. Candidate minus no roster prior (N), the board's blended margin; negative is better
+except bets.
+
+| | Average miss | Squared miss | Average miss Nov-Dec | Bets at 3+ points, Nov-Dec, units per game |
+|---|---|---|---|---|
+| A, tuning 2016-18 | -0.0159 | -0.269 | -0.0297 | -0.0047 (worse) |
+| B, tuning | -0.0153 | -0.259 | -0.0297 | +0.0201 |
+| B, holdout 2019-23 | -0.0136 ± 0.0035 | -0.475 ± 0.089 | -0.0255 ± 0.0080 | -0.0017 ± 0.0091 (not better) |
+| Current full-season roster, holdout (reference) | -0.0111 ± 0.0036 | -0.331 ± 0.091 | -0.0278 ± 0.0086 | -0.0031 ± 0.0085 |
+
+- **A: not kept** (3 of 4 on tuning, so the holdout was not read).
+- **B: trade-off, 7 of 8.** More accurate than no prior on every miss measure (3 to 5 standard errors on the
+  holdout); no better as a bet against ESPN's spread.
+- The hindsight in the current roster did not flatter the backtest: the bet-time version is as accurate.
+- After the fact, not part of the rule: A and B changed `carry` as well as the roster, and N did not. Against
+  no roster prior at the same `carry` 0.95, B's holdout gains are -0.0041 ± 0.0033, -0.192 ± 0.083,
+  -0.0094 ± 0.0076 and bets +0.0093 ± 0.0082. So about two thirds of B's gain over N came from `carry`.
+  2024-26 (no ESPN spread; reported only): average miss -0.0156 ± 0.0044.
+- The day-by-day code reproduces the board's backtest when given the whole season (largest difference 3e-14).
