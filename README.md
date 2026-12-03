@@ -181,6 +181,14 @@ best price at those two for the same bet (`my_price`, `my_book`, `my_edge`, from
 `mine_*` fields), and a **My books only** switch keeps the picks that clear the bar there, at that
 price. The record is split the same way (`record.by_books`). The blend and the 3% bar are unchanged;
 
+**Prop lines: name matching and the game lookup (Dec 3, 2026; `oddsapi/props.py`; outside review F-12).**
+`_norm` removed "jr." only with its period, so ESPN's "Michael Porter Jr." never met the feed's
+"Michael Porter Jr": since Nov 20, players ending in "Jr." got a prop line in 55% of their games
+against 93% for everyone else, and six regulars in none. It now folds accents, drops punctuation and
+removes a trailing Jr, Sr, II, III, IV or V with or without the period, on both sides and for
+Kalshi's lines. `event_ids` keeps the earlier game when the same two teams meet twice at one arena
+inside the feed's list; the later one used to overwrite it.
+
 **Kalshi on the prop picks (Dec 3, 2026; Ryan asked for it; `oddsapi/props.py`).** The Odds API
 carries Kalshi's NBA player props only as alternate lines (probe:
 `claude/kalshi-nba-props-probe-2026-12-03.md` in the project docs): points every 5 (4.5, 9.5, ...),
