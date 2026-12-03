@@ -4,6 +4,9 @@ The basketball version of [rhyman7/fb-value-board](https://github.com/rhyman7/fb
 model that rates teams, projects every game and compares it with the betting market. NBA (`nbamodel/`) and men's college
 (`cbbmodel/`).
 
+**Rules for working in this repo are in `CONVENTIONS.md`** (the keep rule, the What's live list of
+provisional changes, betting and build rules). This file is the long record.
+
 ## NBA: what it does
 
 1. **Team ratings** (`nbamodel/ratings.py`). Offense and defense in points per 100 possessions and
