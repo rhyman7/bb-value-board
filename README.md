@@ -169,6 +169,23 @@ assumed, as before, and the log now says so in capitals. The official report cov
 game in the next day or so. The injury list is read at both daily board updates and every 30 minutes
 in the pre-tip loop (about 5 PM to 11:30 PM Eastern on NBA nights).
 
+**Who counts as out, game by game (Dec 3, 2026; Ryan's choice B; `pipeline.game_outs`).** The list
+used to be applied whole to every game for the next three days, so a star resting one night of a
+back-to-back was still counted out two days later (Philadelphia at Atlanta on Dec 4 sat 13 points
+from its line). Now a listed player is out unless a check shows otherwise:
+- **Tonight's games:** everyone listed Out or Doubtful. For a game tipping within 90 minutes, the
+  build and the pre-tip updates read ESPN's game summary; a listed player in the posted starting
+  five (both teams must show five) is counted as playing for that game, and the card says so.
+  If the page can't be read or the lineups aren't posted, the list stands.
+- **Later days:** a player ESPN expects back on or before the game's date (`details.returnDate`)
+  is left off; a player with no return date, and everyone when the list came from the official
+  report (which has none), stays out. The card says "Injuries as of today's report."
+Both inputs follow the per-game list: missing players and lineup strength (`impact.today_by` fits
+the ratings once). Return dates are estimates and are often the next game, so a player still hurt
+can be counted as playing a day ahead until the list updates. Tonight's player projections still
+use the whole list. Whether ESPN posts starters before tip has not been seen from here: the build
+log's "injuries by game" line and the pre-tip log show when the check fires.
+
 ## When the boards are built, and the Watchdog
 
 The NBA and college boards are built twice a day, at about 11 AM and 5 PM Eastern

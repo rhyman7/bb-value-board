@@ -251,6 +251,13 @@ def today(season, out_ids, lam=LAMBDA):
     """Ratings as of today and each team's expected lineup strength tonight: the players who played
     in the team's last 5 games and are not listed out, weighted by their usual minutes.
     Returns (strength by team id, ratings by athlete id, names)."""
+    by, rating, names = today_by(season, {None: out_ids}, lam)
+    return by.get(None, {}), rating, names
+
+
+def today_by(season, out_sets: dict, lam=LAMBDA):
+    """today() for several out lists at once (one per game day or game): the ratings are fitted
+    once. out_sets: {key: ids listed out}. Returns ({key: strength by team id}, ratings, names)."""
     from collections import defaultdict, deque
     fits, index = walk([season], lam, current=season)
     if not fits:
@@ -263,13 +270,19 @@ def today(season, out_ids, lam=LAMBDA):
     usual = defaultdict(lambda: deque(maxlen=15))
     for x in pb.itertuples():
         usual[(x.team_id, x.athlete_id)].append(x.minutes)
-    strength = {}
+    recent = {}
     for tid, tp in pb.groupby("team_id"):
         last5 = tp.game_id.drop_duplicates().tail(5)
-        ids = [a for a in tp[tp.game_id.isin(last5)].athlete_id.unique() if last_team.get(a) == tid and a not in out_ids]
-        if not ids:
-            continue
-        w = np.array([np.mean(usual[(tid, a)]) for a in ids])
-        v = np.array([rating.get(a, 0.0) for a in ids])
-        strength[int(tid)] = float(5 * (w * v).sum() / w.sum())
-    return strength, rating, names
+        recent[tid] = [a for a in tp[tp.game_id.isin(last5)].athlete_id.unique() if last_team.get(a) == tid]
+    out = {}
+    for key, out_ids in out_sets.items():
+        strength = {}
+        for tid, pool in recent.items():
+            ids = [a for a in pool if a not in out_ids]
+            if not ids:
+                continue
+            w = np.array([np.mean(usual[(tid, a)]) for a in ids])
+            v = np.array([rating.get(a, 0.0) for a in ids])
+            strength[int(tid)] = float(5 * (w * v).sum() / w.sum())
+        out[key] = strength
+    return out, rating, names
