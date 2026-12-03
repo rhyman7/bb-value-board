@@ -16,6 +16,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m oddsapi.check
+      - run: python -m experiments.kalshi_props_probe   # this branch only: the Kalshi props probe (Dec 3, 2026)
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
