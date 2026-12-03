@@ -50,8 +50,10 @@ def season_values(season):
     return player, team
 
 
-def prior_shift(seasons):
-    """{season: {team_id: roster strength minus last season's team value}} (per game, Game Score units)."""
+def prior_shift(seasons, strict=None):
+    """{season: {team_id: roster strength minus last season's team value}} (per game, Game Score units).
+    A season that can't be loaded is left out, except `strict` (the live season), whose failure is
+    raised so the build can stop (nbamodel/guard.py) instead of rating teams without the prior."""
     out = {}
     cache = {}
     for s in seasons:
@@ -61,6 +63,8 @@ def prior_shift(seasons):
             pv, tv = cache[s - 1]
             p = player_box(s)
         except Exception:
+            if strict is not None and s == strict:
+                raise
             continue
         roster = p[p.minutes > 0].drop_duplicates(["team_id", "athlete_id"])
         strength = roster.assign(v=roster.athlete_id.map(pv).fillna(0.0)).groupby("team_id").v.sum()

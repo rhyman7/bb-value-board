@@ -81,11 +81,18 @@ def run():
     season = today.year + 1 if today.month >= 8 else today.year
     g = data.all_games(season)
     g_done = g[g.date < pd.Timestamp(today)]
-    shifts = roster.prior_shift(range(backtest.FIRST_RATED, season + 1))
     seasons = list(range(backtest.FIRST_RATED, season + 1))
+    # Two game-model inputs that used to drop the live season without a word when its player box
+    # scores could not be loaded. Once the season is under way that stops the build (Dec 3, 2026).
+    under_way = bool((g_done.season == season).any())
+    shifts = guard.required(lambda: roster.prior_shift(seasons, strict=season), "roster prior", under_way, None)
+    if shifts is None:
+        shifts = roster.prior_shift(seasons)
     rated, final = ratings.walk_forward(g_done, backtest.SETTINGS, seasons=seasons, shifts=shifts, return_final=True)
     rated = rated.merge(availability.missing_value(g_done, seasons)[["game_id", "miss_h", "miss_a"]], on="game_id", how="left")
-    rated = rated.merge(lineup.history(g_done, seasons, current=season)[["game_id", "lineup_diff"]], on="game_id", how="left")
+    lh = guard.required(lambda: lineup.history(g_done, seasons, current=season, strict=True), "lineup history", under_way, None)
+    lh = lineup.history(g_done, seasons, current=season) if lh is None else lh
+    rated = rated.merge(lh[["game_id", "lineup_diff"]], on="game_id", how="left")
     rated = backtest.add_features(rating_projection(rated))
     rated = rated.merge(spots.spots(g_done, rated), on="game_id", how="left")
     rated["far_road_diff"] = rated.far_road_diff.fillna(0.0)

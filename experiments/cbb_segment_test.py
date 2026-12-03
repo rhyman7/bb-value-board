@@ -133,6 +133,8 @@ def r2(x, m, sd_total):
         us = us[us.book.isin(MY_BOOKS)]
         ids = x.set_index("event_id")
         usg = {k: v for k, v in us.groupby(["event_id", "snapshot_day"])}
+        from oddsapi.snapshots import last_day_per_event
+        pin = last_day_per_event(pin)      # one snapshot day a game: a re-listed game was graded twice
         for (eid, day), pg in pin.groupby(["event_id", "snapshot_day"]):
             if eid not in ids.index or (eid, day) not in usg:
                 continue

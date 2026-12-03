@@ -47,6 +47,23 @@ def _dec(p):
     return 1 + (p / 100 if p > 0 else 100 / -p)
 
 
+def no_vig_power(over, under) -> float:
+    """The market's chance of the over with the books' margin removed by the power method: the k
+    with a^k + b^k = 1, as the football boards do it. Dividing each side by their sum (the method
+    here until Dec 3, 2026) leaves too much of the margin on the favourite, so it overstated long
+    underdogs by 1.6 to 2.4 points on basketball moneylines (outside review F-09). Even prices are
+    unchanged."""
+    a, b = 1 / _dec(over), 1 / _dec(under)
+    lo, hi = 0.2, 5.0
+    for _ in range(60):
+        k = (lo + hi) / 2
+        if a ** k + b ** k > 1:
+            lo = k
+        else:
+            hi = k
+    return a ** ((lo + hi) / 2)
+
+
 def params():
     d = json.loads(propprob.PARAMS.read_text())
     return d["k"], d["w"], d["min_edge"]
@@ -64,12 +81,13 @@ def picks(day, todays):
                         continue
                     po, pu, pp = (float(v[0]) for v in propprob.chances(np.array([r[s]]), np.array([p["line"]]), k[s]))
                     model = po / max(1 - pp, 1e-9)                       # chance of over, given no push
-                    a, b = 1 / _dec(p["over"]), 1 / _dec(p["under"])
-                    market = a / (a + b)
+                    market = no_vig_power(p["over"], p["under"])
                     ch = w * model + (1 - w) * market
                     for sd, c, price, book in (("over", ch, p["best_over"], p.get("best_over_book")),
                                                ("under", 1 - ch, p["best_under"], p.get("best_under_book"))):
-                        ev = c * _dec(price) - 1
+                        # a push returns the stake: on a whole-number line the edge is smaller by the
+                        # chance of a push (propprob.edge). It was computed as if a push could not happen.
+                        ev = propprob.edge(c * (1 - pp), pp, _dec(price))
                         mp, mb = p.get(f"mine_{sd}"), p.get(f"mine_{sd}_book")      # the same bet at DraftKings or FanDuel
                         if ev >= min_edge:
                             rows.append({"date": day.isoformat(), "game_id": str(gid), "athlete_id": r["id"], "name": r["name"],
@@ -79,7 +97,7 @@ def picks(day, todays):
                                          "market_chance": round(market if sd == "over" else 1 - market, 3),
                                          "edge": round(ev, 3), "projection": round(float(r[s]), 1),
                                          "my_price": int(mp) if mp else None, "my_book": BOOKS.get(mb, mb) if mp else None,
-                                         "my_edge": round(c * _dec(mp) - 1, 3) if mp else None})
+                                         "my_edge": round(propprob.edge(c * (1 - pp), pp, _dec(mp)), 3) if mp else None})
     return sorted(rows, key=lambda x: -x["edge"])
 
 
@@ -114,7 +132,7 @@ def grade(season, day, tonight):
     # blanks: blanks become null, or the strict JSON write below would fail and drop the whole file
     tonight = [{k: (None if isinstance(v, float) and np.isnan(v) else v) for k, v in r.items()} for r in tonight]
     out = {"generated": day.isoformat(), "tonight": tonight, "record": None, "min_edge": params()[2], "my_books": list(MY_BOOKS),
-           "method": "Blend = 30% model + 70% market (no vig); a pick needs a 3%+ claimed edge at the best US-regulated price.",
+           "method": "Blend = 30% model + 70% market (no vig, power method); a pick needs a 3%+ claimed edge at the best US-regulated price.",
            "backtest": BACKTEST_NOTE}
     if LOG.exists():
         lg = pd.read_csv(LOG, dtype={"game_id": str})
