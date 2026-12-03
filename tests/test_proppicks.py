@@ -14,7 +14,16 @@ def test_chances_sum_to_one_and_push_on_whole_lines():
 
 def test_best_price_skips_offshore_books():
     b = _best([(24.5, -110, -110, "draftkings"), (24.5, -105, -115, "fanduel"), (24.5, 120, 120, "bovada")])
-    assert b == {"best_over": -105, "best_over_book": "fanduel", "best_under": -110, "best_under_book": "draftkings"}
+    assert {k: b[k] for k in ("best_over", "best_over_book", "best_under", "best_under_book")} == \
+        {"best_over": -105, "best_over_book": "fanduel", "best_under": -110, "best_under_book": "draftkings"}
+
+
+def test_best_price_also_names_the_best_at_draftkings_or_fanduel():
+    """oddsapi.props._best: the best price anywhere legal, and beside it the best where Ryan bets."""
+    b = _best([(24.5, -110, -110, "draftkings"), (24.5, -112, -108, "fanduel"), (24.5, 100, -125, "betmgm")])
+    assert (b["best_over"], b["best_over_book"]) == (100, "betmgm")
+    assert (b["mine_over"], b["mine_over_book"], b["mine_under"], b["mine_under_book"]) == (-110, "draftkings", -108, "fanduel")
+    assert "mine_over" not in _best([(24.5, 100, -125, "betmgm")])                 # neither book quotes it
 
 
 def test_picks_need_edge_at_best_price():
@@ -26,3 +35,38 @@ def test_picks_need_edge_at_best_price():
     out = proppicks.picks(date(2026, 11, 19), {"1": {"home": [row], "away": []}})
     assert [(p["stat"], p["side"], p["book"]) for p in out] == [("threes", "under", "Caesars")]
     assert all(p["edge"] >= 0.03 for p in out)
+
+
+def test_pick_at_another_book_carries_the_price_at_ryans_books():
+    """A pick keeps its best price wherever that is, and says what DraftKings or FanDuel offer for
+    the same bet (my_price, my_book, my_edge), so the page can mark it and filter to his books."""
+    row = {"id": 1, "name": "A", "team": "NY", "opp": "BOS", "points": 20.5, "rebounds": 5.0, "assists": 3.0, "threes": 2.6,
+           "props": {"threes": {"line": 2.5, "over": -140, "under": 110, "books": 7, "best_over": -130, "best_over_book": "betmgm",
+                                "best_under": 120, "best_under_book": "circasports",
+                                "mine_over": -145, "mine_over_book": "fanduel", "mine_under": 112, "mine_under_book": "draftkings"}}}
+    out = proppicks.picks(date(2026, 11, 19), {"1": {"home": [row], "away": []}})
+    assert len(out) == 1
+    p = out[0]
+    assert (p["book"], p["price"], p["my_book"], p["my_price"]) == ("Circa", 120, "DraftKings", 112)
+    assert 0 < p["my_edge"] < p["edge"]
+    assert set(proppicks.COLS) >= {"my_price", "my_book", "my_edge"}
+    assert "2%+" in proppicks.BACKTEST_NOTE and "0.6871" in proppicks.BACKTEST_NOTE
+
+
+def test_tonights_picks_survive_the_csv_round_trip(tmp_path, monkeypatch):
+    """A pick with no price at DraftKings or FanDuel is blank in the log; read back it is NaN, which
+    the strict JSON write would refuse. grade() must still write the file."""
+    import json
+    import pandas as pd
+    row = {c: None for c in proppicks.COLS}
+    row.update({"date": "2026-12-03", "game_id": "1", "athlete_id": 1, "name": "A", "team": "NY", "opp": "BOS", "stat": "points",
+                "side": "over", "line": 20.5, "price": 120, "book": "BetMGM", "chance": 0.5, "model_chance": 0.6, "market_chance": 0.45,
+                "edge": 0.1, "projection": 22.0})
+    monkeypatch.setattr(proppicks, "LOG", tmp_path / "none.csv")
+    monkeypatch.setattr(proppicks, "OUT", tmp_path / "out.json")
+    pd.DataFrame([row], columns=proppicks.COLS).to_csv(tmp_path / "log.csv", index=False)
+    tonight = pd.read_csv(tmp_path / "log.csv").to_dict("records")
+    proppicks.grade(2027, date(2026, 12, 3), tonight)
+    out = json.loads((tmp_path / "out.json").read_text())
+    assert out["tonight"][0]["my_price"] is None and out["tonight"][0]["price"] == 120
+    assert out["my_books"] == ["DraftKings", "FanDuel"] and out["min_edge"] > 0

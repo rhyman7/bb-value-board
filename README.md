@@ -169,6 +169,19 @@ assumed, as before, and the log now says so in capitals. The official report cov
 game in the next day or so. The injury list is read at both daily board updates and every 30 minutes
 in the pre-tip loop (about 5 PM to 11:30 PM Eastern on NBA nights).
 
+**NBA prop picks: labels and books (Dec 3, 2026; Ryan's choices 1A and 2B; `nbamodel/proppicks.py`).**
+Through Dec 1 the 440 graded picks were 220-220 (−1.2% a unit): the cards said they would win 53.9%,
+they won 50.0%, and the market's own no-vig chance for them was 49.7%. So the cards no longer say
+"True prob", "Fair odds" and "EV per $1". They show **Blend** (30% model + 70% market, with both
+parts), the price, and **Claimed edge**; the line above them gives the record with what the blend
+said, what won and what the market said (`record.season.said`, `won`, `market`); and the blurb
+quotes the backtest at the bars either side of the 3% a pick needs (`BACKTEST_NOTE`). Every book is
+still shown. A pick at a book other than DraftKings or FanDuel is marked "Not your book" with the
+best price at those two for the same bet (`my_price`, `my_book`, `my_edge`, from `oddsapi.props._best`'s
+`mine_*` fields), and a **My books only** switch keeps the picks that clear the bar there, at that
+price. The record is split the same way (`record.by_books`). The blend and the 3% bar are unchanged;
+Kalshi's player props are not read.
+
 **Who counts as out, game by game (Dec 3, 2026; Ryan's choice B; `pipeline.game_outs`).** The list
 used to be applied whole to every game for the next three days, so a star resting one night of a
 back-to-back was still counted out two days later (Philadelphia at Atlanta on Dec 4 sat 13 points
