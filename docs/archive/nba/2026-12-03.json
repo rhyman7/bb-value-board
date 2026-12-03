@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-03",
+ "games": {
+  "401910086": {
+   "id": "401910086",
+   "date": "2026-12-03",
+   "tip": "2026-12-03T19:30:00-05:00",
+   "away": "WSH",
+   "home": "MIA",
+   "neutral": null,
+   "margin": 10.7,
+   "total": 241.5,
+   "win_prob": 0.822,
+   "projection": 10.5,
+   "mkt_spread": 10.5,
+   "mkt_total": 231.5,
+   "mkt_ml_home": -467.0,
+   "mkt_ml_away": 360.0,
+   "frozenAt": "2026-12-03T11:28-05:00"
+  },
+  "401910087": {
+   "id": "401910087",
+   "date": "2026-12-03",
+   "tip": "2026-12-03T20:00:00-05:00",
+   "away": "CLE",
+   "home": "CHI",
+   "neutral": null,
+   "margin": -3.0,
+   "total": 242.6,
+   "win_prob": 0.393,
+   "projection": -3.5,
+   "mkt_spread": -3.5,
+   "mkt_total": 236.5,
+   "mkt_ml_home": 136.0,
+   "mkt_ml_away": -162.0,
+   "frozenAt": "2026-12-03T11:28-05:00"
+  },
+  "401910089": {
+   "id": "401910089",
+   "date": "2026-12-03",
+   "tip": "2026-12-03T22:00:00-05:00",
+   "away": "UTAH",
+   "home": "POR",
+   "neutral": null,
+   "margin": 10.1,
+   "total": 232.1,
+   "win_prob": 0.809,
+   "projection": 10.5,
+   "mkt_spread": 10.5,
+   "mkt_total": 225.5,
+   "mkt_ml_home": -408.0,
+   "mkt_ml_away": 320.0,
+   "frozenAt": "2026-12-03T11:28-05:00"
+  }
+ }
+}

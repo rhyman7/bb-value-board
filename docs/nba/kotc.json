@@ -1,317 +1,218 @@
 {
- "date": "2026-12-02",
- "generated": "2026-12-02T17:27:33+00:00",
- "first_tip": "2026-12-02T19:00:00-05:00",
+ "date": "2026-12-03",
+ "generated": "2026-12-03T16:29:34+00:00",
+ "first_tip": "2026-12-03T19:30:00-05:00",
  "games": [
   {
-   "id": "401910076",
-   "away": "MEM",
-   "home": "DET",
-   "tip": "2026-12-02T19:00:00-05:00",
-   "out": {
-    "away": [
-     "Cameron Boozer",
-     "Jerami Grant",
-     "GG Jackson"
-    ],
-    "home": [
-     "Cade Cunningham"
-    ]
-   }
-  },
-  {
-   "id": "401910077",
-   "away": "DEN",
-   "home": "PHI",
-   "tip": "2026-12-02T19:00:00-05:00",
-   "out": {
-    "away": [
-     "Spencer Jones"
-    ],
-    "home": [
-     "Jaylen Brown",
-     "Dean Wade"
-    ]
-   }
-  },
-  {
-   "id": "401910078",
-   "away": "CHA",
-   "home": "BOS",
-   "tip": "2026-12-02T19:30:00-05:00",
-   "out": {
-    "away": [
-     "Dennis Schroder"
-    ],
-    "home": []
-   }
-  },
-  {
-   "id": "401910079",
-   "away": "ORL",
-   "home": "DAL",
-   "tip": "2026-12-02T20:00:00-05:00",
+   "id": "401910086",
+   "away": "WSH",
+   "home": "MIA",
+   "tip": "2026-12-03T19:30:00-05:00",
    "out": {
     "away": [],
     "home": []
    }
   },
   {
-   "id": "401910080",
-   "away": "NY",
-   "home": "MIL",
-   "tip": "2026-12-02T20:00:00-05:00",
+   "id": "401910087",
+   "away": "CLE",
+   "home": "CHI",
+   "tip": "2026-12-03T20:00:00-05:00",
    "out": {
     "away": [
-     "Andre Drummond"
+     "Evan Mobley",
+     "Norchad Omier"
     ],
     "home": [
-     "Myles Turner"
+     "Caleb Wilson",
+     "Norman Powell"
     ]
    }
   },
   {
-   "id": "401910081",
-   "away": "LAL",
-   "home": "NO",
-   "tip": "2026-12-02T20:00:00-05:00",
-   "out": {
-    "away": [],
-    "home": [
-     "Dejounte Murray"
-    ]
-   }
-  },
-  {
-   "id": "401910082",
-   "away": "BKN",
-   "home": "OKC",
-   "tip": "2026-12-02T20:00:00-05:00",
+   "id": "401910089",
+   "away": "UTAH",
+   "home": "POR",
+   "tip": "2026-12-03T22:00:00-05:00",
    "out": {
     "away": [
-     "Nolan Traore",
-     "Moritz Wagner"
-    ],
-    "home": []
-   }
-  },
-  {
-   "id": "401910085",
-   "away": "IND",
-   "home": "ATL",
-   "tip": "2026-12-02T20:00:00-05:00",
-   "out": {
-    "away": [],
-    "home": [
-     "CJ McCollum"
-    ]
-   }
-  },
-  {
-   "id": "401910088",
-   "away": "TOR",
-   "home": "SA",
-   "tip": "2026-12-02T20:00:00-05:00",
-   "out": {
-    "away": [
-     "RJ Barrett"
+     "Svi Mykhailiuk",
+     "Josh Green"
     ],
     "home": [
-     "Stephon Castle"
+     "Damian Lillard"
     ]
-   }
-  },
-  {
-   "id": "401910083",
-   "away": "SAC",
-   "home": "PHX",
-   "tip": "2026-12-02T21:00:00-05:00",
-   "out": {
-    "away": [
-     "Zach LaVine"
-    ],
-    "home": []
-   }
-  },
-  {
-   "id": "401910084",
-   "away": "MIN",
-   "home": "LAC",
-   "tip": "2026-12-02T22:30:00-05:00",
-   "out": {
-    "away": [
-     "LaMelo Ball",
-     "Jaylen Clark"
-    ],
-    "home": []
    }
   }
  ],
- "median_winning_pra": 62.0,
- "tie_rate": 0.064,
+ "median_winning_pra": 55.0,
+ "tie_rate": 0.058,
  "players": [
   {
-   "game_id": "401910081",
-   "athlete_id": 3945274,
-   "name": "Luka Doncic",
-   "team": "LAL",
-   "opp": "NO",
-   "tip": "2026-12-02T20:00:00-05:00",
-   "proj": 50.1,
-   "pts": 35.7,
-   "reb": 6.4,
-   "ast": 8.0,
-   "avg": 49.8,
-   "out_team": [],
-   "chance": 0.2477
-  },
-  {
-   "game_id": "401910077",
-   "athlete_id": 3112335,
-   "name": "Nikola Jokic",
-   "team": "DEN",
-   "opp": "PHI",
-   "tip": "2026-12-02T19:00:00-05:00",
-   "proj": 46.6,
-   "pts": 25.4,
-   "reb": 11.7,
-   "ast": 9.5,
-   "avg": 44.3,
-   "out_team": [
-    "Spencer Jones"
-   ],
-   "chance": 0.1619
-  },
-  {
-   "game_id": "401910082",
-   "athlete_id": 4278073,
-   "name": "Shai Gilgeous-Alexander",
-   "team": "OKC",
-   "opp": "BKN",
-   "tip": "2026-12-02T20:00:00-05:00",
-   "proj": 42.4,
-   "pts": 32.7,
-   "reb": 4.0,
+   "game_id": "401910086",
+   "athlete_id": 3032977,
+   "name": "Giannis Antetokounmpo",
+   "team": "MIA",
+   "opp": "WSH",
+   "tip": "2026-12-03T19:30:00-05:00",
+   "proj": 47.4,
+   "pts": 29.6,
+   "reb": 12.1,
    "ast": 5.7,
-   "avg": 40.8,
+   "avg": 46.4,
    "out_team": [],
-   "chance": 0.0886
+   "chance": 0.3796
   },
   {
-   "game_id": "401910088",
-   "athlete_id": 5104157,
-   "name": "Victor Wembanyama",
-   "team": "SA",
-   "opp": "TOR",
-   "tip": "2026-12-02T20:00:00-05:00",
-   "proj": 41.1,
-   "pts": 27.1,
-   "reb": 11.0,
-   "ast": 3.0,
-   "avg": 46.6,
-   "out_team": [
-    "Stephon Castle"
-   ],
-   "chance": 0.0701
-  },
-  {
-   "game_id": "401910080",
-   "athlete_id": 3136195,
-   "name": "Karl-Anthony Towns",
-   "team": "NY",
-   "opp": "MIL",
-   "tip": "2026-12-02T20:00:00-05:00",
-   "proj": 39.2,
-   "pts": 22.1,
-   "reb": 13.1,
-   "ast": 4.0,
-   "avg": 39.1,
-   "out_team": [
-    "Andre Drummond"
-   ],
-   "chance": 0.0497
-  },
-  {
-   "game_id": "401910078",
-   "athlete_id": 4065648,
-   "name": "Jayson Tatum",
-   "team": "BOS",
-   "opp": "CHA",
-   "tip": "2026-12-02T19:30:00-05:00",
-   "proj": 37.4,
-   "pts": 24.4,
-   "reb": 6.7,
-   "ast": 6.3,
-   "avg": 40.2,
+   "game_id": "401910086",
+   "athlete_id": 6583,
+   "name": "Anthony Davis",
+   "team": "WSH",
+   "opp": "MIA",
+   "tip": "2026-12-03T19:30:00-05:00",
+   "proj": 38.1,
+   "pts": 24.9,
+   "reb": 10.5,
+   "ast": 2.7,
+   "avg": 37.7,
    "out_team": [],
-   "chance": 0.0341
+   "chance": 0.1209
   },
   {
-   "game_id": "401910085",
-   "athlete_id": 4701230,
-   "name": "Jalen Johnson",
-   "team": "ATL",
-   "opp": "IND",
-   "tip": "2026-12-02T20:00:00-05:00",
-   "proj": 37.1,
-   "pts": 20.7,
-   "reb": 9.5,
-   "ast": 6.9,
-   "avg": 36.6,
+   "game_id": "401910087",
+   "athlete_id": 3908809,
+   "name": "Donovan Mitchell",
+   "team": "CLE",
+   "opp": "CHI",
+   "tip": "2026-12-03T20:00:00-05:00",
+   "proj": 38.0,
+   "pts": 27.9,
+   "reb": 4.5,
+   "ast": 5.6,
+   "avg": 34.7,
    "out_team": [
-    "CJ McCollum"
+    "Evan Mobley",
+    "Norchad Omier"
    ],
-   "chance": 0.0327
+   "chance": 0.1203
   },
   {
-   "game_id": "401910079",
-   "athlete_id": 4566434,
-   "name": "Franz Wagner",
-   "team": "ORL",
-   "opp": "DAL",
-   "tip": "2026-12-02T20:00:00-05:00",
-   "proj": 36.7,
+   "game_id": "401910089",
+   "athlete_id": 4683021,
+   "name": "Deni Avdija",
+   "team": "POR",
+   "opp": "UTAH",
+   "tip": "2026-12-03T22:00:00-05:00",
+   "proj": 35.7,
+   "pts": 23.4,
+   "reb": 6.6,
+   "ast": 5.7,
+   "avg": 36.7,
+   "out_team": [
+    "Damian Lillard"
+   ],
+   "chance": 0.0837
+  },
+  {
+   "game_id": "401910089",
+   "athlete_id": 4433627,
+   "name": "Keyonte George",
+   "team": "UTAH",
+   "opp": "POR",
+   "tip": "2026-12-03T22:00:00-05:00",
+   "proj": 34.3,
    "pts": 23.7,
-   "reb": 6.3,
-   "ast": 6.7,
-   "avg": 39.2,
+   "reb": 4.1,
+   "ast": 6.5,
+   "avg": 31.5,
+   "out_team": [
+    "Svi Mykhailiuk",
+    "Josh Green"
+   ],
+   "chance": 0.0626
+  },
+  {
+   "game_id": "401910086",
+   "athlete_id": 4066261,
+   "name": "Bam Adebayo",
+   "team": "MIA",
+   "opp": "WSH",
+   "tip": "2026-12-03T19:30:00-05:00",
+   "proj": 33.6,
+   "pts": 20.5,
+   "reb": 9.4,
+   "ast": 3.7,
+   "avg": 30.7,
    "out_team": [],
-   "chance": 0.0311
+   "chance": 0.0547
   },
   {
-   "game_id": "401910083",
-   "athlete_id": 5142620,
-   "name": "Darius Acuff Jr.",
-   "team": "SAC",
-   "opp": "PHX",
-   "tip": "2026-12-02T21:00:00-05:00",
-   "proj": 36.7,
-   "pts": 25.7,
-   "reb": 3.8,
-   "ast": 7.2,
-   "avg": 35.8,
+   "game_id": "401910087",
+   "athlete_id": 3992,
+   "name": "James Harden",
+   "team": "CLE",
+   "opp": "CHI",
+   "tip": "2026-12-03T20:00:00-05:00",
+   "proj": 30.2,
+   "pts": 19.6,
+   "reb": 4.2,
+   "ast": 6.4,
+   "avg": 30.0,
    "out_team": [
-    "Zach LaVine"
+    "Evan Mobley",
+    "Norchad Omier"
    ],
-   "chance": 0.031
+   "chance": 0.0276
   },
   {
-   "game_id": "401910077",
-   "athlete_id": 3059318,
-   "name": "Joel Embiid",
-   "team": "PHI",
-   "opp": "DEN",
-   "tip": "2026-12-02T19:00:00-05:00",
-   "proj": 36.4,
-   "pts": 23.2,
-   "reb": 8.6,
-   "ast": 4.6,
-   "avg": 33.2,
+   "game_id": "401910086",
+   "athlete_id": 4277905,
+   "name": "Trae Young",
+   "team": "WSH",
+   "opp": "MIA",
+   "tip": "2026-12-03T19:30:00-05:00",
+   "proj": 29.6,
+   "pts": 18.2,
+   "reb": 2.6,
+   "ast": 8.8,
+   "avg": 29.0,
+   "out_team": [],
+   "chance": 0.0216
+  },
+  {
+   "game_id": "401910087",
+   "athlete_id": 4871145,
+   "name": "Josh Giddey",
+   "team": "CHI",
+   "opp": "CLE",
+   "tip": "2026-12-03T20:00:00-05:00",
+   "proj": 28.3,
+   "pts": 12.5,
+   "reb": 6.4,
+   "ast": 9.4,
+   "avg": 25.9,
    "out_team": [
-    "Jaylen Brown",
-    "Dean Wade"
+    "Caleb Wilson",
+    "Norman Powell"
    ],
-   "chance": 0.028
+   "chance": 0.0178
+  },
+  {
+   "game_id": "401910089",
+   "athlete_id": 5105565,
+   "name": "Donovan Clingan",
+   "team": "POR",
+   "opp": "UTAH",
+   "tip": "2026-12-03T22:00:00-05:00",
+   "proj": 27.5,
+   "pts": 13.1,
+   "reb": 12.1,
+   "ast": 2.3,
+   "avg": 24.9,
+   "out_team": [
+    "Damian Lillard"
+   ],
+   "chance": 0.0131
   }
  ],
  "record": {
