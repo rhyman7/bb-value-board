@@ -57,7 +57,9 @@
     return favHome(g) ? `${esc(g.home)} ${amText(g.mkt_ml_home)}` : `${esc(g.away)} ${amText(g.mkt_ml_away)}`;
   }
   function fairText(g) {
-    const h = favHome(g), p = Math.min(0.995, Math.max(0.005, h ? g.win_prob : 1 - g.win_prob));
+    // the Model column: the raw model's chance (model_win_prob), not the card's headline win chance
+    const mw = g.model_win_prob != null ? g.model_win_prob : g.win_prob;
+    const h = favHome(g), p = Math.min(0.995, Math.max(0.005, h ? mw : 1 - mw));
     return `${esc(h ? g.home : g.away)} ${amText(american(p))}`;
   }
 

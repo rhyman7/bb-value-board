@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent / "docs" / "archive"
-KEEP = ["id", "date", "tip", "away", "home", "neutral", "margin", "total", "win_prob", "projection",
+KEEP = ["id", "date", "tip", "away", "home", "neutral", "margin", "total", "win_prob", "model_win_prob", "win_prob_from", "projection",
         "mkt_spread", "mkt_total", "mkt_ml_home", "mkt_ml_away"]
 
 

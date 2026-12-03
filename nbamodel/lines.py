@@ -91,7 +91,7 @@ def log(league, games):
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     rows = [{"game_id": str(x["id"]), "fetched_at": now, "close_spread": x.get("mkt_spread"),
              "close_total": x.get("mkt_total"), "model_margin": x.get("margin"), "model_total": x.get("total"),
-             "home_ml": x.get("mkt_ml_home"), "away_ml": x.get("mkt_ml_away"), "model_win_prob": x.get("win_prob")}
+             "home_ml": x.get("mkt_ml_home"), "away_ml": x.get("mkt_ml_away"), "model_win_prob": x.get("model_win_prob", x.get("win_prob"))}
             for x in games if x.get("mkt_spread") is not None or x.get("mkt_ml_home") is not None]
     if not rows:
         return 0

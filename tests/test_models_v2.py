@@ -141,3 +141,29 @@ def test_inferred_out_streak():
         st.add_game(pd.DataFrame(rows))
     assert st.streak(1)[100] == 2 and st.streak(1)[101] == 1
     assert P.inferred_out(st, 1, 2) == {100}
+
+
+def test_win_chance_follows_the_cards_projection():
+    """Dec 3, 2026: with a line and no model weight the card's win chance is the spread's, the raw
+    model's is kept beside it, and the source is named; with no line it is the model's."""
+    from nbamodel import pipeline as P
+    proj = P.projection(4.1, -2.5, 0.0)                       # the PHI at ATL card that prompted this
+    f = P.win_fields(4.1, proj, -2.5, 0.0)
+    assert f["win_prob_from"] == "market" and f["win_prob"] < 0.5 < f["model_win_prob"]
+    assert f["win_prob"] == round(P.win_chance(-2.5), 3) and f["model_win_prob"] == round(P.win_chance(4.1), 3)
+    assert P.win_fields(4.1, P.projection(4.1, -2.5, 0.25), -2.5, 0.25)["win_prob_from"] == "blend"
+    none = P.win_fields(4.1, P.projection(4.1, None, 0.0), None, 0.0)
+    assert none["win_prob_from"] == "model" and none["win_prob"] == none["model_win_prob"]
+    old = P.WIN_FROM_PROJECTION
+    try:
+        P.WIN_FROM_PROJECTION = False
+        off = P.win_fields(4.1, proj, -2.5, 0.0)
+        assert off["win_prob"] == off["model_win_prob"] and off["win_prob_from"] == "model"
+    finally:
+        P.WIN_FROM_PROJECTION = old
+
+
+def test_line_log_keeps_the_raw_models_chance():
+    from nbamodel import lines
+    import inspect
+    assert 'x.get("model_win_prob", x.get("win_prob"))' in inspect.getsource(lines.log)
