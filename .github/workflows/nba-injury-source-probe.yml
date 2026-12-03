@@ -31,7 +31,12 @@ jobs:
           java-version: "17"
       - run: pip install -r requirements.txt nbainjuries
       - name: Read reports
-        run: python -m experiments.nba_report_outs ${{ matrix.season }}
+        run: |
+          for i in $(seq 1 40); do
+            python -m experiments.nba_report_outs ${{ matrix.season }} && exit 0
+            echo "reader stopped (attempt $i); restarting from the saved reports"
+          done
+          exit 1
       - name: Commit
         if: always()
         run: |

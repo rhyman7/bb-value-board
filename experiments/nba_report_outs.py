@@ -89,16 +89,31 @@ def main(season: int):
                 teams_of[int(a)].add(int(t))
 
     cache = {}
+    # parsed reports are kept on the runner's disk while the job runs (never committed), so a
+    # restart after the PDF reader crashes picks up where it stopped
+    tmp = Path("/tmp/nba_reports") / str(season)
+    tmp.mkdir(parents=True, exist_ok=True)
 
     def report(ts: datetime):
         if ts not in cache:
-            try:
-                df = injury.get_reportdata(ts, return_df=True)
-                cache[ts] = df if df is not None and len(df) else None
-            except Exception as e:        # missing hour, 403, or a page the parser cannot read
+            f = tmp / (ts.strftime("%Y%m%d_%H%M") + ".pkl")
+            miss = f.with_suffix(".none")
+            if f.exists():
+                cache[ts] = pd.read_pickle(f)
+            elif miss.exists():
                 cache[ts] = None
-                print("  no report", ts, type(e).__name__, flush=True)
-            time.sleep(1.0)
+            else:
+                miss.write_text("trying")          # a crash on this report leaves it marked missing
+                try:
+                    df = injury.get_reportdata(ts, return_df=True)
+                    cache[ts] = df if df is not None and len(df) else None
+                except Exception as e:        # missing hour, 403, or a page the parser cannot read
+                    cache[ts] = None
+                    print("  no report", ts, type(e).__name__, flush=True)
+                if cache[ts] is not None:
+                    cache[ts].to_pickle(f)
+                    miss.unlink()
+                time.sleep(1.0)
         return cache[ts]
 
     listed, meta = {}, []
