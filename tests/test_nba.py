@@ -71,3 +71,17 @@ def test_median_price_stays_a_price():
     assert median_price([-110, -110, -120]) == -110
     assert median_price([120, 140]) == 130
     assert median_price([]) is None
+
+
+def test_live_projection_is_the_line_when_one_is_posted():
+    """pipeline.projection with the live spread weight (0 since Dec 3, 2026): the market line
+    where there is one, the model's number where there is not. The backtest's weight, which
+    knows who played, is not read by the live build."""
+    import inspect
+    from nbamodel import pipeline
+    assert pipeline.LIVE_SIDE_WEIGHT == 0.0
+    assert pipeline.projection(6.4, 3.5, pipeline.LIVE_SIDE_WEIGHT) == 3.5
+    assert pipeline.projection(6.4, None, pipeline.LIVE_SIDE_WEIGHT) == 6.4
+    assert abs(pipeline.projection(6.4, 3.5, 0.5) - 4.95) < 1e-9
+    src = inspect.getsource(pipeline.run)
+    assert "w_side = LIVE_SIDE_WEIGHT" in src and 'get("side"' not in src

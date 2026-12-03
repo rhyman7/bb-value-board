@@ -44,19 +44,27 @@ two team ratings, recency-weighted (30-day half-life), with the players who sat 
 so each team's number is its full-strength rating as the market priced it. The game model blends it
 with the box-score ratings, rest, back-to-backs and tonight's missing players.
 
-Walk-forward, 2021 through 2026, 7,221 games, graded at the consensus close (`docs/nba/backtest.json`):
+Walk-forward, 2021 through 2026, 7,221 games, graded at the consensus close (`docs/nba/backtest.json`).
+These are the current model's numbers, with lineup strength in it; the table here used to show
+an earlier version (10.74, and a weight of −0.04):
 
-| | Version 2 | Version 1 | Closing line |
-|---|---|---|---|
-| Average miss on the margin | 10.74 pts | 10.79 pts | 10.49 pts |
-| Average miss on the total | 14.85 pts | 14.82 pts | 14.25 pts |
-| Picks the winner | 66.6% | 66.4% | 68.1% |
-| Bet the model's side, every game | 49.2% (−6.0%) | 50.2% (−4.2%) | |
-| Model 3+ points off the close | 47.7% (−8.7%) | 48.8% (−6.6%) | |
+| | Model | Closing line |
+|---|---|---|
+| Average miss on the margin | 10.67 pts | 10.49 pts |
+| Average miss on the total | 14.85 pts | 14.25 pts |
+| Picks the winner | 66.7% | 68.1% |
+| Bet the model's side, every game | 50.4% (−3.7%) | |
+| Model 3+ points off the close | 50.7% (−3.2%) | |
 
-**It still trails the closing line, now by 0.25 points a game, and earns no weight against it**
-(side −0.04 ± 0.06). On the margin the model learns to lean mostly on the market's ratings (0.84)
-and a little on the box score (0.41). Totals are still anti-predictive (−0.13 ± 0.05): when the
+**It still trails the closing line, by 0.18 points a game.** The backtest gives the model a small
+weight against the close on spreads (0.12 ± 0.07), but **the live board does not use it: the
+weight is 0** (`pipeline.LIVE_SIDE_WEIGHT`, Dec 3, 2026). The backtest's lineup strength and
+missing-player inputs know who actually played each game, which nobody knows before tip-off, so
+that weight is not evidence the live model beats the line; this season's live record against the
+spread was 41-47 on Dec 2. Where a line is posted the board's projection is the line, and the
+model's own number is shown beside it. A backtest that only knows what the injury report said is
+the test that could earn a weight. On the margin the model leans mostly on the market's ratings
+(0.72) and a little on the box score (0.14). Totals are still anti-predictive (−0.13 ± 0.05): when the
 model's total is off the close, the close is right more often. That is a real pattern, but
 fading it hasn't been tested for a keep and it isn't on the board.
 

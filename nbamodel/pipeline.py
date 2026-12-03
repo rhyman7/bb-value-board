@@ -115,6 +115,21 @@ def current_missing(g, season, inj):
     return miss, names, detail
 
 
+# How far the projection moves from the market spread toward the model's margin. The backtest
+# measures 0.123 +/- 0.065 (docs/nba/backtest.json, market_weight.side), but its lineup strength
+# and missing-player inputs know who actually played each game, which the live board cannot, and
+# the 2026-27 live record against the spread was 41-47 on Dec 2, 2026. So the live weight is 0
+# until a backtest without that hindsight earns one (Dec 3, 2026; outside review F-01). The
+# backtest figure is still written to backtest.json and shown, labelled, on the Model record.
+LIVE_SIDE_WEIGHT = 0.0
+
+
+def projection(model: float, line, weight: float) -> float:
+    """The board's projection: the market line moved `weight` of the way to the model's number;
+    the model's own number when no line is posted."""
+    return model if line is None else line + weight * (model - line)
+
+
 def run(do_backtest: bool = False):
     now = datetime.now(ET)
     today = now.date()
@@ -144,7 +159,7 @@ def run(do_backtest: bool = False):
         bt_path.write_text(json.dumps(bt_summary, indent=1))
     elif bt_path.exists():
         bt_summary = json.loads(bt_path.read_text())
-    w_side = max(0.0, (bt_summary or {}).get("market_weight", {}).get("side", 0.0) or 0.0)
+    w_side = LIVE_SIDE_WEIGHT
     w_total = max(0.0, min(0.3, (bt_summary or {}).get("market_weight", {}).get("total", 0.0) or 0.0))
 
     # today's ratings
@@ -200,8 +215,8 @@ def run(do_backtest: bool = False):
         build = gamepage.build(row, coef, x.home_abbreviation, x.away_abbreviation,
                                {"h": miss_detail.get(hid, []), "a": miss_detail.get(aid, [])}, bool(row.has_mk))
         mkt_spread, mkt_total, ml_h, ml_a = lines.get(gid, (None, None, None, None))
-        proj = float(row.m_margin) if mkt_spread is None else mkt_spread + w_side * (float(row.m_margin) - mkt_spread)
-        projt = float(row.m_total) if mkt_total is None else mkt_total + w_total * (float(row.m_total) - mkt_total)
+        proj = projection(float(row.m_margin), mkt_spread, w_side)
+        projt = projection(float(row.m_total), mkt_total, w_total)
         games.append({
             "id": gid, "date": x.day.isoformat(), "tip": x.et.isoformat(), "away": x.away_abbreviation, "home": x.home_abbreviation,
             "margin": round(float(row.m_margin), 1), "total": round(float(row.m_total), 1),
