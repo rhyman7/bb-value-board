@@ -1,0 +1,36 @@
+name: Referee log
+# Data only (scripts/refs_log.py): NBA + college basketball officials, fouls and free throws from ESPN's free API,
+# and the NBA's own assignment page as posted. No Odds API credits; touches no page or play log.
+# Daily at 15:50 UTC (10:50 am ET in winter), after the NBA posts the day's assignments (~9:00 am ET).
+# By hand: mode=backfill with start/end (YYYYMMDD) fills past NBA seasons.
+on:
+  schedule:
+    - cron: "50 15 * * *"
+  workflow_dispatch:
+    inputs:
+      mode: {description: "daily or backfill", default: "daily"}
+      start: {description: "backfill start YYYYMMDD", default: ""}
+      end: {description: "backfill end YYYYMMDD", default: ""}
+permissions:
+  contents: write
+concurrency:
+  group: refs-log
+  cancel-in-progress: false
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240   # a full backfill is about 4,000 box scores; daily takes a few minutes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/refs_log.py "${{ github.event.inputs.mode || 'daily' }}"
+        env:
+          START: ${{ github.event.inputs.start }}
+          END: ${{ github.event.inputs.end }}
+      - if: always()   # keep what a long backfill logged even if it stops part-way
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/refs && git commit -m "Referee log (${{ github.event.inputs.mode || 'daily' }})" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((i*15)); done
