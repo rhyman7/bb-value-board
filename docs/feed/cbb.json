@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T16:31:51+00:00",
+ "generatedAt": "2026-12-03T18:03:49+00:00",
  "season": 2027,
  "gamesRated": 1354,
  "marketWeight": 0.0,
@@ -96,7 +96,7 @@
    "pace": 68.4,
    "win_prob": 0.995,
    "projection": 33.8,
-   "mkt_spread": 36.5,
+   "mkt_spread": 37.5,
    "mkt_total": 143.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
@@ -309,8 +309,8 @@
    "projection": 3.0,
    "mkt_spread": 2.5,
    "mkt_total": 147.5,
-   "mkt_ml_home": -130.0,
-   "mkt_ml_away": 110.0,
+   "mkt_ml_home": -142.0,
+   "mkt_ml_away": 120.0,
    "spots": [
     "BING on a second straight road game in 4 days"
    ],
@@ -442,8 +442,8 @@
    "projection": 0.9,
    "mkt_spread": 1.5,
    "mkt_total": 141.5,
-   "mkt_ml_home": -122.0,
-   "mkt_ml_away": 102.0,
+   "mkt_ml_home": -125.0,
+   "mkt_ml_away": 105.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -510,10 +510,10 @@
    "pace": 69.4,
    "win_prob": 0.711,
    "projection": 5.9,
-   "mkt_spread": 4.5,
-   "mkt_total": 141.5,
-   "mkt_ml_home": -205.0,
-   "mkt_ml_away": 170.0,
+   "mkt_spread": 5.5,
+   "mkt_total": 142.5,
+   "mkt_ml_home": -218.0,
+   "mkt_ml_away": 180.0,
    "spots": [
     "UCD is 2+ time zones from home"
    ],
@@ -798,8 +798,8 @@
    "projection": 0.2,
    "mkt_spread": -1.5,
    "mkt_total": 151.5,
-   "mkt_ml_home": 100.0,
-   "mkt_ml_away": -120.0,
+   "mkt_ml_home": -105.0,
+   "mkt_ml_away": -115.0,
    "spots": [
     "WSU on a second straight road game, new time zone",
     "WSU is 2+ time zones from home"
@@ -936,7 +936,7 @@
    "win_prob": 0.799,
    "projection": 9.0,
    "mkt_spread": 9.5,
-   "mkt_total": 145.5,
+   "mkt_total": 144.5,
    "mkt_ml_home": -470.0,
    "mkt_ml_away": 360.0,
    "spots": [
@@ -1009,7 +1009,7 @@
    "win_prob": 0.748,
    "projection": 7.1,
    "mkt_spread": 10.5,
-   "mkt_total": 160.5,
+   "mkt_total": 159.5,
    "mkt_ml_home": -575.0,
    "mkt_ml_away": 425.0,
    "spots": [
@@ -1264,8 +1264,8 @@
    "pace": 74.0,
    "win_prob": 0.828,
    "projection": 10.2,
-   "mkt_spread": 9.5,
-   "mkt_total": 141.5,
+   "mkt_spread": 10.5,
+   "mkt_total": 142.5,
    "mkt_ml_home": -575.0,
    "mkt_ml_away": 425.0,
    "spots": [
@@ -1991,10 +1991,10 @@
    "pace": 72.4,
    "win_prob": 0.825,
    "projection": 10.1,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 5.5,
+   "mkt_total": 159.5,
+   "mkt_ml_home": -250.0,
+   "mkt_ml_away": 205.0,
    "spots": [],
    "missing": {
     "home": [],

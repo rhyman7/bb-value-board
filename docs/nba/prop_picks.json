@@ -581,8 +581,9 @@
  "min_edge": 0.03,
  "my_books": [
   "DraftKings",
-  "FanDuel"
+  "FanDuel",
+  "Kalshi"
  ],
- "method": "Blend = 30% model + 70% market (no vig); a pick needs a 3%+ claimed edge at the best US-regulated price.",
+ "method": "Blend = 30% model + 70% market (no vig, power method); a pick needs a 3%+ claimed edge at the best US-regulated price.",
  "backtest": "Past props, 2024-25 and 2025-26: betting every side with a 2%+ claimed edge returned \u22121.2% \u00b1 3.2% over 994 bets, and 4%+ returned \u22123.0% \u00b1 4.3% over 585. The blend scored slightly worse than the market's own number (log loss 0.6871 against 0.6859). Tracked, not proven."
 }
