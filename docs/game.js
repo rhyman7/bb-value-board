@@ -76,9 +76,11 @@
     const T = feed.teams || {};
     const nTeams = feed.nTeams || Object.keys(T).length || 30;
     const ph = g.win_prob, pa = 1 - ph;
+    // the Model column of the moneyline row is the raw model's chance, not the headline win chance
+    const mh = g.model_win_prob != null ? g.model_win_prob : ph, ma = 1 - mh;
     const mlRow = g.mkt_ml_home != null && g.mkt_ml_away != null
-      ? `<tr><td>Moneyline</td><td>${esc(g.away)} ${amText(g.mkt_ml_away)} · ${esc(g.home)} ${amText(g.mkt_ml_home)}</td><td>${esc(g.away)} ${amText(american(Math.min(0.995, Math.max(0.005, pa))))} · ${esc(g.home)} ${amText(american(Math.min(0.995, Math.max(0.005, ph))))}</td></tr>`
-      : `<tr><td>Moneyline (fair)</td><td>–</td><td>${esc(g.away)} ${amText(american(Math.min(0.995, Math.max(0.005, pa))))} · ${esc(g.home)} ${amText(american(Math.min(0.995, Math.max(0.005, ph))))}</td></tr>`;
+      ? `<tr><td>Moneyline</td><td>${esc(g.away)} ${amText(g.mkt_ml_away)} · ${esc(g.home)} ${amText(g.mkt_ml_home)}</td><td>${esc(g.away)} ${amText(american(Math.min(0.995, Math.max(0.005, ma))))} · ${esc(g.home)} ${amText(american(Math.min(0.995, Math.max(0.005, mh))))}</td></tr>`
+      : `<tr><td>Moneyline (fair)</td><td>–</td><td>${esc(g.away)} ${amText(american(Math.min(0.995, Math.max(0.005, ma))))} · ${esc(g.home)} ${amText(american(Math.min(0.995, Math.max(0.005, mh))))}</td></tr>`;
     const team = (code, p, rest, fav) => `<div class="gh-team${fav ? " fav" : ""}"><span class="code">${esc(code)}</span>
       <span class="rec">${T[code] && T[code].net != null ? `Net ${sgn(T[code].net)} per 100` : ""}${rest != null ? ` · ${rest === 0 ? "back-to-back" : rest + (rest === 1 ? " day" : " days") + " rest"}` : ""}</span>
       <span class="win">${Math.round(100 * p)}%</span></div>`;
@@ -89,8 +91,8 @@
     }
     $("#page").innerHTML = `
       <p class="crumbs"><a href="./">&larr; All games</a><span>${dayLabel(g.date)}${g.neutral ? " · neutral site" : ""}</span><a href="/${L === "cbb" ? "cbb" : "nba"}/matchup.html?game=${encodeURIComponent(g.id)}">Full matchup breakdown: luck, form, schedule, Four Factors &rarr;</a></p>
-      <div class="gh">${team(g.away, pa, g.rest && g.rest.away, pa > ph)}${team(g.home, ph, g.rest && g.rest.home, ph >= pa)}</div>
-      <aside class="caveat slim"><p>The model trails the closing line (see the <a href="./#model">model record</a>). Its number is shown next to the market's for context, not as a bet.</p></aside>
+      <div class="gh" data-win-from="${esc(g.win_prob_from || "model")}">${team(g.away, pa, g.rest && g.rest.away, pa > ph)}${team(g.home, ph, g.rest && g.rest.home, ph >= pa)}</div>
+      <aside class="caveat slim"><p>The model trails the closing line (see the <a href="./#model">model record</a>). Its number is shown next to the market's for context, not as a bet.${g.win_prob_from === "market" ? " The win chances above come from the projection, which is currently the market spread." : ""}</p></aside>
       <section><div class="section-head"><h2>The numbers</h2></div><div class="tbl-wrap"><table>
         <thead><tr><th>Line</th><th>Market</th><th>Model</th></tr></thead><tbody>
         <tr><td>Spread</td><td>${spreadText(g.mkt_spread, g)}</td><td>${spreadText(g.margin, g)}</td></tr>

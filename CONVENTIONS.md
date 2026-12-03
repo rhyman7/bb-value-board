@@ -102,3 +102,11 @@ is applied:
   official.nba.com/referee-assignments as posted, with `fetched_at`, so a test can use only crews known
   before tip). Data for research only; using it on a board needs the keep rule and Ryan's OK.
 - **Downloads** are written to `<name>.part` and renamed when whole (`data._get`).
+
+## The win chance on the NBA cards
+
+- `win_prob` is what a card shows and follows the card's projection (`pipeline.win_fields`). `model_win_prob` is
+  the raw model's chance. `win_prob_from` says which one `win_prob` is (`market`, `blend`, `model`).
+- Anything labelled as the model's (a Model column, "Model's fair price", the line log's `model_win_prob`, the
+  opener record) reads `model_win_prob`, never `win_prob`.
+- A page that shows `win_prob` says where it comes from when `win_prob_from` is not `model`.

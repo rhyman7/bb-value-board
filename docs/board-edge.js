@@ -40,9 +40,10 @@
       ? `No market line yet. Model ${lineTxt(g.margin, g)}, total ${f1(g.total)}.`
       : `Market <b>${lineTxt(g.mkt_spread, g)}</b>, model <b>${lineTxt(g.margin, g)}</b>: ${Math.abs(d) < 0.05 ? "the same." : `${f1(Math.abs(d))} pts toward ${esc(d > 0 ? g.home : g.away)}.`}${g.mkt_total != null ? ` Total ${f1(g.mkt_total)}, model ${f1(g.total)}.` : ` Model total ${f1(g.total)}.`}`;
     const out = [...outOf(g, "away"), ...outOf(g, "home")];
-    const favH = ph >= 0.5;
+    // the fair price is the raw model's (model_win_prob); the win chances above follow the card's projection
+    const mh = g.model_win_prob != null ? g.model_win_prob : ph, favH = mh >= 0.5;
     return `<a class="eb-card" href="game.html?id=${encodeURIComponent(g.id)}">
-      <div class="eb-top"><span>${esc(tipTxt(g))}${g.neutral ? " · Neutral site" : ""}</span><span>Model's fair price ${esc(favH ? g.home : g.away)} ${fair(Math.min(0.995, Math.max(ph, pa)))}</span></div>
+      <div class="eb-top"><span>${esc(tipTxt(g))}${g.neutral ? " · Neutral site" : ""}</span><span>Model's fair price ${esc(favH ? g.home : g.away)} ${fair(Math.min(0.995, Math.max(mh, 1 - mh)))}</span></div>
       ${team(g.away, pa, g.rest && g.rest.away, pa > ph)}${team(g.home, ph, g.rest && g.rest.home, ph >= pa)}
       ${track}<div class="eb-gap">${gap}</div>
       ${out.length ? `<div class="eb-out"><b>Out:</b> ${out.map(esc).join(", ")}</div>` : ""}
@@ -51,7 +52,7 @@
   }
   function games(list) {
     if (!EDGE) return "";
-    return `<div class="eb-screen"><div class="eb-key"><span><i class="mk"></i>Market spread</span><span><i class="md"></i>Model</span><span>Win chances are the model's</span></div>
+    return `<div class="eb-screen"><div class="eb-key"><span><i class="mk"></i>Market spread</span><span><i class="md"></i>Model</span><span>${list.some((g) => g.win_prob_from === "market") ? "Win chances come from the projection (currently the market spread)" : list.some((g) => g.win_prob_from === "blend") ? "Win chances come from the projection" : "Win chances are the model's"}</span></div>
       <div class="eb-games">${list.map(gameCard).join("")}</div></div>`;
   }
 

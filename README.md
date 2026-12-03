@@ -495,3 +495,10 @@ Fitted walk-forward the scales land at 7.0-7.45 and 6.4-6.5, so the scales are f
 -0.0027 to -0.0030 (about 3 SE), log loss -0.0061 to -0.0067, largest calibration gap not better by 1 SE.
 **College: not kept** (the card already shows the model margin; the fitted scale changes nothing).
 Nothing on the cards changed.
+
+**Applied Dec 3, 2026 (Ryan's call, provisional):** the NBA win chance on the cards is read from the card's
+projection (`pipeline.WIN_FROM_PROJECTION`, `win_fields`). While the live spread weight is 0 that is the market
+spread, and the cards say so. Each game also carries `model_win_prob` (the raw model's chance) and `win_prob_from`
+(`market`, `blend` or `model`). Anything labelled as the model's still reads the raw model: the Model column of the
+moneyline row, "Model's fair price", the line log and the opener record's moneyline section. College is unchanged.
+Recheck: `data/whats_live.json`, `nba-win-chance-from-projection`.

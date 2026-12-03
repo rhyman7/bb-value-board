@@ -156,6 +156,26 @@ def current_missing(g, season, inj, refresh: bool = True):
 LIVE_SIDE_WEIGHT = 0.0
 
 
+# The card's win chance is read from the card's own projection, not the raw model margin (Dec 3, 2026;
+# README "The win chance on the cards"). Provisional: a trade-off under the rule (5 of 6), rechecked on
+# the 2026-27 cards. False goes back to the raw model margin. The raw model's chance is always kept
+# beside it as model_win_prob (the Model column, the line log and the opener record read that).
+WIN_FROM_PROJECTION = True
+WIN_SCALE = 7.0
+
+
+def win_chance(margin: float) -> float:
+    return float(1 / (1 + np.exp(-float(margin) / WIN_SCALE)))
+
+
+def win_fields(model_margin: float, proj: float, line, weight: float) -> dict:
+    """win_prob (what the card shows), model_win_prob (the raw model's), and where win_prob comes from:
+    "model" (no line, or the switch is off), "market" (a line and no model weight) or "blend"."""
+    src = "model" if (line is None or not WIN_FROM_PROJECTION) else ("market" if not weight else "blend")
+    return {"win_prob": round(win_chance(model_margin if src == "model" else proj), 3),
+            "model_win_prob": round(win_chance(model_margin), 3), "win_prob_from": src}
+
+
 def projection(model: float, line, weight: float) -> float:
     """The board's projection: the market line moved `weight` of the way to the model's number;
     the model's own number when no line is posted."""
@@ -270,7 +290,7 @@ def run(do_backtest: bool = False):
             "market_ratings_margin": round(float(row.mk_margin), 1) if row.has_mk else None,
             "mkt_spread": mkt_spread, "mkt_total": mkt_total, "mkt_ml_home": ml_h, "mkt_ml_away": ml_a,
             "projection": round(proj, 1), "projection_total": round(projt, 1),
-            "win_prob": round(float(1 / (1 + np.exp(-float(row.m_margin) / 7.0))), 3),
+            **win_fields(float(row.m_margin), proj, mkt_spread, w_side),
             "rest": {"away": int(row.rest_a), "home": int(row.rest_h)},
             "build": build,
             "imp": {"home": None if row.imp_h is None or pd.isna(row.imp_h) else round(float(row.imp_h), 3),

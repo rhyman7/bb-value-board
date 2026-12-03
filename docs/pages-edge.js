@@ -29,7 +29,7 @@
         <div class="pe-teams"><div class="pe-t">${chip(a.code)}<span><b>${esc(a.code)}</b><small>${esc(a.rec)}</small></span></div><span class="pe-at">at</span>
         <div class="pe-t r">${chip(h.code)}<span><b>${esc(h.code)}</b><small>${esc(h.rec)}</small></span></div></div>
         <div class="pe-wp"><i style="flex:${a.win};background:${fill(a.code, "#28324f")};color:${on(a.code)}">${a.win}%</i><i style="flex:${h.win};background:${fill(h.code, "#3a4566")};color:${on(h.code)}">${h.win}%</i></div>
-        <small class="pe-cap">The model's win chances</small></section>`);
+        <small class="pe-cap">${gh.dataset.winFrom === "market" ? "Win chances from the projection (currently the market spread)" : gh.dataset.winFrom === "blend" ? "Win chances from the projection" : "The model's win chances"}</small></section>`);
       // the numbers table as three tiles
       const sec = [...page.querySelectorAll("section")].find((s) => /The numbers/.test(s.querySelector("h2") ? s.querySelector("h2").textContent : ""));
       const t = sec && sec.querySelector("table");

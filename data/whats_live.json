@@ -1,34 +1,95 @@
 {
   "_about": "Every basketball model change that is live but provisional, with where its setting is and the rule that decides it. scripts/whats_live.py --check reads each setting's current value from the code. Add a row here in the same pull request that applies a provisional change, and remove or move it when the recheck decides it. CONVENTIONS.md, \"What's live\".",
-  "recheck": {"when": "After the 2026-27 NBA season", "reads": ["claude/nba-matchup-grades-test-results-2026-11-30.md", "claude/nba-threes-attempts-opponent-test-results-2026-11-30.md"]},
+  "recheck": {
+    "when": "After the 2026-27 NBA season",
+    "reads": [
+      "claude/nba-matchup-grades-test-results-2026-11-30.md",
+      "claude/nba-threes-attempts-opponent-test-results-2026-11-30.md",
+      "claude/basketball-win-chance-scale-results-2026-12-03.md"
+    ]
+  },
   "applied": [
     {
-      "id": "nba-matchup-adjustment", "league": "NBA", "area": "Player projections", "since": "2026-11-30",
+      "id": "nba-matchup-adjustment",
+      "league": "NBA",
+      "area": "Player projections",
+      "since": "2026-11-30",
       "title": "Matchup grade in points and rebounds",
       "basis": "Ryan's call; not kept under the rule (three of four measures)",
       "what": "Tonight's points and rebounds projections are multiplied by the player's matchup grade to the power 0.15. The Players page, prop picks and King of the Court use them. Assists and threes are unchanged; their grades are display only.",
       "settings": [
-        {"label": "matchup.APPLY", "file": "nbamodel/matchup.py", "regex": "^APPLY = (\\{[^}]*\\})"}
+        {
+          "label": "matchup.APPLY",
+          "file": "nbamodel/matchup.py",
+          "regex": "^APPLY = (\\{[^}]*\\})"
+        }
       ],
       "off": "Empty matchup.APPLY.",
       "unseen": "The full 2026-27 season.",
       "rule": "Comes off for a stat if the adjusted projection is worse than the unadjusted one on the full 2026-27 season on any of the test's four measures. A mixed result goes to Ryan.",
-      "code": ["nbamodel/matchup.py", "nbamodel/pipeline.py"],
-      "docs": ["claude/plan-nba-matchup-grades-2026-11-30.md", "claude/nba-matchup-grades-test-results-2026-11-30.md", "README.md: Matchup grades"]
+      "code": [
+        "nbamodel/matchup.py",
+        "nbamodel/pipeline.py"
+      ],
+      "docs": [
+        "claude/plan-nba-matchup-grades-2026-11-30.md",
+        "claude/nba-matchup-grades-test-results-2026-11-30.md",
+        "README.md: Matchup grades"
+      ]
     },
     {
-      "id": "nba-threes-by-attempts", "league": "NBA", "area": "Player projections", "since": "2026-11-30",
+      "id": "nba-threes-by-attempts",
+      "league": "NBA",
+      "area": "Player projections",
+      "since": "2026-11-30",
       "title": "Threes opponent adjustment from attempts",
       "basis": "Kept under the rule",
       "what": "NBA threes projections use the opponent's three-point attempts allowed a game against the league's, not threes made, which carry the shooting luck. College is unchanged.",
       "settings": [
-        {"label": "State.threes_by_attempts", "file": "nbamodel/players.py", "regex": "^        self\\.threes_by_attempts = ([^\\n]+)"}
+        {
+          "label": "State.threes_by_attempts",
+          "file": "nbamodel/players.py",
+          "regex": "^        self\\.threes_by_attempts = ([^\\n]+)"
+        }
       ],
       "off": "Set State.threes_by_attempts = False in nbamodel/players.py.",
       "unseen": "The full 2026-27 season.",
       "rule": "Goes back to threes made if the attempts version is worse on the full 2026-27 season on the test's measures.",
-      "code": ["nbamodel/players.py"],
-      "docs": ["claude/plan-nba-threes-attempts-opponent-test-2026-11-30.md", "claude/nba-threes-attempts-opponent-test-results-2026-11-30.md", "README.md: Threes opponent adjustment from attempts"]
+      "code": [
+        "nbamodel/players.py"
+      ],
+      "docs": [
+        "claude/plan-nba-threes-attempts-opponent-test-2026-11-30.md",
+        "claude/nba-threes-attempts-opponent-test-results-2026-11-30.md",
+        "README.md: Threes opponent adjustment from attempts"
+      ]
+    },
+    {
+      "id": "nba-win-chance-from-projection",
+      "league": "NBA",
+      "area": "Game cards",
+      "since": "2026-12-03",
+      "title": "Win chance read from the card's projection",
+      "basis": "Ryan's call; a trade-off under the rule (5 of 6)",
+      "what": "The NBA win chance on the cards, game page, feed, archive and matchup report is computed from the card's projection, not the raw model margin. While the live spread weight is 0 that is the market spread. The raw model's chance is kept as model_win_prob and still feeds the Model column, the line log and the opener record. College is unchanged.",
+      "settings": [
+        {
+          "label": "pipeline.WIN_FROM_PROJECTION",
+          "file": "nbamodel/pipeline.py",
+          "regex": "^WIN_FROM_PROJECTION = ([^\\n]+)"
+        }
+      ],
+      "off": "Set pipeline.WIN_FROM_PROJECTION = False.",
+      "unseen": "The 2026-27 cards from Dec 3, 2026.",
+      "rule": "Goes back to the raw model margin if, on the 2026-27 games from Dec 3, the projection-based chance is worse than the raw model's on Brier or log loss. A mixed result goes to Ryan.",
+      "code": [
+        "nbamodel/pipeline.py"
+      ],
+      "docs": [
+        "claude/plan-basketball-win-chance-scale-test-2026-12-03.md",
+        "claude/basketball-win-chance-scale-results-2026-12-03.md",
+        "README.md: The win chance on the cards"
+      ]
     }
   ],
   "waiting": []
