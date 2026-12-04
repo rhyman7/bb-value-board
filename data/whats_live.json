@@ -90,6 +90,40 @@
         "claude/basketball-win-chance-scale-results-2026-12-03.md",
         "README.md: The win chance on the cards"
       ]
+    },
+    {
+      "id": "cbb-three-formula-blend",
+      "league": "College",
+      "area": "Game model",
+      "since": "2026-11-23",
+      "title": "The college number: an average of three formulas",
+      "basis": "Ryan's go-ahead; average margin miss better on tuning 2019 (−0.019 ± 0.012, 1.6 SE) and the 2020-23 holdout (−0.023 ± 0.005, 4.6 SE); record against the spread unchanged",
+      "what": "The college model's margin is the average of the ratings model, a ridge regression and gradient-boosted trees over the same inputs plus four factors, recent margin and Elo. A team with fewer than 5 earlier games keeps the ratings model's number. Listed Dec 3, 2026 (decision 0.2, fix A5): it had no row, so it would never have been rechecked.",
+      "settings": [
+        {
+          "label": "pipeline: blend.fit",
+          "file": "cbbmodel/pipeline.py",
+          "regex": "^    bmodels = (blend\\.fit\\([^\\n]+\\))"
+        },
+        {
+          "label": "backtest: blend.history",
+          "file": "cbbmodel/backtest.py",
+          "regex": "^    hist, _ = (blend\\.history\\([^\\n]+\\))"
+        }
+      ],
+      "off": "No switch: use the ratings model's number (m_ratings) in place of blend.predict in cbbmodel/pipeline.py and cbbmodel/backtest.py.",
+      "unseen": "The full 2026-27 college season (fitted on seasons before it; ESPN spreads exist for 2026-27).",
+      "rule": "Goes back to the ratings model alone if, on the full 2026-27 season, the average is worse on average margin miss, or its record against ESPN's spread is worse. Under decision 0.3 a mixed result does not stay live.",
+      "code": [
+        "cbbmodel/blend.py",
+        "cbbmodel/pipeline.py",
+        "cbbmodel/backtest.py"
+      ],
+      "docs": [
+        "README.md: Averaged with two other formulas",
+        "docs/cbb/formula_test.json",
+        "claude/fix-decisions.md"
+      ]
     }
   ],
   "waiting": []
