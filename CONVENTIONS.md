@@ -54,6 +54,9 @@ is applied:
   build of each board records every download and the rest replay them (`scripts/reach_net.py`);
   ODDS_API_KEY is removed and any Odds API request is refused, so it uses no credits. `flip.note`
   says when a flip is not exactly the "off"; `"flip": {"skip": reason}` is reported, never passed.
+  `flip.fresh` lists saved files the build would otherwise reuse (both builds rebuild them);
+  `flip.quiet` is for a setting that can do nothing in some weeks: no change is then QUIET, listed
+  but neither passed nor a failure.
   Same script as rhyman7/fb-value-board's apart from the boards.
   - Adding or changing a row means writing or updating its flip in the same pull request.
     `--static` checks every flip still applies (seconds). The full run is a few minutes a build; it
