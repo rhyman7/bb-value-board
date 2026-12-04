@@ -108,6 +108,18 @@ is applied:
   build that is overdue and restarts itself (`scripts/watchdog.py`; set the repo variable
   `WATCHDOG_CHAIN=off` to stop it). The **Pre-tip updates** Action runs every 30 minutes before
   tips.
+- **The schedule follows tip times (fix C5, Dec 4, 2026).** Every NBA and college game must have a
+  build that starts 6 hours to 90 minutes before its tip (ESPN's scoreboards, free). For a game the
+  two daily builds don't cover (noon college games, weekend afternoons, Hawaii late games) the
+  Watchdog starts one 2 hours before its tip, not before 7 AM ET. A timed (cron) run first asks the
+  same rule (`watchdog.py --gate`) and does nothing when no slot needs it, so a cron GitHub starts
+  hours late builds nothing at 2 AM. A build started by hand, the Watchdog or the backstop always
+  runs. If ESPN can't be read, only the two daily slots are watched.
+- **The pre-tip loop runs whenever a game is near, not only in the evening (fix C5).** It starts
+  after any successful build if a game (NBA or college) tips before its end time plus 3.5 hours
+  (`watchdog.py --loop-due`), and each 30-minute step works only when a game tips within 3.5 hours.
+  Afternoon games now get injury re-reads, props reads and Past nights freezes like evening ones.
+  A loop still ends by 11:30 PM ET or after 5 h 40 min; the next build's loop waits in the queue.
 - **Prop lines are read within six hours of tip** (`oddsapi.props.WINDOW_HOURS`); the pre-tip loop
   starts a build when a game is within three hours of tip with no line logged
   (`scripts/props_backstop.py`), after its own props read (below) has failed.

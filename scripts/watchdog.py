@@ -5,10 +5,26 @@ GitHub starts timed runs whenever it gets to them. From Nov 19 to Nov 29, 2026 t
 hours late; from Nov 30 to Dec 2 they started 13 to 22 hours late, so no board was built in the
 evening and no prop lines were read (the pull needs a run shortly before tip). Found Dec 2, 2026.
 
-What it does: for each of the two daily slots, from 20 minutes after the slot until 4 hours after
-it, if no "Update NBA and college boards" run has been created since an hour before the slot and
-none is queued or running, it starts one (workflow_dispatch, no inputs: the plain daily build).
-It never edits files or commits, and starts nothing else.
+What it does: for each slot, from when it opens until it closes, if no "Update NBA and college
+boards" run has been created since an hour before the slot and none is queued or running, it starts
+one (workflow_dispatch, no inputs: the plain daily build). It never edits files or commits, and
+starts nothing else.
+
+Slots (fix C5, Dec 4, 2026: the schedule follows tip times). The Dec 3 review found games tipping
+before their first build of the day: Nov 23, 5 of 10 (the first build ran at 7:47 PM ET); Nov 29,
+4 of 10 afternoon games; and builds at odd hours (1:45 and 5:51 AM ET). So there are two kinds:
+- the two daily anchors, 16:07 and 22:07 UTC (the crons in update-nba.yml): open from 20 minutes
+  after until 4 hours after;
+- tip slots: every NBA or college game today or tomorrow (ESPN's scoreboards, free) must have a
+  build that starts between 6 hours (the props window, oddsapi.props.WINDOW_HOURS) and 90 minutes
+  before its tip. For the earliest game no slot covers, a slot is added 2 hours before its tip (not
+  before 7 AM ET), and so on through the day. A tip slot is watched from its time for 90 minutes.
+  If ESPN can't be read, only the anchors are watched (as before Dec 4).
+
+`--gate` is the same rule for update-nba.yml's own timed (cron) runs: such a run builds only if a slot
+is open (from an hour before it) and no other run has been created for it, so a cron that GitHub
+starts hours late, at an hour no slot needs, does nothing. It prints `due=true|false`. A build
+started by hand, by the Watchdog or by the props backstop always runs.
 
 Needs GH_TOKEN (the Action's own token, with actions: write) and GITHUB_REPOSITORY. Prints what it
 did, then a last line `sleep=<seconds>` for the workflow's chaining job (.github/workflows/watchdog.yml).
@@ -20,16 +36,27 @@ import json
 import os
 import sys
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
+from typing import NamedTuple
 from zoneinfo import ZoneInfo
 
 UTC = timezone.utc
 ET = ZoneInfo("America/New_York")
 WORKFLOW = "update-nba.yml"
-SLOTS = ((16, 7), (22, 7))            # UTC, the two crons in update-nba.yml
-GRACE = timedelta(minutes=20)         # give GitHub's own start this long before stepping in
+SLOTS = ((16, 7), (22, 7))            # UTC, the two crons in update-nba.yml (the anchors)
+GRACE = timedelta(minutes=20)         # give GitHub's own start this long before stepping in (anchors only)
 OPEN_FOR = timedelta(hours=4)         # past this the slot is left alone (the next one is near, or the night is over)
 EARLY = timedelta(hours=1)            # a run created up to an hour before the slot counts for it
+# tip slots (fix C5, Dec 4, 2026)
+COVER_MAX = timedelta(hours=6)        # a build counts for a game if it starts at most 6 h before tip (the props window)
+COVER_MIN = timedelta(minutes=90)     # ... and at least 90 minutes before (a build takes 5-25 minutes)
+TIP_LEAD = timedelta(hours=2)         # a tip slot is this long before the first game it is added for
+TIP_OPEN = timedelta(minutes=90)      # and is watched for this long (until 30 minutes before that tip)
+FIRST_ET = time(7, 0)                 # no tip slot before 7 AM Eastern
+SCOREBOARDS = {
+    "nba": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={d}",
+    "cbb": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates={d}&groups=50&limit=400",
+}
 SEASON_MONTHS = (10, 11, 12, 1, 2, 3, 4, 5, 6)   # the months in the update's own cron
 MIN_SLEEP, MAX_SLEEP = 10 * 60, 5 * 3600
 BUSY = ("queued", "in_progress", "waiting", "pending", "requested")
@@ -39,8 +66,21 @@ def _t(s: str) -> datetime:
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+class Slot(NamedTuple):
+    at: datetime          # UTC
+    kind: str             # "anchor" or "tip"
+
+    @property
+    def opens(self) -> datetime:
+        return self.at + (GRACE if self.kind == "anchor" else timedelta(0))
+
+    @property
+    def closes(self) -> datetime:
+        return self.at + (OPEN_FOR if self.kind == "anchor" else TIP_OPEN)
+
+
 def slots_near(now: datetime) -> list[datetime]:
-    """The slot times (UTC) of yesterday, today and tomorrow, in order."""
+    """The anchor times (UTC) of yesterday, today and tomorrow, in order."""
     out = []
     for d in (-1, 0, 1):
         day = (now + timedelta(days=d)).date()
@@ -48,32 +88,93 @@ def slots_near(now: datetime) -> list[datetime]:
     return sorted(out)
 
 
-def open_slot(now: datetime) -> datetime | None:
-    """The slot being watched right now, if any."""
+def _covers(at: datetime, tip: datetime) -> bool:
+    return tip - COVER_MAX <= at <= tip - COVER_MIN
+
+
+def tip_slots(tips, now: datetime) -> list[datetime]:
+    """Extra build times (UTC) so every game has a build 6 h to 90 min before it.
+    Greedy: the earliest game no slot covers gets one 2 hours before its tip (not before 7 AM ET)."""
+    have = list(slots_near(now))
+    added = []
+    for tip in sorted(tips):        # games already tipped too, so the day's plan doesn't shift as they start
+        if any(_covers(a, tip) for a in have):
+            continue
+        local = tip.astimezone(ET)
+        floor = datetime.combine(local.date(), FIRST_ET, tzinfo=ET).astimezone(UTC)
+        at = max(tip - TIP_LEAD, floor)
+        if at > tip - COVER_MIN / 3:  # a game before about 7:30 AM ET: nothing useful to add
+            continue
+        have.append(at)
+        added.append(at)
+    return sorted(added)
+
+
+def all_slots(now: datetime, tips=()) -> list[Slot]:
+    return sorted([Slot(a, "anchor") for a in slots_near(now)] + [Slot(a, "tip") for a in tip_slots(tips, now)])
+
+
+def open_slot(now: datetime, tips=(), early: bool = False) -> datetime | None:
+    """The slot being watched right now, if any (the latest-starting one when two overlap).
+    early=True (the cron gate) counts a slot as open from an hour before it."""
     if now.month not in SEASON_MONTHS:
         return None
-    for s in slots_near(now):
-        if s + GRACE <= now < s + OPEN_FOR:
-            return s
-    return None
+    hits = [s.at for s in all_slots(now, tips) if ((s.at - EARLY) if early else s.opens) <= now < s.closes]
+    return max(hits) if hits else None
 
 
-def decide(runs: list[dict], slot: datetime) -> tuple[bool, str]:
-    """(start a run?, why) from the workflow's recent runs."""
+def fetch_tips(now: datetime) -> list[datetime]:
+    """Tip times (UTC) of every NBA and Division I college game on ESPN's scoreboards for today and
+    tomorrow (Eastern dates). Games with no set time are left out. Raises if a scoreboard can't be read."""
+    out = []
+    day = now.astimezone(ET).date()
+    for d in (day, day + timedelta(days=1)):
+        for url in SCOREBOARDS.values():
+            req = urllib.request.Request(url.format(d=d.strftime("%Y%m%d")), headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                js = json.loads(r.read())
+            for ev in js.get("events", []):
+                comp = (ev.get("competitions") or [{}])[0]
+                if comp.get("timeValid") is False or ev.get("timeValid") is False or not ev.get("date"):
+                    continue
+                out.append(_t(ev["date"]))
+    return sorted(set(out))
+
+
+def counts_from(slot: datetime, now: datetime, tips=()) -> datetime:
+    """A run counts for `slot` if created from an hour before it, but not within 30 minutes after the
+    previous slot (so the build a 10:00 AM ET tip slot starts doesn't also stand in for the 11:07
+    anchor)."""
+    prev = [s.at for s in all_slots(now, tips) if s.at < slot]
+    start = slot - EARLY
+    if prev and max(prev) + timedelta(minutes=30) > start:
+        start = max(prev) + timedelta(minutes=30)
+    return start
+
+
+def decide(runs: list[dict], slot: datetime, since: datetime | None = None) -> tuple[bool, str]:
+    """(start a run?, why) from the workflow's recent runs. `since`: runs created from then count
+    (default an hour before the slot)."""
+    since = since or slot - EARLY
     if any(r.get("status") in BUSY for r in runs):
         return False, "a run is already queued or running"
-    done = [r for r in runs if _t(r["created_at"]) >= slot - EARLY]
+    done = [r for r in runs if _t(r["created_at"]) >= since]
     if done:
         last = max(_t(r["created_at"]) for r in done)
         return False, f"a run was created at {last:%H:%M} UTC"
-    return True, f"no run since {slot - EARLY:%H:%M} UTC"
+    return True, f"no run since {since:%H:%M} UTC"
 
 
-def next_sleep(now: datetime) -> int:
-    """Seconds until the next check: 20 minutes into the next slot, or sooner while one is open."""
-    if open_slot(now) is not None:
-        return 30 * 60                                     # look again while the slot is open
-    nxt = [s + GRACE for s in slots_near(now) if s + GRACE > now]
+def next_sleep(now: datetime, tips=()) -> int:
+    """Seconds until the next check: when the next slot opens (20 minutes into an anchor, the time
+    of a tip slot), or sooner while one is open."""
+    slots = all_slots(now, tips)
+    nxt = [s.opens for s in slots if s.opens > now]
+    if open_slot(now, tips) is not None:
+        secs = 30 * 60                                     # look again while the slot is open
+        if nxt:
+            secs = min(secs, int((min(nxt) - now).total_seconds()) + 60)
+        return max(MIN_SLEEP, secs)
     secs = int((min(nxt) - now).total_seconds()) + 60 if nxt else MAX_SLEEP
     return max(MIN_SLEEP, min(MAX_SLEEP, secs))
 
@@ -90,16 +191,55 @@ def _api(path: str, method: str = "GET", body: dict | None = None):
     return json.loads(raw) if raw else None
 
 
+def _tips(now: datetime) -> list[datetime]:
+    try:
+        tips = fetch_tips(now)
+        print(f"Tip times: {len(tips)} NBA and college games today and tomorrow (ESPN).")
+        return tips
+    except Exception as e:
+        print(f"ESPN scoreboards not read ({e!r}): watching the two daily slots only.")
+        return []
+
+
+def gate(now: datetime) -> int:
+    """For update-nba.yml's timed (cron) runs: build only if a slot needs it."""
+    tips = _tips(now)
+    slot = open_slot(now, tips, early=True)
+    if slot is None:
+        print(f"No slot open at {now:%H:%M} UTC ({now.astimezone(ET):%-I:%M %p} ET): this late timed run does nothing.")
+        print("due=false")
+        return 0
+    try:
+        me = os.environ.get("GITHUB_RUN_ID", "")
+        runs = [r for r in _api(f"actions/workflows/{WORKFLOW}/runs?per_page=15")["workflow_runs"] if str(r.get("id")) != me]
+    except Exception as e:
+        print(f"Runs not read ({e!r}): building.")
+        print("due=true")
+        return 0
+    # a run already queued or running counts only if it was created for this slot
+    since = counts_from(slot, now, tips)
+    start, why = decide([r for r in runs if _t(r["created_at"]) >= since], slot, since)
+    print(f"Slot {slot:%H:%M} UTC: {'build' if start else 'nothing to do'} ({why}).")
+    print(f"due={'true' if start else 'false'}")
+    return 0
+
+
 def main() -> int:
     dry = "--dry-run" in sys.argv[1:]
     now = datetime.now(UTC)
+    if "--gate" in sys.argv[1:]:
+        return gate(now)
     print(f"Watchdog check at {now:%Y-%m-%d %H:%M} UTC ({now.astimezone(ET):%a %-I:%M %p} ET)")
-    slot = open_slot(now)
+    tips = _tips(now) if now.month in SEASON_MONTHS else []
+    extra = [a for a in tip_slots(tips, now) if a.astimezone(ET).date() == now.astimezone(ET).date()]
+    if extra:
+        print("Tip slots today: " + ", ".join(f"{a.astimezone(ET):%-I:%M %p}" for a in extra) + " ET.")
+    slot = open_slot(now, tips)
     if slot is None:
-        print("Board update: not due (checked from 20 minutes to 4 hours after 16:07 and 22:07 UTC).")
+        print("Board update: no slot open.")
     else:
         runs = _api(f"actions/workflows/{WORKFLOW}/runs?per_page=15")["workflow_runs"]
-        start, why = decide(runs, slot)
+        start, why = decide(runs, slot, counts_from(slot, now, tips))
         name = f"Board update, {slot:%H:%M} UTC slot"
         if not start:
             print(f"{name}: nothing to do ({why}).")
@@ -108,9 +248,35 @@ def main() -> int:
         else:
             _api(f"actions/workflows/{WORKFLOW}/dispatches", "POST", {"ref": "main"})
             print(f"{name}: started {WORKFLOW} ({why}).")
-    print(f"sleep={next_sleep(now)}")
+    print(f"sleep={next_sleep(now, tips)}")
     return 0
 
 
+def loop_due(now: datetime | None = None, until: datetime | None = None, hours: float = 3.5) -> bool:
+    """For the pre-tip loop (pretip.yml): is any NBA or college game in the built feeds tipping
+    after `now` and within `hours` of `until` (default `now`)? No network."""
+    now = now or datetime.now(UTC)
+    until = until or now
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "feed")
+    for name in ("nba.json", "cbb.json"):
+        try:
+            with open(os.path.join(root, name)) as f:
+                games = json.load(f).get("games", [])
+        except (OSError, ValueError):
+            continue
+        for g in games:
+            try:
+                tip = datetime.fromisoformat(g["tip"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if now < tip <= until + timedelta(hours=hours):
+                return True
+    return False
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--loop-due"]:
+        # pretip.yml: `--loop-due [UNTIL_EPOCH]`, exit 0 if a game tips within 3.5 h of now (or of UNTIL)
+        u = datetime.fromtimestamp(int(sys.argv[2]), UTC) if len(sys.argv) > 2 else None
+        sys.exit(0 if loop_due(until=u) else 1)
     sys.exit(main())

@@ -175,7 +175,8 @@ assignments and two-way players, as ESPN's list does. The feed's `injurySource` 
 (`espn`, `nba official report` or null). If neither can be read the build still runs with full rosters
 assumed, as before, and the log now says so in capitals. The official report covers only teams with a
 game in the next day or so. The injury list is read at both daily board updates and every 30 minutes
-in the pre-tip loop (about 5 PM to 11:30 PM Eastern on NBA nights).
+in the pre-tip loop (whenever a game tips within 3.5 hours, up to 11:30 PM Eastern; before Dec 4,
+2026 only about 5 PM to 11:30 PM).
 
 **NBA prop picks: labels and books (Dec 3, 2026; Ryan's choices 1A and 2B; `nbamodel/proppicks.py`).**
 Through Dec 1 the 440 graded picks were 220-220 (−1.2% a unit): the cards said they would win 53.9%,
@@ -249,7 +250,8 @@ log's "injuries by game" line and the pre-tip log show when the check fires.
 ## When the boards are built, and the Watchdog
 
 The NBA and college boards are built twice a day, at about 11 AM and 5 PM Eastern
-(`.github/workflows/update-nba.yml`). GitHub starts timed runs when it gets to them: in late
+(`.github/workflows/update-nba.yml`), plus a build 2 hours before any game those two don't cover
+(fix C5, below). GitHub starts timed runs when it gets to them: in late
 November 2026 they started 5 to 7 hours late, and from Nov 30 to Dec 2 they started 13 to 22 hours
 late, so no board was built in the evening and no NBA prop lines were read for three nights. Three
 things now cover that (Dec 2, 2026):
@@ -296,6 +298,37 @@ Eastern), which is fix C5.
 a GitHub runner and how well its player names match ESPN's, as a possible fallback for when ESPN's
 injury list can't be reached. It writes only `experiments/out/nba_injury_source_probe/` and feeds
 nothing. NBA.com's terms limit reuse of its materials; the report's own terms have not been read.
+
+
+**The schedule follows tip times (fix C5, Dec 4, 2026).** The Dec 3 review found games tipping before
+their first build of the day: on Nov 23, 5 of 10 (the first build ran at 7:47 PM ET); on Nov 29, 4 of
+10 afternoon games; and builds at odd hours (Dec 1, 1:40 and 5:47 AM ET, GitHub's timed runs hours
+late). Since then:
+
+- **Tip slots** (`scripts/watchdog.py`): each Watchdog check reads ESPN's NBA and college
+  scoreboards for today and tomorrow (free). A game counts as covered when a build starts 6 hours
+  (the props window) to 90 minutes before its tip. The two daily builds stay; for the earliest game
+  they don't cover, a slot is added 2 hours before its tip (not before 7 AM ET), and so on. Examples:
+  a Sunday with college at noon and NBA at 1, 3:30, 6, 7, 9 and 10:30 PM adds 10 AM and 4 PM; a
+  weekday 7 PM slate adds nothing; a holiday tournament at 10 AM, 11 AM and 12:30 PM plus a Hawaii
+  game at 11:59 PM adds 8 AM and 9:59 PM. The Watchdog starts a tip slot's build at its time and
+  watches it for 90 minutes. A build within 30 minutes after a slot counts only for that slot, so a
+  10 AM build doesn't stand in for the 11:07 one. If ESPN can't be read, only the two daily slots are
+  watched, as before.
+- **Timed runs ask first** (`watchdog.py --gate`, the `gate` job in `update-nba.yml`): a cron run
+  builds only if a slot is open (from an hour before it) and no other run was created for it. A
+  build started by hand, by the Watchdog or by the props backstop always runs, and if the check
+  itself fails the build runs.
+- **The pre-tip loop follows the games** (`pretip.yml`, `watchdog.py --loop-due`): it starts after
+  any successful build when a game tips before the loop's end time plus 3.5 hours, and each
+  30-minute step (pre-tip run, Circa log, props backstop) works only when a game tips within 3.5
+  hours. Before, it waited for the 5 PM build, so afternoon games had no injury re-reads, props reads
+  or Past nights freezes. A loop ends by 11:30 PM ET or after 5 h 40 min; the next build's loop waits
+  in the concurrency queue. Side effect: an evening step with no game within 3.5 hours no longer logs
+  Circa lines.
+- **Cost:** a tip-slot build reads props for NBA games within 6 hours of tip (about 10 credits a
+  game with Kalshi) and the Circa log (6 credits); an afternoon loop adds 7 credits per working step.
+  On a full weekend day about 200-300 credits more, on a weekday evening slate nothing.
 
 ## The value board
 
