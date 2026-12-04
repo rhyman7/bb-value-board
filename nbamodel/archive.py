@@ -3,6 +3,15 @@ final is in. Shared by the NBA and college pipelines.
 
     freeze(league, games, now)   save today's games that have not tipped yet (a later run the same
                                  day replaces them, so each game keeps its last pre-tip numbers)
+    merge_nights(a, b)           one night from two copies written at once (a board build and the
+                                 pre-tip loop): each game keeps its newer snapshot
+
+Who freezes (fix C4, Dec 4, 2026): every board build, and the pre-tip loop every 30 minutes for the
+games in its window (nbamodel/pretip.py), so the last snapshot before tip is at most about half an
+hour old. Until then only the builds froze, and a game was graded on numbers up to 6+ hours old
+(NBA 16 of 102 games, college 141 of 447 in the Dec 3 review). A snapshot is only ever replaced by a
+newer one, never after tip. `frozenBy` says which wrote it ("build" or "pretip"); `builtAt` is when
+the numbers the pre-tip loop does not redo were built.
     grade(league, results)       fill in finals and write the season record (index.json)
 
 Files: docs/archive/<league>/<date>.json and docs/archive/<league>/index.json.
@@ -40,9 +49,9 @@ def _read(p):
         return None
 
 
-def freeze(league, games, now: datetime):
+def freeze(league, games, now: datetime, by: str = "build", built_at: str | None = None):
     """games: the feed's game list (each with 'tip', an ISO time with offset). Only games dated
-    today in the feed are frozen, and only before they tip."""
+    today in the feed are frozen, only before they tip, and never over a newer snapshot."""
     today = now.date().isoformat()
     todays = [g for g in games if g.get("date") == today and g.get("tip")]
     if not todays:
@@ -53,11 +62,46 @@ def freeze(league, games, now: datetime):
     for g in todays:
         if datetime.fromisoformat(g["tip"]) <= now:
             continue                      # already started: keep what was frozen before tip-off
-        night["games"][g["id"]] = {**{k: g.get(k) for k in KEEP}, "frozenAt": now.isoformat(timespec="minutes")}
+        old = night["games"].get(g["id"])
+        if old and _when(old) and _when(old) > now:
+            continue                      # a newer snapshot is already there
+        night["games"][g["id"]] = {**{k: g.get(k) for k in KEEP}, "frozenAt": now.isoformat(timespec="minutes"),
+                                   "frozenBy": by, "builtAt": built_at or now.isoformat(timespec="minutes")}
         n += 1
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(night, indent=1, allow_nan=False))
     return n
+
+
+def _when(g):
+    try:
+        return datetime.fromisoformat(g["frozenAt"])
+    except Exception:
+        return None
+
+
+GRADE_KEYS = ("final", "su", "ats", "ou", "err")
+
+
+def merge_nights(a: dict, b: dict) -> dict:
+    """Two copies of one night's file (for a git clash between a build and the pre-tip loop): each
+    game keeps the copy frozen later; a grade either copy has is kept."""
+    out = {**(a or {}), **(b or {})}
+    games = {}
+    ga, gb = (a or {}).get("games", {}), (b or {}).get("games", {})
+    for gid in list(ga) + [k for k in gb if k not in ga]:
+        x, y = ga.get(gid), gb.get(gid)
+        if x is None or y is None:
+            games[gid] = x or y
+            continue
+        wx, wy = _when(x), _when(y)
+        pick, other = (y, x) if (wy and (not wx or wy >= wx)) else (x, y)
+        pick = dict(pick)
+        if not pick.get("final") and other.get("final"):
+            pick.update({k: other.get(k) for k in GRADE_KEYS})
+        games[gid] = pick
+    out["games"] = games
+    return out
 
 
 def _res(a, b):

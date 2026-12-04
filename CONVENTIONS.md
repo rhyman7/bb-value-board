@@ -110,7 +110,20 @@ is applied:
   tips.
 - **Prop lines are read within six hours of tip** (`oddsapi.props.WINDOW_HOURS`); the pre-tip loop
   starts a build when a game is within three hours of tip with no line logged
-  (`scripts/props_backstop.py`).
+  (`scripts/props_backstop.py`), after its own props read (below) has failed.
+- **Past nights snapshots are also frozen by the pre-tip loop (fix C4, Dec 4, 2026)**: every run
+  re-freezes the games tipping in its window, NBA and college (`nbamodel/pretip.py`), so the last
+  snapshot before tip is at most about 30 minutes old. A snapshot is only replaced by a newer one
+  and never after tip (`archive.freeze`). The NBA snapshot carries the loop's updated model margin
+  and ESPN's line at that moment; college keeps the build's numbers with ESPN's line.
+- **The pre-tip loop reads prop lines for games the build missed** (`nbamodel/pretip_props.py`): at
+  most once an hour per game, each read in `docs/lines/nba_props_reads.csv`. It makes no prop picks
+  for a game whose teams' injury list changed since the build's player projections (the feed's
+  `outIds`). It is not a closing read; games with lines are not read again.
+- **A build and the pre-tip loop can clash** on the same files: the build settles it with
+  `scripts/resolve_clash.py` (newer snapshot per game, else the build's copy); the loop starts
+  again from the build's commit. A new file either one writes goes in that script's rules and in
+  the loop's `FILES` list in `pretip.yml`.
 - **A build that can't load an input stops** once the season is under way (`nbamodel/guard.py`):
   nothing is committed, the last board stays live and the Action shows red. A stale but correct
   board beats a fresh one built without an input.

@@ -263,7 +263,33 @@ things now cover that (Dec 2, 2026):
   at the wrong hour failed. Afternoon games now get props from the morning build.
 - **Props backstop** (`scripts/props_backstop.py`, run by the pre-tip loop every 30 minutes): if a
   game tips within three hours and today's player log has no prop line for it, it starts one build,
-  unless one is running or was created in the last 2.5 hours.
+  unless one is running or was created in the last 2.5 hours. Since Dec 4 it runs after the
+  pre-tip loop's own props read (below), so it only fires if that read failed.
+
+**The pre-tip loop reads props and freezes Past nights (fix C4, Dec 4, 2026).** The Dec 3 review
+found Past nights graded on snapshots 6+ hours old (NBA 16 of 102 games, college 141 of 447) and
+prop lines missing on Nov 30 and Dec 1, because both happened only inside a board build. Each
+30-minute pre-tip run (`nbamodel/pretip.py`) now also:
+
+- **freezes** every game tipping in its 3.5-hour window (`archive.freeze`, `frozenBy: "pretip"`):
+  ESPN's line now (the board's source; free), the projection and win chance redone from it as the
+  build does, and the model margin as the run updates it for the latest injury report and starting
+  fives (Ryan's choice A). The model total stays the build's. College games in the same window are
+  frozen with ESPN's line now and the college build's numbers. The last snapshot before tip is at
+  most about 30 minutes old. A snapshot is only replaced by a newer one; `builtAt` says when the
+  numbers the loop does not redo were built. Nights before Dec 4 stay as they were frozen.
+- **reads prop lines** (`nbamodel/pretip_props.py`) for any game in the window with none in
+  today's player log: the build's call (about 10 credits a game with Kalshi), at most once an hour
+  per game, logged in `docs/lines/nba_props_reads.csv`. Lines go on the cards, the player log and
+  the first-half log. Picks are made as the build makes them, unless either team's injury list has
+  changed since the build's player projections (`feed.outIds`; Ryan's choice A): then the lines are
+  logged and the picks held, with the reason in the reads log.
+
+A board build and the loop can now write the same files; a clash is settled by
+`scripts/resolve_clash.py` in the build (newer snapshot per game, else the build's copy), and the
+loop redoes its run from the build's commit. What the loop still cannot fix: a game it never sees
+before tip (it starts only after a successful evening build, and runs about 5:30 to 11:30 PM
+Eastern), which is fix C5.
 
 **NBA injury source probe (Dec 2, 2026; by hand).** `experiments/nba_injury_source_probe.py` and the
 **NBA injury source probe** Action check whether the NBA's official injury report can be fetched from

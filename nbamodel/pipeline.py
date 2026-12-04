@@ -400,6 +400,9 @@ def run(do_backtest: bool = False):
         "season": season,
         "injuryReport": inj is not None,
         "injurySource": INJURY_SOURCE,
+        # the injury list the player projections were made with, so the pre-tip loop can tell whether
+        # a game's news has changed since (fix C4: no prop picks on projections that predate the news)
+        "outIds": sorted(str(a) for a in (inj or {})) if inj is not None else None,
         "playerGrades": pgrade,
         "marketRatings": mk is not None,
         "marketWeight": {"side": round(w_side, 3), "total": round(w_total, 3)},
@@ -421,7 +424,7 @@ def run(do_backtest: bool = False):
     except Exception as e:
         print("first-half log failed:", repr(e))
     # past nights: freeze today's games before tip-off, grade the ones that have finished
-    archive.freeze("nba", games, now)
+    archive.freeze("nba", games, now, built_at=feed["generatedAt"])
     archive.grade("nba", g[g.season == season], f"{season - 1}-10-01")
     try:   # the pre-tip injury-news test (pretip.py)
         from . import pretip
