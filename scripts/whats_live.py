@@ -8,7 +8,12 @@ that decides it (the keep rule in CONVENTIONS.md). --check fails when:
   - a setting in the list can't be found in the code any more (renamed, removed, moved);
   - a line under nbamodel/, cbbmodel/ or oddsapi/ says "provisional" without "[whats_live: <row id>]"
     naming a row of the list (a provisional change applied without adding it here, including a second
-    one in a file another row already names; Dec 3, 2026, fix A4), or names a row that isn't there.
+    one in a file another row already names; Dec 3, 2026, fix A4), or names a row that isn't there;
+  - a row's "status" doesn't match its list ("applied" rows are "live", "waiting" rows are "waiting":
+    a trade-off recorded but not applied; decision 0.3, Dec 3, 2026; fix D3), a "waiting" row has no
+    flip that turns it on (its shadow column), or a row is listed twice;
+  - a row applied after Dec 3, 2026 doesn't say how it was kept ("kept": "rule" or "fix") or its
+    basis calls it a trade-off: a trade-off waits, it is never applied.
 scripts/whats_live_reach.py is the other half: it proves each listed setting changes the board.
 It is deliberately not a pytest test of the board builds' own run: tests/test_whats_live.py calls
 check() so a pull request shows it, but a board build never depends on this file.
@@ -25,6 +30,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "data" / "whats_live.json"
+SECTIONS = ("applied", "waiting", "fitted")     # live changes, trade-offs waiting (switched off), fitted values due a check
+STATUS = {"applied": "live", "waiting": "waiting", "fitted": "live"}
+WAITING_FROM = "2026-12-03"                     # decision 0.3: rows applied after this date can't be trade-offs
 
 
 def value(s: dict):
@@ -45,18 +53,30 @@ def value(s: dict):
 
 
 def problems(data: dict) -> list[str]:
-    out, named = [], set()
-    for sec in ("applied", "waiting"):
+    out, named, seen = [], set(), set()
+    for sec in SECTIONS:
         for e in data.get(sec, []):
+            if e.get("id") in seen:
+                out.append(f"{e['id']}: listed twice")
+            seen.add(e.get("id"))
+            if e.get("status") != STATUS[sec]:
+                out.append(f"{e.get('id', '?')}: \"status\" is {e.get('status')!r}; rows in \"{sec}\" are {STATUS[sec]!r}")
+            if sec == "waiting" and (not e.get("flip") or "skip" in e["flip"]):
+                out.append(f"{e.get('id', '?')}: a waiting row needs a flip that turns it on (its shadow column), not a skip")
+            if sec == "applied" and e.get("since", "") > WAITING_FROM:
+                if e.get("kept") not in ("rule", "fix"):
+                    out.append(f"{e.get('id', '?')}: applied after Dec 3, 2026 without \"kept\": \"rule\" or \"fix\"; a trade-off waits (decision 0.3)")
+                if "trade-off" in e.get("basis", "").lower():
+                    out.append(f"{e.get('id', '?')}: its basis says trade-off; since Dec 3, 2026 a trade-off goes in \"waiting\", switched off")
             named.update(e.get("code", []))
             for s in e["settings"]:
                 named.add(s["file"])
                 if value(s) is None:
                     out.append(f"{e['id']}: setting {s['label']} was not found in {s['file']}")
             for k in ("id", "league", "since", "title", "what", "off", "unseen", "rule"):
-                if sec == "applied" and not e.get(k):
+                if sec in ("applied", "waiting") and not e.get(k):
                     out.append(f"{e.get('id', '?')}: no {k}")
-    ids = {e["id"] for sec in ("applied", "waiting") for e in data.get(sec, [])}
+    ids = {e["id"] for sec in SECTIONS for e in data.get(sec, [])}
     for pkg in ("nbamodel", "cbbmodel", "oddsapi"):
         for f in sorted((ROOT / pkg).glob("*.py")):
             rel = f.relative_to(ROOT).as_posix()
@@ -87,10 +107,11 @@ def main(argv: list[str]) -> int:
     if "--check" in argv:
         for b in bad:
             print("PROBLEM:", b)
-        print(f"What's live: {len(data['applied'])} provisional changes, " + ("every setting found." if not bad else f"{len(bad)} problems."))
+        print(f"What's live: {len(data['applied'])} provisional changes live, {len(data.get('waiting', []))} trade-offs waiting, " + ("every setting found." if not bad else f"{len(bad)} problems."))
         return 1 if bad else 0
-    for e in data["applied"]:
-        print(f"{e['league']} · {e['area']} · {e['title']} (since {e['since']}; {e['basis']})")
+    for e in data["applied"] + data.get("waiting", []):
+        state = "live" if e["status"] == "live" else "WAITING, switched off"
+        print(f"{e['league']} · {e['area']} · {e['title']} ({state} since {e['since']}; {e['basis']})")
         for s in e["settings"]:
             print(f"    {s['label']} = {value(s)}   [{s['file']}]")
         print(f"    off: {e['off']}\n    judged on: {e['unseen']}\n    rule: {e['rule']}")

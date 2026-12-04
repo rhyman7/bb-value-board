@@ -115,7 +115,7 @@ def apply_flip(flip: dict, root: Path = ROOT) -> list[str]:
 
 
 def rows(data: dict) -> list[dict]:
-    return [dict(e, _sec=sec) for sec in ("applied", "waiting") for e in data[sec]]
+    return [dict(e, _sec=sec) for sec in ("applied", "waiting", "fitted") for e in data.get(sec, [])]
 
 
 def static_problems(data: dict) -> list[str]:

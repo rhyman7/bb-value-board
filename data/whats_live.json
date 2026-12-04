@@ -1,5 +1,5 @@
 {
-  "_about": "Every basketball model change that is live but provisional, with where its setting is and the rule that decides it. scripts/whats_live.py --check reads each setting's current value from the code. Add a row here in the same pull request that applies a provisional change, and remove or move it when the recheck decides it. CONVENTIONS.md, \"What's live\".",
+  "_about": "Every basketball model change that is live but provisional, with where its setting is and the rule that decides it. scripts/whats_live.py --check reads each setting's current value from the code. Every row has a \"status\": \"live\" (in force on the boards; list \"applied\") or \"waiting\" (a trade-off recorded but not applied: its switch is off and its shadow column logs the board with it on until its recheck; list \"waiting\"; decision 0.3, Dec 3, 2026). Add a row here in the same pull request that applies a provisional change or records a trade-off, and remove or move it when the recheck decides it. A row applied after Dec 3, 2026 also says how it was kept (\"kept\": \"rule\" or \"fix\"); a trade-off is never applied, it waits. CONVENTIONS.md, \"What's live\".",
   "recheck": {
     "when": "After the 2026-27 NBA season",
     "reads": [
@@ -11,6 +11,7 @@
   "applied": [
     {
       "id": "nba-matchup-adjustment",
+      "status": "live",
       "flip": {"boards": ["nba"], "edits": [{"file": "nbamodel/matchup.py", "find": "APPLY = {\"points\": 0.15, \"rebounds\": 0.15}", "to": "APPLY = {}"}]},
       "league": "NBA",
       "area": "Player projections",
@@ -40,6 +41,7 @@
     },
     {
       "id": "nba-threes-by-attempts",
+      "status": "live",
       "flip": {"boards": ["nba"], "edits": [{"file": "nbamodel/players.py", "find": "        self.threes_by_attempts = team_min == 240.0", "to": "        self.threes_by_attempts = False"}]},
       "league": "NBA",
       "area": "Player projections",
@@ -68,6 +70,7 @@
     },
     {
       "id": "nba-win-chance-from-projection",
+      "status": "live",
       "flip": {"boards": ["nba"], "edits": [{"file": "nbamodel/pipeline.py", "find": "WIN_FROM_PROJECTION = True", "to": "WIN_FROM_PROJECTION = False"}]},
       "league": "NBA",
       "area": "Game cards",
@@ -96,6 +99,7 @@
     },
     {
       "id": "cbb-three-formula-blend",
+      "status": "live",
       "flip": {"boards": ["cbb"], "note": "No switch: the flip shows the ratings model's number (m_ratings) in place of the blend on the board.", "edits": [{"file": "cbbmodel/pipeline.py", "find": "        m = float(row.m_margin)\n        fade", "to": "        m = float(row.m_ratings)\n        fade"}]},
       "league": "College",
       "area": "Game model",
