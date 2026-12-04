@@ -67,6 +67,34 @@ is applied:
     board, so fix the code or the row before merging.
 - There is no What's live page for basketball yet. It needs a mockup first.
 
+## Shadow columns (`shadow-log` branch, Dec 4, 2026; fix D1)
+
+Every provisional row in `data/whats_live.json` gets a **shadow column**: the board's numbers rebuilt
+with that row switched, next to the live numbers, so its recheck can score it with and without on
+games nobody had seen when it was decided. Same design as rhyman7/fb-value-board (its CONVENTIONS.md
+"Shadow columns"); the football file is the fuller description.
+- **What:** each row with its `flip` applied (**off** for a live row, **on** for `"status": "waiting"`),
+  plus `all_off`. Only games not yet tipped (a game's last row is its pre-tip number): the model's own
+  margin and total, the board's (`projection`, `projection_total`), win chance, the market line (live
+  only), tip; each player's projected minutes, points, rebounds, assists and threes (NBA and college);
+  NBA the model's chance over at each player's main line (`nbamodel/propprob.py`), at the published
+  board's lines (the shadow has no Odds API key) and the rebuilt projections. Tonight's prop picks
+  need live prices and are not rebuilt; their blend can be redone from the model chance. College
+  has no player prop lines.
+- **Where:** `scripts/shadow_columns.py`, run by the **Shadow columns** Action (`shadow-columns.yml`)
+  after each successful **Update NBA and college boards** run. The first build records the downloads
+  and the rest replay them (`scripts/reach_net.py`); no Odds API key, no credits. It commits only to
+  the **`shadow-log` branch**: `<league>/<year>_w<WW>.csv.gz` by ISO week of the run, `runs.csv`,
+  `runs_columns.csv`. It never writes `docs/` or `main`, and a red run never stops a board.
+- **Limits:** the pre-tip loop (`pretip.yml`) moves numbers after the last board update; the shadow's
+  last row before tip is from the last board update, not the pre-tip refresh. No provisional
+  basketball fit uses this season (the CBB blend's weights and the NBA matchup adjustment were fit on
+  earlier seasons), so no `shadow.variants` are needed.
+- **Reading it:** `scripts/shadow_read.py` (`git worktree add ../shadow-log shadow-log`), snapshots
+  `last` (last run before tip) and `hours:N`. It does not join results; the recheck does.
+- A new provisional row gets a column automatically once its flip works; moving a row to
+  `"status": "waiting"` (fix D3) flips its column to on.
+
 ## Betting rules the boards follow
 
 - **Ryan's books are DraftKings, FanDuel and Kalshi**, $10 units. Every book is still shown on the
