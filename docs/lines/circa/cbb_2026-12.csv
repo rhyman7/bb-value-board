@@ -4670,3 +4670,65 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-04 03:07,cbb,287c466528574545ebc2b79fe5f4fbf3,2026-12-05T01:00:00Z,Rice Owls,Sam Houston St Bearkats,circasports,h2h,away,,-125,2026-12-04T03:06:23Z
 2026-12-04 03:07,cbb,d1c0ca9a5a1ccc50b9529a5b15c2c630,2026-12-05T03:00:00Z,Loyola Marymount Lions,Hawai'i Rainbow Warriors,circasports,h2h,away,,170,2026-12-04T03:06:23Z
 2026-12-04 03:07,cbb,d1c0ca9a5a1ccc50b9529a5b15c2c630,2026-12-05T03:00:00Z,Loyola Marymount Lions,Hawai'i Rainbow Warriors,circasports,h2h,home,,-195,2026-12-04T03:06:23Z
+2026-12-04 03:29,cbb,198b524f47711bdbc9d006e0e29e9b32,2026-12-04T01:32:59Z,Southern Utah Thunderbirds,Idaho State Bengals,pinnacle,spreads,away,-14.5,-104,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,198b524f47711bdbc9d006e0e29e9b32,2026-12-04T01:32:59Z,Southern Utah Thunderbirds,Idaho State Bengals,pinnacle,spreads,home,14.5,-121,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,3843d31106f0dc89164b1b0ab271a9ac,2026-12-04T02:00:47Z,Utah Tech Trailblazers,Weber State Wildcats,pinnacle,h2h,home,,-890,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,3843d31106f0dc89164b1b0ab271a9ac,2026-12-04T02:00:47Z,Utah Tech Trailblazers,Weber State Wildcats,pinnacle,h2h,away,,647,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,3843d31106f0dc89164b1b0ab271a9ac,2026-12-04T02:00:47Z,Utah Tech Trailblazers,Weber State Wildcats,pinnacle,spreads,home,-9.5,-106,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,3843d31106f0dc89164b1b0ab271a9ac,2026-12-04T02:00:47Z,Utah Tech Trailblazers,Weber State Wildcats,pinnacle,spreads,away,9.5,-119,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,3843d31106f0dc89164b1b0ab271a9ac,2026-12-04T02:00:47Z,Utah Tech Trailblazers,Weber State Wildcats,pinnacle,totals,over,165.0,-105,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,3843d31106f0dc89164b1b0ab271a9ac,2026-12-04T02:00:47Z,Utah Tech Trailblazers,Weber State Wildcats,pinnacle,totals,under,165.0,-120,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,4b2b387206dfca90081f3ebd6053ce44,2026-12-04T02:30:00Z,CSU Bakersfield Roadrunners,UC Santa Barbara Gauchos,pinnacle,h2h,home,,301,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,4b2b387206dfca90081f3ebd6053ce44,2026-12-04T02:30:00Z,CSU Bakersfield Roadrunners,UC Santa Barbara Gauchos,pinnacle,h2h,away,,-372,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,4b2b387206dfca90081f3ebd6053ce44,2026-12-04T02:30:00Z,CSU Bakersfield Roadrunners,UC Santa Barbara Gauchos,pinnacle,spreads,home,6.0,-108,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,4b2b387206dfca90081f3ebd6053ce44,2026-12-04T02:30:00Z,CSU Bakersfield Roadrunners,UC Santa Barbara Gauchos,pinnacle,spreads,away,-6.0,-108,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,4b2b387206dfca90081f3ebd6053ce44,2026-12-04T02:30:00Z,CSU Bakersfield Roadrunners,UC Santa Barbara Gauchos,pinnacle,totals,over,141.0,-113,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,4b2b387206dfca90081f3ebd6053ce44,2026-12-04T02:30:00Z,CSU Bakersfield Roadrunners,UC Santa Barbara Gauchos,pinnacle,totals,under,141.0,-103,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f45a80ef26ed18e359c290916be3cdf5,2026-12-04T03:00:00Z,CSU Northridge Matadors,Cal Poly Mustangs,pinnacle,h2h,away,,201,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f45a80ef26ed18e359c290916be3cdf5,2026-12-04T03:00:00Z,CSU Northridge Matadors,Cal Poly Mustangs,pinnacle,h2h,home,,-241,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f45a80ef26ed18e359c290916be3cdf5,2026-12-04T03:00:00Z,CSU Northridge Matadors,Cal Poly Mustangs,pinnacle,spreads,away,5.0,-112,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f45a80ef26ed18e359c290916be3cdf5,2026-12-04T03:00:00Z,CSU Northridge Matadors,Cal Poly Mustangs,pinnacle,spreads,home,-5.0,-112,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f45a80ef26ed18e359c290916be3cdf5,2026-12-04T03:00:00Z,CSU Northridge Matadors,Cal Poly Mustangs,pinnacle,totals,over,183.0,-111,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f45a80ef26ed18e359c290916be3cdf5,2026-12-04T03:00:00Z,CSU Northridge Matadors,Cal Poly Mustangs,pinnacle,totals,under,183.0,-113,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,e8132cfc495cfcf6534d1d94af28b6b6,2026-12-04T03:00:00Z,Portland St Vikings,Eastern Washington Eagles,pinnacle,h2h,away,,480,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,e8132cfc495cfcf6534d1d94af28b6b6,2026-12-04T03:00:00Z,Portland St Vikings,Eastern Washington Eagles,pinnacle,h2h,home,,-629,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,e8132cfc495cfcf6534d1d94af28b6b6,2026-12-04T03:00:00Z,Portland St Vikings,Eastern Washington Eagles,pinnacle,spreads,away,11.0,-107,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,e8132cfc495cfcf6534d1d94af28b6b6,2026-12-04T03:00:00Z,Portland St Vikings,Eastern Washington Eagles,pinnacle,spreads,home,-11.0,-109,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,e8132cfc495cfcf6534d1d94af28b6b6,2026-12-04T03:00:00Z,Portland St Vikings,Eastern Washington Eagles,pinnacle,totals,over,155.0,-102,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,e8132cfc495cfcf6534d1d94af28b6b6,2026-12-04T03:00:00Z,Portland St Vikings,Eastern Washington Eagles,pinnacle,totals,under,155.0,-114,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,f9252b8d5b3b08ec4eb8cebf42bb5bec,2026-12-04T03:00:00Z,Long Beach St 49ers,Utah Valley Wolverines,pinnacle,h2h,home,,203,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f9252b8d5b3b08ec4eb8cebf42bb5bec,2026-12-04T03:00:00Z,Long Beach St 49ers,Utah Valley Wolverines,pinnacle,h2h,away,,-243,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f9252b8d5b3b08ec4eb8cebf42bb5bec,2026-12-04T03:00:00Z,Long Beach St 49ers,Utah Valley Wolverines,pinnacle,spreads,home,5.0,-109,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f9252b8d5b3b08ec4eb8cebf42bb5bec,2026-12-04T03:00:00Z,Long Beach St 49ers,Utah Valley Wolverines,pinnacle,spreads,away,-5.0,-115,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f9252b8d5b3b08ec4eb8cebf42bb5bec,2026-12-04T03:00:00Z,Long Beach St 49ers,Utah Valley Wolverines,pinnacle,totals,over,151.5,-112,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,f9252b8d5b3b08ec4eb8cebf42bb5bec,2026-12-04T03:00:00Z,Long Beach St 49ers,Utah Valley Wolverines,pinnacle,totals,under,151.5,-112,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,39fd59d3f5d176ba1cecb09ce2d5708c,2026-12-04T03:00:00Z,UC Irvine Anteaters,UC Riverside Highlanders,pinnacle,h2h,home,,-870,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,39fd59d3f5d176ba1cecb09ce2d5708c,2026-12-04T03:00:00Z,UC Irvine Anteaters,UC Riverside Highlanders,pinnacle,h2h,away,,635,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,39fd59d3f5d176ba1cecb09ce2d5708c,2026-12-04T03:00:00Z,UC Irvine Anteaters,UC Riverside Highlanders,pinnacle,spreads,home,-12.5,-105,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,39fd59d3f5d176ba1cecb09ce2d5708c,2026-12-04T03:00:00Z,UC Irvine Anteaters,UC Riverside Highlanders,pinnacle,spreads,away,12.5,-111,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,39fd59d3f5d176ba1cecb09ce2d5708c,2026-12-04T03:00:00Z,UC Irvine Anteaters,UC Riverside Highlanders,pinnacle,totals,over,142.5,-105,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,39fd59d3f5d176ba1cecb09ce2d5708c,2026-12-04T03:00:00Z,UC Irvine Anteaters,UC Riverside Highlanders,pinnacle,totals,under,142.5,-111,2026-12-04T03:25:18Z
+2026-12-04 03:29,cbb,8ebfb5b1ec8cc4e7b30a7778870c59b9,2026-12-05T00:00:00Z,Duke Blue Devils,Harvard Crimson,pinnacle,spreads,home,-33.0,-106,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,8ebfb5b1ec8cc4e7b30a7778870c59b9,2026-12-05T00:00:00Z,Duke Blue Devils,Harvard Crimson,pinnacle,spreads,away,33.0,-112,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,8ebfb5b1ec8cc4e7b30a7778870c59b9,2026-12-05T00:00:00Z,Duke Blue Devils,Harvard Crimson,pinnacle,totals,over,142.5,-111,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,8ebfb5b1ec8cc4e7b30a7778870c59b9,2026-12-05T00:00:00Z,Duke Blue Devils,Harvard Crimson,pinnacle,totals,under,142.5,-111,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,602ed7870d5f48de2f5a1a8d46b4c6af,2026-12-05T00:00:00Z,Illinois Fighting Illini,UConn Huskies,pinnacle,h2h,home,,-243,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,602ed7870d5f48de2f5a1a8d46b4c6af,2026-12-05T00:00:00Z,Illinois Fighting Illini,UConn Huskies,pinnacle,h2h,away,,199,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,602ed7870d5f48de2f5a1a8d46b4c6af,2026-12-05T00:00:00Z,Illinois Fighting Illini,UConn Huskies,pinnacle,spreads,home,-5.5,-111,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,602ed7870d5f48de2f5a1a8d46b4c6af,2026-12-05T00:00:00Z,Illinois Fighting Illini,UConn Huskies,pinnacle,spreads,away,5.5,-107,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,602ed7870d5f48de2f5a1a8d46b4c6af,2026-12-05T00:00:00Z,Illinois Fighting Illini,UConn Huskies,pinnacle,totals,over,161.5,-113,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,602ed7870d5f48de2f5a1a8d46b4c6af,2026-12-05T00:00:00Z,Illinois Fighting Illini,UConn Huskies,pinnacle,totals,under,161.5,-109,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9af19762d8ba8abd4f060915e666b3c8,2026-12-05T00:00:00Z,Seton Hall Pirates,Kansas St Wildcats,circasports,h2h,away,,340,2026-12-04T03:29:11Z
+2026-12-04 03:29,cbb,9af19762d8ba8abd4f060915e666b3c8,2026-12-05T00:00:00Z,Seton Hall Pirates,Kansas St Wildcats,circasports,h2h,home,,-420,2026-12-04T03:29:11Z
+2026-12-04 03:29,cbb,9af19762d8ba8abd4f060915e666b3c8,2026-12-05T00:00:00Z,Seton Hall Pirates,Kansas St Wildcats,pinnacle,h2h,away,,337,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9af19762d8ba8abd4f060915e666b3c8,2026-12-05T00:00:00Z,Seton Hall Pirates,Kansas St Wildcats,pinnacle,h2h,home,,-439,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9af19762d8ba8abd4f060915e666b3c8,2026-12-05T00:00:00Z,Seton Hall Pirates,Kansas St Wildcats,pinnacle,spreads,away,9.5,-117,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9af19762d8ba8abd4f060915e666b3c8,2026-12-05T00:00:00Z,Seton Hall Pirates,Kansas St Wildcats,pinnacle,spreads,home,-9.5,-102,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9af19762d8ba8abd4f060915e666b3c8,2026-12-05T00:00:00Z,Seton Hall Pirates,Kansas St Wildcats,pinnacle,totals,over,146.5,-110,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9af19762d8ba8abd4f060915e666b3c8,2026-12-05T00:00:00Z,Seton Hall Pirates,Kansas St Wildcats,pinnacle,totals,under,146.5,-112,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9b55265ef1aab154902b33d2a926ac50,2026-12-05T00:00:00Z,Siena Saints,Merrimack Warriors,pinnacle,h2h,away,,154,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9b55265ef1aab154902b33d2a926ac50,2026-12-05T00:00:00Z,Siena Saints,Merrimack Warriors,pinnacle,h2h,home,,-185,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9b55265ef1aab154902b33d2a926ac50,2026-12-05T00:00:00Z,Siena Saints,Merrimack Warriors,pinnacle,spreads,away,4.0,-104,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9b55265ef1aab154902b33d2a926ac50,2026-12-05T00:00:00Z,Siena Saints,Merrimack Warriors,pinnacle,spreads,home,-4.0,-114,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9b55265ef1aab154902b33d2a926ac50,2026-12-05T00:00:00Z,Siena Saints,Merrimack Warriors,pinnacle,totals,over,149.5,-111,2026-12-04T03:29:36Z
+2026-12-04 03:29,cbb,9b55265ef1aab154902b33d2a926ac50,2026-12-05T00:00:00Z,Siena Saints,Merrimack Warriors,pinnacle,totals,under,149.5,-111,2026-12-04T03:29:36Z
