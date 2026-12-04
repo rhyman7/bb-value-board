@@ -51,6 +51,7 @@ h1{font-size:clamp(28px,4vw,48px);line-height:1.05;margin:4px 0 8px;font-weight:
 .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}
 .tag{border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--dim)}
 .tag.np{border-color:var(--amb);color:var(--amb)}
+.descr{margin:0 0 14px;padding:9px 12px;border:1px solid var(--amb);border-radius:10px;color:var(--amb);font-size:13.5px;line-height:1.5;max-width:900px}
 .tag.ev-Good{color:var(--good);border-color:#2f6b3a}.tag.ev-Thin{color:var(--neg);border-color:#6b2f2f}
 .sup{font-size:13px;color:var(--dim)}.sup b{color:var(--text);font-weight:600}
 .empty{color:var(--dim);padding:30px 0}
@@ -166,12 +167,13 @@ function listView() {
   cards = cards.slice(0, 12);
   const seg = (key, opts) => `<div class="seg" role="group">${opts.map(([v,t]) => `<button data-k="${key}" data-v="${v}" aria-pressed="${view[key]===v}">${t}</button>`).join("")}</div>`;
   return `<div class="title"><div><div class="eyebrow">Basketball · NBA</div><h1>NBA matchup grades, tonight</h1>
-    <p class="lede">How tonight's defence treats each player in one stat, against his own normal. Shown beside the model, never inside it.</p>
+    <p class="lede">How tonight's defence treats each player in one stat, against his own normal. Descriptive only: not a prediction and not a pick.</p>
     <span class="mock">${D.games} games tonight · updated ${esc(D.updated)}</span></div>
     <a class="how" href="#how">New here? How to read this page</a></div>
     <div class="controls">${seg("tab", [["best","Best"],["toughest","Toughest"]])}
     ${seg("stat", [["all","All"],["points","Points"],["rebounds","Rebounds"],["assists","Assists"],["threes","Threes"]])}
     <span class="sp"></span>${seg("ev", [["all","Any evidence"],["good","Good only"]])}</div>
+    <p class="descr">Descriptive only. So far, players on the Best list haven't beaten their normal any more than players on the Toughest list (no measurable link to results across 820 live cards, checked Dec 3).</p>
     <div class="grid">${cards.map((c,i) => {
       const gap = c.proj - (c.avg ?? c.proj);
       return `<article class="card" tabindex="0" data-p="${c.id}" data-s="${c.stat}">
@@ -180,7 +182,7 @@ function listView() {
       <div class="kv"><div><small>Model, if he plays</small><b>${c.proj.toFixed(1)}</b></div>
         <div><small>Season avg</small><b>${c.avg == null ? "–" : c.avg.toFixed(1)}</b></div>
         <div><small>Matchup</small><b class="${tone(c.sd)}">${sgn(c.sd,2)}<span style="font-size:14px"> SD</span></b></div></div>
-      <div class="tags"><span class="${tone(c.pct)}"><b>${sgn(c.pct)}%</b> vs his normal</span><span class="tag ev-${c.evidence}">Evidence: ${c.evidence}</span><span class="tag np">Not proven</span></div>
+      <div class="tags"><span class="${tone(c.pct)}"><b>${sgn(c.pct)}%</b> vs his normal</span><span class="tag ev-${c.evidence}">Evidence: ${c.evidence}</span><span class="tag np">Descriptive only</span></div>
       <div class="sup">${c.supports.length ? "Supports: <b>" + esc(c.supports.join(", ")) + "</b>" : "No single piece stands out"}</div>
       <div class="sup">Market line: after the board's 4 PM run</div></article>`; }).join("") || '<p class="empty">No matchups for this choice.</p>'}</div>
     <p class="note">SD: how far this matchup sits from an average one, measured across every regular against every defence this season. +1 SD is a top-sixth matchup. % vs his normal: what similar players have done against this defence compared with their own per-minute numbers. Market prices and the model's chance at the line join each card on the live page.</p>
@@ -189,7 +191,7 @@ function listView() {
     <li><b>Players of his role:</b> the same, only players in his third of the league for that stat (a 25-point scorer is compared with scorers, not with bench guards).</li>
     <li><b>His history vs them:</b> his own games against this team, this season and last.</li>
     <li><b>Pace:</b> more possessions, more chances.</li></ul>
-    <p class="note">Small samples are pulled toward average by how many points, rebounds, assists or threes they hold, so three hot shooting nights can't make a grade on their own. The grade is not in the model's projection and is not proven to beat the line: a test is written and waits to be run.</p></section>`;
+    <p class="note">Small samples are pulled toward average by how many points, rebounds, assists or threes they hold, so three hot shooting nights can't make a grade on their own. For points and rebounds, a small share of the grade (grade<sup>0.15</sup>) feeds the model's projection, a provisional change rechecked after this season; for assists and threes it is display only. A Nov 30 test on three past seasons kept nothing, and live results since show no link either.</p></section>`;
 }
 
 function playerView(id) {

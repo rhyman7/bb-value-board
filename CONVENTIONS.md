@@ -87,6 +87,9 @@ is applied:
   still shows its total.
 - **Prop picks are labelled as a blend with a claimed edge**, never "true probability" or "EV",
   while the blend has not beaten the market's own number.
+- **Matchup grades are labelled "Descriptive only"** on the Best / Toughest list (`docs/nba/matchups.html`),
+  never as a prediction or a pick, while live cards show no measurable link to results (Dec 3 review:
+  correlation about 0 ± 0.07 on 820 cards; fix A7, Dec 4, 2026).
 
 ## Injuries
 
