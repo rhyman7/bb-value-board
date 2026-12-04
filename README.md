@@ -98,24 +98,29 @@ closing lines only arrive after the season.
 
 Graded against ESPN's spread, which hoopR keeps in its play-by-play files for 2015-2023 and this
 season (none for 2023-24 to 2025-26). Settings were chosen on 2016-2018; 2019-2023 is the holdout
-(`docs/cbb/backtest.json`).
+(`docs/cbb/backtest.json`; this table updated from it Dec 4, 2026, fix A8: it had shown an earlier
+run, 8.98 and a weight of 0.10).
 
 | Home-court games, 2019-2023 (21,708) | Model | ESPN line |
 |---|---|---|
-| Average miss on the margin | 8.98 pts | 8.77 pts |
-| Bet the model's side, every game | 49.6% (−5.1%) | |
-| Model 5+ points off the line | 614-546, 52.9% (+1.0%) | |
-| Model 6+ points off the line | 357-308, 53.7% (+2.4%) | |
+| Average miss on the margin | 8.94 pts | 8.77 pts |
+| Bet the model's side, every game | 10,748-10,578, 50.4% (−3.7%) | |
+| Model 5+ points off the line | 557-485, 53.5% (+2.0%) | |
+| Model 6+ points off the line | 322-267, 54.7% (+4.3%) | |
 
-The model trails ESPN's line by about 0.2 points and does earn a small weight against it
-(0.10 ± 0.03), the first positive weight either model has earned, steady in four of five seasons.
-At the biggest disagreements it has been just over the 52.4% a −110 bet needs, but within one
-standard error of break-even: not a bet signal yet.
+The model trails ESPN's line by about 0.17 points and does earn a small weight against it
+(0.12 ± 0.03), the first positive weight either model has earned. By season it is 0.04 to 0.17,
+positive all five years but under two standard errors in three of them (2019 0.13 ± 0.08, 2020
+0.08 ± 0.07, 2021 0.17 ± 0.07, 2022 0.17 ± 0.06, 2023 0.04 ± 0.07). At the biggest disagreements it
+has been over the 52.4% a −110 bet needs (6+ points: 54.7% ± 2.1%, about one standard error above
+break-even): not a bet signal.
 
 Two cautions. **Neutral-site games are left out**: ESPN sometimes lists the wrong team as favored in
 them (a 10-point favorite shown as a 10-point underdog), which makes any model look brilliant there
-(66% at 4+ points). And **this season so far (608 games) the model trails ESPN by a full point**:
-two weeks in, the line knows rosters better than last season's numbers do.
+(66% at 4+ points). And **this season so far the model trails ESPN by about three quarters of a
+point** (1,019 home-court games in `backtest.json`: 10.35 against 9.61; weight against the line
+−0.30 ± 0.10; every game against the spread 463-556, 45.4%): the line knows rosters better than last
+season's numbers do.
 
 So for now both boards show the model's number next to the market's for context, not as a bet signal.
 
@@ -356,12 +361,14 @@ plain. **Screen only, and print is unchanged**: both boards were printed and com
 
 - The warning stays first, as a verdict card, word for word.
 - **Games:** `board.js` still draws its cards (they print, `.eb-print-only` on screen); beside them each
-  game gets a card with the model's win chance per team, the market spread and the model's on one track,
+  game gets a card with each team's win chance (from the card's projection since Dec 3, 2026, so the market
+  spread while the NBA spread weight is 0; see "The win chance on the cards"), the market spread and the model's on one track,
   the gap in words, who is out, and the situational tags.
 - **King of the Court** shows each player's chance as a bar (the table prints). The **Not proven** note
   and the record stay.
-- **Prop picks** are cards with True prob, Fair odds, Price and EV per $1 (`edge`), the model and market
-  chances and the season record with a **Not proven** tag; the table prints.
+- **Prop picks** are cards with **Blend**, Price and **Claimed edge** (`edge`), the model and market
+  chances that make up the blend, and the season record with a **Not proven** tag; the table prints. (Until
+  Dec 3, 2026 the cards said True prob, Fair odds and EV per $1; see "NBA prop picks: labels and books".)
 - Sharp-price spreads, team ratings, model record, the opening-line test and softer markets fold under
   "More on the board" on screen (`.eb-shut`); a section link in the bar opens its fold.
 - Nothing new is worked out: the cards read the same feeds `board.js` already reads.
@@ -487,7 +494,7 @@ except bets.
   2024-26 (no ESPN spread; reported only): average miss -0.0156 ± 0.0044.
 - The day-by-day code reproduces the board's backtest when given the whole season (largest difference 3e-14).
 
-### The win chance on the cards (Dec 3, 2026): nothing kept (`experiments/win_chance_scale_test.py`)
+### The win chance on the cards (Dec 3, 2026): not kept under the rule; NBA applied provisionally (Ryan's call) (`experiments/win_chance_scale_test.py`)
 
 Plan and amendments: Project docs `claude/plan-basketball-win-chance-scale-test-2026-12-03.md` (+ amendments);
 results `claude/basketball-win-chance-scale-results-2026-12-03.md`, `experiments/out/win_chance_scale/`.
