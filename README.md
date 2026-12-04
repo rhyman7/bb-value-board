@@ -570,3 +570,14 @@ spread, and the cards say so. Each game also carries `model_win_prob` (the raw m
 (`market`, `blend` or `model`). Anything labelled as the model's still reads the raw model: the Model column of the
 moneyline row, "Model's fair price", the line log and the opener record's moneyline section. College is unchanged.
 Recheck: `data/whats_live.json`, `nba-win-chance-from-projection`.
+
+### College: bet the model's side at the first logged line (Dec 4, 2026, fix E10): not kept (`experiments/cbb_bet_at_open_test.py`)
+
+Plan: Project doc `claude/plan-cbb-bet-model-at-open-2026-12-04.md`; results
+`claude/cbb-bet-at-open-results-2026-12-04.md`, `experiments/out/cbb_bet_at_open_test.json`. One unit at -110 on the
+model's side of the first spread in `docs/lines/cbb_lines.csv`, at 0+, 2+, 3+ and 4+ points off it. **No version
+passed tuning, so the holdout (Dec 4 - Jan 10) is not read.** On 617 games (Nov 17 - Dec 1): the line does move
+toward the model (+0.34 ± 0.09 pts at 0+, 62% of moves), but that move is worth about 1.1 pts of cover chance and the
+vig needs 2.4: CLV after vig -1.32% ± 0.26% (0+) to -1.24% ± 0.31% (2+); return -6.3% ± 3.9% (299-310) at 0+,
+-5.2% (2+), -12.8% (3+), -8.9% (4+). Totals (reported only) show no move toward the model. Nothing changed on the board;
+the board keeps the model as context only.
