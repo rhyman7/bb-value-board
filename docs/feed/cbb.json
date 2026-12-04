@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T16:32:55+00:00",
+ "generatedAt": "2026-12-04T21:06:17+00:00",
  "season": 2027,
  "gamesRated": 1441,
  "marketWeight": 0.0,
@@ -95,12 +95,12 @@
    "margin": 6.6,
    "total": 158.8,
    "pace": 76.5,
-   "win_prob": 0.735,
+   "win_prob": 0.733,
    "projection": 6.6,
    "mkt_spread": 8.5,
-   "mkt_total": 154.5,
-   "mkt_ml_home": -340.0,
-   "mkt_ml_away": 270.0,
+   "mkt_total": 153.5,
+   "mkt_ml_home": -375.0,
+   "mkt_ml_away": 295.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -116,8 +116,8 @@
       "kind": "team"
      },
      {
-      "label": "GRAM team rating (-7.7 per 100)",
-      "pts": 5.58,
+      "label": "GRAM team rating (-7.6 per 100)",
+      "pts": 5.48,
       "kind": "team"
      },
      {
@@ -147,7 +147,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.26,
+      "pts": -0.22,
       "kind": "blend"
      }
     ],
@@ -192,12 +192,12 @@
     "margin": [
      {
       "label": "NHVN team rating (-14.1 per 100)",
-      "pts": -8.73,
+      "pts": -8.74,
       "kind": "team"
      },
      {
       "label": "COLU team rating (+1.2 per 100)",
-      "pts": -0.72,
+      "pts": -0.71,
       "kind": "team"
      },
      {
@@ -243,7 +243,7 @@
    "win_prob": 0.61,
    "projection": 2.9,
    "mkt_spread": 1.5,
-   "mkt_total": 144.5,
+   "mkt_total": 145.5,
    "mkt_ml_home": -135.0,
    "mkt_ml_away": 114.0,
    "spots": [],
@@ -260,7 +260,7 @@
      },
      {
       "label": "MSM team rating (-19.3 per 100)",
-      "pts": 13.04,
+      "pts": 13.05,
       "kind": "team"
      },
      {
@@ -307,8 +307,8 @@
    "projection": 13.2,
    "mkt_spread": 7.5,
    "mkt_total": 145.5,
-   "mkt_ml_home": -340.0,
-   "mkt_ml_away": 270.0,
+   "mkt_ml_home": -345.0,
+   "mkt_ml_away": 275.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -323,7 +323,7 @@
      },
      {
       "label": "KSU team rating (+2.5 per 100)",
-      "pts": -1.68,
+      "pts": -1.67,
       "kind": "team"
      },
      {
@@ -431,10 +431,10 @@
    "pace": 66.8,
    "win_prob": 0.687,
    "projection": 5.1,
-   "mkt_spread": 3.5,
+   "mkt_spread": 2.5,
    "mkt_total": 139.5,
-   "mkt_ml_home": -162.0,
-   "mkt_ml_away": 136.0,
+   "mkt_ml_home": -148.0,
+   "mkt_ml_away": 124.0,
    "spots": [
     "RID on a second straight road game in 4 days"
    ],
@@ -496,10 +496,10 @@
    "pace": 67.5,
    "win_prob": 0.977,
    "projection": 24.4,
-   "mkt_spread": 26.5,
-   "mkt_total": 138.5,
-   "mkt_ml_home": -20000.0,
-   "mkt_ml_away": 3500.0,
+   "mkt_spread": 25.5,
+   "mkt_total": 137.5,
+   "mkt_ml_home": -9000.0,
+   "mkt_ml_away": 2500.0,
    "spots": [
     "WAG on a second straight road game, new time zone"
    ],
@@ -511,12 +511,12 @@
     "margin": [
      {
       "label": "HPU team rating (+15.7 per 100)",
-      "pts": 10.04,
+      "pts": 10.03,
       "kind": "team"
      },
      {
       "label": "WAG team rating (-14.4 per 100)",
-      "pts": 9.22,
+      "pts": 9.23,
       "kind": "team"
      },
      {
@@ -631,8 +631,8 @@
    "projection": 8.9,
    "mkt_spread": 8.5,
    "mkt_total": 143.5,
-   "mkt_ml_home": -395.0,
-   "mkt_ml_away": 310.0,
+   "mkt_ml_home": -360.0,
+   "mkt_ml_away": 285.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -699,8 +699,8 @@
    "projection": 6.0,
    "mkt_spread": 2.5,
    "mkt_total": 142.5,
-   "mkt_ml_home": -142.0,
-   "mkt_ml_away": 120.0,
+   "mkt_ml_home": -135.0,
+   "mkt_ml_away": 114.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -709,7 +709,7 @@
    "build": {
     "margin": [
      {
-      "label": "MRST team rating (-11.0 per 100)",
+      "label": "MRST team rating (-11.1 per 100)",
       "pts": -7.22,
       "kind": "team"
      },
@@ -823,7 +823,7 @@
    "pace": 67.1,
    "win_prob": 0.992,
    "projection": 31.0,
-   "mkt_spread": 31.5,
+   "mkt_spread": 32.5,
    "mkt_total": 141.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
@@ -837,13 +837,13 @@
    "build": {
     "margin": [
      {
-      "label": "DUKE team rating (+34.4 per 100)",
+      "label": "DUKE team rating (+34.5 per 100)",
       "pts": 21.89,
       "kind": "team"
      },
      {
       "label": "HARV team rating (-7.7 per 100)",
-      "pts": 4.91,
+      "pts": 4.92,
       "kind": "team"
      },
      {
@@ -893,10 +893,10 @@
    "pace": 72.5,
    "win_prob": 0.821,
    "projection": 9.9,
-   "mkt_spread": 4.5,
-   "mkt_total": 162.5,
-   "mkt_ml_home": -198.0,
-   "mkt_ml_away": 164.0,
+   "mkt_spread": 3.5,
+   "mkt_total": 163.5,
+   "mkt_ml_home": -185.0,
+   "mkt_ml_away": 154.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -957,7 +957,7 @@
    "win_prob": 0.373,
    "projection": -3.4,
    "mkt_spread": -1.5,
-   "mkt_total": 155.5,
+   "mkt_total": 156.5,
    "mkt_ml_home": -105.0,
    "mkt_ml_away": -115.0,
    "spots": [],
@@ -968,7 +968,7 @@
    "build": {
     "margin": [
      {
-      "label": "RICE team rating (-0.4 per 100)",
+      "label": "RICE team rating (-0.5 per 100)",
       "pts": -0.33,
       "kind": "team"
      },
@@ -1084,8 +1084,8 @@
    "projection": 3.7,
    "mkt_spread": 7.5,
    "mkt_total": 136.5,
-   "mkt_ml_home": -345.0,
-   "mkt_ml_away": 275.0,
+   "mkt_ml_home": -305.0,
+   "mkt_ml_away": 245.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -1094,7 +1094,7 @@
    "build": {
     "margin": [
      {
-      "label": "NORF team rating (-22.1 per 100)",
+      "label": "NORF team rating (-22.2 per 100)",
       "pts": -14.47,
       "kind": "team"
      },
@@ -1145,7 +1145,7 @@
    "pace": 71.0,
    "win_prob": 0.737,
    "projection": 6.7,
-   "mkt_spread": 3.5,
+   "mkt_spread": 2.5,
    "mkt_total": 144.5,
    "mkt_ml_home": -155.0,
    "mkt_ml_away": 130.0,
@@ -1161,12 +1161,12 @@
     "margin": [
      {
       "label": "LMU team rating (-0.2 per 100)",
-      "pts": -0.15,
+      "pts": -0.16,
       "kind": "team"
      },
      {
       "label": "HAW team rating (-3.6 per 100)",
-      "pts": 2.42,
+      "pts": 2.43,
       "kind": "team"
      },
      {
@@ -1221,10 +1221,10 @@
    "pace": 67.4,
    "win_prob": 0.427,
    "projection": -1.9,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -1.5,
+   "mkt_total": 141.5,
+   "mkt_ml_home": 110.0,
+   "mkt_ml_away": -130.0,
    "spots": [],
    "missing": {
     "home": [
@@ -1291,13 +1291,13 @@
    "pace": 68.4,
    "win_prob": 0.507,
    "projection": 0.2,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -5.5,
+   "mkt_total": 141.5,
+   "mkt_ml_home": 154.0,
+   "mkt_ml_away": -185.0,
    "spots": [
     "URI off an emotional win (letdown spot)",
-    "Rivalry game"
+    "Rivalry game, URI a home underdog"
    ],
    "missing": {
     "home": [],
@@ -1312,7 +1312,7 @@
      },
      {
       "label": "PROV team rating (+13.4 per 100)",
-      "pts": -8.66,
+      "pts": -8.65,
       "kind": "team"
      },
      {
@@ -1377,7 +1377,7 @@
      },
      {
       "label": "DAY team rating (+7.7 per 100)",
-      "pts": -5.31,
+      "pts": -5.32,
       "kind": "team"
      },
      {
@@ -1427,11 +1427,11 @@
    "away": "MEM",
    "home": "BAY",
    "neutral": false,
-   "margin": 7.4,
+   "margin": 7.3,
    "total": 157.6,
    "pace": 72.6,
-   "win_prob": 0.758,
-   "projection": 7.4,
+   "win_prob": 0.755,
+   "projection": 7.3,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -1445,7 +1445,7 @@
     "margin": [
      {
       "label": "BAY team rating (+21.7 per 100)",
-      "pts": 14.91,
+      "pts": 14.88,
       "kind": "team"
      },
      {
@@ -1470,7 +1470,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.34,
+      "pts": 0.25,
       "kind": "blend"
      }
     ],
@@ -1500,10 +1500,10 @@
    "pace": 74.1,
    "win_prob": 0.339,
    "projection": -4.3,
-   "mkt_spread": -3.5,
-   "mkt_total": 164.5,
-   "mkt_ml_home": 170.0,
-   "mkt_ml_away": -205.0,
+   "mkt_spread": -5.5,
+   "mkt_total": 165.5,
+   "mkt_ml_home": 185.0,
+   "mkt_ml_away": -225.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -1719,8 +1719,8 @@
    "build": {
     "margin": [
      {
-      "label": "UK team rating (+15.7 per 100)",
-      "pts": 9.86,
+      "label": "UK team rating (+15.8 per 100)",
+      "pts": 9.87,
       "kind": "team"
      },
      {
@@ -1815,7 +1815,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.03,
+      "pts": 0.04,
       "kind": "blend"
      }
     ],
@@ -1858,7 +1858,7 @@
     "margin": [
      {
       "label": "ME team rating (-14.6 per 100)",
-      "pts": -9.27,
+      "pts": -9.28,
       "kind": "team"
      },
      {
@@ -1928,7 +1928,7 @@
     "margin": [
      {
       "label": "STO team rating (-16.3 per 100)",
-      "pts": -10.81,
+      "pts": -10.82,
       "kind": "team"
      },
      {
@@ -1981,7 +1981,7 @@
    "margin": -2.2,
    "total": 124.5,
    "pace": 61.2,
-   "win_prob": 0.415,
+   "win_prob": 0.414,
    "projection": -2.2,
    "mkt_spread": null,
    "mkt_total": null,
@@ -1996,7 +1996,7 @@
     "margin": [
      {
       "label": "BALL team rating (-12.2 per 100)",
-      "pts": -7.07,
+      "pts": -7.08,
       "kind": "team"
      },
      {
@@ -2016,7 +2016,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.37,
+      "pts": 0.38,
       "kind": "blend"
      }
     ],
@@ -2044,7 +2044,7 @@
    "margin": -2.1,
    "total": 157.3,
    "pace": 74.1,
-   "win_prob": 0.421,
+   "win_prob": 0.422,
    "projection": -2.1,
    "mkt_spread": null,
    "mkt_total": null,
@@ -2068,7 +2068,7 @@
      },
      {
       "label": "NKU team rating (-13.6 per 100)",
-      "pts": 9.56,
+      "pts": 9.57,
       "kind": "team"
      },
      {
@@ -2083,7 +2083,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.06,
+      "pts": 0.05,
       "kind": "blend"
      }
     ],
@@ -2126,7 +2126,7 @@
     "margin": [
      {
       "label": "VMI team rating (-13.3 per 100)",
-      "pts": -8.47,
+      "pts": -8.48,
       "kind": "team"
      },
      {
@@ -2259,7 +2259,7 @@
      },
      {
       "label": "QUC team rating (-5.4 per 100)",
-      "pts": 3.62,
+      "pts": 3.63,
       "kind": "team"
      },
      {
@@ -2598,7 +2598,7 @@
     "margin": [
      {
       "label": "BELL team rating (-8.9 per 100)",
-      "pts": -5.21,
+      "pts": -5.22,
       "kind": "team"
      },
      {
@@ -2660,13 +2660,13 @@
    "build": {
     "margin": [
      {
-      "label": "BUCK team rating (-18.5 per 100)",
+      "label": "BUCK team rating (-18.6 per 100)",
       "pts": -12.02,
       "kind": "team"
      },
      {
-      "label": "STMN team rating (+2.5 per 100)",
-      "pts": -1.63,
+      "label": "STMN team rating (+2.6 per 100)",
+      "pts": -1.66,
       "kind": "team"
      },
      {
@@ -2686,7 +2686,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.05,
+      "pts": -0.04,
       "kind": "blend"
      }
     ],
@@ -2784,7 +2784,7 @@
    "margin": 4.6,
    "total": 140.6,
    "pace": 68.9,
-   "win_prob": 0.671,
+   "win_prob": 0.672,
    "projection": 4.6,
    "mkt_spread": null,
    "mkt_total": null,
@@ -2799,12 +2799,12 @@
     "margin": [
      {
       "label": "NCCU team rating (-17.8 per 100)",
-      "pts": -11.59,
+      "pts": -11.6,
       "kind": "team"
      },
      {
       "label": "UPST team rating (-19.7 per 100)",
-      "pts": 12.86,
+      "pts": 12.87,
       "kind": "team"
      },
      {
@@ -2869,7 +2869,7 @@
     "margin": [
      {
       "label": "EVAN team rating (-7.3 per 100)",
-      "pts": -5.01,
+      "pts": -5.02,
       "kind": "team"
      },
      {
@@ -3130,12 +3130,12 @@
     "margin": [
      {
       "label": "UMES team rating (-21.4 per 100)",
-      "pts": -13.44,
+      "pts": -13.45,
       "kind": "team"
      },
      {
       "label": "NCAT team rating (-10.7 per 100)",
-      "pts": 6.69,
+      "pts": 6.7,
       "kind": "team"
      },
      {
@@ -3198,7 +3198,7 @@
     "margin": [
      {
       "label": "SELA team rating (-13.3 per 100)",
-      "pts": -8.63,
+      "pts": -8.62,
       "kind": "team"
      },
      {
@@ -3325,13 +3325,13 @@
    "build": {
     "margin": [
      {
-      "label": "CAM team rating (-4.0 per 100)",
+      "label": "CAM team rating (-4.1 per 100)",
       "pts": -2.54,
       "kind": "team"
      },
      {
-      "label": "NORF team rating (-22.1 per 100)",
-      "pts": 13.9,
+      "label": "NORF team rating (-22.2 per 100)",
+      "pts": 13.91,
       "kind": "team"
      },
      {
@@ -3397,7 +3397,7 @@
     "margin": [
      {
       "label": "COLG team rating (+1.0 per 100)",
-      "pts": 0.69,
+      "pts": 0.68,
       "kind": "team"
      },
      {
@@ -3602,7 +3602,7 @@
      },
      {
       "label": "RICH team rating (+2.9 per 100)",
-      "pts": -1.8,
+      "pts": -1.81,
       "kind": "team"
      },
      {
@@ -3662,7 +3662,7 @@
     "margin": [
      {
       "label": "UNCG team rating (-12.1 per 100)",
-      "pts": -8.04,
+      "pts": -8.05,
       "kind": "team"
      },
      {
@@ -3729,7 +3729,7 @@
       "kind": "team"
      },
      {
-      "label": "GAST team rating (-4.5 per 100)",
+      "label": "GAST team rating (-4.6 per 100)",
       "pts": 3.09,
       "kind": "team"
      },
@@ -3991,7 +3991,7 @@
     "margin": [
      {
       "label": "CHST team rating (-18.2 per 100)",
-      "pts": -11.33,
+      "pts": -11.34,
       "kind": "team"
      },
      {
@@ -4124,7 +4124,7 @@
     "margin": [
      {
       "label": "MORG team rating (-24.7 per 100)",
-      "pts": -16.26,
+      "pts": -16.27,
       "kind": "team"
      },
      {
@@ -4172,7 +4172,7 @@
    "margin": -0.2,
    "total": 144.9,
    "pace": 70.5,
-   "win_prob": 0.493,
+   "win_prob": 0.492,
    "projection": -0.2,
    "mkt_spread": null,
    "mkt_total": null,
@@ -4192,7 +4192,7 @@
      },
      {
       "label": "RAD team rating (-0.8 per 100)",
-      "pts": 0.53,
+      "pts": 0.52,
       "kind": "team"
      },
      {
@@ -4322,7 +4322,7 @@
      },
      {
       "label": "SOU team rating (-17.5 per 100)",
-      "pts": 12.13,
+      "pts": 12.1,
       "kind": "team"
      },
      {
@@ -4347,7 +4347,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.66,
+      "pts": -0.65,
       "kind": "blend"
      }
     ],
@@ -4390,7 +4390,7 @@
     "margin": [
      {
       "label": "MSU team rating (+26.9 per 100)",
-      "pts": 17.15,
+      "pts": 17.18,
       "kind": "team"
      },
      {
@@ -4415,7 +4415,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.03,
+      "pts": 0.04,
       "kind": "blend"
      }
     ],
@@ -4461,7 +4461,7 @@
     "margin": [
      {
       "label": "CCU team rating (-11.9 per 100)",
-      "pts": -8.5,
+      "pts": -8.51,
       "kind": "team"
      },
      {
@@ -4522,12 +4522,12 @@
     "margin": [
      {
       "label": "PITT team rating (+23.2 per 100)",
-      "pts": 15.95,
+      "pts": 15.94,
       "kind": "team"
      },
      {
       "label": "TAR team rating (-7.0 per 100)",
-      "pts": 4.79,
+      "pts": 4.8,
       "kind": "team"
      },
      {
@@ -4585,7 +4585,7 @@
     "margin": [
      {
       "label": "USA team rating (-5.9 per 100)",
-      "pts": -3.72,
+      "pts": -3.73,
       "kind": "team"
      },
      {
@@ -4648,7 +4648,7 @@
     "margin": [
      {
       "label": "CMU team rating (-5.1 per 100)",
-      "pts": -3.46,
+      "pts": -3.47,
       "kind": "team"
      },
      {
@@ -4718,7 +4718,7 @@
      },
      {
       "label": "FIU team rating (-4.9 per 100)",
-      "pts": 3.33,
+      "pts": 3.34,
       "kind": "team"
      },
      {
@@ -4834,7 +4834,7 @@
    "margin": -2.4,
    "total": 138.5,
    "pace": 66.1,
-   "win_prob": 0.407,
+   "win_prob": 0.408,
    "projection": -2.4,
    "mkt_spread": null,
    "mkt_total": null,
@@ -4851,7 +4851,7 @@
     "margin": [
      {
       "label": "UTAH team rating (+0.8 per 100)",
-      "pts": 0.49,
+      "pts": 0.53,
       "kind": "team"
      },
      {
@@ -4871,7 +4871,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.04,
+      "pts": -0.06,
       "kind": "blend"
      }
     ],
@@ -4916,12 +4916,12 @@
     "margin": [
      {
       "label": "OKST team rating (+22.5 per 100)",
-      "pts": 15.51,
+      "pts": 15.53,
       "kind": "team"
      },
      {
       "label": "SMC team rating (+23.8 per 100)",
-      "pts": -16.4,
+      "pts": -16.39,
       "kind": "team"
      },
      {
@@ -4946,7 +4946,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.07,
+      "pts": -0.08,
       "kind": "blend"
      }
     ],
@@ -4974,7 +4974,7 @@
    "margin": 10.0,
    "total": 146.3,
    "pace": 68.3,
-   "win_prob": 0.823,
+   "win_prob": 0.822,
    "projection": 10.0,
    "mkt_spread": null,
    "mkt_total": null,
@@ -4991,12 +4991,12 @@
     "margin": [
      {
       "label": "UTEP team rating (+0.6 per 100)",
-      "pts": 0.42,
+      "pts": 0.41,
       "kind": "team"
      },
      {
       "label": "UND team rating (-10.6 per 100)",
-      "pts": 6.88,
+      "pts": 6.85,
       "kind": "team"
      },
      {
@@ -5011,7 +5011,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.64,
+      "pts": -0.63,
       "kind": "blend"
      }
     ],
@@ -5057,12 +5057,12 @@
     "margin": [
      {
       "label": "MER team rating (-4.0 per 100)",
-      "pts": -2.78,
+      "pts": -2.79,
       "kind": "team"
      },
      {
       "label": "WOF team rating (-9.1 per 100)",
-      "pts": 6.34,
+      "pts": 6.35,
       "kind": "team"
      },
      {
@@ -5105,7 +5105,7 @@
    "margin": -1.6,
    "total": 150.3,
    "pace": 72.2,
-   "win_prob": 0.44,
+   "win_prob": 0.439,
    "projection": -1.6,
    "mkt_spread": null,
    "mkt_total": null,
@@ -5127,7 +5127,7 @@
      },
      {
       "label": "EWU team rating (-6.7 per 100)",
-      "pts": 4.61,
+      "pts": 4.59,
       "kind": "team"
      },
      {
@@ -5142,7 +5142,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.84,
+      "pts": 0.85,
       "kind": "blend"
      }
     ],
@@ -5303,7 +5303,7 @@
    "margin": -3.0,
    "total": 137.5,
    "pace": 68.2,
-   "win_prob": 0.385,
+   "win_prob": 0.386,
    "projection": -3.0,
    "mkt_spread": null,
    "mkt_total": null,
@@ -5441,7 +5441,7 @@
    "margin": 18.3,
    "total": 154.9,
    "pace": 69.8,
-   "win_prob": 0.944,
+   "win_prob": 0.943,
    "projection": 18.3,
    "mkt_spread": null,
    "mkt_total": null,
@@ -5455,13 +5455,13 @@
    "build": {
     "margin": [
      {
-      "label": "ARK team rating (+19.4 per 100)",
-      "pts": 12.79,
+      "label": "ARK team rating (+19.3 per 100)",
+      "pts": 12.77,
       "kind": "team"
      },
      {
       "label": "ORU team rating (-6.0 per 100)",
-      "pts": 3.96,
+      "pts": 3.97,
       "kind": "team"
      },
      {
@@ -5476,7 +5476,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.51,
+      "pts": 0.52,
       "kind": "blend"
      }
     ],
@@ -5504,7 +5504,7 @@
    "margin": -4.3,
    "total": 158.5,
    "pace": 71.2,
-   "win_prob": 0.341,
+   "win_prob": 0.342,
    "projection": -4.3,
    "mkt_spread": null,
    "mkt_total": null,
@@ -5524,7 +5524,7 @@
      },
      {
       "label": "USC team rating (+26.6 per 100)",
-      "pts": -17.93,
+      "pts": -17.91,
       "kind": "team"
      },
      {
@@ -5772,11 +5772,11 @@
    "away": "UNLV",
    "home": "SDSU",
    "neutral": false,
-   "margin": 9.8,
+   "margin": 9.7,
    "total": 158.5,
    "pace": 73.7,
-   "win_prob": 0.819,
-   "projection": 9.8,
+   "win_prob": 0.816,
+   "projection": 9.7,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -5796,8 +5796,8 @@
       "kind": "team"
      },
      {
-      "label": "UNLV team rating (+8.9 per 100)",
-      "pts": -6.22,
+      "label": "UNLV team rating (+9.2 per 100)",
+      "pts": -6.42,
       "kind": "team"
      },
      {
@@ -5817,7 +5817,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.62,
+      "pts": -0.55,
       "kind": "blend"
      }
     ],
@@ -5864,7 +5864,7 @@
     "margin": [
      {
       "label": "PENN team rating (-0.9 per 100)",
-      "pts": -0.57,
+      "pts": -0.58,
       "kind": "team"
      },
      {
@@ -5952,7 +5952,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.18,
+      "pts": -0.19,
       "kind": "blend"
      }
     ],
@@ -5998,12 +5998,12 @@
     "margin": [
      {
       "label": "TNTC team rating (+7.0 per 100)",
-      "pts": 5.01,
+      "pts": 5.02,
       "kind": "team"
      },
      {
       "label": "SAM team rating (-2.6 per 100)",
-      "pts": 1.87,
+      "pts": 1.85,
       "kind": "team"
      },
      {
@@ -6023,7 +6023,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.33,
+      "pts": -0.32,
       "kind": "blend"
      }
     ],
@@ -6186,11 +6186,11 @@
    "away": "HCU",
    "home": "MCN",
    "neutral": false,
-   "margin": 9.0,
+   "margin": 9.1,
    "total": 146.9,
    "pace": 67.3,
    "win_prob": 0.801,
-   "projection": 9.0,
+   "projection": 9.1,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -6212,7 +6212,7 @@
      },
      {
       "label": "HCU team rating (-3.7 per 100)",
-      "pts": 2.33,
+      "pts": 2.34,
       "kind": "team"
      },
      {
@@ -6300,7 +6300,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.32,
+      "pts": 0.33,
       "kind": "blend"
      }
     ],
@@ -6350,7 +6350,7 @@
      },
      {
       "label": "UAB team rating (-2.0 per 100)",
-      "pts": 1.29,
+      "pts": 1.28,
       "kind": "team"
      },
      {
@@ -6413,7 +6413,7 @@
     "margin": [
      {
       "label": "HOU team rating (+42.4 per 100)",
-      "pts": 25.59,
+      "pts": 25.6,
       "kind": "team"
      },
      {
@@ -6620,12 +6620,12 @@
     "margin": [
      {
       "label": "TOL team rating (-0.4 per 100)",
-      "pts": -0.29,
+      "pts": -0.3,
       "kind": "team"
      },
      {
       "label": "KENT team rating (-5.9 per 100)",
-      "pts": 3.94,
+      "pts": 3.95,
       "kind": "team"
      },
      {
@@ -6670,11 +6670,11 @@
    "away": "TNST",
    "home": "FAMU",
    "neutral": true,
-   "margin": -17.5,
+   "margin": -17.6,
    "total": 152.4,
    "pace": 74.7,
    "win_prob": 0.063,
-   "projection": -17.5,
+   "projection": -17.6,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -6688,7 +6688,7 @@
     "margin": [
      {
       "label": "FAMU team rating (-27.9 per 100)",
-      "pts": -19.73,
+      "pts": -19.74,
       "kind": "team"
      },
      {
@@ -6753,12 +6753,12 @@
     "margin": [
      {
       "label": "NOLA team rating (-13.4 per 100)",
-      "pts": -9.19,
+      "pts": -9.18,
       "kind": "team"
      },
      {
       "label": "RGV team rating (-3.6 per 100)",
-      "pts": 2.45,
+      "pts": 2.43,
       "kind": "team"
      },
      {
@@ -7006,11 +7006,11 @@
    "away": "SDAK",
    "home": "SF",
    "neutral": false,
-   "margin": 9.4,
+   "margin": 9.5,
    "total": 146.2,
    "pace": 69.5,
-   "win_prob": 0.81,
-   "projection": 9.4,
+   "win_prob": 0.811,
+   "projection": 9.5,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -7027,12 +7027,12 @@
     "margin": [
      {
       "label": "SF team rating (-2.1 per 100)",
-      "pts": -1.39,
+      "pts": -1.37,
       "kind": "team"
      },
      {
-      "label": "SDAK team rating (-9.9 per 100)",
-      "pts": 6.54,
+      "label": "SDAK team rating (-10.0 per 100)",
+      "pts": 6.56,
       "kind": "team"
      },
      {
@@ -7057,7 +7057,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.08,
+      "pts": -0.09,
       "kind": "blend"
      }
     ],
@@ -7105,7 +7105,7 @@
      },
      {
       "label": "NWST team rating (-10.4 per 100)",
-      "pts": 6.85,
+      "pts": 6.86,
       "kind": "team"
      },
      {
@@ -7173,7 +7173,7 @@
      },
      {
       "label": "KC team rating (-10.3 per 100)",
-      "pts": 6.59,
+      "pts": 6.6,
       "kind": "team"
      },
      {
@@ -7362,7 +7362,7 @@
     "margin": [
      {
       "label": "ACU team rating (-6.0 per 100)",
-      "pts": -3.81,
+      "pts": -3.82,
       "kind": "team"
      },
      {
@@ -7429,12 +7429,12 @@
     "margin": [
      {
       "label": "CSUF team rating (+2.8 per 100)",
-      "pts": 1.95,
+      "pts": 1.94,
       "kind": "team"
      },
      {
       "label": "LBSU team rating (-7.5 per 100)",
-      "pts": 5.19,
+      "pts": 5.2,
       "kind": "team"
      },
      {
@@ -7497,7 +7497,7 @@
     "margin": [
      {
       "label": "SCST team rating (-19.2 per 100)",
-      "pts": -13.41,
+      "pts": -13.42,
       "kind": "team"
      },
      {
@@ -7635,7 +7635,7 @@
     "margin": [
      {
       "label": "MRSH team rating (+0.7 per 100)",
-      "pts": 0.51,
+      "pts": 0.5,
       "kind": "team"
      },
      {
@@ -7723,7 +7723,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.11,
+      "pts": 0.12,
       "kind": "blend"
      }
     ],
@@ -7773,7 +7773,7 @@
      },
      {
       "label": "MTSU team rating (-3.4 per 100)",
-      "pts": 2.11,
+      "pts": 2.12,
       "kind": "team"
      },
      {
@@ -7899,7 +7899,7 @@
    "margin": -7.4,
    "total": 143.5,
    "pace": 62.7,
-   "win_prob": 0.242,
+   "win_prob": 0.243,
    "projection": -7.4,
    "mkt_spread": null,
    "mkt_total": null,
@@ -7916,12 +7916,12 @@
     "margin": [
      {
       "label": "NAU team rating (-10.0 per 100)",
-      "pts": -5.94,
+      "pts": -5.93,
       "kind": "team"
      },
      {
       "label": "MTST team rating (+7.7 per 100)",
-      "pts": -4.58,
+      "pts": -4.57,
       "kind": "team"
      },
      {
@@ -8056,12 +8056,12 @@
     "margin": [
      {
       "label": "CIN team rating (+24.3 per 100)",
-      "pts": 16.85,
+      "pts": 16.88,
       "kind": "team"
      },
      {
       "label": "XAV team rating (+16.1 per 100)",
-      "pts": -11.19,
+      "pts": -11.18,
       "kind": "team"
      },
      {
@@ -8076,7 +8076,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.16,
+      "pts": -0.17,
       "kind": "blend"
      }
     ],
@@ -8191,8 +8191,8 @@
    "build": {
     "margin": [
      {
-      "label": "SUU team rating (-13.9 per 100)",
-      "pts": -9.62,
+      "label": "SUU team rating (-14.0 per 100)",
+      "pts": -9.63,
       "kind": "team"
      },
      {
@@ -8262,7 +8262,7 @@
      },
      {
       "label": "USM team rating (-8.1 per 100)",
-      "pts": 5.82,
+      "pts": 5.8,
       "kind": "team"
      },
      {
@@ -8287,7 +8287,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.8,
+      "pts": -0.79,
       "kind": "blend"
      }
     ],
@@ -8352,6 +8352,11 @@
       "label": "Expected lineup, from players' box scores (HOW 59.9, HAMP 51.9, Game Score per 40 across five players)",
       "pts": 0.65,
       "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": -0.01,
+      "kind": "blend"
      }
     ],
     "total": [
@@ -8378,7 +8383,7 @@
    "margin": 7.7,
    "total": 141.5,
    "pace": 70.1,
-   "win_prob": 0.765,
+   "win_prob": 0.766,
    "projection": 7.7,
    "mkt_spread": null,
    "mkt_total": null,
@@ -8403,8 +8408,8 @@
       "kind": "team"
      },
      {
-      "label": "CBU team rating (-13.1 per 100)",
-      "pts": 8.72,
+      "label": "CBU team rating (-13.2 per 100)",
+      "pts": 8.74,
       "kind": "team"
      },
      {
@@ -8424,7 +8429,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.88,
+      "pts": -0.89,
       "kind": "blend"
      }
     ],
@@ -8474,7 +8479,7 @@
      },
      {
       "label": "SEA team rating (+9.3 per 100)",
-      "pts": -6.05,
+      "pts": -6.04,
       "kind": "team"
      },
      {
@@ -8517,7 +8522,7 @@
    "margin": 1.2,
    "total": 154.8,
    "pace": 69.9,
-   "win_prob": 0.547,
+   "win_prob": 0.548,
    "projection": 1.2,
    "mkt_spread": null,
    "mkt_total": null,
@@ -8539,7 +8544,7 @@
      },
      {
       "label": "IDST team rating (-5.0 per 100)",
-      "pts": 3.32,
+      "pts": 3.33,
       "kind": "team"
      },
      {
@@ -8605,7 +8610,7 @@
      },
      {
       "label": "CP team rating (-5.0 per 100)",
-      "pts": 3.42,
+      "pts": 3.44,
       "kind": "team"
      },
      {
@@ -8620,7 +8625,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.32,
+      "pts": -0.33,
       "kind": "blend"
      }
     ],
@@ -8782,8 +8787,8 @@
    "projection": 0.3,
    "mkt_spread": 1.5,
    "mkt_total": 152.5,
-   "mkt_ml_home": -122.0,
-   "mkt_ml_away": 102.0,
+   "mkt_ml_home": -115.0,
+   "mkt_ml_away": -105.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -8795,12 +8800,12 @@
     "margin": [
      {
       "label": "UCLA team rating (+28.7 per 100)",
-      "pts": 19.15,
+      "pts": 19.13,
       "kind": "team"
      },
      {
       "label": "GONZ team rating (+28.3 per 100)",
-      "pts": -18.89,
+      "pts": -18.88,
       "kind": "team"
      },
      {
@@ -8820,7 +8825,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.19,
+      "pts": 0.2,
       "kind": "blend"
      }
     ],
@@ -8935,7 +8940,7 @@
       "kind": "team"
      },
      {
-      "label": "MD team rating (+12.1 per 100)",
+      "label": "MD team rating (+12.0 per 100)",
       "pts": -8.0,
       "kind": "team"
      },
@@ -9069,7 +9074,7 @@
     "margin": [
      {
       "label": "MRMK team rating (-3.7 per 100)",
-      "pts": -2.18,
+      "pts": -2.19,
       "kind": "team"
      },
      {
@@ -9137,7 +9142,7 @@
      },
      {
       "label": "USI team rating (-18.1 per 100)",
-      "pts": 12.52,
+      "pts": 12.53,
       "kind": "team"
      },
      {
@@ -9152,7 +9157,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.29,
+      "pts": 0.28,
       "kind": "blend"
      }
     ],
@@ -9201,8 +9206,8 @@
       "kind": "team"
      },
      {
-      "label": "MRST team rating (-11.0 per 100)",
-      "pts": 6.81,
+      "label": "MRST team rating (-11.1 per 100)",
+      "pts": 6.82,
       "kind": "team"
      },
      {
@@ -9395,7 +9400,7 @@
      },
      {
       "label": "WAKE team rating (+14.5 per 100)",
-      "pts": -9.82,
+      "pts": -9.81,
       "kind": "team"
      },
      {
@@ -9508,7 +9513,7 @@
    "margin": 19.5,
    "total": 146.7,
    "pace": 67.8,
-   "win_prob": 0.952,
+   "win_prob": 0.953,
    "projection": 19.5,
    "mkt_spread": null,
    "mkt_total": null,
@@ -9594,7 +9599,7 @@
     "margin": [
      {
       "label": "SPU team rating (-18.1 per 100)",
-      "pts": -11.47,
+      "pts": -11.48,
       "kind": "team"
      },
      {
@@ -9788,7 +9793,7 @@
      },
      {
       "label": "SIE team rating (-0.1 per 100)",
-      "pts": 0.04,
+      "pts": 0.05,
       "kind": "team"
      },
      {
@@ -9969,11 +9974,11 @@
    "away": "SEMO",
    "home": "SLU",
    "neutral": false,
-   "margin": 24.6,
+   "margin": 24.5,
    "total": 167.1,
    "pace": 73.8,
    "win_prob": 0.978,
-   "projection": 24.6,
+   "projection": 24.5,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -9989,7 +9994,7 @@
     "margin": [
      {
       "label": "SLU team rating (+17.7 per 100)",
-      "pts": 12.35,
+      "pts": 12.33,
       "kind": "team"
      },
      {
@@ -10014,7 +10019,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.93,
+      "pts": -0.92,
       "kind": "blend"
      }
     ],
@@ -10193,13 +10198,13 @@
    "build": {
     "margin": [
      {
-      "label": "ARST team rating (+0.7 per 100)",
-      "pts": 0.49,
+      "label": "ARST team rating (+0.6 per 100)",
+      "pts": 0.47,
       "kind": "team"
      },
      {
       "label": "LR team rating (-12.1 per 100)",
-      "pts": 9.0,
+      "pts": 9.01,
       "kind": "team"
      },
      {
@@ -10219,7 +10224,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.03,
+      "pts": 0.04,
       "kind": "blend"
      }
     ],
@@ -10267,7 +10272,7 @@
      },
      {
       "label": "BRWN team rating (-13.3 per 100)",
-      "pts": 8.12,
+      "pts": 8.13,
       "kind": "team"
      },
      {
@@ -10465,7 +10470,7 @@
      },
      {
       "label": "MVSU team rating (-19.9 per 100)",
-      "pts": 12.7,
+      "pts": 12.71,
       "kind": "team"
      },
      {
@@ -10505,11 +10510,11 @@
    "away": "UAPB",
    "home": "TA&M",
    "neutral": false,
-   "margin": 45.3,
+   "margin": 45.4,
    "total": 167.9,
    "pace": 79.5,
    "win_prob": 0.999,
-   "projection": 45.3,
+   "projection": 45.4,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -10529,8 +10534,8 @@
       "kind": "team"
      },
      {
-      "label": "UAPB team rating (-35.6 per 100)",
-      "pts": 26.81,
+      "label": "UAPB team rating (-36.0 per 100)",
+      "pts": 27.07,
       "kind": "team"
      },
      {
@@ -10545,7 +10550,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -4.84,
+      "pts": -4.93,
       "kind": "blend"
      }
     ],
@@ -10590,12 +10595,12 @@
     "margin": [
      {
       "label": "AUB team rating (+24.9 per 100)",
-      "pts": 16.37,
+      "pts": 16.39,
       "kind": "team"
      },
      {
       "label": "EKU team rating (-10.0 per 100)",
-      "pts": 6.6,
+      "pts": 6.61,
       "kind": "team"
      },
      {
@@ -10615,7 +10620,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.3,
+      "pts": 0.29,
       "kind": "blend"
      }
     ],
@@ -10640,11 +10645,11 @@
    "away": "MUR",
    "home": "GT",
    "neutral": true,
-   "margin": -10.9,
+   "margin": -10.8,
    "total": 166.0,
    "pace": 80.5,
    "win_prob": 0.159,
-   "projection": -10.9,
+   "projection": -10.8,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -10789,12 +10794,12 @@
     "margin": [
      {
       "label": "JMU team rating (+3.6 per 100)",
-      "pts": 2.49,
+      "pts": 2.48,
       "kind": "team"
      },
      {
       "label": "LONG team rating (-9.0 per 100)",
-      "pts": 6.22,
+      "pts": 6.23,
       "kind": "team"
      },
      {
@@ -10849,11 +10854,11 @@
    "away": "KU",
    "home": "MIZ",
    "neutral": true,
-   "margin": -6.9,
+   "margin": -7.3,
    "total": 154.2,
    "pace": 71.8,
-   "win_prob": 0.256,
-   "projection": -6.9,
+   "win_prob": 0.247,
+   "projection": -7.3,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -10867,12 +10872,12 @@
     "margin": [
      {
       "label": "MIZ team rating (+21.8 per 100)",
-      "pts": 14.83,
+      "pts": 14.81,
       "kind": "team"
      },
      {
       "label": "KU team rating (+32.5 per 100)",
-      "pts": -22.06,
+      "pts": -22.07,
       "kind": "team"
      },
      {
@@ -10887,7 +10892,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.4,
+      "pts": 0.11,
       "kind": "blend"
      }
     ],
@@ -10998,7 +11003,7 @@
     "margin": [
      {
       "label": "TENN team rating (+25.1 per 100)",
-      "pts": 16.12,
+      "pts": 16.13,
       "kind": "team"
      },
      {
@@ -11046,7 +11051,7 @@
    "margin": -7.7,
    "total": 150.0,
    "pace": 69.9,
-   "win_prob": 0.233,
+   "win_prob": 0.234,
    "projection": -7.7,
    "mkt_spread": null,
    "mkt_total": null,
@@ -11064,7 +11069,7 @@
     "margin": [
      {
       "label": "CAL team rating (+16.6 per 100)",
-      "pts": 10.97,
+      "pts": 11.0,
       "kind": "team"
      },
      {
@@ -11089,7 +11094,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.12,
+      "pts": 0.11,
       "kind": "blend"
      }
     ],
@@ -11917,7 +11922,7 @@
    ]
   },
   "MD": {
-   "net": 12.1,
+   "net": 12.0,
    "stats": {
     "games": 9,
     "off": {
@@ -18328,7 +18333,7 @@
    ]
   },
   "ARK": {
-   "net": 19.4,
+   "net": 19.3,
    "stats": {
     "games": 8,
     "off": {
@@ -20002,7 +20007,7 @@
    ]
   },
   "UAPB": {
-   "net": -35.6,
+   "net": -36.0,
    "stats": {
     "games": 9,
     "off": {
@@ -20467,7 +20472,7 @@
    ]
   },
   "GRAM": {
-   "net": -7.7,
+   "net": -7.6,
    "stats": {
     "games": 7,
     "off": {
@@ -22720,7 +22725,7 @@
    ]
   },
   "UK": {
-   "net": 15.7,
+   "net": 15.8,
    "stats": {
     "games": 8,
     "off": {
@@ -23395,7 +23400,7 @@
    ]
   },
   "UNLV": {
-   "net": 8.9,
+   "net": 9.2,
    "stats": {
     "games": 9,
     "off": {
@@ -25615,7 +25620,7 @@
    ]
   },
   "CAM": {
-   "net": -4.0,
+   "net": -4.1,
    "stats": {
     "games": 8,
     "off": {
@@ -27421,7 +27426,7 @@
    ]
   },
   "SUU": {
-   "net": -13.9,
+   "net": -14.0,
    "stats": {
     "games": 7,
     "off": {
@@ -28138,7 +28143,7 @@
    ]
   },
   "DUKE": {
-   "net": 34.4,
+   "net": 34.5,
    "stats": {
     "games": 8,
     "off": {
@@ -28252,7 +28257,7 @@
    ]
   },
   "NORF": {
-   "net": -22.1,
+   "net": -22.2,
    "stats": {
     "games": 8,
     "off": {
@@ -28654,7 +28659,7 @@
    ]
   },
   "RICE": {
-   "net": -0.4,
+   "net": -0.5,
    "stats": {
     "games": 8,
     "off": {
@@ -30520,7 +30525,7 @@
    ]
   },
   "CBU": {
-   "net": -13.1,
+   "net": -13.2,
    "stats": {
     "games": 8,
     "off": {
@@ -35575,7 +35580,7 @@
    ]
   },
   "SDAK": {
-   "net": -9.9,
+   "net": -10.0,
    "stats": {
     "games": 9,
     "off": {
@@ -38206,7 +38211,7 @@
    ]
   },
   "ARST": {
-   "net": 0.7,
+   "net": 0.6,
    "stats": {
     "games": 9,
     "off": {
@@ -40618,7 +40623,7 @@
    ]
   },
   "BUCK": {
-   "net": -18.5,
+   "net": -18.6,
    "stats": {
     "games": 10,
     "off": {
@@ -41872,7 +41877,7 @@
    ]
   },
   "GAST": {
-   "net": -4.5,
+   "net": -4.6,
    "stats": {
     "games": 8,
     "off": {
@@ -42895,7 +42900,7 @@
    ]
   },
   "STMN": {
-   "net": 2.5,
+   "net": 2.6,
    "stats": {
     "games": 10,
     "off": {
@@ -43141,7 +43146,7 @@
    ]
   },
   "MRST": {
-   "net": -11.0,
+   "net": -11.1,
    "stats": {
     "games": 7,
     "off": {
