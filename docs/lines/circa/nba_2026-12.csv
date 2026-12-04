@@ -1486,3 +1486,21 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-04 23:08,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,spreads,away,-1.0,-104,2026-12-04T23:08:52Z
 2026-12-04 23:08,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,totals,over,226.0,-106,2026-12-04T23:08:52Z
 2026-12-04 23:08,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,totals,under,226.0,-106,2026-12-04T23:08:52Z
+2026-12-04 23:37,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,h2h,home,,102,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,h2h,away,,-110,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,spreads,home,1.0,-103,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,spreads,away,-1.0,-105,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,totals,over,226.0,100,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,totals,under,226.0,-113,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,circasports,totals,over,225.5,-110,2026-12-04T23:37:01Z
+2026-12-04 23:37,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,circasports,totals,under,225.5,-110,2026-12-04T23:37:01Z
+2026-12-04 23:37,nba,efc7c7c4a8de1f77ebb8ecd5d7282038,2026-12-05T02:40:00Z,Dallas Mavericks,San Antonio Spurs,pinnacle,h2h,home,,275,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,efc7c7c4a8de1f77ebb8ecd5d7282038,2026-12-05T02:40:00Z,Dallas Mavericks,San Antonio Spurs,pinnacle,h2h,away,,-312,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,efc7c7c4a8de1f77ebb8ecd5d7282038,2026-12-05T02:40:00Z,Dallas Mavericks,San Antonio Spurs,pinnacle,spreads,home,8.5,101,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,efc7c7c4a8de1f77ebb8ecd5d7282038,2026-12-05T02:40:00Z,Dallas Mavericks,San Antonio Spurs,pinnacle,spreads,away,-8.5,-111,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,efc7c7c4a8de1f77ebb8ecd5d7282038,2026-12-05T02:40:00Z,Dallas Mavericks,San Antonio Spurs,pinnacle,totals,over,225.0,-105,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,efc7c7c4a8de1f77ebb8ecd5d7282038,2026-12-05T02:40:00Z,Dallas Mavericks,San Antonio Spurs,pinnacle,totals,under,225.0,-107,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,c831f17ecf92e2899770e70dd077daad,2026-12-06T03:10:00Z,Portland Trail Blazers,Memphis Grizzlies,pinnacle,h2h,away,,164,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,c831f17ecf92e2899770e70dd077daad,2026-12-06T03:10:00Z,Portland Trail Blazers,Memphis Grizzlies,pinnacle,h2h,home,,-192,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,c831f17ecf92e2899770e70dd077daad,2026-12-06T03:10:00Z,Portland Trail Blazers,Memphis Grizzlies,pinnacle,spreads,away,4.5,-106,2026-12-04T23:37:00Z
+2026-12-04 23:37,nba,c831f17ecf92e2899770e70dd077daad,2026-12-06T03:10:00Z,Portland Trail Blazers,Memphis Grizzlies,pinnacle,spreads,home,-4.5,-108,2026-12-04T23:37:00Z
