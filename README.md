@@ -404,7 +404,9 @@ measures (more accurate projections, better prop chances than without; still beh
 **Applied provisionally (Ryan's call, Nov 30, 2026):** today's points and rebounds projections are
 multiplied by grade ** 0.15 (`matchup.APPLY`), so the Players page, prop picks and King of the Court
 use them. Assists and threes are unchanged and their grades are display only. Recheck on the full
-2026-27 season; to switch it off, empty `APPLY`. Grades carry a **Not proven** tag on the page.
+2026-27 season; to switch it off, empty `APPLY`. On the Best / Toughest list the grades are labelled
+**Descriptive only** (fix A7, Dec 4, 2026: live cards show no measurable link to results, correlation
+about 0 ± 0.07 on 820 cards); the per-player page still carries a **Not proven** tag.
 
 ### Shot zones (Nov 30, 2026)
 
