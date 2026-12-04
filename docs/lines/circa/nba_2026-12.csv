@@ -1349,3 +1349,15 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-04 02:07,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,circasports,h2h,away,,-120,2026-12-04T02:06:22Z
 2026-12-04 02:07,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,circasports,spreads,home,1.5,-110,2026-12-04T02:06:22Z
 2026-12-04 02:07,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,circasports,spreads,away,-1.5,-110,2026-12-04T02:06:22Z
+2026-12-04 02:37,nba,8710b631f69438db26a552b01d05929e,2026-12-04T00:41:00Z,Miami Heat,Washington Wizards,pinnacle,h2h,home,,148,2026-12-04T02:31:08Z
+2026-12-04 02:37,nba,8710b631f69438db26a552b01d05929e,2026-12-04T00:41:00Z,Miami Heat,Washington Wizards,pinnacle,h2h,away,,-189,2026-12-04T02:31:08Z
+2026-12-04 02:37,nba,8710b631f69438db26a552b01d05929e,2026-12-04T00:41:00Z,Miami Heat,Washington Wizards,pinnacle,spreads,home,4.0,-113,2026-12-04T02:31:08Z
+2026-12-04 02:37,nba,8710b631f69438db26a552b01d05929e,2026-12-04T00:41:00Z,Miami Heat,Washington Wizards,pinnacle,spreads,away,-4.0,-111,2026-12-04T02:31:08Z
+2026-12-04 02:37,nba,8710b631f69438db26a552b01d05929e,2026-12-04T00:41:00Z,Miami Heat,Washington Wizards,pinnacle,totals,over,226.5,-111,2026-12-04T02:31:08Z
+2026-12-04 02:37,nba,8710b631f69438db26a552b01d05929e,2026-12-04T00:41:00Z,Miami Heat,Washington Wizards,pinnacle,totals,under,226.5,-113,2026-12-04T02:31:08Z
+2026-12-04 02:37,nba,3501807d08043d51846c1b0560635af4,2026-12-04T01:11:00Z,Chicago Bulls,Cleveland Cavaliers,pinnacle,h2h,home,,472,2026-12-04T02:36:58Z
+2026-12-04 02:37,nba,3501807d08043d51846c1b0560635af4,2026-12-04T01:11:00Z,Chicago Bulls,Cleveland Cavaliers,pinnacle,h2h,away,,-615,2026-12-04T02:36:58Z
+2026-12-04 02:37,nba,3501807d08043d51846c1b0560635af4,2026-12-04T01:11:00Z,Chicago Bulls,Cleveland Cavaliers,pinnacle,spreads,home,10.0,-109,2026-12-04T02:36:58Z
+2026-12-04 02:37,nba,3501807d08043d51846c1b0560635af4,2026-12-04T01:11:00Z,Chicago Bulls,Cleveland Cavaliers,pinnacle,spreads,away,-10.0,-107,2026-12-04T02:36:58Z
+2026-12-04 02:37,nba,3501807d08043d51846c1b0560635af4,2026-12-04T01:11:00Z,Chicago Bulls,Cleveland Cavaliers,pinnacle,totals,over,228.0,-109,2026-12-04T02:36:58Z
+2026-12-04 02:37,nba,3501807d08043d51846c1b0560635af4,2026-12-04T01:11:00Z,Chicago Bulls,Cleveland Cavaliers,pinnacle,totals,under,228.0,-107,2026-12-04T02:36:58Z
