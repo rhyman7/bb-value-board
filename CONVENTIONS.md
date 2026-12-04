@@ -78,6 +78,13 @@ is applied:
 - **The NBA board gives the model no weight against the spread** (`pipeline.LIVE_SIDE_WEIGHT = 0`):
   where a line is posted the projection is the line. The backtest's weight comes from a backtest
   that knows who played. Don't raise it without a backtest that only knows the injury report.
+- **The NBA model's own total is not shown** (decision 0.4, Dec 3, 2026; fix A6). It ran about 6 pts
+  above the line and missed the final by 2.5 ± 0.6 pts more than the line, and the board uses the
+  line for totals (backtest totals weight negative, floored at 0). The feed keeps `total` for the
+  totals-bias test (fix E7); no page shows it (`HIDE_MODEL_TOTAL` in `board.js`, `board-edge.js`,
+  `game.js`), and Past nights stops grading NBA O/U after `archive.OU_GRADED_THROUGH` (Dec 3), with
+  the record before that kept as history. It comes back only if E7 passes the keep rule. College
+  still shows its total.
 - **Prop picks are labelled as a blend with a claimed edge**, never "true probability" or "EV",
   while the blend has not beaten the market's own number.
 

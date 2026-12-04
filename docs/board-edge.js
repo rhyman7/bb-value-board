@@ -7,6 +7,8 @@
 (function () {
   const EDGE = document.documentElement.classList.contains("edge-look");
   const MINUS = "−";
+  // NBA: the model's own total is not shown (decision 0.4, Dec 3, 2026); college still shows it
+  const HIDE_MODEL_TOTAL = window.LEAGUE === "nba";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const f1 = (x) => (x == null || isNaN(x) ? "–" : Number(x).toFixed(1));
   const pct = (x) => (100 * x < 1 ? "<1" : Math.round(100 * x)) + "%";
@@ -37,8 +39,8 @@
     }<span class="md" style="left:${x(g.margin)}%"></span></div></div>`;
     const d = g.mkt_spread == null ? null : g.margin - g.mkt_spread;
     const gap = g.mkt_spread == null
-      ? `No market line yet. Model ${lineTxt(g.margin, g)}, total ${f1(g.total)}.`
-      : `Market <b>${lineTxt(g.mkt_spread, g)}</b>, model <b>${lineTxt(g.margin, g)}</b>: ${Math.abs(d) < 0.05 ? "the same." : `${f1(Math.abs(d))} pts toward ${esc(d > 0 ? g.home : g.away)}.`}${g.mkt_total != null ? ` Total ${f1(g.mkt_total)}, model ${f1(g.total)}.` : ` Model total ${f1(g.total)}.`}`;
+      ? `No market line yet. Model ${lineTxt(g.margin, g)}${HIDE_MODEL_TOTAL ? "" : `, total ${f1(g.total)}`}.`
+      : `Market <b>${lineTxt(g.mkt_spread, g)}</b>, model <b>${lineTxt(g.margin, g)}</b>: ${Math.abs(d) < 0.05 ? "the same." : `${f1(Math.abs(d))} pts toward ${esc(d > 0 ? g.home : g.away)}.`}${HIDE_MODEL_TOTAL ? (g.mkt_total != null ? ` Total ${f1(g.mkt_total)}.` : "") : g.mkt_total != null ? ` Total ${f1(g.mkt_total)}, model ${f1(g.total)}.` : ` Model total ${f1(g.total)}.`}`;
     const out = [...outOf(g, "away"), ...outOf(g, "home")];
     // the fair price is the raw model's (model_win_prob); the win chances above follow the card's projection
     const mh = g.model_win_prob != null ? g.model_win_prob : ph, favH = mh >= 0.5;

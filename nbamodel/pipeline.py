@@ -5,8 +5,11 @@ the feed the NBA dashboard reads (docs/feed/nba.json) plus a readable board (doc
 
 Missing players come from ESPN's injury report (players listed Out), valued the same way as in the
 backtest. When the report can't be read the projections assume full rosters and say so.
-The market blend uses the weight the backtest has earned on the closing line (currently none, so the
-projection shown is the model's own number next to the market's).
+Where a line is posted, the board's projection is the market's number: the spread weight is
+LIVE_SIDE_WEIGHT = 0 (Dec 3, 2026), and the totals weight is the backtest's, floored at 0 (it is
+negative, so 0). The model's own margin is shown beside the line for context. The NBA model's own
+total is in the feed (`total`) but is not shown on any page (decision 0.4, Dec 3, 2026; it ran about
+6 pts above the line); it comes back only if the totals-bias test (fix E7) passes the keep rule.
 """
 from __future__ import annotations
 

@@ -123,6 +123,18 @@ def test_archive_freeze_and_grade(tmp_path):
     assert s["ats"]["w"] == 1 and s["ou"]["w"] == 1 and s["su"]["w"] == 1   # won by 10: covered 3, under 225
 
 
+def test_archive_nba_ou_stops_after_cutoff():
+    """Decision 0.4: NBA games dated after OU_GRADED_THROUGH get no O/U grade; earlier ones keep it;
+    college is not cut off; ATS still grades."""
+    from nbamodel import archive
+    base = {"margin": 6.0, "total": 220.0, "mkt_spread": 3.0, "mkt_total": 225.0}
+    early = archive.grade_game({**base, "date": "2026-12-03"}, 110, 100, league="nba")
+    late = archive.grade_game({**base, "date": "2026-12-04"}, 110, 100, league="nba")
+    cbb = archive.grade_game({**base, "date": "2026-12-04"}, 110, 100, league="cbb")
+    assert early["ou"] == "W" and late["ou"] is None and cbb["ou"] == "W"
+    assert late["ats"] == "W"
+
+
 def test_inferred_out_streak():
     """A regular who sat the team's last 2 games is flagged; one who sat only the last game is not."""
     import pandas as pd

@@ -2,6 +2,7 @@
 // match up on the four factors, and each team's last ten games. LEAGUE is set by the page.
 (function () {
   const L = window.LEAGUE;
+  const HIDE_MODEL_TOTAL = L === "nba";   // decision 0.4 (Dec 3, 2026): the NBA model total is not shown
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const f1 = (x) => (x == null || isNaN(x) ? "–" : Number(x).toFixed(1));
@@ -96,12 +97,12 @@
       <section><div class="section-head"><h2>The numbers</h2></div><div class="tbl-wrap"><table>
         <thead><tr><th>Line</th><th>Market</th><th>Model</th></tr></thead><tbody>
         <tr><td>Spread</td><td>${spreadText(g.mkt_spread, g)}</td><td>${spreadText(g.margin, g)}</td></tr>
-        <tr><td>Total</td><td>${g.mkt_total == null ? "–" : f1(g.mkt_total)}</td><td>${f1(g.total)}</td></tr>
-        ${mlRow}</tbody></table></div></section>
+        <tr><td>Total</td><td>${g.mkt_total == null ? "–" : f1(g.mkt_total)}</td><td>${HIDE_MODEL_TOTAL ? "–" : f1(g.total)}</td></tr>
+        ${mlRow}</tbody></table></div>${HIDE_MODEL_TOTAL ? `<p class="note">The model's own total is not shown: this season it has run about 6 points above the line and missed the final total by more than the line does, so the board uses the line for totals.</p>` : ""}</section>
       ${b.margin.length ? `<section><div class="section-head"><h2>How the spread is built</h2>
         <p class="note">Every input of the game model in points, toward ${esc(g.home)} (+) or ${esc(g.away)} (−). They add up to the model's margin.</p></div>
         ${contrib(b.margin, g.margin, `+ favors ${esc(g.home)}`, true)}</section>` : ""}
-      ${b.total.length ? `<section><div class="section-head"><h2>How the total is built</h2></div>${contrib(b.total, g.total, "points", false)}</section>` : ""}
+      ${b.total.length && !HIDE_MODEL_TOTAL ? `<section><div class="section-head"><h2>How the total is built</h2></div>${contrib(b.total, g.total, "points", false)}</section>` : ""}
       ${T[g.home] && T[g.home].stats ? `<section><div class="section-head"><h2>How they match up</h2>
         <p class="note">Season to date. Ranks are out of ${nTeams} (1 = best for that side of the ball; pace and 3-point rate rank highest first).</p></div>
         <div class="two">${matchTable(g.away, g.home, T, labels, nTeams)}${matchTable(g.home, g.away, T, labels, nTeams)}</div></section>` : ""}
