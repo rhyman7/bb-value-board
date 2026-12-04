@@ -82,3 +82,107 @@ def test_backstop_waits_after_a_recent_build():
     assert B.decide([run(22, 30)], now)[0] is False           # an hour ago
     assert B.decide([run(17, 25)], now)[0] is True
     assert B.decide([run(17, 25), run(23, 0, status="queued")], now)[0] is False
+
+
+# ---- fix C5 (Dec 4, 2026): the build schedule follows tip times ----
+
+def et(h, m=0, d=29, mo=11):
+    return datetime(2026, mo, d, h, m, tzinfo=ET).astimezone(UTC)
+
+
+def covered(tips, now):
+    slots = [s.at for s in W.all_slots(now, tips)]
+    return all(any(W._covers(a, t) for a in slots) for t in tips)
+
+
+def test_weekend_slate_gets_a_build_before_every_tip():
+    # a Sunday like Nov 29: college at noon, NBA at 1, 3:30, 6, 7, 9 and 10:30 PM ET
+    tips = [et(12), et(13), et(15, 30), et(18), et(19), et(21), et(22, 30)]
+    now = et(7)
+    extra = [a.astimezone(ET).strftime("%H:%M") for a in W.tip_slots(tips, now)]
+    assert extra == ["10:00", "16:00"]        # noon game: 10 AM; 6 PM game (11:07 is 6h53 out, 5:07 only 53 min): 4 PM
+    assert covered(tips, now)
+
+
+def test_weekday_evening_slate_adds_nothing():
+    tips = [et(19, d=1, mo=12), et(19, 30, d=1, mo=12), et(22, d=1, mo=12), et(22, 30, d=1, mo=12)]
+    assert W.tip_slots(tips, et(7, d=1, mo=12)) == []
+    assert covered(tips, et(7, d=1, mo=12))
+
+
+def test_holiday_tournament_morning_and_hawaii_late_games():
+    tips = [et(10, d=24), et(11, d=24), et(12, 30, d=24), et(23, 59, d=24)]
+    extra = [a.astimezone(ET).strftime("%H:%M") for a in W.tip_slots(tips, et(6, d=24))]
+    assert extra == ["08:00", "21:59"]        # 8 AM covers 10, 11 and 12:30; 5:07 PM is 6h52 before 11:59 PM
+    assert covered(tips, et(6, d=24))
+
+
+def test_no_slot_before_seven_am():
+    assert W.tip_slots([et(7, 15)], et(5)) == []                       # too early to be of use
+    assert [a.astimezone(ET).strftime("%H:%M") for a in W.tip_slots([et(8, 45)], et(5))] == ["07:00"]
+
+
+def test_plan_does_not_shift_as_games_tip():
+    tips = [et(12), et(13), et(15, 30), et(18), et(19), et(21), et(22, 30)]
+    assert W.tip_slots(tips, et(7)) == W.tip_slots(tips, et(17))
+
+
+def test_watchdog_opens_tip_slot_at_its_time_and_sleeps_until_then():
+    tips = [et(12), et(18)]
+    assert W.open_slot(et(10), tips) == et(10)                 # tip slots have no 20-minute grace
+    assert W.open_slot(et(11, 35), tips) == et(11, 7)                 # then the 11:07 anchor
+    assert W.next_sleep(et(9), tips) == (60 + 1) * 60         # wake at 10:00, plus a minute
+    assert W.open_slot(et(16, 5), tips) == et(16)
+
+
+def test_tip_slot_build_does_not_stand_in_for_the_next_anchor():
+    tips = [et(12)]
+    anchor = et(11, 7)                                         # 16:07 UTC
+    since = W.counts_from(anchor, et(11, 30), tips)
+    assert since == et(10, 30)
+    own = et(10, 3).isoformat().replace("+00:00", "Z")         # the 10:00 tip slot's own build
+    assert W.decide([{"created_at": own, "status": "completed"}], anchor, since)[0] is True
+    later = et(10, 45).isoformat().replace("+00:00", "Z")      # a build started later does count
+    assert W.decide([{"created_at": later, "status": "completed"}], anchor, since)[0] is False
+
+
+def test_cron_gate_skips_late_crons_at_odd_hours():
+    tips = [et(19, d=1, mo=12)]
+    assert W.open_slot(et(1, 45, d=1, mo=12), tips, early=True) is None    # Dec 1 1:45 AM ET: skip
+    assert W.open_slot(et(5, 51, d=1, mo=12), tips, early=True) is None    # 5:51 AM ET: skip
+    assert W.open_slot(et(11, 7, d=1, mo=12), tips, early=True) == et(11, 7, d=1, mo=12)   # on time: build
+    assert W.open_slot(et(16, 30, d=3, mo=12), tips, early=True) == et(17, 7, d=3, mo=12)  # Dec 3 late cron counts for 5:07
+
+
+def test_loop_due_reads_tips_from_the_feeds(tmp_path, monkeypatch):
+    import json, os
+    d = tmp_path / "docs" / "feed"; d.mkdir(parents=True)
+    (tmp_path / "scripts").mkdir()
+    (d / "nba.json").write_text(json.dumps({"games": [{"tip": "2026-12-05T19:00:00-05:00"}]}))
+    (d / "cbb.json").write_text(json.dumps({"games": [{"tip": "2026-12-05T12:00:00-05:00"}, {"tip": None}]}))
+    monkeypatch.setattr(W.os.path, "abspath", lambda p: str(tmp_path / "scripts" / "watchdog.py"))
+    at = lambda h: datetime(2026, 12, 5, h, tzinfo=ET)
+    assert W.loop_due(at(9)) is True                           # noon college game within 3.5 h
+    assert W.loop_due(at(13)) is False                         # 7 PM is 6 h away
+    assert W.loop_due(at(13), until=at(17)) is True            # but within 3.5 h of the loop's end
+    assert W.loop_due(at(20)) is False
+
+
+def test_fetch_tips_reads_espn_scoreboards(monkeypatch):
+    import io, json
+    seen = []
+
+    class R(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    def fake(req, timeout=30):
+        seen.append(req.full_url)
+        evs = [{"date": "2026-11-29T17:00Z", "competitions": [{"timeValid": True}]},
+               {"date": "2026-11-29T05:00Z", "competitions": [{"timeValid": False}]}]   # time TBD: left out
+        return R(json.dumps({"events": evs}).encode())
+
+    monkeypatch.setattr(W.urllib.request, "urlopen", fake)
+    tips = W.fetch_tips(et(9))
+    assert tips == [datetime(2026, 11, 29, 17, 0, tzinfo=UTC)]
+    assert len(seen) == 4 and any("dates=20261130" in s for s in seen) and any("groups=50" in s for s in seen)

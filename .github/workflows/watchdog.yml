@@ -2,6 +2,8 @@ name: Watchdog
 
 # Starts the NBA and college board update when GitHub's own schedule is late or skips it
 # (scripts/watchdog.py has the rules and the history). Same design as the football repo's Watchdog.
+# Since Dec 4, 2026 (fix C5) it also starts a build 2 hours before any game the two daily builds
+# don't cover (tip times from ESPN's scoreboards, free), so no game tips before its first build.
 #
 # SELF-CHAINING: a schedule can't be the fix for a schedule that doesn't fire, so each run ends
 # with a job that waits until the next check is due and starts the next run itself
