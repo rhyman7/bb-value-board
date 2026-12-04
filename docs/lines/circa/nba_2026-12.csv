@@ -1394,3 +1394,13 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-04 03:37,nba,c2d0bca6e7481862bbe33b6af92850ed,2026-12-04T03:12:00Z,Portland Trail Blazers,Utah Jazz,pinnacle,spreads,away,4.5,-106,2026-12-04T03:36:49Z
 2026-12-04 03:37,nba,c2d0bca6e7481862bbe33b6af92850ed,2026-12-04T03:12:00Z,Portland Trail Blazers,Utah Jazz,pinnacle,totals,over,213.0,-110,2026-12-04T03:36:49Z
 2026-12-04 03:37,nba,c2d0bca6e7481862bbe33b6af92850ed,2026-12-04T03:12:00Z,Portland Trail Blazers,Utah Jazz,pinnacle,totals,under,213.0,-106,2026-12-04T03:36:49Z
+2026-12-04 04:07,nba,c2d0bca6e7481862bbe33b6af92850ed,2026-12-04T03:12:00Z,Portland Trail Blazers,Utah Jazz,pinnacle,h2h,home,,-226,2026-12-04T04:06:54Z
+2026-12-04 04:07,nba,c2d0bca6e7481862bbe33b6af92850ed,2026-12-04T03:12:00Z,Portland Trail Blazers,Utah Jazz,pinnacle,h2h,away,,174,2026-12-04T04:06:54Z
+2026-12-04 04:07,nba,c2d0bca6e7481862bbe33b6af92850ed,2026-12-04T03:12:00Z,Portland Trail Blazers,Utah Jazz,pinnacle,spreads,home,-5.0,-110,2026-12-04T04:06:54Z
+2026-12-04 04:07,nba,c2d0bca6e7481862bbe33b6af92850ed,2026-12-04T03:12:00Z,Portland Trail Blazers,Utah Jazz,pinnacle,spreads,away,5.0,-114,2026-12-04T04:06:54Z
+2026-12-04 04:07,nba,c2d0bca6e7481862bbe33b6af92850ed,2026-12-04T03:12:00Z,Portland Trail Blazers,Utah Jazz,pinnacle,totals,over,215.0,-112,2026-12-04T04:06:54Z
+2026-12-04 04:07,nba,c2d0bca6e7481862bbe33b6af92850ed,2026-12-04T03:12:00Z,Portland Trail Blazers,Utah Jazz,pinnacle,totals,under,215.0,-112,2026-12-04T04:06:54Z
+2026-12-04 04:07,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,h2h,home,,101,2026-12-04T04:06:54Z
+2026-12-04 04:07,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,h2h,away,,-111,2026-12-04T04:06:54Z
+2026-12-04 04:07,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,spreads,home,1.5,-107,2026-12-04T04:06:54Z
+2026-12-04 04:07,nba,9a5909940102f54ed4492ad19236373b,2026-12-05T00:10:00Z,Atlanta Hawks,Philadelphia 76ers,pinnacle,spreads,away,-1.5,-103,2026-12-04T04:06:54Z
