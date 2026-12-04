@@ -7,6 +7,10 @@ final is in. Shared by the NBA and college pipelines.
 
 Files: docs/archive/<league>/<date>.json and docs/archive/<league>/index.json.
 Spreads and margins are home minus away (+ = home favored), as in the feeds.
+
+NBA totals: the model's own total is no longer shown or graded (decision 0.4, Dec 3, 2026; it ran
+about 6 pts above the line). Games dated after OU_GRADED_THROUGH get no O/U grade; the record up to
+then stays as history. The frozen `total` is still saved, for the totals-bias test (fix E7).
 """
 from __future__ import annotations
 
@@ -19,6 +23,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent / "docs" / "archive"
 KEEP = ["id", "date", "tip", "away", "home", "neutral", "margin", "total", "win_prob", "model_win_prob", "win_prob_from", "projection",
         "mkt_spread", "mkt_total", "mkt_ml_home", "mkt_ml_away"]
+
+
+# last game date whose model total is graded over/under, by league (None = no cut-off)
+OU_GRADED_THROUGH = {"nba": "2026-12-03"}
 
 
 def _path(league, day):
@@ -61,13 +69,15 @@ def _res(a, b):
     return "W" if s > 0 else "L" if s < 0 else "P"
 
 
-def grade_game(g, pts_h, pts_a):
+def grade_game(g, pts_h, pts_a, league=None):
     margin, total = pts_h - pts_a, pts_h + pts_a
     g["final"] = {"home": int(pts_h), "away": int(pts_a)}
     g["su"] = None if margin == 0 or g.get("margin") is None else ("W" if np.sign(margin) == np.sign(g["margin"]) else "L")
     sp, tot = g.get("mkt_spread"), g.get("mkt_total")
     g["ats"] = _res(margin - sp, g["margin"] - sp) if sp is not None and g.get("margin") is not None else None
-    g["ou"] = _res(total - tot, g["total"] - tot) if tot is not None and g.get("total") is not None else None
+    cut = OU_GRADED_THROUGH.get(league)
+    ou_on = cut is None or (g.get("date") or "") <= cut
+    g["ou"] = _res(total - tot, g["total"] - tot) if ou_on and tot is not None and g.get("total") is not None else None
     g["err"] = {"model": round(abs(margin - g["margin"]), 1) if g.get("margin") is not None else None,
                 "line": round(abs(margin - sp), 1) if sp is not None else None}
     return g
@@ -103,7 +113,7 @@ def grade(league, results, season_start: str):
         changed = False
         for gid, g in night["games"].items():
             if not g.get("final") and gid in fin:
-                grade_game(g, *fin[gid])
+                grade_game(g, *fin[gid], league=league)
                 changed = True
         if changed:
             p.write_text(json.dumps(night, indent=1, allow_nan=False))
@@ -112,6 +122,7 @@ def grade(league, results, season_start: str):
         if night["date"] >= season_start:
             season.extend(gs)
     idx = {"generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"), "seasonStart": season_start,
+           "ouGradedThrough": OU_GRADED_THROUGH.get(league),
            "season": summarize(season), "nights": nights[::-1]}
     (d / "index.json").write_text(json.dumps(idx, indent=1, allow_nan=False))
     return idx

@@ -8,6 +8,8 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const f1 = (x) => (x == null || isNaN(x) ? "–" : Number(x).toFixed(1));
   const minus = (s) => String(s).replace(/-/g, "−");
+  const HIDE_MODEL_TOTAL = L === "nba";   // decision 0.4 (Dec 3, 2026); college still shows its total
+  const NO_TOTAL = '<span title="The NBA model\'s own total is not shown: it has run about 6 points above the line, and the board uses the line for totals.">–</span>';
 
   async function get(url) {
     try {
@@ -38,7 +40,9 @@
       if (Math.abs(d) >= 0.05) parts.push(`spread ${f1(Math.abs(d))} pts toward ${esc(d > 0 ? g.home : g.away)}`);
       else parts.push("spread matches the market");
     }
-    if (g.mkt_total != null) {
+    // NBA: the model's own total is not shown (decision 0.4, Dec 3, 2026): it ran about 6 pts above
+    // the line and the board uses the line for totals. It comes back only if fix E7 passes.
+    if (g.mkt_total != null && !HIDE_MODEL_TOTAL) {
       const d = g.total - g.mkt_total;
       parts.push(Math.abs(d) >= 0.05 ? `total ${f1(Math.abs(d))} ${d > 0 ? "higher" : "lower"}` : "total matches");
     }
@@ -95,7 +99,7 @@
       <div class="bug-lines">
         <span class="h"></span><span class="h r">Market</span><span class="h r">Model</span>
         <span>Spread</span><span class="r b">${spreadText(g.mkt_spread, g)}</span><span class="r">${spreadText(g.margin, g)}</span>
-        <span>Total</span><span class="r b">${g.mkt_total == null ? "–" : f1(g.mkt_total)}</span><span class="r">${f1(g.total)}</span>
+        <span>Total</span><span class="r b">${g.mkt_total == null ? "–" : f1(g.mkt_total)}</span><span class="r">${HIDE_MODEL_TOTAL ? NO_TOTAL : f1(g.total)}</span>
         <span>Moneyline</span><span class="r b">${mlText(g)}</span><span class="r">${fairText(g)}</span>
       </div>
       <div class="bug-foot">${foot.join("")}<span class="go">Game page &rarr;</span></div>
