@@ -206,6 +206,8 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   and `ncaab_players.csv.gz` (minutes, points, free throws, fouls), and `nba_assignments.csv` (every row of
   official.nba.com/referee-assignments as posted, with `fetched_at`, so a test can use only crews known
   before tip). Data for research only; using it on a board needs the keep rule and Ryan's OK.
+  **Paused Dec 4, 2026 (fix D5):** the Action is disabled in the Actions tab (nothing uses the log since
+  the Dec 3 look found nothing worth a test). Enable it there to restart; the `backfill` mode can fill the gap.
 - **Downloads** are written to `<name>.part` and renamed when whole (`data._get`).
 
 ## The win chance on the NBA cards
@@ -215,3 +217,14 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 - Anything labelled as the model's (a Model column, "Model's fair price", the line log's `model_win_prob`, the
   opener record) reads `model_win_prob`, never `win_prob`.
 - A page that shows `win_prob` says where it comes from when `win_prob_from` is not `model`.
+
+## Retired workflows (fix D5, Dec 4, 2026)
+
+Ryan approved the list in the Project doc `claude/d5-workflow-inventory-2026-12-04.md`. Workflow files
+deleted; the scripts and the data they saved are kept, so any can be re-added from git history:
+NBA.com probe (`experiments/nbacom_probe.py`, never run), Odds API 5M backfill (lines) (push to branch
+`odds-5m`, `python -m oddsapi.history`), Odds API past props pull (push to `props-pull`,
+`python -m oddsapi.prop_history`) and Odds API Pinnacle spreads pull (push to `sharp-pull`,
+`python -m oddsapi.sharp_history`). The by-hand **Odds API history pull** (`odds-history.yml`) stays as
+the backfill tool. The **Referee log** is paused (see above).
+
