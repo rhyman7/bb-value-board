@@ -1,0 +1,62 @@
+name: What's live reach
+
+# Proves each setting in data/whats_live.json reaches the boards (scripts/whats_live_reach.py; fix A4,
+# Dec 3, 2026). For every row it applies the row's "flip", rebuilds the board from the same inputs
+# and fails if nothing the board writes under docs/ changed. The basketball builds have no offline
+# mode, so the first build records every download and the rest replay them (scripts/reach_net.py).
+#
+# Separate from the board builds on purpose: a red run here never stops a board, and it commits
+# nothing. ODDS_API_KEY is not given to it and any Odds API request is refused: no credits.
+on:
+  pull_request:
+    paths:
+      - "data/whats_live.json"
+      - "scripts/whats_live_reach.py"
+      - "scripts/reach_net.py"
+      - "nbamodel/**"
+      - "cbbmodel/**"
+      - ".github/workflows/whats-live-reach.yml"
+  schedule:
+    - cron: "43 9 * 10-12,1-6 1"    # Mondays 09:43 UTC in season
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whats-live-reach-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every row has a flip that applies
+        run: python scripts/whats_live_reach.py --static
+
+  reach:
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [nba, cbb]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache/restore@v4     # the board builds' hoopR files; read only, never saved from here
+        with:
+          path: data/cache
+          key: hoopr-${{ github.run_id }}
+          restore-keys: hoopr-
+      - run: pip install -r requirements.txt
+      - name: Flip each ${{ matrix.board }} row and rebuild
+        run: python scripts/whats_live_reach.py --board ${{ matrix.board }}

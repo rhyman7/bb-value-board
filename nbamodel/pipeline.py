@@ -157,7 +157,7 @@ LIVE_SIDE_WEIGHT = 0.0
 
 
 # The card's win chance is read from the card's own projection, not the raw model margin (Dec 3, 2026;
-# README "The win chance on the cards"). Provisional: a trade-off under the rule (5 of 6), rechecked on
+# README "The win chance on the cards"). Provisional [whats_live: nba-win-chance-from-projection]: a trade-off under the rule (5 of 6), rechecked on
 # the 2026-27 cards. False goes back to the raw model margin. The raw model's chance is always kept
 # beside it as model_win_prob (the Model column, the line log and the opener record read that).
 WIN_FROM_PROJECTION = True
@@ -334,7 +334,7 @@ def run(do_backtest: bool = False):
         pid = {int(k): v for k, v in abbr.items()}
         proj = players.tonight(pst, [(x["id"], int(r.home_id), int(r.away_id)) for x, r in
                                      zip(games, sched.sort_values("et").itertuples())], set(inj or {}), pid)
-        try:    # matchup grades for today's games; points and rebounds projections take the grade (provisional,
+        try:    # matchup grades for today's games; points and rebounds projections take the grade (provisional [whats_live: nba-matchup-adjustment],
             # Nov 30, 2026: CFB/NFL Model docs claude/plan-nba-matchup-grades-2026-11-30.md and the results doc)
             from . import matchup
             tg = [(x["id"], int(r.home_id), int(r.away_id)) for x, r in zip(games, sched.sort_values("et").itertuples())

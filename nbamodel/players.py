@@ -105,7 +105,7 @@ class State:
         self.team_min = team_min
         # NBA only (240 team minutes): the threes opponent adjustment uses three-point attempts allowed,
         # not makes, which carry the shooting luck. Pre-set test passed Nov 30, 2026 (CFB/NFL Model doc
-        # claude/nba-threes-attempts-opponent-test-results-2026-11-30.md); provisional, recheck on 2026-27.
+        # claude/nba-threes-attempts-opponent-test-results-2026-11-30.md); provisional [whats_live: nba-threes-by-attempts], recheck on 2026-27.
         self.threes_by_attempts = team_min == 240.0
         self.ewm = {a: {} for a in ALPHAS}                 # alpha -> athlete -> minutes average
         self.tot = defaultdict(lambda: defaultdict(float))  # athlete -> stat -> sum (and "minutes", "games")
