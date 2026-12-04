@@ -1,0 +1,101 @@
+name: Shadow columns
+
+# Shadow columns (fix D1, Dec 4, 2026; CONVENTIONS.md "Shadow columns"): for every row in
+# data/whats_live.json, the board's numbers rebuilt with that row switched (off for a live row, on
+# for a waiting one), plus one column with every live row off, next to the live numbers: game
+# margins and totals, win chances, player projections, NBA prop chances and tonight's prop picks,
+# for games not yet tipped. The rechecks read them with scripts/shadow_read.py.
+#
+# Runs after each successful board update. Apart from the board builds on purpose: it never
+# writes docs/ or main, and a red run never stops a board. It commits only to the shadow-log
+# branch. The builds record their downloads once and replay them (scripts/reach_net.py), and
+# ODDS_API_KEY is not set here: no credits.
+on:
+  workflow_run:
+    workflows: ["Update NBA and college boards"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shadow-columns
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [nba, cbb]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache/restore@v4     # the board builds' hoopR files; read only, never saved from here
+        with:
+          path: data/cache
+          key: hoopr-${{ github.run_id }}
+          restore-keys: hoopr-
+      - run: pip install -r requirements.txt
+      - name: Switch each ${{ matrix.board }} row and rebuild
+        run: |
+          python scripts/shadow_columns.py run --board ${{ matrix.board }} --out "$RUNNER_TEMP/parts" \
+            || echo "::warning::a column failed; see the summary (the rest is still logged)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parts-${{ matrix.board }}
+          path: ${{ runner.temp }}/parts/
+          if-no-files-found: ignore
+
+  merge:
+    needs: run
+    if: always() && needs.run.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parts-*
+          merge-multiple: true
+          path: parts
+      - name: Append to the shadow-log branch and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "$(ls parts 2>/dev/null)" ] || { echo "no parts"; exit 0; }
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for try in 1 2 3; do
+            rm -rf log
+            if git ls-remote --exit-code --heads "$url" shadow-log >/dev/null; then
+              git clone --quiet --depth 1 --branch shadow-log "$url" log
+            else
+              git init --quiet log && git -C log checkout --quiet --orphan shadow-log
+              git -C log remote add origin "$url"
+              cp src/scripts/shadow_log_README.md log/README.md
+            fi
+            python src/scripts/shadow_columns.py merge --parts parts --log log
+            git -C log add -A
+            git -C log diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+            git -C log commit --quiet -m "Shadow columns $(date -u +%Y-%m-%dT%H:%MZ)"
+            git -C log push --quiet origin shadow-log && exit 0
+            echo "push failed (try $try); retrying from the branch as it is now"
+            sleep 10
+          done
+          exit 1
