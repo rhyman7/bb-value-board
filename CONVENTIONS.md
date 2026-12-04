@@ -39,9 +39,32 @@ is applied:
 - **Add a row in the same pull request that applies a provisional change.** Remove or move it when
   the recheck decides it.
 - `python scripts/whats_live.py` prints the list with each setting's current value read from the
-  code. `--check` fails if a listed setting is no longer in the code, or if a file under
-  `nbamodel/`, `cbbmodel/` or `oddsapi/` says "provisional" and no row names it.
+  code. `--check` fails if a listed setting is no longer in the code, or if a line under
+  `nbamodel/`, `cbbmodel/` or `oddsapi/` says "provisional" without naming its row.
   `tests/test_whats_live.py` runs the same check.
+- **Mark provisional code with its row (Dec 3, 2026, fix A4):** a comment or docstring that says
+  "provisional" carries `[whats_live: <row id>]` on the same line or the next two, so a second
+  provisional change in a file another row already names is caught too.
+- **Every row has a `flip`, and the reach check proves it changes the board (Dec 3, 2026, fix A4).**
+  Finding a setting in the code doesn't prove it reaches the board (the football college stacked
+  margin was listed and found for two weeks while it never did). `scripts/whats_live_reach.py`
+  applies each row's `flip` (the row's "off" written so a script can do it: text edits, JSON key
+  edits or a file deleted), rebuilds the board (`flip.boards`: `nba` and/or `cbb`) from the same
+  inputs and fails if nothing under `docs/` changed. The builds have no offline mode, so the first
+  build of each board records every download and the rest replay them (`scripts/reach_net.py`);
+  ODDS_API_KEY is removed and any Odds API request is refused, so it uses no credits. `flip.note`
+  says when a flip is not exactly the "off"; `"flip": {"skip": reason}` is reported, never passed.
+  `flip.fresh` lists saved files the build would otherwise reuse (both builds rebuild them);
+  `flip.quiet` is for a setting that can do nothing in some weeks: no change is then QUIET, listed
+  but neither passed nor a failure.
+  Same script as rhyman7/fb-value-board's apart from the boards.
+  - Adding or changing a row means writing or updating its flip in the same pull request.
+    `--static` checks every flip still applies (seconds). The full run is a few minutes a build; it
+    needs a clean git tree (it restores `docs/` and `data/` with git between builds).
+  - The **What's live reach** Action (`whats-live-reach.yml`) runs it on pull requests that touch
+    the models or the list, and on Mondays in season. It is not in pytest and not in the board
+    builds: a red run never stops a board, but a FAILED row means the setting does nothing on the
+    board, so fix the code or the row before merging.
 - There is no What's live page for basketball yet. It needs a mockup first.
 
 ## Betting rules the boards follow

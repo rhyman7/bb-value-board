@@ -9,6 +9,7 @@ Tested walk-forward on home-court games against ESPN's spread (experiments/formu
 docs/cbb/formula_test.json): the average missed the margin by 0.019 +/- 0.012 points less than the
 ratings model alone on the tuning season (2019) and 0.023 +/- 0.005 less on 2020-23. Its record
 against the spread is unchanged, about 50%. Added Nov 23, 2026 with Ryan's go-ahead.
+Provisional [whats_live: cbb-three-formula-blend]: rechecked on the full 2026-27 season (listed Dec 3, 2026).
 
 A game whose teams have fewer than 5 earlier games (no four factors yet) keeps the ratings model's
 number alone.

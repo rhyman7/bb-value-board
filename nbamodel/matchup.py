@@ -34,7 +34,7 @@ STATS = P.STATS
 # hold far less than 3 games of a 25-point scorer. Weight = K expected counts of the prior.
 K_POS, K_ROLE, K_HIST = 150.0, 150.0, 250.0
 GOOD, FAIR = 20, 8
-# Applied to the board's projections (provisional, Ryan's call on the Nov 30, 2026 trade-off: points and
+# Applied to the board's projections (provisional [whats_live: nba-matchup-adjustment], Ryan's call on the Nov 30, 2026 trade-off: points and
 # rebounds passed three of four measures; recheck on the full 2026-27 season). projection * grade ** gamma
 APPLY = {"points": 0.15, "rebounds": 0.15}
 OUT = P.OUT / "matchups.json"
