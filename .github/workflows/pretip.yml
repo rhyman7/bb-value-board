@@ -9,6 +9,9 @@ name: NBA pre-tip updates
 # Nov 19 the evening start never came and the late one was an hour late. So the loop starts when the
 # late-afternoon board update finishes (workflow_run is reliable) and re-checks every 30 minutes until
 # 11:30 PM ET, kept under GitHub's 6-hour job limit. The late cron stays as a backup.
+# Since Dec 4, 2026 (fix C4) each run also freezes Past nights snapshots (NBA and college) for games in
+# its window, and reads prop lines for any game that has none (about 10 credits a game, only when the
+# board build missed it). See nbamodel/pretip.py and nbamodel/pretip_props.py.
 on:
   workflow_run:
     workflows: ["Update NBA and college boards"]
@@ -61,15 +64,31 @@ jobs:
           # run to 04:30 UTC (11:30 PM ET), at most 5 h 40 min (GitHub stops jobs at 6 h)
           if [ "$h" -ge 12 ]; then stop=$(date -u -d "tomorrow 04:30" +%s); else stop=$(date -u -d "today 04:30" +%s); fi
           cap=$(( $(date -u +%s) + 340 * 60 )); [ "$stop" -gt "$cap" ] && stop=$cap
+          # the files a run writes (fix C4 added Past nights, prop lines, picks and the props-read log)
+          FILES="docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa docs/archive/nba docs/archive/cbb docs/players/nba_log.csv docs/lines/nba_prop_picks.csv docs/nba/prop_picks.json docs/lines/nba_props_reads.csv docs/lines/nba_soft.csv docs/feed/nba.json"
+          stage() { for f in $FILES; do git add "$f" 2>/dev/null || true; done; }
           while [ "$(date -u +%s)" -lt "$stop" ]; do
-            git pull -q --rebase origin main || true      # the board update may have changed the feed
+            git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }   # the board update may have changed the feed
             python -m nbamodel.pretip || echo "pre-tip run failed"
             python -m oddsapi.circa_log || echo "circa log failed"     # record-only Circa + Pinnacle lines, 6 credits
-            python scripts/props_backstop.py || echo "props backstop failed"   # starts a board build if a game near tip has no prop lines
-            for f in docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa; do git add "$f" 2>/dev/null || true; done
+            python scripts/props_backstop.py || echo "props backstop failed"   # starts a board build if a game near tip still has no prop lines
+            stage
             if ! git diff --staged --quiet; then
               git commit -q -m "Pre-tip update ($(date -u +%Y-%m-%dT%H:%MZ))"
-              for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
+              for i in 1 2 3; do
+                if git pull -q --rebase origin main; then git push -q && break
+                else
+                  # a board build changed the same files: start again from its commit and redo the run
+                  # (this run's Circa rows are lost; the rest is read again)
+                  git rebase --abort 2>/dev/null; git reset -q --hard origin/main
+                  echo "clash with a board build: redoing the pre-tip run"
+                  python -m nbamodel.pretip || echo "pre-tip run failed"
+                  stage
+                  git diff --staged --quiet && break
+                  git commit -q -m "Pre-tip update ($(date -u +%Y-%m-%dT%H:%MZ), redone)"
+                fi
+                sleep 10
+              done
             fi
             m=$(date -u +%-M); s=$(date -u +%-S)
             if [ "$m" -lt 7 ]; then wait=$(( (7 - m) * 60 - s )); elif [ "$m" -lt 37 ]; then wait=$(( (37 - m) * 60 - s )); else wait=$(( (67 - m) * 60 - s )); fi

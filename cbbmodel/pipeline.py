@@ -213,7 +213,7 @@ def run():
     except Exception as e:
         print("college player projections failed:", repr(e))
     n_lines = line_log.log("cbb", [x for x in games if x["id"] in fresh])
-    archive.freeze("cbb", games, datetime.now(ET))
+    archive.freeze("cbb", games, datetime.now(ET), built_at=feed["generatedAt"])
     archive.grade("cbb", g[(g.season == season) & (g.date < pd.Timestamp(today))], f"{season - 1}-10-01")
     print(f"{len(games)} college games projected for {today} to {today + timedelta(days=DAYS_AHEAD - 1)}; {n_lines} with an ESPN line; {n_players} player projections logged")
     return feed

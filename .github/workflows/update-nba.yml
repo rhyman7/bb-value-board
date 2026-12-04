@@ -76,5 +76,18 @@ jobs:
           git add docs
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "Board update ($(date -u +%Y-%m-%d))"
-          git pull --rebase origin main
-          git push
+          # the pre-tip loop also writes Past nights snapshots, prop lines and picks (fix C4): a clash
+          # is settled by scripts/resolve_clash.py (newer snapshot per game, else the build's copy)
+          for i in 1 2 3; do
+            if ! git pull --rebase origin main; then
+              n=0
+              while [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; do
+                n=$((n + 1)); [ "$n" -gt 5 ] && { git rebase --abort; echo "clash not settled"; exit 1; }
+                python scripts/resolve_clash.py
+                GIT_EDITOR=true git rebase --continue || true
+              done
+            fi
+            git push && exit 0
+            sleep 10
+          done
+          exit 1

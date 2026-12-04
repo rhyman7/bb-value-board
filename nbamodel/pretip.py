@@ -10,6 +10,13 @@ Every 30 minutes in the hours before tip-off (GitHub Actions, .github/workflows/
    line, and sharp.py flags any US book whose line beats Pinnacle's fair price (docs/nba/sharp.json).
 3. Append a row per game to docs/lines/nba_pretip.csv: time, minutes to tip, who is out, the model's
    updated margin, the line, and whether the news moved the model.
+4. Freeze each game for Past nights (archive.freeze, fix C4, Dec 4, 2026): ESPN's line now (the
+   board's source, free), the projection and win chance redone from it as the build does, and the
+   model margin as updated here (Ryan's choice A: what a build at that moment would show). The
+   model total stays the build's. College games tipping in the same window are frozen too, with
+   ESPN's line now and the college build's numbers (freeze_cbb). Each run rewrites the snapshot,
+   so the last one before tip is at most about 30 minutes old.
+5. Read prop lines for any game in the window that has none (pretip_props.py).
 
 Grading (grade(), each morning from the main update): for every time news moved the model by
 NEWS_MIN points or more, the line at that moment versus the last line logged before tip. If the
@@ -33,9 +40,11 @@ import numpy as np
 import pandas as pd
 
 from . import impact
-from .pipeline import ET, FEED, TEAM_NAME, current_missing, game_outs, injuries, injury_returns, upcoming
+from . import archive, lines as line_log
+from .pipeline import ET, FEED, TEAM_NAME, current_missing, game_outs, injuries, injury_returns, projection, upcoming, win_fields
 
 ROOT = Path(__file__).resolve().parent.parent
+CBB_FEED = ROOT / "docs" / "feed" / "cbb.json"
 LOG = ROOT / "docs" / "lines" / "nba_pretip.csv"
 OUT = ROOT / "docs" / "nba" / "pretip.json"
 WINDOW_HOURS = 3.5
@@ -79,7 +88,9 @@ def run(now=None):
         return 0
     inj = injuries(season)
     if not inj:     # in season ESPN always lists someone; an empty report is a failed read
-        print("injury report not read or empty; nothing logged")
+        print("injury report not read or empty; nothing logged; frozen with the build's model margin")
+        _freeze_nba(now, feed, soon, {})
+        _props(now, soon, None, season)
         return 0
     # who is out, per game: the list, less anyone in a posted starting five (pipeline.game_outs)
     outs = game_outs(soon, inj, injury_returns(), now)
@@ -94,7 +105,7 @@ def run(now=None):
     prev = pd.read_csv(LOG, dtype={"game_id": str}) if LOG.exists() else pd.DataFrame(columns=COLUMNS)
     last_hash = prev.out_hash.iloc[-1] if len(prev) else None
     news = out_hash != last_hash
-    rows = []
+    rows, margins = [], {}
     for x in soon.itertuples():
         g = by_id[str(x.game_id)]
         hid, aid = int(x.home_id), int(x.away_id)
@@ -116,6 +127,7 @@ def run(now=None):
             m += cm.get("imp_diff", 0.0) * (new_imp - old_imp)
         last = prev[prev.game_id == str(x.game_id)].model_margin
         moved = float(m - (last.iloc[-1] if len(last) else g["margin"]))
+        margins[str(x.game_id)] = m
         rows.append({"_teams": (TEAM_NAME.get(x.home_display_name, x.home_display_name), TEAM_NAME.get(x.away_display_name, x.away_display_name)),
                      "fetched_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"), "game_id": str(x.game_id),
                      "minutes_to_tip": int((x.et - now).total_seconds() // 60), "out_hash": out_hash,
@@ -144,7 +156,72 @@ def run(now=None):
     LOG.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows, columns=COLUMNS).to_csv(LOG, mode="a", header=not LOG.exists(), index=False)
     print(f"{len(rows)} games logged; injury report {'changed' if news else 'unchanged'}; model moved {'yes' if hit else 'no'}; lines {'read' if lines else 'not read'}")
+    _freeze_nba(now, feed, soon, margins)
+    _props(now, soon, inj, season)
     return len(rows)
+
+
+def snapshot(g: dict, espn, margin=None, weight: float = 0.0) -> dict:
+    """A feed game as it stands now: ESPN's line where ESPN has one (each piece kept from the feed
+    where ESPN has none), the model margin given (else the feed's), and the projection and win
+    chance redone from them as the build does (pipeline.projection, pipeline.win_fields)."""
+    out = dict(g)
+    sp, tot, mlh, mla = espn if espn else (None, None, None, None)
+    for k, v in (("mkt_spread", sp), ("mkt_total", tot), ("mkt_ml_home", mlh), ("mkt_ml_away", mla)):
+        if v is not None:
+            out[k] = v
+    m = float(g["margin"] if margin is None else margin)
+    proj = projection(m, out.get("mkt_spread"), weight)
+    out.update({"margin": round(m, 1), "projection": round(proj, 1), **win_fields(m, proj, out.get("mkt_spread"), weight)})
+    return out
+
+
+def _freeze_nba(now, feed, soon, margins):
+    """Past nights: freeze the window's games as they stand now (archive.freeze, by 'pretip')."""
+    try:
+        espn = line_log.espn_lines("nba", [now.date()])
+        w = float((feed.get("marketWeight") or {}).get("side", 0.0) or 0.0)
+        by_id = {str(g["id"]): g for g in feed.get("games", [])}
+        snaps = [snapshot(by_id[str(x)], espn.get(str(x)), margins.get(str(x)), w) for x in soon.game_id if str(x) in by_id]
+        n = archive.freeze("nba", snaps, now, by="pretip", built_at=feed.get("generatedAt"))
+        print(f"Past nights: {n} NBA games frozen ({sum(1 for x in soon.game_id if str(x) in espn)} with ESPN's line now)")
+    except Exception as e:
+        print("NBA freeze failed:", repr(e))
+
+
+def _props(now, soon, inj, season):
+    try:
+        from . import pretip_props
+        pretip_props.run(now, soon, FEED, inj, season)
+    except Exception as e:
+        print("pre-tip props failed:", repr(e))
+
+
+def freeze_cbb(now=None):
+    """College Past nights: freeze today's college games tipping inside the window with ESPN's line
+    now; the model's numbers stay the college build's (the loop does not rerun the college model)."""
+    now = now or datetime.now(ET)
+    if not CBB_FEED.exists():
+        return 0
+    feed = json.loads(CBB_FEED.read_text())
+    today = now.date().isoformat()
+    soon = [g for g in feed.get("games", []) if g.get("date") == today and g.get("tip")
+            and now < datetime.fromisoformat(g["tip"]) <= now + timedelta(hours=WINDOW_HOURS)]
+    if not soon:
+        print("Past nights: no college games tipping in the next", WINDOW_HOURS, "hours")
+        return 0
+    espn = line_log.espn_lines("cbb", [now.date()])
+    snaps = []
+    for g in soon:
+        x = dict(g)
+        sp, tot, mlh, mla = espn.get(str(g["id"])) or (None, None, None, None)
+        for k, v in (("mkt_spread", sp), ("mkt_total", tot), ("mkt_ml_home", mlh), ("mkt_ml_away", mla)):
+            if v is not None:
+                x[k] = v
+        snaps.append(x)
+    n = archive.freeze("cbb", snaps, now, by="pretip", built_at=feed.get("generatedAt"))
+    print(f"Past nights: {n} college games frozen ({sum(1 for g in soon if str(g['id']) in espn)} with ESPN's line now)")
+    return n
 
 
 def _record(model, line, actual):
@@ -190,3 +267,7 @@ if __name__ == "__main__":
         print(json.dumps(grade(), indent=1))
     else:
         run()
+        try:
+            freeze_cbb()
+        except Exception as e:
+            print("college freeze failed:", repr(e))
