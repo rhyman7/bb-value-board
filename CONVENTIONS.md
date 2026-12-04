@@ -25,8 +25,16 @@ is applied:
 2. **Kept only if better on every measure** on both the tuning seasons and the holdout, the holdout
    by **at least 1 standard error**.
 3. **Anything kept is provisional** and is rechecked on the next full season it has not seen.
-4. **A mixed result goes to Ryan as a trade-off.** If he applies it anyway it is provisional and is
-   listed as his call.
+4. **A mixed result goes to Ryan as a trade-off, and trade-offs wait; they don't go live (from
+   Dec 3, 2026, Ryan, decision 0.3).** A mixed result, a result under 1 SE on the holdout, a flat
+   result, or a piece split out after the results were seen is recorded in `data/whats_live.json`
+   with `"status": "waiting"`. Its switch stays off. At each board build, the shadow log records the
+   board's number with it on, so the recheck can score it on games it never saw. It goes live only
+   if its pre-set recheck passes the keep rule. Pieces already live on Dec 3 stay as decided in
+   `claude/fix-decisions.md` (0.1, 0.2) until their own rechecks; they are not moved to waiting
+   retroactively. Bug fixes and input corrections are not trade-offs. There is no "apply anyway":
+   `python scripts/whats_live.py --check` fails if a row applied after Dec 3, 2026 calls itself a
+   trade-off or doesn't say `"kept": "rule"` or `"fix"`.
 5. **Every model test includes a props check** where the change can reach a player prop.
 6. A correction to how an input is read or a number is computed (a bug) is a fix, not a model
    change. If it moves what a board shows, Ryan still approves it first.
@@ -36,12 +44,22 @@ is applied:
 - **One list of every provisional change:** `data/whats_live.json`. Each row has what the change
   is, where its setting lives, how to turn it off, the stretch it is judged on and the rule that
   decides it.
-- **Add a row in the same pull request that applies a provisional change.** Remove or move it when
-  the recheck decides it.
+- **Every row has a `status`: `live` or `waiting` (Dec 4, 2026, fix D3; decision 0.3).** `applied`
+  holds changes live on the boards (`"status": "live"`; one applied after Dec 3, 2026 also says
+  `"kept": "rule"` or `"fix"`). `waiting` holds trade-offs recorded but not applied (`"status":
+  "waiting"`, `since` = the day it was recorded): the switch is off, the flip turns it on, and the
+  shadow column logs the board with it on until the recheck. When the recheck passes, the pull
+  request that switches it on moves the row to `applied` with `"kept": "rule"`; when it fails, the
+  row is removed. (The football list also has `fitted`, for fitted values due a check; basketball
+  has none.)
+- **Add a row in the same pull request that applies a provisional change or records a trade-off.**
+  Remove or move it when the recheck decides it.
 - `python scripts/whats_live.py` prints the list with each setting's current value read from the
   code. `--check` fails if a listed setting is no longer in the code, or if a line under
-  `nbamodel/`, `cbbmodel/` or `oddsapi/` says "provisional" without naming its row.
-  `tests/test_whats_live.py` runs the same check.
+  `nbamodel/`, `cbbmodel/` or `oddsapi/` says "provisional" without naming its row. Since fix D3 it
+  also fails if a row's `status` doesn't match its list, if a `waiting` row has no flip to turn it
+  on, if a row is listed twice, or if a row applied after Dec 3, 2026 has no `"kept": "rule"`/`"fix"`
+  or a basis that says trade-off. `tests/test_whats_live.py` runs the same check.
 - **Mark provisional code with its row (Dec 3, 2026, fix A4):** a comment or docstring that says
   "provisional" carries `[whats_live: <row id>]` on the same line or the next two, so a second
   provisional change in a file another row already names is caught too.
@@ -92,8 +110,9 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   earlier seasons), so no `shadow.variants` are needed.
 - **Reading it:** `scripts/shadow_read.py` (`git worktree add ../shadow-log shadow-log`), snapshots
   `last` (last run before tip) and `hours:N`. It does not join results; the recheck does.
-- A new provisional row gets a column automatically once its flip works; moving a row to
-  `"status": "waiting"` (fix D3) flips its column to on.
+- A new provisional row gets a column automatically once its flip works; a row in `waiting`
+  (`"status": "waiting"`, fix D3) gets an "on" column, so moving a live row there flips its column
+  from off to on.
 
 ## Betting rules the boards follow
 
