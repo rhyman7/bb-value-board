@@ -195,6 +195,15 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   nothing is committed, the last board stays live and the Action shows red. A stale but correct
   board beats a fresh one built without an input.
 - **The tests run before every build** (`python -m pytest -q`). A failing test stops the board.
+- **NBA market ratings must start like the backtest's (fix C8, Dec 5, 2026).** The live market
+  ratings (`pipeline.live_market`) wait for `market.MIN_THIS_SEASON` (150) of this season's games with
+  a close: hoopR's consensus close, else the line log, else `docs/lines/nba_lines_backfill.csv`. The
+  backtest has hoopR's closes from opening night; live, the line log is the only current-season
+  source, so it must run from opening night. If it misses games, the by-hand **NBA early-season lines
+  backfill** Action (`oddsapi/nba_backfill.py`; run it with `plan_only` first, free) fills them with the
+  Odds API consensus (median of US books) 10 minutes before each tip: 20 credits a tip time, so ask
+  Ryan first. The build log and the feed's `marketRatingsGames` (`have`/`need`) say how many games the
+  ratings have. Changing the 150 or counting last season's lines is a model change (pre-set test).
 - **Odds API credits:** the main prop read is 6 credits a game and the Kalshi read 4. Ask before
   adding a call that runs on every build.
 

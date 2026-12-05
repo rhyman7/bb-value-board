@@ -595,6 +595,23 @@ to +0.037 pts) because the level hurts once market ratings exist; on the 462 tun
 cut the miss from 16.32 to 15.62 (reported only, not judged). The model total stays hidden (decision 0.4); nothing
 changed on the board.
 
+### NBA market ratings from early in the season (Dec 5, 2026, fix C8)
+
+Plan: Project doc `claude/plan-c8-nba-market-ratings-early-2026-12-05.md` (Ryan chose option A2). The live market
+ratings never started in 2026-27: they need 150 of this season's games with a close, the backtest gets them from
+hoopR's closes from opening night, and live only had the ESPN line log, which started Nov 18 (101 counted games on
+Dec 5). Two changes, both input fixes, not model changes:
+- **Backfill:** `oddsapi/nba_backfill.py` (by-hand Action **NBA early-season lines backfill**) saves the Odds API
+  consensus spread and total 10 minutes before tip for the 210 played games the log missed (133 tip times, 2,660
+  credits) to `docs/lines/nba_lines_backfill.csv`; `live_market` reads it after hoopR's closes and the log.
+- **Bug:** `live_market` filled missing totals with `known.lt`, which is pandas' `DataFrame.lt` method, not the
+  logged-total column. Every logged total became a method object, so the first solve after the gate opened (about
+  Dec 14-16) would have crashed the NBA build. Now read with brackets; `tests/test_nba_backfill.py` covers it.
+What it changes once the backfill has run: the model margin shown beside the line, the model's win chance and a
+"Market's view of the teams" line on game pages. The board's projection, totals and shown win chance (the market's)
+and the player projections and prop picks don't change. It barely moves the hidden model total (about −0.5 pts),
+so it is not the fix for the totals bias (see E7). The build log and the feed's `marketRatingsGames` show the count.
+
 ### NBA prop picks priced from the market's no-vig, or a capped blend (Dec 5, 2026, fix E8): trade-off, 5 of 6 (`experiments/e8_books_price_nba.py`)
 
 Plan: Project doc `claude/plan-e8-books-price-props-2026-12-05.md` (football pieces in rhyman7/fb-value-board);

@@ -117,6 +117,19 @@ def last_lines(league):
     return read(league).drop_duplicates("game_id", keep="last")[["game_id", "close_spread", "close_total"]]
 
 
+BACKFILL = {"nba": ROOT / "docs" / "lines" / "nba_lines_backfill.csv"}
+
+
+def backfill_lines(league):
+    """Closes for games the log missed, from the by-hand Odds API backfill (oddsapi/nba_backfill.py,
+    fix C8). Empty when there is no file. Rows with no line found are left out."""
+    path = BACKFILL.get(league)
+    if path is None or not path.exists():
+        return pd.DataFrame(columns=["game_id", "close_spread", "close_total"])
+    b = pd.read_csv(path, dtype={"game_id": str}).dropna(subset=["close_spread", "close_total"])
+    return b.drop_duplicates("game_id", keep="last")[["game_id", "close_spread", "close_total"]]
+
+
 def with_logged(league, lines):
     """ESPN drops a game's line once it tips off, so the late update would show those games with
     no market line. Fill them from the last line logged before tip (spread and total only)."""

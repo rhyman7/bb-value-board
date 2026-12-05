@@ -52,22 +52,38 @@ def injuries(season=None):
     return out
 
 
+MARKET_GAMES = 0       # this season's games with a close at the last live_market() call
+
+
 def live_market(g, season, day):
     """Market ratings for today from the closes of earlier games: hoopR's closing lines where it
-    has them, else the last ESPN line the pipeline logged. Returns solve()'s output or None."""
+    has them, else the last ESPN line the pipeline logged, else the backfilled Odds API close (fix
+    C8). Returns solve()'s output, or None under market.MIN_THIS_SEASON games."""
     hist = g[g.season.isin([season - 1, season]) & (g.date < day)]
     closes = data.closing_lines()
     known = hist.merge(closes[["game_id", "close_spread", "close_total"]], on="game_id", how="left")
     logged = line_log.last_lines("nba").rename(columns={"close_spread": "ls", "close_total": "lt"})
     known = known.merge(logged, on="game_id", how="left")
-    known["close_spread"] = known.close_spread.fillna(known.ls)
-    known["close_total"] = known.close_total.fillna(known.lt)
+    # bracket access: known.lt is DataFrame.lt (less-than), which filled every missing total with a
+    # method object; the first solve after the gate opened would have crashed the build (fix C8)
+    known["close_spread"] = known["close_spread"].fillna(known["ls"])
+    known["close_total"] = known["close_total"].fillna(known["lt"])
+    # games the log missed (it started Nov 18, 2026): Odds API consensus closes saved once by the
+    # by-hand backfill Action (oddsapi/nba_backfill.py; fix C8), the same kind of close the backtest uses
+    bf = line_log.backfill_lines("nba").rename(columns={"close_spread": "bs", "close_total": "bt"})
+    known = known.merge(bf, on="game_id", how="left")
+    known["close_spread"] = known["close_spread"].fillna(known["bs"])
+    known["close_total"] = known["close_total"].fillna(known["bt"])
     try:
         known = known.merge(availability.missing_value(g, [season - 1, season])[["game_id", "miss_h", "miss_a"]], on="game_id", how="left")
     except Exception:
         known["miss_h"] = known["miss_a"] = 0.0
     known = known.dropna(subset=["close_spread", "close_total"])
-    if (known.season == season).sum() < market.MIN_THIS_SEASON:
+    global MARKET_GAMES
+    MARKET_GAMES = int((known.season == season).sum())
+    print(f"market ratings: {MARKET_GAMES} of this season's games with a close (need {market.MIN_THIS_SEASON})"
+          + ("" if MARKET_GAMES >= market.MIN_THIS_SEASON else ": NOT USED, the model runs without them"))
+    if MARKET_GAMES < market.MIN_THIS_SEASON:
         return None
     return market.solve(known, day, season)
 
@@ -405,6 +421,7 @@ def run(do_backtest: bool = False):
         "outIds": sorted(str(a) for a in (inj or {})) if inj is not None else None,
         "playerGrades": pgrade,
         "marketRatings": mk is not None,
+        "marketRatingsGames": {"have": MARKET_GAMES, "need": market.MIN_THIS_SEASON},
         "marketWeight": {"side": round(w_side, 3), "total": round(w_total, 3)},
         "homeCourt": round(hca * pmean / 100, 2),
         "coefficients": {k: {a: round(b, 3) for a, b in v.items()} for k, v in coef.items()},

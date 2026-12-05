@@ -1,0 +1,52 @@
+name: NBA early-season lines backfill
+
+# Fix C8 (Dec 5, 2026; Ryan chose option A2). One-off: Odds API consensus closes for the NBA games the
+# line log missed (opening night to Nov 17, 2026), so the live market ratings start like the
+# backtest's. Priced at 2,660 credits (133 tip times x 20). Runs on demand only; resumable (a rerun
+# skips games already saved, so it never pays twice). Writes only docs/lines/nba_lines_backfill.csv.
+on:
+  workflow_dispatch:
+    inputs:
+      max_credits:
+        description: "Stop before using more than this many credits"
+        default: "2700"
+      plan_only:
+        description: "Only print the games, tip times and credits (free)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-lines-backfill
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m oddsapi.nba_backfill ${{ inputs.plan_only && '--plan' || '' }}
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          MAX_CREDITS: ${{ inputs.max_credits || '2700' }}
+      - name: Commit
+        if: always() && !inputs.plan_only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/lines/nba_lines_backfill.csv || true
+          if git diff --staged --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "NBA early-season closes from the Odds API (fix C8)"
+          # only this Action writes the file, so a rebase over a board update never clashes on it
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 15
+          done
+          exit 1
