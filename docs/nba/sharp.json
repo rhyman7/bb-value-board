@@ -1,7 +1,25 @@
 {
  "generated": "2026-12-04",
- "read_at": "2026-12-05T01:37:00+00:00",
- "tonight": [],
+ "read_at": "2026-12-05T02:07:01+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-05T02:07:01+00:00",
+   "game_id": "401909451",
+   "home": "Dallas Mavericks",
+   "away": "San Antonio Spurs",
+   "minutes_to_tip": 22,
+   "side": "away",
+   "team": "San Antonio Spurs",
+   "spread": -8.5,
+   "price": -103,
+   "book": "DraftKings",
+   "pin_spread": 9.0,
+   "pin_home_price": -102,
+   "pin_away_price": -108,
+   "fair": 0.523,
+   "ev": 0.031
+  }
+ ],
  "record": {
   "bets": 2,
   "w": 0,
