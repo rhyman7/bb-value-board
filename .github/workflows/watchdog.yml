@@ -15,6 +15,8 @@ name: Watchdog
 #
 # It never edits files or commits. It starts only update-nba.yml with no inputs (the plain daily
 # build; prop lines cost about 6 Odds API credits a game, the same as a build GitHub starts itself).
+# Fix C3 (Dec 4, 2026): it also reads docs/nba/props_coverage.json and fails its last step, once per
+# game, when an NBA game has tipped with no prop lines, so GitHub emails; the chain carries on.
 on:
   workflow_dispatch:
   schedule:
@@ -43,10 +45,19 @@ jobs:
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
+          ALERT_FILE: ${{ runner.temp }}/coverage_alerts.txt
         run: |
           set -o pipefail
           python scripts/watchdog.py | tee out.txt | tee -a "$GITHUB_STEP_SUMMARY"
           grep '^sleep=' out.txt | tail -1 >> "$GITHUB_OUTPUT"
+      - name: Alert on a prop-coverage problem
+        if: always()
+        run: |
+          f="${{ runner.temp }}/coverage_alerts.txt"
+          [ -s "$f" ] || { echo "No prop-coverage alerts."; exit 0; }
+          { echo "### Prop coverage alerts"; sed 's/^/- /' "$f"; } >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r line; do echo "::error title=Prop coverage::$line"; done < "$f"
+          exit 1
 
   next:
     needs: watch

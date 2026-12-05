@@ -170,6 +170,14 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 - **Prop lines are read within six hours of tip** (`oddsapi.props.WINDOW_HOURS`); the pre-tip loop
   starts a build when a game is within three hours of tip with no line logged
   (`scripts/props_backstop.py`), after its own props read (below) has failed.
+- **Prop coverage (fix C3, Dec 4, 2026).** `scripts/props_coverage.py` writes
+  `docs/nba/props_coverage.json` after each build and each pre-tip step: per NBA game on the feed,
+  how many players have prop lines, when the pre-tip loop last read them, the build time and the
+  newest read. No closing prop prices are kept until fix B6 (`close: not_kept`). Its `judge()` holds
+  the rules (lines missing from 90 minutes before tip); the status page (rhyman7.github.io/status/)
+  repeats them in JavaScript, so change both together. The Watchdog raises, once, each NBA game that
+  tipped since its previous run with no prop lines: its last step fails so GitHub emails, and the
+  chain carries on.
 - **Past nights snapshots are also frozen by the pre-tip loop (fix C4, Dec 4, 2026)**: every run
   re-freezes the games tipping in its window, NBA and college (`nbamodel/pretip.py`), so the last
   snapshot before tip is at most about 30 minutes old. A snapshot is only replaced by a newer one

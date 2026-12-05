@@ -26,6 +26,10 @@ is open (from an hour before it) and no other run has been created for it, so a 
 starts hours late, at an hour no slot needs, does nothing. It prints `due=true|false`. A build
 started by hand, by the Watchdog or by the props backstop always runs.
 
+Prop coverage (fix C3, Dec 4, 2026): it reads docs/nba/props_coverage.json (scripts/props_coverage.py)
+and raises, once, each NBA game that tipped since the previous Watchdog run with no prop lines: written
+to ALERT_FILE, and the Action's last step fails so GitHub emails. It starts nothing for this.
+
 Needs GH_TOKEN (the Action's own token, with actions: write) and GITHUB_REPOSITORY. Prints what it
 did, then a last line `sleep=<seconds>` for the workflow's chaining job (.github/workflows/watchdog.yml).
 `--dry-run` prints what it would start and starts nothing.
@@ -37,6 +41,7 @@ import os
 import sys
 import urllib.request
 from datetime import datetime, time, timedelta, timezone
+from pathlib import Path
 from typing import NamedTuple
 from zoneinfo import ZoneInfo
 
@@ -224,6 +229,34 @@ def gate(now: datetime) -> int:
     return 0
 
 
+COVERAGE = Path(__file__).resolve().parent.parent / "docs" / "nba" / "props_coverage.json"
+
+
+def coverage_alerts(cov: dict | None, since: datetime, now: datetime) -> list[str]:
+    """NBA games that tipped in (since, now] with no prop lines, once each."""
+    out = []
+    for g in (cov or {}).get("games") or []:
+        try:
+            tip = datetime.fromisoformat(str(g.get("tip")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if since < tip <= now and not g.get("players_with_lines"):
+            out.append(f"NBA props: {g.get('label')} tipped {tip:%a %H:%M} UTC with no prop lines")
+    return out
+
+
+def previous_check(now: datetime) -> datetime:
+    """When the previous Watchdog run started (at most 6 hours back); an hour ago if unknown."""
+    try:
+        me = str(os.environ.get("GITHUB_RUN_ID", ""))
+        for r in _api("actions/workflows/watchdog.yml/runs?per_page=5")["workflow_runs"]:
+            if str(r.get("id")) != me and _t(r["created_at"]) < now:
+                return max(_t(r["created_at"]), now - timedelta(hours=6))
+    except Exception:
+        pass
+    return now - timedelta(hours=1)
+
+
 def main() -> int:
     dry = "--dry-run" in sys.argv[1:]
     now = datetime.now(UTC)
@@ -248,6 +281,17 @@ def main() -> int:
         else:
             _api(f"actions/workflows/{WORKFLOW}/dispatches", "POST", {"ref": "main"})
             print(f"{name}: started {WORKFLOW} ({why}).")
+    try:
+        cov = json.loads(COVERAGE.read_text()) if COVERAGE.exists() else None
+        alerts = coverage_alerts(cov, previous_check(now), now)
+    except Exception as e:                        # the check must never stop the Watchdog
+        alerts = []
+        print(f"Prop coverage: could not be checked ({str(e)[:120]}).")
+    for a in alerts:
+        print(f"ALERT {a}")
+    if alerts and os.environ.get("ALERT_FILE"):
+        with open(os.environ["ALERT_FILE"], "a") as f:
+            f.write("".join(a + "\n" for a in alerts))
     print(f"sleep={next_sleep(now, tips)}")
     return 0
 

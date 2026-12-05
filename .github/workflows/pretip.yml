@@ -69,7 +69,7 @@ jobs:
           # fix C5: tip times decide, not the clock. Nothing to do unless a game tips before the end + 3.5 h
           if ! python scripts/watchdog.py --loop-due "$stop"; then echo "no game tips while this loop would run"; exit 0; fi
           # the files a run writes (fix C4 added Past nights, prop lines, picks and the props-read log)
-          FILES="docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa docs/archive/nba docs/archive/cbb docs/players/nba_log.csv docs/lines/nba_prop_picks.csv docs/nba/prop_picks.json docs/lines/nba_props_reads.csv docs/lines/nba_soft.csv docs/feed/nba.json"
+          FILES="docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa docs/archive/nba docs/archive/cbb docs/players/nba_log.csv docs/lines/nba_prop_picks.csv docs/nba/prop_picks.json docs/lines/nba_props_reads.csv docs/lines/nba_soft.csv docs/feed/nba.json docs/nba/props_coverage.json"
           stage() { for f in $FILES; do git add "$f" 2>/dev/null || true; done; }
           while [ "$(date -u +%s)" -lt "$stop" ]; do
             git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }   # the board update may have changed the feed
@@ -77,6 +77,7 @@ jobs:
               python -m nbamodel.pretip || echo "pre-tip run failed"
               python -m oddsapi.circa_log || echo "circa log failed"     # record-only Circa + Pinnacle lines, 6 credits
               python scripts/props_backstop.py || echo "props backstop failed"   # starts a board build if a game near tip still has no prop lines
+              python scripts/props_coverage.py || echo "prop coverage skipped"   # fix C3: the status page and Watchdog read it
               stage
               if ! git diff --staged --quiet; then
                 git commit -q -m "Pre-tip update ($(date -u +%Y-%m-%dT%H:%MZ))"

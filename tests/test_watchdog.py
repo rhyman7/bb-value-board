@@ -186,3 +186,14 @@ def test_fetch_tips_reads_espn_scoreboards(monkeypatch):
     tips = W.fetch_tips(et(9))
     assert tips == [datetime(2026, 11, 29, 17, 0, tzinfo=UTC)]
     assert len(seen) == 4 and any("dates=20261130" in s for s in seen) and any("groups=50" in s for s in seen)
+
+
+def test_coverage_alert_once_for_a_game_that_tipped_without_prop_lines():   # fix C3
+    from datetime import datetime, timedelta, timezone
+    tip = datetime(2026, 12, 5, 0, 0, tzinfo=timezone.utc)
+    cov = {"games": [{"label": "PHI at ATL", "tip": "2026-12-05T00:00:00Z", "players_with_lines": 0},
+                     {"label": "SA at DAL", "tip": "2026-12-05T00:00:00Z", "players_with_lines": 15}]}
+    a = W.coverage_alerts(cov, tip - timedelta(minutes=30), tip + timedelta(minutes=5))
+    assert len(a) == 1 and "PHI at ATL" in a[0]
+    assert W.coverage_alerts(cov, tip + timedelta(minutes=5), tip + timedelta(minutes=40)) == []
+    assert W.coverage_alerts(None, tip, tip) == []

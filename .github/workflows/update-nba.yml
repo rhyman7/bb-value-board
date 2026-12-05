@@ -93,6 +93,9 @@ jobs:
         if: ${{ inputs.backtest || github.event_name == 'schedule' }}
         run: |
           if [ "${{ inputs.backtest }}" = "true" ] || [ "$(date -u +%u)" = "1" ]; then python -m nbamodel.openers; fi
+      - name: Prop coverage
+        # docs/nba/props_coverage.json for the status page and the Watchdog (fix C3). Never stops the build.
+        run: python scripts/props_coverage.py || echo "prop coverage skipped"
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
