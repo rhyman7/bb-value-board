@@ -581,3 +581,16 @@ toward the model (+0.34 ± 0.09 pts at 0+, 62% of moves), but that move is worth
 vig needs 2.4: CLV after vig -1.32% ± 0.26% (0+) to -1.24% ± 0.31% (2+); return -6.3% ± 3.9% (299-310) at 0+,
 -5.2% (2+), -12.8% (3+), -8.9% (4+). Totals (reported only) show no move toward the model. Nothing changed on the board;
 the board keeps the model as context only.
+
+### NBA totals running high (Dec 5, 2026, fix E7): not kept (`experiments/nba_totals_level_test.py`)
+
+Plan: Project doc `claude/plan-nba-totals-bias-2026-12-05.md`; results `claude/nba-totals-bias-results-2026-12-05.md`,
+`experiments/out/nba_totals_level/results.json`. The live model total ran 5.7 pts above the line because the live
+board has had **no market ratings all season** (150-game gate in `market.MIN_THIS_SEASON`; hoopR has no 2026-27 closes
+and the ESPN line log only started Nov 18), so every live total used the fallback `total_base`, which carries earlier
+seasons' scoring level (the backtest shows the same in early 2021-22: +5.7 vs the close). Six versions added a
+this-season level from earlier games' results (B) or closing totals (C), K = 25, 100 or 400. **None was better on all
+6 tuning measures (2021-23), so the holdout was not read.** Every version made the average miss worse overall (+0.014
+to +0.037 pts) because the level hurts once market ratings exist; on the 462 tuning games without market ratings B25
+cut the miss from 16.32 to 15.62 (reported only, not judged). The model total stays hidden (decision 0.4); nothing
+changed on the board.
