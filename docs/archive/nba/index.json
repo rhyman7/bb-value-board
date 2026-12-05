@@ -1,35 +1,35 @@
 {
- "generatedAt": "2026-12-04T22:29:59+00:00",
+ "generatedAt": "2026-12-05T15:03:36+00:00",
  "seasonStart": "2026-10-01",
  "ouGradedThrough": "2026-12-03",
  "season": {
-  "games": 104,
-  "graded": 88,
+  "games": 106,
+  "graded": 104,
   "su": {
-   "w": 52,
-   "l": 36,
+   "w": 63,
+   "l": 41,
    "p": 0,
-   "pct": 59.1
+   "pct": 60.6
   },
   "ats": {
-   "w": 41,
-   "l": 47,
+   "w": 48,
+   "l": 56,
    "p": 0,
-   "pct": 46.6
+   "pct": 46.2
   },
   "ou": {
-   "w": 37,
-   "l": 51,
+   "w": 44,
+   "l": 58,
    "p": 0,
-   "pct": 42.0
+   "pct": 43.1
   },
-  "model_mae": 10.11,
-  "line_mae": 9.45,
-  "with_line": 88
+  "model_mae": 9.79,
+  "line_mae": 9.3,
+  "with_line": 104
  },
  "nights": [
   {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "games": 2,
    "graded": 0,
    "su": {
@@ -55,20 +55,20 @@
    "with_line": 0
   },
   {
-   "date": "2026-12-03",
-   "games": 3,
-   "graded": 0,
+   "date": "2026-12-04",
+   "games": 2,
+   "graded": 2,
    "su": {
-    "w": 0,
+    "w": 2,
     "l": 0,
     "p": 0,
-    "pct": null
+    "pct": 100.0
    },
    "ats": {
-    "w": 0,
+    "w": 2,
     "l": 0,
     "p": 0,
-    "pct": null
+    "pct": 100.0
    },
    "ou": {
     "w": 0,
@@ -76,35 +76,61 @@
     "p": 0,
     "pct": null
    },
-   "model_mae": null,
-   "line_mae": null,
-   "with_line": 0
+   "model_mae": 1.6,
+   "line_mae": 6.0,
+   "with_line": 2
+  },
+  {
+   "date": "2026-12-03",
+   "games": 3,
+   "graded": 3,
+   "su": {
+    "w": 3,
+    "l": 0,
+    "p": 0,
+    "pct": 100.0
+   },
+   "ats": {
+    "w": 1,
+    "l": 2,
+    "p": 0,
+    "pct": 33.3
+   },
+   "ou": {
+    "w": 2,
+    "l": 1,
+    "p": 0,
+    "pct": 66.7
+   },
+   "model_mae": 5.23,
+   "line_mae": 5.17,
+   "with_line": 3
   },
   {
    "date": "2026-12-02",
    "games": 11,
-   "graded": 0,
+   "graded": 11,
    "su": {
-    "w": 0,
-    "l": 0,
+    "w": 6,
+    "l": 5,
     "p": 0,
-    "pct": null
+    "pct": 54.5
    },
    "ats": {
-    "w": 0,
-    "l": 0,
+    "w": 4,
+    "l": 7,
     "p": 0,
-    "pct": null
+    "pct": 36.4
    },
    "ou": {
-    "w": 0,
-    "l": 0,
+    "w": 5,
+    "l": 6,
     "p": 0,
-    "pct": null
+    "pct": 45.5
    },
-   "model_mae": null,
-   "line_mae": null,
-   "with_line": 0
+   "model_mae": 9.88,
+   "line_mae": 9.77,
+   "with_line": 11
   },
   {
    "date": "2026-12-01",

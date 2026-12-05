@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "read_at": "2026-12-05T02:07:01+00:00",
  "tonight": [
   {
@@ -21,14 +21,14 @@
   }
  ],
  "record": {
-  "bets": 2,
+  "bets": 3,
   "w": 0,
-  "l": 2,
+  "l": 3,
   "p": 0,
-  "units": -2.0,
+  "units": -3.0,
   "roi": -100.0,
-  "avg_clv_pts": 1.5,
-  "beat_close_pct": 50.0
+  "avg_clv_pts": 1.0,
+  "beat_close_pct": 33.3
  },
  "backtest": "Past lines, 2024-26: 145 bets, 55.9%, +9.4% \u00b1 7.9%; beat the closing line 54% of the time."
 }
