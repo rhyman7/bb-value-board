@@ -1,0 +1,564 @@
+{
+ "plan": "claude/plan-e8-books-price-props-2026-12-05.md",
+ "current_w": 0.3,
+ "accounting": {
+  "quotes": 30893,
+  "bad_price_quotes_dropped": 0,
+  "quotes_2024_25_on": 20288,
+  "player_stat_nights_quoted": 3853,
+  "player_stat_nights_matched": 3655,
+  "at_consensus_line": 3571,
+  "graded_no_push": 3571,
+  "by_season": {
+   "2025": 2276,
+   "2026": 1295
+  },
+  "by_stat": {
+   "points": 927,
+   "rebounds": 927,
+   "assists": 881,
+   "threes": 836
+  }
+ },
+ "versions": {
+  "A": {
+   "measures": {
+    "1_all_2025": {
+     "props": 2276,
+     "games": 45,
+     "diff": -7.093123205235645e-05,
+     "se": 0.0006800140692295217,
+     "brier_current": 0.24617530074328212,
+     "brier_version": 0.24610436951122977,
+     "over_rate": 0.4916520210896309,
+     "says_current": 0.49034659420099824,
+     "says_version": 0.49388678298612787,
+     "murphy": {
+      "current": {
+       "brier": 0.24617530074328212,
+       "reliability": 0.00041581078338192044,
+       "resolution": 0.0038735751455365648,
+       "uncertainty": 0.24993031124811202
+      },
+      "candidate": {
+       "brier": 0.24610436951122977,
+       "reliability": 0.0001871841603444262,
+       "resolution": 0.004080222886643961,
+       "uncertainty": 0.24993031124811202
+      },
+      "change": {
+       "brier": -7.093123205234586e-05,
+       "reliability": -0.00022862662303749424,
+       "resolution": 0.00020664774110739628
+      }
+     }
+    },
+    "2_all_2026": {
+     "props": 1295,
+     "games": 27,
+     "diff": -0.001775536820760013,
+     "se": 0.0011090548016965212,
+     "brier_current": 0.25005892580731626,
+     "brier_version": 0.24828338898655625,
+     "over_rate": 0.4725868725868726,
+     "says_current": 0.4851563859096135,
+     "says_version": 0.48807746640572514,
+     "murphy": {
+      "current": {
+       "brier": 0.25005892580731626,
+       "reliability": 0.0015463419826396926,
+       "resolution": 0.001999508315461001,
+       "uncertainty": 0.24924852044543164
+      },
+      "candidate": {
+       "brier": 0.24828338898655625,
+       "reliability": 0.0013811442856098454,
+       "resolution": 0.0019236269634678338,
+       "uncertainty": 0.24924852044543164
+      },
+      "change": {
+       "brier": -0.0017755368207600097,
+       "reliability": -0.0001651976970298472,
+       "resolution": -7.588135199316733e-05
+      }
+     }
+    },
+    "3_points_pooled": {
+     "props": 927,
+     "games": 72,
+     "diff": -0.0024777557735648557,
+     "se": 0.0012673478767368184,
+     "brier_current": 0.2515741241741781,
+     "brier_version": 0.24909636840061328,
+     "over_rate": 0.49514563106796117,
+     "says_current": 0.4961611767091852,
+     "says_version": 0.4985588557267019,
+     "murphy": {
+      "current": {
+       "brier": 0.2515741241741781,
+       "reliability": 0.0037551370002808075,
+       "resolution": 0.0026339567727383106,
+       "uncertainty": 0.24997643510227166
+      },
+      "candidate": {
+       "brier": 0.24909636840061328,
+       "reliability": 0.00018214108779671546,
+       "resolution": 0.0005281052794900905,
+       "uncertainty": 0.24997643510227166
+      },
+      "change": {
+       "brier": -0.0024777557735648492,
+       "reliability": -0.003572995912484092,
+       "resolution": -0.00210585149324822
+      }
+     }
+    },
+    "4_rebounds_pooled": {
+     "props": 927,
+     "games": 72,
+     "diff": -0.0008387291677286792,
+     "se": 0.0010047914214949584,
+     "brier_current": 0.2447398910858503,
+     "brier_version": 0.2439011619181216,
+     "over_rate": 0.48220064724919093,
+     "says_current": 0.4866790879862776,
+     "says_version": 0.49454905726599524,
+     "murphy": {
+      "current": {
+       "brier": 0.2447398910858503,
+       "reliability": 0.001479987186320744,
+       "resolution": 0.005724337117993948,
+       "uncertainty": 0.2496831830416523
+      },
+      "candidate": {
+       "brier": 0.2439011619181216,
+       "reliability": 0.0008207431140597981,
+       "resolution": 0.005058337535683407,
+       "uncertainty": 0.2496831830416523
+      },
+      "change": {
+       "brier": -0.0008387291677286746,
+       "reliability": -0.0006592440722609459,
+       "resolution": -0.0006659995823105414
+      }
+     }
+    },
+    "5_assists_pooled": {
+     "props": 881,
+     "games": 72,
+     "diff": 0.0009699132515895345,
+     "se": 0.0010251506889745801,
+     "brier_current": 0.24663777304713705,
+     "brier_version": 0.24760768629872656,
+     "over_rate": 0.48354143019296253,
+     "says_current": 0.4971427015938103,
+     "says_version": 0.4947681380004372,
+     "murphy": {
+      "current": {
+       "brier": 0.24663777304713705,
+       "reliability": 0.0017532336175092953,
+       "resolution": 0.005084501324443047,
+       "uncertainty": 0.24972911547990684
+      },
+      "candidate": {
+       "brier": 0.24760768629872656,
+       "reliability": 0.0005495589411468583,
+       "resolution": 0.0026227006438722493,
+       "uncertainty": 0.24972911547990684
+      },
+      "change": {
+       "brier": 0.0009699132515895159,
+       "reliability": -0.001203674676362437,
+       "resolution": -0.0024618006805707977
+      }
+     }
+    },
+    "6_threes_pooled": {
+     "props": 836,
+     "games": 72,
+     "diff": -0.00028812404438594984,
+     "se": 0.000757871987518198,
+     "brier_current": 0.24730899905695042,
+     "brier_version": 0.24702087501256445,
+     "over_rate": 0.4772727272727273,
+     "says_current": 0.4727640223416036,
+     "says_version": 0.47804410544165743,
+     "murphy": {
+      "current": {
+       "brier": 0.24730899905695042,
+       "reliability": 0.0022550572823699885,
+       "resolution": 0.005177057966984575,
+       "uncertainty": 0.24948347107438015
+      },
+      "candidate": {
+       "brier": 0.24702087501256445,
+       "reliability": 0.0012712518123508256,
+       "resolution": 0.005546264010458525,
+       "uncertainty": 0.24948347107438015
+      },
+      "change": {
+       "brier": -0.00028812404438596784,
+       "reliability": -0.0009838054700191628,
+       "resolution": 0.00036920604347394966
+      }
+     }
+    }
+   },
+   "better": {
+    "1_all_2025": true,
+    "2_all_2026": true,
+    "3_points_pooled": true,
+    "4_rebounds_pooled": true,
+    "5_assists_pooled": false,
+    "6_threes_pooled": true
+   },
+   "passes_tuning": false
+  },
+  "B": {
+   "measures": {
+    "1_all_2025": {
+     "props": 2276,
+     "games": 45,
+     "diff": -0.0004173760344392216,
+     "se": 0.00039220198244569203,
+     "brier_current": 0.24617530074328212,
+     "brier_version": 0.24575792470884295,
+     "over_rate": 0.4916520210896309,
+     "says_current": 0.49034659420099824,
+     "says_version": 0.49230412759797304,
+     "murphy": {
+      "current": {
+       "brier": 0.24617530074328212,
+       "reliability": 0.00041581078338192044,
+       "resolution": 0.0038735751455365648,
+       "uncertainty": 0.24993031124811202
+      },
+      "candidate": {
+       "brier": 0.24575792470884295,
+       "reliability": 0.00040964839231808593,
+       "resolution": 0.003832944594161082,
+       "uncertainty": 0.24993031124811202
+      },
+      "change": {
+       "brier": -0.0004173760344391708,
+       "reliability": -6.162391063834513e-06,
+       "resolution": -4.0630551375482864e-05
+      }
+     }
+    },
+    "2_all_2026": {
+     "props": 1295,
+     "games": 27,
+     "diff": -0.001392926939607137,
+     "se": 0.0008454524923094299,
+     "brier_current": 0.25005892580731626,
+     "brier_version": 0.24866599886770913,
+     "over_rate": 0.4725868725868726,
+     "says_current": 0.4851563859096135,
+     "says_version": 0.48739685305572766,
+     "murphy": {
+      "current": {
+       "brier": 0.25005892580731626,
+       "reliability": 0.0015463419826396926,
+       "resolution": 0.001999508315461001,
+       "uncertainty": 0.24924852044543164
+      },
+      "candidate": {
+       "brier": 0.24866599886770913,
+       "reliability": 0.0008819239674315743,
+       "resolution": 0.0020394986617462097,
+       "uncertainty": 0.24924852044543164
+      },
+      "change": {
+       "brier": -0.0013929269396071309,
+       "reliability": -0.0006644180152081184,
+       "resolution": 3.999034628520857e-05
+      }
+     }
+    },
+    "3_points_pooled": {
+     "props": 927,
+     "games": 72,
+     "diff": -0.0022315075342008877,
+     "se": 0.0008342143753494298,
+     "brier_current": 0.2515741241741781,
+     "brier_version": 0.24934261663997728,
+     "over_rate": 0.49514563106796117,
+     "says_current": 0.4961611767091852,
+     "says_version": 0.4981534805217348,
+     "murphy": {
+      "current": {
+       "brier": 0.2515741241741781,
+       "reliability": 0.0037551370002808075,
+       "resolution": 0.0026339567727383106,
+       "uncertainty": 0.24997643510227166
+      },
+      "candidate": {
+       "brier": 0.24934261663997728,
+       "reliability": 6.036721603577605e-05,
+       "resolution": 0.0002345504619266351,
+       "uncertainty": 0.24997643510227166
+      },
+      "change": {
+       "brier": -0.002231507534200844,
+       "reliability": -0.0036947697842450314,
+       "resolution": -0.0023994063108116756
+      }
+     }
+    },
+    "4_rebounds_pooled": {
+     "props": 927,
+     "games": 72,
+     "diff": -0.0008556466857471318,
+     "se": 0.0006937372896733954,
+     "brier_current": 0.2447398910858503,
+     "brier_version": 0.24388424440010317,
+     "over_rate": 0.48220064724919093,
+     "says_current": 0.4866790879862776,
+     "says_version": 0.49075962287123226,
+     "murphy": {
+      "current": {
+       "brier": 0.2447398910858503,
+       "reliability": 0.001479987186320744,
+       "resolution": 0.005724337117993948,
+       "uncertainty": 0.2496831830416523
+      },
+      "candidate": {
+       "brier": 0.24388424440010317,
+       "reliability": 0.0013015384094456522,
+       "resolution": 0.006944160630887383,
+       "uncertainty": 0.2496831830416523
+      },
+      "change": {
+       "brier": -0.0008556466857471134,
+       "reliability": -0.00017844877687509192,
+       "resolution": 0.0012198235128934344
+      }
+     }
+    },
+    "5_assists_pooled": {
+     "props": 881,
+     "games": 72,
+     "diff": 0.0003805143387059199,
+     "se": 0.000567178211176375,
+     "brier_current": 0.24663777304713705,
+     "brier_version": 0.24701828738584294,
+     "over_rate": 0.48354143019296253,
+     "says_current": 0.4971427015938103,
+     "says_version": 0.49711611944453965,
+     "murphy": {
+      "current": {
+       "brier": 0.24663777304713705,
+       "reliability": 0.0017532336175092953,
+       "resolution": 0.005084501324443047,
+       "uncertainty": 0.24972911547990684
+      },
+      "candidate": {
+       "brier": 0.24701828738584294,
+       "reliability": 0.0008284648994189089,
+       "resolution": 0.0036538978311507187,
+       "uncertainty": 0.24972911547990684
+      },
+      "change": {
+       "brier": 0.00038051433870589513,
+       "reliability": -0.0009247687180903864,
+       "resolution": -0.0014306034932923283
+      }
+     }
+    },
+    "6_threes_pooled": {
+     "props": 836,
+     "games": 72,
+     "diff": -0.0002718055163672396,
+     "se": 0.0002982450770012026,
+     "brier_current": 0.24730899905695042,
+     "brier_version": 0.24703719354058315,
+     "over_rate": 0.4772727272727273,
+     "says_current": 0.4727640223416036,
+     "says_version": 0.47485809933520795,
+     "murphy": {
+      "current": {
+       "brier": 0.24730899905695042,
+       "reliability": 0.0022550572823699885,
+       "resolution": 0.005177057966984575,
+       "uncertainty": 0.24948347107438015
+      },
+      "candidate": {
+       "brier": 0.24703719354058315,
+       "reliability": 0.0023748771420517333,
+       "resolution": 0.0040736957177424085,
+       "uncertainty": 0.24948347107438015
+      },
+      "change": {
+       "brier": -0.00027180551636726835,
+       "reliability": 0.0001198198596817448,
+       "resolution": -0.001103362249242167
+      }
+     }
+    }
+   },
+   "better": {
+    "1_all_2025": true,
+    "2_all_2026": true,
+    "3_points_pooled": true,
+    "4_rebounds_pooled": true,
+    "5_assists_pooled": false,
+    "6_threes_pooled": true
+   },
+   "passes_tuning": false
+  }
+ },
+ "pooled": {
+  "A": {
+   "props": 3571,
+   "games": 72,
+   "diff": -0.0006890953982176926,
+   "se": 0.0005910334327643231,
+   "brier_current": 0.24758367219607524,
+   "brier_version": 0.24689457679785753,
+   "over_rate": 0.4847381685802296,
+   "says_current": 0.4884643988110954,
+   "says_version": 0.49178007198875406,
+   "murphy": {
+    "current": {
+     "brier": 0.24758367219607524,
+     "reliability": 0.0006164390437140452,
+     "resolution": 0.003076383058833717,
+     "uncertainty": 0.24976707650171448
+    },
+    "candidate": {
+     "brier": 0.24689457679785753,
+     "reliability": 0.00026782502401730395,
+     "resolution": 0.0029955676559246607,
+     "uncertainty": 0.24976707650171448
+    },
+    "change": {
+     "brier": -0.0006890953982177095,
+     "reliability": -0.0003486140196967412,
+     "resolution": -8.081540290905609e-05
+    }
+   }
+  },
+  "B": {
+   "props": 3571,
+   "games": 72,
+   "diff": -0.0007711532459184851,
+   "se": 0.0003945493968941666,
+   "brier_current": 0.24758367219607524,
+   "brier_version": 0.24681251895015674,
+   "over_rate": 0.4847381685802296,
+   "says_current": 0.4884643988110954,
+   "says_version": 0.49052453629799886,
+   "murphy": {
+    "current": {
+     "brier": 0.24758367219607524,
+     "reliability": 0.0006164390437140452,
+     "resolution": 0.003076383058833717,
+     "uncertainty": 0.24976707650171448
+    },
+    "candidate": {
+     "brier": 0.24681251895015674,
+     "reliability": 0.00038934487287222466,
+     "resolution": 0.0030717836529133374,
+     "uncertainty": 0.24976707650171448
+    },
+    "change": {
+     "brier": -0.0007711532459185044,
+     "reliability": -0.0002270941708418205,
+     "resolution": -4.599405920379437e-06
+    }
+   }
+  },
+  "model": {
+   "props": 3571,
+   "games": 72,
+   "diff": 0.008477624569039097,
+   "se": 0.0015646373555953266,
+   "brier_current": 0.24758367219607524,
+   "brier_version": 0.2560612967651143,
+   "over_rate": 0.4847381685802296,
+   "says_current": 0.4884643988110954,
+   "says_version": 0.480727828063225,
+   "murphy": {
+    "current": {
+     "brier": 0.24758367219607524,
+     "reliability": 0.0006164390437140452,
+     "resolution": 0.003076383058833717,
+     "uncertainty": 0.24976707650171448
+    },
+    "candidate": {
+     "brier": 0.2560612967651143,
+     "reliability": 0.007672110084974444,
+     "resolution": 0.0022693396652787605,
+     "uncertainty": 0.24976707650171448
+    },
+    "change": {
+     "brier": 0.008477624569039055,
+     "reliability": 0.007055671041260399,
+     "resolution": -0.0008070433935549563
+    }
+   }
+  },
+  "B_minus_A": {
+   "props": 3571,
+   "games": 72,
+   "diff": -8.205784770079265e-05,
+   "se": 0.0003050037354593718,
+   "brier_current": 0.24689457679785753,
+   "brier_version": 0.24681251895015674,
+   "over_rate": 0.4847381685802296,
+   "says_current": 0.49178007198875406,
+   "says_version": 0.49052453629799886,
+   "murphy": {
+    "current": {
+     "brier": 0.24689457679785753,
+     "reliability": 0.00026782502401730395,
+     "resolution": 0.0029955676559246607,
+     "uncertainty": 0.24976707650171448
+    },
+    "candidate": {
+     "brier": 0.24681251895015674,
+     "reliability": 0.00038934487287222466,
+     "resolution": 0.0030717836529133374,
+     "uncertainty": 0.24976707650171448
+    },
+    "change": {
+     "brier": -8.205784770079494e-05,
+     "reliability": 0.00012151984885492071,
+     "resolution": 7.621599698867665e-05
+    }
+   }
+  }
+ },
+ "to_holdout": null,
+ "props_check": {
+  "model": {
+   "sides": 2168,
+   "won": 1120,
+   "lost": 1048,
+   "return": -0.0033615681109108657,
+   "se": 0.02380461837597734
+  },
+  "current": {
+   "sides": 610,
+   "won": 311,
+   "lost": 299,
+   "return": -0.007227360516062563,
+   "se": 0.04578253819034861
+  },
+  "A": {
+   "sides": 46,
+   "won": 25,
+   "lost": 21,
+   "return": 0.12784217116656685,
+   "se": 0.12466756529427053
+  },
+  "B": {
+   "sides": 154,
+   "won": 80,
+   "lost": 74,
+   "return": 0.029298588725535746,
+   "se": 0.07454126622446003
+  }
+ }
+}

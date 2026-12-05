@@ -594,3 +594,15 @@ this-season level from earlier games' results (B) or closing totals (C), K = 25,
 to +0.037 pts) because the level hurts once market ratings exist; on the 462 tuning games without market ratings B25
 cut the miss from 16.32 to 15.62 (reported only, not judged). The model total stays hidden (decision 0.4); nothing
 changed on the board.
+
+### NBA prop picks priced from the market's no-vig, or a capped blend (Dec 5, 2026, fix E8): trade-off, 5 of 6 (`experiments/e8_books_price_nba.py`)
+
+Plan: Project doc `claude/plan-e8-books-price-props-2026-12-05.md` (football pieces in rhyman7/fb-value-board);
+results `claude/e8-books-price-props-results-2026-12-05.md`, `experiments/out/e8_books_price_nba.json` (run twice,
+identical). The prop-pick chance today is 0.3 x model + 0.7 x the market's no-vig. Versions: **A** the market's no-vig
+alone (power method on the median prices); **B** A moved 20% toward the model, at most 3 points. Past props 2024-25
+and 2025-26 (3,571 at the consensus line; 94.9% of quoted player-nights matched a projection). Brier, version minus
+current: all stats 2024-25 A -0.00007 ± 0.00068, B -0.0004 ± 0.0004; 2025-26 A -0.0018 ± 0.0011, B -0.0014 ±
+0.0009; points, rebounds and threes better for both; **assists worse for both** (A +0.0010 ± 0.0010, B +0.0004 ±
+0.0006). 5 of 6 each, so neither went to the holdout; a trade-off that waits (decision 0.3). The model alone is far
+worse (+0.0085 ± 0.0016). Nothing changed on the board; picks stay 30% model, 70% market.
