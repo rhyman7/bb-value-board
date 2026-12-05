@@ -16,6 +16,9 @@ name: NBA pre-tip updates
 # Since Dec 4, 2026 (fix C4) each run also freezes Past nights snapshots (NBA and college) for games in
 # its window, and reads prop lines for any game that has none (about 10 credits a game, only when the
 # board build missed it). See nbamodel/pretip.py and nbamodel/pretip_props.py.
+# Since Dec 5, 2026 (fix B6) each run also reads the closing prices of today's prop picks for games
+# tipping within 35 minutes (nbamodel/prop_close.py: one call per game naming ten books with Pinnacle,
+# 1 credit per prop market with a pick, plus Kalshi's rungs when a pick is there; about 500-1,000 a month).
 on:
   workflow_run:
     workflows: ["Update NBA and college boards"]
@@ -69,7 +72,7 @@ jobs:
           # fix C5: tip times decide, not the clock. Nothing to do unless a game tips before the end + 3.5 h
           if ! python scripts/watchdog.py --loop-due "$stop"; then echo "no game tips while this loop would run"; exit 0; fi
           # the files a run writes (fix C4 added Past nights, prop lines, picks and the props-read log)
-          FILES="docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa docs/archive/nba docs/archive/cbb docs/players/nba_log.csv docs/lines/nba_prop_picks.csv docs/nba/prop_picks.json docs/lines/nba_props_reads.csv docs/lines/nba_soft.csv docs/feed/nba.json docs/nba/props_coverage.json"
+          FILES="docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa docs/archive/nba docs/archive/cbb docs/players/nba_log.csv docs/lines/nba_prop_picks.csv docs/nba/prop_picks.json docs/lines/nba_props_reads.csv docs/lines/nba_soft.csv docs/feed/nba.json docs/nba/props_coverage.json docs/lines/nba_prop_closes.csv"
           stage() { for f in $FILES; do git add "$f" 2>/dev/null || true; done; }
           while [ "$(date -u +%s)" -lt "$stop" ]; do
             git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }   # the board update may have changed the feed

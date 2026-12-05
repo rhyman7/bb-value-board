@@ -173,9 +173,11 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 - **Prop coverage (fix C3, Dec 4, 2026).** `scripts/props_coverage.py` writes
   `docs/nba/props_coverage.json` after each build and each pre-tip step: per NBA game on the feed,
   how many players have prop lines, when the pre-tip loop last read them, the build time and the
-  newest read. No closing prop prices are kept until fix B6 (`close: not_kept`). Its `judge()` holds
-  the rules (lines missing from 90 minutes before tip); the status page (rhyman7.github.io/status/)
-  repeats them in JavaScript, so change both together. The Watchdog raises, once, each NBA game that
+  newest read, and how many of the game's prop picks have a closing price (`picks`, `picks_closed`,
+  `close_read`; fix B6). Its `judge()` holds the rules (lines missing from 90 minutes before tip;
+  close `ok`, `partial`, `pending`, `missed` or `no_picks`); the status page (rhyman7.github.io/status/)
+  repeats them in JavaScript, so change both together (its close row still says "not recorded until
+  fix B6" until that page is updated, mockup first). The Watchdog raises, once, each NBA game that
   tipped since its previous run with no prop lines: its last step fails so GitHub emails, and the
   chain carries on.
 - **Past nights snapshots are also frozen by the pre-tip loop (fix C4, Dec 4, 2026)**: every run
@@ -187,6 +189,19 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   most once an hour per game, each read in `docs/lines/nba_props_reads.csv`. It makes no prop picks
   for a game whose teams' injury list changed since the build's player projections (the feed's
   `outIds`). It is not a closing read; games with lines are not read again.
+- **Every NBA prop pick gets a closing price (fix B6, Dec 5, 2026; records only).** Each pre-tip run
+  reads, for games tipping within 35 minutes whose picks have no close yet, one Odds API call per game
+  naming ten books (Pinnacle, the picks' books, DraftKings, FanDuel, then other US books; ten named
+  books cost one region) and only the prop markets with a pick, plus Kalshi's alternate rungs when a
+  pick is at Kalshi (`nbamodel/prop_close.py`). One row per pick is appended to
+  `docs/lines/nba_prop_closes.csv`: the same book's price at the pick's line (or its new line if it
+  moved), the same at Ryan's book, Pinnacle's line, prices and no-vig chance (power method, only when
+  its line is the pick's), the US books' median close at the pick's line and its no-vig chance, and
+  CLV in points of chance (no-vig close minus 1 / decimal price; pushes ignored). The morning grade
+  adds a `clv` block to `docs/nba/prop_picks.json` (no page shows it yet). About 3 credits a game with
+  picks, roughly 500-1,000 a month. `python -m nbamodel.prop_close [since]` prints coverage. A pick
+  made after its game's close read gets its own read on the next run before tip; after tip there is
+  no close. Nothing here changes a pick, a chance or a page.
 - **A build and the pre-tip loop can clash** on the same files: the build settles it with
   `scripts/resolve_clash.py` (newer snapshot per game, else the build's copy); the loop starts
   again from the build's commit. A new file either one writes goes in that script's rules and in

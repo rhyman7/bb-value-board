@@ -7,6 +7,7 @@ stopped on the clash; it settles every clashing file and stages it, and the call
 
 - a Past nights file (docs/archive/<league>/<date>.json): both copies merged, each game keeping its
   newer snapshot and any grade (archive.merge_nights);
+- docs/lines/nba_prop_closes.csv (fix B6) is written by the loop only, so a build never clashes on it;
 - anything else: the build's copy (in a rebase, the commit being replayed is "theirs"), since the
   build has just rewritten it whole from newer inputs.
 

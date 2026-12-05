@@ -17,6 +17,8 @@ Every 30 minutes in the hours before tip-off (GitHub Actions, .github/workflows/
    ESPN's line now and the college build's numbers (freeze_cbb). Each run rewrites the snapshot,
    so the last one before tip is at most about 30 minutes old.
 5. Read prop lines for any game in the window that has none (pretip_props.py).
+6. Read the closing prices of today's prop picks for games tipping within 35 minutes
+   (prop_close.py, fix B6, Dec 5, 2026): one row per pick in docs/lines/nba_prop_closes.csv.
 
 Grading (grade(), each morning from the main update): for every time news moved the model by
 NEWS_MIN points or more, the line at that moment versus the last line logged before tip. If the
@@ -91,6 +93,7 @@ def run(now=None):
         print("injury report not read or empty; nothing logged; frozen with the build's model margin")
         _freeze_nba(now, feed, soon, {})
         _props(now, soon, None, season)
+        _closes(now, soon)
         return 0
     # who is out, per game: the list, less anyone in a posted starting five (pipeline.game_outs)
     outs = game_outs(soon, inj, injury_returns(), now)
@@ -158,6 +161,7 @@ def run(now=None):
     print(f"{len(rows)} games logged; injury report {'changed' if news else 'unchanged'}; model moved {'yes' if hit else 'no'}; lines {'read' if lines else 'not read'}")
     _freeze_nba(now, feed, soon, margins)
     _props(now, soon, inj, season)
+    _closes(now, soon)
     return len(rows)
 
 
@@ -195,6 +199,14 @@ def _props(now, soon, inj, season):
         pretip_props.run(now, soon, FEED, inj, season)
     except Exception as e:
         print("pre-tip props failed:", repr(e))
+
+
+def _closes(now, soon):
+    try:
+        from . import prop_close
+        prop_close.run(now, soon)
+    except Exception as e:
+        print("prop closes failed:", repr(e))
 
 
 def freeze_cbb(now=None):

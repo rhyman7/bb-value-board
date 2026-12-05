@@ -9,7 +9,9 @@ Backtest (experiments/props_value.py, 2024-25 and 2025-26): betting every positi
 even, +0.1% +/- 2.6% over 1,541 bets. So these are tracked, not proven.
 
 Logged to docs/lines/nba_prop_picks.csv (a later run the same day replaces that day's picks) and
-graded every morning into docs/nba/prop_picks.json with tonight's list.
+graded every morning into docs/nba/prop_picks.json with tonight's list. Closing prices are read by
+the pre-tip loop (nbamodel/prop_close.py, fix B6) into docs/lines/nba_prop_closes.csv; the record's
+`clv` block summarises them (no page shows it yet).
 """
 from __future__ import annotations
 
@@ -150,5 +152,18 @@ def grade(season, day, tonight):
                              "by_stat": {s: _record(g) for s, g in m.groupby("stat")},
                              "last_night_picks": m[m.date == last][["name", "team", "stat", "side", "line", "price", "book",
                                                                    "edge", "actual", "res"]].to_dict("records")}
+    try:                                    # fix B6: closing line value of every pick with a close row
+        from . import prop_close
+        if prop_close.CLOSES.exists() and LOG.exists():
+            c = pd.read_csv(prop_close.CLOSES, dtype={"game_id": str, "athlete_id": str})
+            lg = pd.read_csv(LOG, dtype={"game_id": str, "athlete_id": str})
+            k = ["date", "game_id", "athlete_id", "stat", "side", "line"]
+            c = c.drop_duplicates(k, keep="first")
+            j = lg.merge(c[k + ["clv_pin", "clv_books", "price_move", "clv_pin_my", "clv_books_my"]], on=k, how="inner")
+            if len(j):
+                out["clv"] = {"picks": int(len(lg)), "with_close": int(len(j)), "since": str(c.date.min()),
+                              **prop_close.summary(j)}
+    except Exception as e:
+        print("prop picks CLV not summarised:", repr(e))
     OUT.write_text(json.dumps(out, indent=1, allow_nan=False, default=float))
     return out
