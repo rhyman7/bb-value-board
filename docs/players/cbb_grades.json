@@ -180,19 +180,6 @@
    "a_threes": 3.0
   },
   {
-   "name": "Isaiah Howard",
-   "team": "GRAM",
-   "opp": "TNST",
-   "p_points": 16.1,
-   "a_points": 11.0,
-   "p_rebounds": 3.7,
-   "a_rebounds": 2.0,
-   "p_assists": 3.9,
-   "a_assists": 5.0,
-   "p_threes": 1.3,
-   "a_threes": 1.0
-  },
-  {
    "name": "Michael Wilson Jr.",
    "team": "CAN",
    "opp": "RID",
@@ -204,6 +191,19 @@
    "a_assists": 2.0,
    "p_threes": 1.0,
    "a_threes": 2.0
+  },
+  {
+   "name": "Isaiah Howard",
+   "team": "GRAM",
+   "opp": "TNST",
+   "p_points": 16.1,
+   "a_points": 11.0,
+   "p_rebounds": 3.7,
+   "a_rebounds": 2.0,
+   "p_assists": 3.9,
+   "a_assists": 5.0,
+   "p_threes": 1.3,
+   "a_threes": 1.0
   },
   {
    "name": "Cooper Kesler",
@@ -232,16 +232,16 @@
    "a_threes": 2.0
   },
   {
-   "name": "Robert Hinton",
-   "team": "HARV",
-   "opp": "DUKE",
+   "name": "Patrick Ngongba II",
+   "team": "DUKE",
+   "opp": "HARV",
    "p_points": 15.1,
-   "a_points": 11.0,
-   "p_rebounds": 4.2,
+   "a_points": 18.0,
+   "p_rebounds": 7.6,
    "a_rebounds": 6.0,
-   "p_assists": 2.1,
-   "a_assists": 2.0,
-   "p_threes": 1.0,
+   "p_assists": 3.0,
+   "a_assists": 3.0,
+   "p_threes": 0.5,
    "a_threes": 0.0
   }
  ]
