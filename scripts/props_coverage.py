@@ -5,13 +5,17 @@
 
 For each NBA game on the feed (docs/feed/nba.json): how many players have prop lines in
 docs/players/nba_log.csv, when the pre-tip loop last read lines for it (docs/lines/nba_props_reads.csv,
-fix C4), the board's build time and the newest prop read. NBA keeps no closing prop prices until fix
-B6, so every game's close is "not_kept". Reads files only, no Odds API calls. Run at the end of the
+fix C4), the board's build time and the newest prop read, and (fix B6, Dec 5, 2026) how many of the
+game's prop picks have a closing price in docs/lines/nba_prop_closes.csv and when it was read.
+Reads files only, no Odds API calls. Run at the end of the
 board update and by the pre-tip loop; a failure never stops them.
 
 Rules (`judge`; the status page at rhyman7.github.io/status/ repeats them, change both together):
 lines "ok" when any player has a line; "missing" once the game is 90 minutes from tip or later
-without any (the props backstop should have started a build by then); else "pending".
+without any (the props backstop should have started a build by then); else "pending". Close (fix
+B6): "no_picks" for a game with no prop picks; "ok" when every pick has a close row; "partial" when
+some do; before tip "pending"; after tip with none, "missed". The status page still shows its
+pre-B6 row until its own update.
 """
 from __future__ import annotations
 
@@ -69,14 +73,50 @@ def build(root: Path = ROOT) -> dict:
                     reads[gid] = t
                 if t and (newest is None or t > newest):
                     newest = t
+    picks: dict[str, int] = {}
+    pk = root / "docs" / "lines" / "nba_prop_picks.csv"
+    keys = []
+    if pk.exists():
+        with pk.open(newline="") as f:
+            for r in csv.DictReader(f):
+                gid = str(r.get("game_id"))
+                if gid in want:
+                    picks[gid] = picks.get(gid, 0) + 1
+                    keys.append((gid, _pick_key(r)))
+    closed_at: dict[str, datetime] = {}
+    done = set()
+    cp = root / "docs" / "lines" / "nba_prop_closes.csv"
+    if cp.exists():
+        with cp.open(newline="") as f:
+            for r in csv.DictReader(f):
+                gid = str(r.get("game_id"))
+                t = _t(r.get("closed_at"))
+                if gid in want:
+                    done.add(_pick_key(r))
+                    if t and (gid not in closed_at or t > closed_at[gid]):
+                        closed_at[gid] = t
+    closed: dict[str, int] = {}
+    for gid, k in keys:
+        if k in done:
+            closed[gid] = closed.get(gid, 0) + 1
     built = _t(feed.get("generatedAt"))
     if lines and built and (newest is None or built > newest):
         newest = built                    # the build read the lines it logged
     out = [{"id": str(g.get("id")), "date": g.get("date"), "label": f"{g.get('away')} at {g.get('home')}",
             "tip": _iso(_t(g.get("tip"))), "players_with_lines": lines.get(str(g.get("id")), 0),
-            "pretip_read": _iso(reads.get(str(g.get("id"))))} for g in games]
+            "pretip_read": _iso(reads.get(str(g.get("id")))),
+            "picks": picks.get(str(g.get("id")), 0), "picks_closed": closed.get(str(g.get("id")), 0),
+            "close_read": _iso(closed_at.get(str(g.get("id"))))} for g in games]
     return {"written": _iso(datetime.now(UTC)), "rules": RULES, "board_built": _iso(built),
-            "newest_price": _iso(newest), "close": "not_kept", "games": out}
+            "newest_price": _iso(newest), "close": "kept", "games": out}
+
+
+def _pick_key(r) -> tuple:
+    try:
+        line = float(r.get("line"))
+    except (TypeError, ValueError):
+        line = None
+    return (r.get("date"), str(r.get("game_id")), str(r.get("athlete_id")), r.get("stat"), r.get("side"), line)
 
 
 def judge(game: dict, now: datetime) -> dict:
@@ -87,7 +127,18 @@ def judge(game: dict, now: datetime) -> dict:
         state = "missing"
     else:
         state = "pending"
-    return {"lines": state, "close": "not_kept"}
+    n, c = game.get("picks", 0), game.get("picks_closed", 0)
+    if not n:
+        close = "no_picks"
+    elif c >= n:
+        close = "ok"
+    elif c:
+        close = "partial"
+    elif tip and tip > now:
+        close = "pending"
+    else:
+        close = "missed"
+    return {"lines": state, "close": close}
 
 
 def main() -> int:

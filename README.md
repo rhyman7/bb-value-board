@@ -190,6 +190,15 @@ best price at those two for the same bet (`my_price`, `my_book`, `my_edge`, from
 `mine_*` fields), and a **My books only** switch keeps the picks that clear the bar there, at that
 price. The record is split the same way (`record.by_books`). The blend and the 3% bar are unchanged;
 
+**NBA prop picks: closing prices (fix B6, Dec 5, 2026; `nbamodel/prop_close.py`; records only).** The picks
+stored no closing price, so closing line value couldn't be measured. Each pre-tip run now reads, for
+games tipping within 35 minutes, the prices of every open pick once more: the same book at the pick's
+line, Ryan's book, Pinnacle (line, prices, no-vig chance) and the US books' median close at the pick's
+line, one row per pick in `docs/lines/nba_prop_closes.csv`, with CLV in points of chance (no-vig close
+minus the chance the pick's price needed). The morning grade summarises it in `docs/nba/prop_picks.json`
+(`clv`: mean, standard error and share that beat the close, against Pinnacle and the books, plus the
+same-book price move). No page shows it yet; picks before Dec 5 have no close and are not backfilled.
+
 **Small fixes from the outside review (Dec 3, 2026; `tests/test_small_fixes.py`, `tests/test_proppicks.py`).**
 - **Vig on the prop picks is removed by the power method** (`proppicks.no_vig_power`, as football does):
   dividing each side by their sum overstated long underdogs by 1.6 to 2.4 points. Even prices are

@@ -16,9 +16,9 @@ window (pretip.WINDOW_HOURS) that has no prop line in today's player log:
   projections that predate the news would show edges that aren't there. Those games get their
   lines logged and no picks ("held" in the reads log).
 
-Games that already have lines are not read again: this is not a closing read (a closing price for
-each pick is fix B6). scripts/props_backstop.py still runs after this and starts a build only if
-a game near tip is still without lines.
+Games that already have lines are not read again: this is not a closing read (the closing price of
+each pick is read by nbamodel/prop_close.py, fix B6). scripts/props_backstop.py still runs after
+this and starts a build only if a game near tip is still without lines.
 """
 from __future__ import annotations
 
