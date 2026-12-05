@@ -1,0 +1,493 @@
+{
+ "rule": "Fix E7: does a this-season level fix the NBA model total running high? (Dec 5, 2026)\n\nPlan, saved before any scoring: CFB/NFL Model project doc `claude/plan-nba-totals-bias-2026-12-05.md`.\n\nRule (as written there):\n- Versions add a this-season level to the walk-forward model total. For a game on date d in season s,\n  over the n games of season s played before d:\n    B(K), level from results: m_total + sum(final - m_total) / (n + K)\n    C(K), level from the market: m_total + sum(close - m_total) / (n + K), over earlier games with a close\n  K in {25, 100, 400}: six candidates.\n- Measures (6), on graded games with a hoopR close: 1 average miss vs final (lower), 2 squared miss\n  (lower), 3 O/U on the model's side vs the close (higher), 4 the same vs the line (Odds API morning\n  consensus, median across books), 5 market weight vs the close (higher), 6 market weight vs the line.\n  SEs: 1-4 paired by game; 5-6 the difference bootstrapped over game dates (1,000, seed 7).\n- Tuning 2021-23, holdout 2024-26. A candidate reaches the holdout only if better on all 6 tuning\n  measures; tie-break lowest tuning average miss; only the chosen one is read on the holdout.\n- Kept only if better on all 6 on tuning and holdout, each holdout gain >= 1 SE. Otherwise a\n  trade-off (it waits) or not kept.\n\n    python -m experiments.nba_totals_level_test     # writes experiments/out/nba_totals_level/results.json\n",
+ "sample_accounting": {
+  "2021": {
+   "backtest_games": 1080,
+   "with_close": 1070,
+   "with_market_ratings": 927,
+   "odds_events": 1090,
+   "odds_matched_to_schedule": 1090,
+   "graded_with_close": 1070,
+   "graded_with_line": 1070,
+   "pct_with_line": 100.0
+  },
+  "2022": {
+   "backtest_games": 1230,
+   "with_close": 1229,
+   "with_market_ratings": 1076,
+   "odds_events": 1236,
+   "odds_matched_to_schedule": 1236,
+   "graded_with_close": 1229,
+   "graded_with_line": 1229,
+   "pct_with_line": 100.0
+  },
+  "2023": {
+   "backtest_games": 1230,
+   "with_close": 1229,
+   "with_market_ratings": 1072,
+   "odds_events": 1235,
+   "odds_matched_to_schedule": 1235,
+   "graded_with_close": 1229,
+   "graded_with_line": 1227,
+   "pct_with_line": 99.8
+  },
+  "2024": {
+   "backtest_games": 1231,
+   "with_close": 1231,
+   "with_market_ratings": 1074,
+   "odds_events": 1232,
+   "odds_matched_to_schedule": 1232,
+   "graded_with_close": 1231,
+   "graded_with_line": 1231,
+   "pct_with_line": 100.0
+  },
+  "2025": {
+   "backtest_games": 1231,
+   "with_close": 1231,
+   "with_market_ratings": 1080,
+   "odds_events": 1233,
+   "odds_matched_to_schedule": 1233,
+   "graded_with_close": 1231,
+   "graded_with_line": 1231,
+   "pct_with_line": 100.0
+  },
+  "2026": {
+   "backtest_games": 1231,
+   "with_close": 1231,
+   "with_market_ratings": 1075,
+   "odds_events": 1235,
+   "odds_matched_to_schedule": 1235,
+   "graded_with_close": 1231,
+   "graded_with_line": 1231,
+   "pct_with_line": 100.0
+  }
+ },
+ "median_hours_line_before_tip": 8.8,
+ "tuning": {
+  "B25": {
+   "1_avg_miss": {
+    "diff": 0.03691,
+    "se": 0.05108,
+    "better": "lower",
+    "is_better": false,
+    "z": 0.72
+   },
+   "2_sq_miss": {
+    "diff": 1.04239,
+    "se": 2.00893,
+    "better": "lower",
+    "is_better": false,
+    "z": 0.52
+   },
+   "3_ou_vs_close": {
+    "diff": 0.0034,
+    "se": 0.01513,
+    "better": "higher",
+    "is_better": true,
+    "z": 0.22
+   },
+   "4_ou_vs_line": {
+    "diff": -0.00227,
+    "se": 0.01562,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.15
+   },
+   "5_weight_vs_close": {
+    "diff": 0.03393,
+    "se": 0.05333,
+    "better": "higher",
+    "is_better": true,
+    "z": 0.64
+   },
+   "6_weight_vs_line": {
+    "diff": 0.03185,
+    "se": 0.05865,
+    "better": "higher",
+    "is_better": true,
+    "z": 0.54
+   }
+  },
+  "B100": {
+   "1_avg_miss": {
+    "diff": 0.02727,
+    "se": 0.04027,
+    "better": "lower",
+    "is_better": false,
+    "z": 0.68
+   },
+   "2_sq_miss": {
+    "diff": 0.69657,
+    "se": 1.56122,
+    "better": "lower",
+    "is_better": false,
+    "z": 0.45
+   },
+   "3_ou_vs_close": {
+    "diff": 0.00113,
+    "se": 0.0138,
+    "better": "higher",
+    "is_better": true,
+    "z": 0.08
+   },
+   "4_ou_vs_line": {
+    "diff": -0.00454,
+    "se": 0.01431,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.32
+   },
+   "5_weight_vs_close": {
+    "diff": -0.00165,
+    "se": 0.04265,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.04
+   },
+   "6_weight_vs_line": {
+    "diff": -0.00366,
+    "se": 0.04661,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.08
+   }
+  },
+  "B400": {
+   "1_avg_miss": {
+    "diff": 0.01426,
+    "se": 0.02407,
+    "better": "lower",
+    "is_better": false,
+    "z": 0.59
+   },
+   "2_sq_miss": {
+    "diff": 0.34771,
+    "se": 0.91313,
+    "better": "lower",
+    "is_better": false,
+    "z": 0.38
+   },
+   "3_ou_vs_close": {
+    "diff": -0.00057,
+    "se": 0.01095,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.05
+   },
+   "4_ou_vs_line": {
+    "diff": -0.0051,
+    "se": 0.01133,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.45
+   },
+   "5_weight_vs_close": {
+    "diff": -0.02152,
+    "se": 0.0256,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.84
+   },
+   "6_weight_vs_line": {
+    "diff": -0.0231,
+    "se": 0.02764,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.84
+   }
+  },
+  "C25": {
+   "1_avg_miss": {
+    "diff": 0.01597,
+    "se": 0.03356,
+    "better": "lower",
+    "is_better": false,
+    "z": 0.48
+   },
+   "2_sq_miss": {
+    "diff": 0.29246,
+    "se": 1.2935,
+    "better": "lower",
+    "is_better": false,
+    "z": 0.23
+   },
+   "3_ou_vs_close": {
+    "diff": 0.0051,
+    "se": 0.01199,
+    "better": "higher",
+    "is_better": true,
+    "z": 0.43
+   },
+   "4_ou_vs_line": {
+    "diff": -0.00908,
+    "se": 0.01251,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.73
+   },
+   "5_weight_vs_close": {
+    "diff": -0.01542,
+    "se": 0.03596,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.43
+   },
+   "6_weight_vs_line": {
+    "diff": -0.0138,
+    "se": 0.03898,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.35
+   }
+  },
+  "C100": {
+   "1_avg_miss": {
+    "diff": 0.02253,
+    "se": 0.02749,
+    "better": "lower",
+    "is_better": false,
+    "z": 0.82
+   },
+   "2_sq_miss": {
+    "diff": 0.70282,
+    "se": 1.04683,
+    "better": "lower",
+    "is_better": false,
+    "z": 0.67
+   },
+   "3_ou_vs_close": {
+    "diff": 0.0034,
+    "se": 0.01085,
+    "better": "higher",
+    "is_better": true,
+    "z": 0.31
+   },
+   "4_ou_vs_line": {
+    "diff": -0.01134,
+    "se": 0.01126,
+    "better": "higher",
+    "is_better": false,
+    "z": -1.01
+   },
+   "5_weight_vs_close": {
+    "diff": -0.02701,
+    "se": 0.02935,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.92
+   },
+   "6_weight_vs_line": {
+    "diff": -0.02662,
+    "se": 0.03162,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.84
+   }
+  },
+  "C400": {
+   "1_avg_miss": {
+    "diff": 0.01911,
+    "se": 0.01718,
+    "better": "lower",
+    "is_better": false,
+    "z": 1.11
+   },
+   "2_sq_miss": {
+    "diff": 0.71084,
+    "se": 0.64477,
+    "better": "lower",
+    "is_better": false,
+    "z": 1.1
+   },
+   "3_ou_vs_close": {
+    "diff": -0.0017,
+    "se": 0.00865,
+    "better": "higher",
+    "is_better": false,
+    "z": -0.2
+   },
+   "4_ou_vs_line": {
+    "diff": -0.00964,
+    "se": 0.00909,
+    "better": "higher",
+    "is_better": false,
+    "z": -1.06
+   },
+   "5_weight_vs_close": {
+    "diff": -0.02655,
+    "se": 0.01817,
+    "better": "higher",
+    "is_better": false,
+    "z": -1.46
+   },
+   "6_weight_vs_line": {
+    "diff": -0.02675,
+    "se": 0.01947,
+    "better": "higher",
+    "is_better": false,
+    "z": -1.37
+   }
+  }
+ },
+ "tuning_levels": {
+  "m_total": {
+   "games": 3528,
+   "avg_miss": 14.751,
+   "minus_close": 0.55,
+   "minus_final": 0.09,
+   "ou_vs_close": "1696-1785",
+   "ou_vs_line": "1734-1748",
+   "weight_vs_close": -0.196,
+   "weight_vs_line": -0.145
+  },
+  "B25": {
+   "games": 3528,
+   "avg_miss": 14.788,
+   "minus_close": -1.0,
+   "minus_final": -1.46,
+   "ou_vs_close": "1702-1779",
+   "ou_vs_line": "1730-1752",
+   "weight_vs_close": -0.162,
+   "weight_vs_line": -0.113
+  },
+  "B100": {
+   "games": 3528,
+   "avg_miss": 14.779,
+   "minus_close": -0.69,
+   "minus_final": -1.16,
+   "ou_vs_close": "1698-1783",
+   "ou_vs_line": "1726-1756",
+   "weight_vs_close": -0.197,
+   "weight_vs_line": -0.148
+  },
+  "B400": {
+   "games": 3528,
+   "avg_miss": 14.766,
+   "minus_close": -0.2,
+   "minus_final": -0.66,
+   "ou_vs_close": "1695-1786",
+   "ou_vs_line": "1725-1757",
+   "weight_vs_close": -0.217,
+   "weight_vs_line": -0.168
+  },
+  "C25": {
+   "games": 3528,
+   "avg_miss": 14.767,
+   "minus_close": -0.7,
+   "minus_final": -1.17,
+   "ou_vs_close": "1705-1776",
+   "ou_vs_line": "1718-1764",
+   "weight_vs_close": -0.211,
+   "weight_vs_line": -0.159
+  },
+  "C100": {
+   "games": 3528,
+   "avg_miss": 14.774,
+   "minus_close": -0.49,
+   "minus_final": -0.96,
+   "ou_vs_close": "1702-1779",
+   "ou_vs_line": "1714-1768",
+   "weight_vs_close": -0.223,
+   "weight_vs_line": -0.171
+  },
+  "C400": {
+   "games": 3528,
+   "avg_miss": 14.771,
+   "minus_close": -0.12,
+   "minus_final": -0.58,
+   "ou_vs_close": "1693-1788",
+   "ou_vs_line": "1717-1765",
+   "weight_vs_close": -0.222,
+   "weight_vs_line": -0.172
+  },
+  "close": {
+   "avg_miss": 14.207
+  },
+  "line": {
+   "avg_miss": 14.303,
+   "games": 3526
+  }
+ },
+ "tuning_no_market_ratings": {
+  "m_total": {
+   "games": 462,
+   "avg_miss": 16.321,
+   "minus_close": 1.96,
+   "minus_final": 4.26,
+   "ou_vs_close": "198-258",
+   "ou_vs_line": "206-253",
+   "weight_vs_close": -0.585,
+   "weight_vs_line": -0.595
+  },
+  "B25": {
+   "games": 462,
+   "avg_miss": 15.615,
+   "minus_close": -0.04,
+   "minus_final": 2.26,
+   "ou_vs_close": "218-238",
+   "ou_vs_line": "223-236",
+   "weight_vs_close": -0.434,
+   "weight_vs_line": -0.44
+  },
+  "B100": {
+   "games": 462,
+   "avg_miss": 15.811,
+   "minus_close": 0.74,
+   "minus_final": 3.04,
+   "ou_vs_close": "211-245",
+   "ou_vs_line": "209-250",
+   "weight_vs_close": -0.612,
+   "weight_vs_line": -0.634
+  },
+  "B400": {
+   "games": 462,
+   "avg_miss": 16.09,
+   "minus_close": 1.47,
+   "minus_final": 3.77,
+   "ou_vs_close": "206-250",
+   "ou_vs_line": "209-250",
+   "weight_vs_close": -0.632,
+   "weight_vs_line": -0.65
+  },
+  "C25": {
+   "games": 462,
+   "avg_miss": 15.881,
+   "minus_close": 0.98,
+   "minus_final": 3.29,
+   "ou_vs_close": "217-239",
+   "ou_vs_line": "217-242",
+   "weight_vs_close": -0.602,
+   "weight_vs_line": -0.624
+  },
+  "C100": {
+   "games": 462,
+   "avg_miss": 16.044,
+   "minus_close": 1.39,
+   "minus_final": 3.69,
+   "ou_vs_close": "208-248",
+   "ou_vs_line": "212-247",
+   "weight_vs_close": -0.623,
+   "weight_vs_line": -0.642
+  },
+  "C400": {
+   "games": 462,
+   "avg_miss": 16.211,
+   "minus_close": 1.73,
+   "minus_final": 4.04,
+   "ou_vs_close": "204-252",
+   "ou_vs_line": "206-253",
+   "weight_vs_close": -0.608,
+   "weight_vs_line": -0.622
+  },
+  "close": {
+   "avg_miss": 14.889
+  },
+  "line": {
+   "avg_miss": 14.956,
+   "games": 462
+  }
+ },
+ "passed_tuning": [],
+ "chosen": null,
+ "verdict": "not kept (no candidate better on all 6 tuning measures; holdout not read)"
+}
