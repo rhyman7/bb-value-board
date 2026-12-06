@@ -9964,3 +9964,41 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-06 02:37,cbb,f11a900f220dbd28bf9828a197cf53b7,2026-12-06T03:00:00Z,UC Irvine Anteaters,UC San Diego Tritons,circasports,totals,under,153.0,-110,2026-12-06T02:37:40Z
 2026-12-06 02:37,cbb,86f27f64af6e6943d671d312735b90ee,2026-12-06T04:30:00Z,UCLA Bruins,Gonzaga Bulldogs,circasports,totals,over,152.0,-110,2026-12-06T02:37:40Z
 2026-12-06 02:37,cbb,86f27f64af6e6943d671d312735b90ee,2026-12-06T04:30:00Z,UCLA Bruins,Gonzaga Bulldogs,circasports,totals,under,152.0,-110,2026-12-06T02:37:40Z
+2026-12-06 03:07,cbb,489077286b9f15a33141accee7767d69,2026-12-06T01:00:00Z,Belmont Bruins,Middle Tennessee Blue Raiders,pinnacle,h2h,home,,-1625,2026-12-06T02:57:50Z
+2026-12-06 03:07,cbb,489077286b9f15a33141accee7767d69,2026-12-06T01:00:00Z,Belmont Bruins,Middle Tennessee Blue Raiders,pinnacle,h2h,away,,1067,2026-12-06T02:57:50Z
+2026-12-06 03:07,cbb,489077286b9f15a33141accee7767d69,2026-12-06T01:00:00Z,Belmont Bruins,Middle Tennessee Blue Raiders,pinnacle,spreads,home,-7.0,-117,2026-12-06T02:57:50Z
+2026-12-06 03:07,cbb,489077286b9f15a33141accee7767d69,2026-12-06T01:00:00Z,Belmont Bruins,Middle Tennessee Blue Raiders,pinnacle,spreads,away,7.0,-107,2026-12-06T02:57:50Z
+2026-12-06 03:07,cbb,165fec3bc9327aa6905d70f720c1249e,2026-12-06T01:00:00Z,Cincinnati Bearcats,Xavier Musketeers,pinnacle,h2h,home,,-2534,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,165fec3bc9327aa6905d70f720c1249e,2026-12-06T01:00:00Z,Cincinnati Bearcats,Xavier Musketeers,pinnacle,h2h,away,,1113,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,165fec3bc9327aa6905d70f720c1249e,2026-12-06T01:00:00Z,Cincinnati Bearcats,Xavier Musketeers,pinnacle,spreads,home,-8.5,-114,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,165fec3bc9327aa6905d70f720c1249e,2026-12-06T01:00:00Z,Cincinnati Bearcats,Xavier Musketeers,pinnacle,spreads,away,8.5,-110,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,165fec3bc9327aa6905d70f720c1249e,2026-12-06T01:00:00Z,Cincinnati Bearcats,Xavier Musketeers,pinnacle,totals,over,162.0,-109,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,165fec3bc9327aa6905d70f720c1249e,2026-12-06T01:00:00Z,Cincinnati Bearcats,Xavier Musketeers,pinnacle,totals,under,162.0,-115,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,9b919e8445a7745a957fee233675b199,2026-12-06T01:00:00Z,Grand Canyon Antelopes,Santa Clara Broncos,pinnacle,h2h,home,,-461,2026-12-06T02:57:50Z
+2026-12-06 03:07,cbb,9b919e8445a7745a957fee233675b199,2026-12-06T01:00:00Z,Grand Canyon Antelopes,Santa Clara Broncos,pinnacle,h2h,away,,365,2026-12-06T02:57:50Z
+2026-12-06 03:07,cbb,9b919e8445a7745a957fee233675b199,2026-12-06T01:00:00Z,Grand Canyon Antelopes,Santa Clara Broncos,pinnacle,spreads,home,-7.0,-112,2026-12-06T02:57:50Z
+2026-12-06 03:07,cbb,9b919e8445a7745a957fee233675b199,2026-12-06T01:00:00Z,Grand Canyon Antelopes,Santa Clara Broncos,pinnacle,spreads,away,7.0,-112,2026-12-06T02:57:50Z
+2026-12-06 03:07,cbb,9b919e8445a7745a957fee233675b199,2026-12-06T01:00:00Z,Grand Canyon Antelopes,Santa Clara Broncos,pinnacle,totals,over,160.0,-112,2026-12-06T02:57:50Z
+2026-12-06 03:07,cbb,9b919e8445a7745a957fee233675b199,2026-12-06T01:00:00Z,Grand Canyon Antelopes,Santa Clara Broncos,pinnacle,totals,under,160.0,-112,2026-12-06T02:57:50Z
+2026-12-06 03:07,cbb,c8cb21d477a0d602d6b1e77879aaf3bc,2026-12-06T02:00:00Z,San José St Spartans,Seattle Redhawks,pinnacle,h2h,home,,110,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,c8cb21d477a0d602d6b1e77879aaf3bc,2026-12-06T02:00:00Z,San José St Spartans,Seattle Redhawks,pinnacle,h2h,away,,-128,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,c8cb21d477a0d602d6b1e77879aaf3bc,2026-12-06T02:00:00Z,San José St Spartans,Seattle Redhawks,pinnacle,spreads,home,1.5,-108,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,c8cb21d477a0d602d6b1e77879aaf3bc,2026-12-06T02:00:00Z,San José St Spartans,Seattle Redhawks,pinnacle,spreads,away,-1.5,-108,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,c8cb21d477a0d602d6b1e77879aaf3bc,2026-12-06T02:00:00Z,San José St Spartans,Seattle Redhawks,pinnacle,totals,over,139.5,-116,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,c8cb21d477a0d602d6b1e77879aaf3bc,2026-12-06T02:00:00Z,San José St Spartans,Seattle Redhawks,pinnacle,totals,under,139.5,-101,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,a2f86177bb5183149db9e8fdaaac31ed,2026-12-06T02:02:14Z,Utah Tech Trailblazers,Idaho State Bengals,pinnacle,h2h,away,,-106,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,a2f86177bb5183149db9e8fdaaac31ed,2026-12-06T02:02:14Z,Utah Tech Trailblazers,Idaho State Bengals,pinnacle,h2h,home,,-110,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,a2f86177bb5183149db9e8fdaaac31ed,2026-12-06T02:02:14Z,Utah Tech Trailblazers,Idaho State Bengals,pinnacle,spreads,away,1.0,-116,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,a2f86177bb5183149db9e8fdaaac31ed,2026-12-06T02:02:14Z,Utah Tech Trailblazers,Idaho State Bengals,pinnacle,spreads,home,-1.0,100,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,a2f86177bb5183149db9e8fdaaac31ed,2026-12-06T02:02:14Z,Utah Tech Trailblazers,Idaho State Bengals,pinnacle,totals,over,164.5,-113,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,a2f86177bb5183149db9e8fdaaac31ed,2026-12-06T02:02:14Z,Utah Tech Trailblazers,Idaho State Bengals,pinnacle,totals,under,164.5,-103,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,2241f69f352f0070714092d4dba1a475,2026-12-06T03:00:00Z,Colorado Buffaloes,Colorado St Rams,pinnacle,totals,over,150.5,-116,2026-12-06T02:59:57Z
+2026-12-06 03:07,cbb,2241f69f352f0070714092d4dba1a475,2026-12-06T03:00:00Z,Colorado Buffaloes,Colorado St Rams,pinnacle,totals,under,150.5,-104,2026-12-06T02:59:57Z
+2026-12-06 03:07,cbb,2241f69f352f0070714092d4dba1a475,2026-12-06T03:00:00Z,Colorado Buffaloes,Colorado St Rams,circasports,spreads,home,-3.5,-105,2026-12-06T03:00:56Z
+2026-12-06 03:07,cbb,2241f69f352f0070714092d4dba1a475,2026-12-06T03:00:00Z,Colorado Buffaloes,Colorado St Rams,circasports,spreads,away,3.5,-115,2026-12-06T03:00:56Z
+2026-12-06 03:07,cbb,86f27f64af6e6943d671d312735b90ee,2026-12-06T04:30:00Z,UCLA Bruins,Gonzaga Bulldogs,pinnacle,h2h,away,,110,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,86f27f64af6e6943d671d312735b90ee,2026-12-06T04:30:00Z,UCLA Bruins,Gonzaga Bulldogs,pinnacle,h2h,home,,-129,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,86f27f64af6e6943d671d312735b90ee,2026-12-06T04:30:00Z,UCLA Bruins,Gonzaga Bulldogs,pinnacle,spreads,away,1.5,100,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,86f27f64af6e6943d671d312735b90ee,2026-12-06T04:30:00Z,UCLA Bruins,Gonzaga Bulldogs,pinnacle,spreads,home,-1.5,-116,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,86f27f64af6e6943d671d312735b90ee,2026-12-06T04:30:00Z,UCLA Bruins,Gonzaga Bulldogs,pinnacle,totals,over,151.0,-113,2026-12-06T03:07:00Z
+2026-12-06 03:07,cbb,86f27f64af6e6943d671d312735b90ee,2026-12-06T04:30:00Z,UCLA Bruins,Gonzaga Bulldogs,pinnacle,totals,under,151.0,-107,2026-12-06T03:07:00Z
