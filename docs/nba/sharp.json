@@ -1,7 +1,25 @@
 {
  "generated": "2026-12-06",
- "read_at": "2026-12-06T23:07:00+00:00",
- "tonight": [],
+ "read_at": "2026-12-06T23:37:01+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-06T23:37:01+00:00",
+   "game_id": "401937100",
+   "home": "Minnesota Timberwolves",
+   "away": "Los Angeles Clippers",
+   "minutes_to_tip": 22,
+   "side": "home",
+   "team": "Minnesota Timberwolves",
+   "spread": -5.0,
+   "price": -110,
+   "book": "Caesars",
+   "pin_spread": -6.5,
+   "pin_home_price": -104,
+   "pin_away_price": -106,
+   "fair": 0.545,
+   "ev": 0.041
+  }
+ ],
  "record": {
   "bets": 3,
   "w": 0,
