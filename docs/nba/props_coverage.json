@@ -1,10 +1,10 @@
 {
- "written": "2026-12-06T02:37:04Z",
+ "written": "2026-12-06T02:37:53Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
- "board_built": "2026-12-05T22:30:06Z",
- "newest_price": "2026-12-05T22:30:06Z",
+ "board_built": "2026-12-06T02:33:19Z",
+ "newest_price": "2026-12-06T02:33:19Z",
  "close": "kept",
  "games": [
   {
@@ -23,11 +23,11 @@
    "date": "2026-12-05",
    "label": "MEM at POR",
    "tip": "2026-12-06T03:00:00Z",
-   "players_with_lines": 13,
+   "players_with_lines": 15,
    "pretip_read": null,
-   "picks": 12,
-   "picks_closed": 12,
-   "close_read": "2026-12-06T02:37:00Z"
+   "picks": 15,
+   "picks_closed": 0,
+   "close_read": null
   },
   {
    "id": "401937096",
