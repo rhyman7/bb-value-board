@@ -219,19 +219,6 @@
    "a_threes": 2.0
   },
   {
-   "name": "Kanaan Carlyle",
-   "team": "FAU",
-   "opp": "SBU",
-   "p_points": 19.5,
-   "a_points": 10.0,
-   "p_rebounds": 4.9,
-   "a_rebounds": 3.0,
-   "p_assists": 3.0,
-   "a_assists": 2.0,
-   "p_threes": 2.8,
-   "a_threes": 1.0
-  },
-  {
    "name": "Ross Candelino",
    "team": "FRES",
    "opp": "SOU",
@@ -243,6 +230,19 @@
    "a_assists": 1.0,
    "p_threes": 3.8,
    "a_threes": 3.0
+  },
+  {
+   "name": "Kanaan Carlyle",
+   "team": "FAU",
+   "opp": "SBU",
+   "p_points": 19.5,
+   "a_points": 10.0,
+   "p_rebounds": 4.9,
+   "a_rebounds": 3.0,
+   "p_assists": 3.0,
+   "a_assists": 2.0,
+   "p_threes": 2.8,
+   "a_threes": 1.0
   }
  ]
 }
