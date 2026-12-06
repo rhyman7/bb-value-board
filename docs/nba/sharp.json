@@ -1,42 +1,7 @@
 {
  "generated": "2026-12-06",
- "read_at": "2026-12-06T22:45:09+00:00",
- "tonight": [
-  {
-   "fetched_at": "2026-12-06T22:45:09+00:00",
-   "game_id": "401937101",
-   "home": "Oklahoma City Thunder",
-   "away": "Los Angeles Lakers",
-   "minutes_to_tip": 74,
-   "side": "home",
-   "team": "Oklahoma City Thunder",
-   "spread": 0.5,
-   "price": -113,
-   "book": "BetRivers",
-   "pin_spread": -1.5,
-   "pin_home_price": -106,
-   "pin_away_price": -104,
-   "fair": 0.566,
-   "ev": 0.067
-  },
-  {
-   "fetched_at": "2026-12-06T22:45:09+00:00",
-   "game_id": "401937098",
-   "home": "Cleveland Cavaliers",
-   "away": "Orlando Magic",
-   "minutes_to_tip": 14,
-   "side": "home",
-   "team": "Cleveland Cavaliers",
-   "spread": 0.5,
-   "price": -112,
-   "book": "Bally Bet",
-   "pin_spread": -1.0,
-   "pin_home_price": -109,
-   "pin_away_price": -103,
-   "fair": 0.555,
-   "ev": 0.05
-  }
- ],
+ "read_at": "2026-12-06T23:07:00+00:00",
+ "tonight": [],
  "record": {
   "bets": 3,
   "w": 0,
