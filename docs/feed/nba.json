@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T02:33:19+00:00",
+ "generatedAt": "2026-12-06T15:03:09+00:00",
  "season": 2027,
  "injuryReport": true,
  "injurySource": "espn",
@@ -83,57 +83,57 @@
   "6606"
  ],
  "playerGrades": {
-  "nights": 17,
-  "lastNight": "2026-12-04",
+  "nights": 18,
+  "lastNight": "2026-12-05",
   "last_night": {
-   "player_games": 38,
+   "player_games": 47,
    "minutes": {
-    "model_mae": 6.12,
-    "season_avg_mae": 5.66,
-    "model_closer_pct": 36.8
+    "model_mae": 5.17,
+    "season_avg_mae": 5.4,
+    "model_closer_pct": 48.9
    },
    "points": {
-    "model_mae": 5.71,
-    "season_avg_mae": 5.48,
-    "model_closer_pct": 44.7
+    "model_mae": 4.1,
+    "season_avg_mae": 4.24,
+    "model_closer_pct": 46.8
    },
    "rebounds": {
-    "model_mae": 2.36,
-    "season_avg_mae": 2.48,
-    "model_closer_pct": 52.6
+    "model_mae": 1.88,
+    "season_avg_mae": 1.78,
+    "model_closer_pct": 40.4
    },
    "assists": {
-    "model_mae": 1.81,
-    "season_avg_mae": 1.74,
-    "model_closer_pct": 28.9
+    "model_mae": 1.09,
+    "season_avg_mae": 1.13,
+    "model_closer_pct": 38.3
    },
    "threes": {
-    "model_mae": 0.94,
-    "season_avg_mae": 0.94,
-    "model_closer_pct": 34.2
+    "model_mae": 1.0,
+    "season_avg_mae": 1.02,
+    "model_closer_pct": 38.3
    }
   },
   "last_7_days": {
-   "player_games": 787,
+   "player_games": 761,
    "minutes": {
-    "model_mae": 4.64,
-    "season_avg_mae": 4.77,
-    "model_closer_pct": 50.6
+    "model_mae": 4.58,
+    "season_avg_mae": 4.7,
+    "model_closer_pct": 50.3
    },
    "points": {
-    "model_mae": 4.81,
-    "season_avg_mae": 4.83,
-    "model_closer_pct": 47.1
+    "model_mae": 4.76,
+    "season_avg_mae": 4.78,
+    "model_closer_pct": 47.4
    },
    "rebounds": {
     "model_mae": 1.89,
-    "season_avg_mae": 1.93,
-    "model_closer_pct": 47.6
+    "season_avg_mae": 1.92,
+    "model_closer_pct": 47.7
    },
    "assists": {
-    "model_mae": 1.4,
-    "season_avg_mae": 1.39,
-    "model_closer_pct": 43.2
+    "model_mae": 1.37,
+    "season_avg_mae": 1.36,
+    "model_closer_pct": 42.6
    },
    "threes": {
     "model_mae": 0.93,
@@ -142,71 +142,71 @@
    }
   },
   "season": {
-   "player_games": 2152,
+   "player_games": 2199,
    "minutes": {
-    "model_mae": 4.57,
-    "season_avg_mae": 4.78,
+    "model_mae": 4.59,
+    "season_avg_mae": 4.8,
     "model_closer_pct": 51.7
    },
    "points": {
-    "model_mae": 4.61,
-    "season_avg_mae": 4.66,
+    "model_mae": 4.6,
+    "season_avg_mae": 4.65,
     "model_closer_pct": 49.1
    },
    "rebounds": {
     "model_mae": 1.88,
     "season_avg_mae": 1.92,
-    "model_closer_pct": 48.8
+    "model_closer_pct": 48.6
    },
    "assists": {
     "model_mae": 1.37,
     "season_avg_mae": 1.38,
-    "model_closer_pct": 44.9
+    "model_closer_pct": 44.8
    },
    "threes": {
     "model_mae": 0.94,
-    "season_avg_mae": 0.94,
+    "season_avg_mae": 0.95,
     "model_closer_pct": 38.0
    }
   },
   "props": {
    "points": {
     "0+": {
-     "picks": 1064,
-     "w": 538,
-     "l": 526,
-     "pct": 50.6,
-     "roi": -5.7
+     "picks": 1089,
+     "w": 550,
+     "l": 539,
+     "pct": 50.5,
+     "roi": -5.8
     },
     "1.5+": {
-     "picks": 333,
-     "w": 170,
-     "l": 163,
-     "pct": 51.1,
-     "roi": -5.4
+     "picks": 340,
+     "w": 173,
+     "l": 167,
+     "pct": 50.9,
+     "roi": -5.8
     },
     "3+": {
-     "picks": 50,
-     "w": 24,
+     "picks": 51,
+     "w": 25,
      "l": 26,
-     "pct": 48.0,
-     "roi": -11.8
+     "pct": 49.0,
+     "roi": -9.9
     }
    },
    "rebounds": {
     "0+": {
-     "picks": 959,
-     "w": 522,
-     "l": 437,
-     "pct": 54.4,
-     "roi": -3.1
+     "picks": 989,
+     "w": 534,
+     "l": 455,
+     "pct": 54.0,
+     "roi": -3.9
     },
     "1+": {
-     "picks": 83,
+     "picks": 86,
      "w": 44,
-     "l": 39,
-     "pct": 53.0,
-     "roi": -7.1
+     "l": 42,
+     "pct": 51.2,
+     "roi": -10.3
     },
     "2+": {
      "picks": 7,
@@ -218,11 +218,11 @@
    },
    "assists": {
     "0+": {
-     "picks": 841,
-     "w": 471,
-     "l": 370,
-     "pct": 56.0,
-     "roi": -0.9
+     "picks": 861,
+     "w": 486,
+     "l": 375,
+     "pct": 56.4,
+     "roi": -0.1
     },
     "1+": {
      "picks": 52,
@@ -241,18 +241,18 @@
    },
    "threes": {
     "0+": {
-     "picks": 823,
-     "w": 445,
-     "l": 378,
-     "pct": 54.1,
-     "roi": -9.8
+     "picks": 846,
+     "w": 459,
+     "l": 387,
+     "pct": 54.3,
+     "roi": -9.6
     },
     "0.5+": {
-     "picks": 215,
-     "w": 120,
-     "l": 95,
-     "pct": 55.8,
-     "roi": -10.4
+     "picks": 221,
+     "w": 124,
+     "l": 97,
+     "pct": 56.1,
+     "roi": -10.0
     },
     "1+": {
      "picks": 2,
@@ -266,41 +266,41 @@
   "props_last_night": {
    "points": {
     "0+": {
-     "picks": 28,
-     "w": 9,
-     "l": 19,
-     "pct": 32.1,
-     "roi": -39.7
+     "picks": 25,
+     "w": 12,
+     "l": 13,
+     "pct": 48.0,
+     "roi": -11.1
     },
     "1.5+": {
-     "picks": 12,
+     "picks": 7,
      "w": 3,
-     "l": 9,
-     "pct": 25.0,
-     "roi": -52.9
+     "l": 4,
+     "pct": 42.9,
+     "roi": -20.5
     },
     "3+": {
-     "picks": 2,
+     "picks": 1,
      "w": 1,
-     "l": 1,
-     "pct": 50.0,
-     "roi": -11.5
+     "l": 0,
+     "pct": 100.0,
+     "roi": 81.3
     }
    },
    "rebounds": {
     "0+": {
-     "picks": 26,
-     "w": 15,
-     "l": 11,
-     "pct": 57.7,
-     "roi": 4.5
+     "picks": 30,
+     "w": 12,
+     "l": 18,
+     "pct": 40.0,
+     "roi": -31.6
     },
     "1+": {
-     "picks": 6,
-     "w": 2,
-     "l": 4,
-     "pct": 33.3,
-     "roi": -41.7
+     "picks": 3,
+     "w": 0,
+     "l": 3,
+     "pct": 0.0,
+     "roi": -100.0
     },
     "2+": {
      "picks": 0,
@@ -312,11 +312,11 @@
    },
    "assists": {
     "0+": {
-     "picks": 18,
-     "w": 6,
-     "l": 12,
-     "pct": 33.3,
-     "roi": -38.8
+     "picks": 20,
+     "w": 15,
+     "l": 5,
+     "pct": 75.0,
+     "roi": 32.1
     },
     "1+": {
      "picks": 0,
@@ -335,18 +335,18 @@
    },
    "threes": {
     "0+": {
-     "picks": 25,
-     "w": 11,
-     "l": 14,
-     "pct": 44.0,
-     "roi": -30.5
+     "picks": 23,
+     "w": 14,
+     "l": 9,
+     "pct": 60.9,
+     "roi": -1.5
     },
     "0.5+": {
-     "picks": 9,
-     "w": 5,
-     "l": 4,
-     "pct": 55.6,
-     "roi": -13.3
+     "picks": 6,
+     "w": 4,
+     "l": 2,
+     "pct": 66.7,
+     "roi": 6.8
     },
     "1+": {
      "picks": 0,
@@ -359,173 +359,173 @@
   },
   "last_night_top": [
    {
-    "name": "Victor Wembanyama",
-    "team": "SA",
-    "opp": "DAL",
-    "p_points": 26.6,
-    "a_points": 40.0,
-    "p_rebounds": 10.9,
+    "name": "Jayson Tatum",
+    "team": "BOS",
+    "opp": "DET",
+    "p_points": 23.5,
+    "a_points": 27.0,
+    "p_rebounds": 7.9,
     "a_rebounds": 6.0,
-    "p_assists": 3.0,
-    "a_assists": 2.0,
-    "p_threes": 1.8,
-    "a_threes": 3.0
-   },
-   {
-    "name": "Tyrese Maxey",
-    "team": "PHI",
-    "opp": "ATL",
-    "p_points": 25.0,
-    "a_points": 15.0,
-    "p_rebounds": 3.3,
-    "a_rebounds": 4.0,
-    "p_assists": 5.8,
-    "a_assists": 4.0,
-    "p_threes": 2.4,
-    "a_threes": 0.0
-   },
-   {
-    "name": "Joel Embiid",
-    "team": "PHI",
-    "opp": "ATL",
-    "p_points": 22.8,
-    "a_points": 24.0,
-    "p_rebounds": 8.8,
-    "a_rebounds": 7.0,
-    "p_assists": 4.4,
-    "a_assists": 9.0,
-    "p_threes": 0.9,
-    "a_threes": 2.0
-   },
-   {
-    "name": "Cooper Flagg",
-    "team": "DAL",
-    "opp": "SA",
-    "p_points": 21.4,
-    "a_points": 38.0,
-    "p_rebounds": 6.1,
-    "a_rebounds": 7.0,
-    "p_assists": 5.8,
-    "a_assists": 8.0,
-    "p_threes": 1.3,
-    "a_threes": 2.0
-   },
-   {
-    "name": "Jalen Johnson",
-    "team": "ATL",
-    "opp": "PHI",
-    "p_points": 20.7,
-    "a_points": 23.0,
-    "p_rebounds": 9.2,
-    "a_rebounds": 9.0,
-    "p_assists": 6.9,
+    "p_assists": 6.2,
     "a_assists": 6.0,
-    "p_threes": 1.2,
+    "p_threes": 2.5,
+    "a_threes": 4.0
+   },
+   {
+    "name": "Deni Avdija",
+    "team": "POR",
+    "opp": "MEM",
+    "p_points": 23.4,
+    "a_points": 23.0,
+    "p_rebounds": 6.7,
+    "a_rebounds": 9.0,
+    "p_assists": 6.2,
+    "a_assists": 5.0,
+    "p_threes": 2.0,
+    "a_threes": 4.0
+   },
+   {
+    "name": "Ty Jerome",
+    "team": "MEM",
+    "opp": "POR",
+    "p_points": 20.5,
+    "a_points": 15.0,
+    "p_rebounds": 3.1,
+    "a_rebounds": 3.0,
+    "p_assists": 4.7,
+    "a_assists": 3.0,
+    "p_threes": 2.3,
+    "a_threes": 1.0
+   },
+   {
+    "name": "Paul George",
+    "team": "BOS",
+    "opp": "DET",
+    "p_points": 17.4,
+    "a_points": 16.0,
+    "p_rebounds": 5.2,
+    "a_rebounds": 10.0,
+    "p_assists": 3.6,
+    "a_assists": 3.0,
+    "p_threes": 2.8,
     "a_threes": 0.0
    },
    {
-    "name": "Nickeil Alexander-Walker",
-    "team": "ATL",
-    "opp": "PHI",
-    "p_points": 19.4,
-    "a_points": 21.0,
-    "p_rebounds": 3.3,
+    "name": "Ja Morant",
+    "team": "POR",
+    "opp": "MEM",
+    "p_points": 17.3,
+    "a_points": 26.0,
+    "p_rebounds": 3.0,
     "a_rebounds": 3.0,
+    "p_assists": 6.3,
+    "a_assists": 1.0,
+    "p_threes": 1.3,
+    "a_threes": 4.0
+   },
+   {
+    "name": "Cedric Coward",
+    "team": "MEM",
+    "opp": "POR",
+    "p_points": 15.1,
+    "a_points": 9.0,
+    "p_rebounds": 7.2,
+    "a_rebounds": 8.0,
     "p_assists": 3.0,
     "a_assists": 2.0,
-    "p_threes": 3.0,
-    "a_threes": 3.0
+    "p_threes": 2.0,
+    "a_threes": 1.0
    },
    {
-    "name": "Kyrie Irving",
-    "team": "DAL",
-    "opp": "SA",
-    "p_points": 19.2,
-    "a_points": 16.0,
-    "p_rebounds": 3.6,
-    "a_rebounds": 4.0,
-    "p_assists": 4.5,
-    "a_assists": 8.0,
-    "p_threes": 2.7,
-    "a_threes": 2.0
-   },
-   {
-    "name": "LeBron James",
-    "team": "PHI",
-    "opp": "ATL",
-    "p_points": 19.2,
-    "a_points": 28.0,
-    "p_rebounds": 6.8,
-    "a_rebounds": 4.0,
-    "p_assists": 7.2,
-    "a_assists": 4.0,
-    "p_threes": 1.4,
+    "name": "Isaiah Joe",
+    "team": "DET",
+    "opp": "BOS",
+    "p_points": 14.4,
+    "a_points": 21.0,
+    "p_rebounds": 2.9,
+    "a_rebounds": 1.0,
+    "p_assists": 2.2,
+    "a_assists": 0.0,
+    "p_threes": 3.4,
     "a_threes": 5.0
    },
    {
-    "name": "Stephon Castle",
-    "team": "SA",
-    "opp": "DAL",
-    "p_points": 18.3,
-    "a_points": 14.0,
-    "p_rebounds": 5.5,
-    "a_rebounds": 9.0,
-    "p_assists": 7.4,
-    "a_assists": 4.0,
-    "p_threes": 2.1,
+    "name": "Scoot Henderson",
+    "team": "POR",
+    "opp": "MEM",
+    "p_points": 14.3,
+    "a_points": 15.0,
+    "p_rebounds": 3.0,
+    "a_rebounds": 3.0,
+    "p_assists": 2.8,
+    "a_assists": 3.0,
+    "p_threes": 1.7,
     "a_threes": 3.0
    },
    {
-    "name": "Dylan Harper",
-    "team": "SA",
-    "opp": "DAL",
-    "p_points": 14.8,
-    "a_points": 31.0,
-    "p_rebounds": 4.2,
-    "a_rebounds": 3.0,
-    "p_assists": 4.3,
-    "a_assists": 4.0,
+    "name": "Toumani Camara",
+    "team": "POR",
+    "opp": "MEM",
+    "p_points": 13.5,
+    "a_points": 5.0,
+    "p_rebounds": 4.6,
+    "a_rebounds": 6.0,
+    "p_assists": 1.9,
+    "a_assists": 3.0,
+    "p_threes": 2.6,
+    "a_threes": 1.0
+   },
+   {
+    "name": "Daniss Jenkins",
+    "team": "DET",
+    "opp": "BOS",
+    "p_points": 13.3,
+    "a_points": 22.0,
+    "p_rebounds": 3.6,
+    "a_rebounds": 2.0,
+    "p_assists": 5.0,
+    "a_assists": 3.0,
+    "p_threes": 1.9,
+    "a_threes": 4.0
+   },
+   {
+    "name": "Donovan Clingan",
+    "team": "POR",
+    "opp": "MEM",
+    "p_points": 13.0,
+    "a_points": 12.0,
+    "p_rebounds": 12.0,
+    "a_rebounds": 6.0,
+    "p_assists": 2.3,
+    "a_assists": 2.0,
     "p_threes": 1.1,
     "a_threes": 2.0
    },
    {
-    "name": "VJ Edgecombe",
-    "team": "PHI",
-    "opp": "ATL",
-    "p_points": 14.2,
-    "a_points": 15.0,
-    "p_rebounds": 5.8,
-    "a_rebounds": 6.0,
-    "p_assists": 4.5,
-    "a_assists": 6.0,
-    "p_threes": 1.6,
-    "a_threes": 2.0
-   },
-   {
-    "name": "De'Aaron Fox",
-    "team": "SA",
-    "opp": "DAL",
-    "p_points": 14.0,
-    "a_points": 19.0,
-    "p_rebounds": 3.6,
-    "a_rebounds": 10.0,
-    "p_assists": 5.7,
-    "a_assists": 13.0,
-    "p_threes": 1.2,
+    "name": "Duncan Robinson",
+    "team": "DET",
+    "opp": "BOS",
+    "p_points": 12.7,
+    "a_points": 10.0,
+    "p_rebounds": 2.1,
+    "a_rebounds": 1.0,
+    "p_assists": 2.0,
+    "a_assists": 3.0,
+    "p_threes": 3.1,
     "a_threes": 1.0
    }
   ]
  },
  "marketRatings": true,
  "marketRatingsGames": {
-  "have": 327,
+  "have": 329,
   "need": 150
  },
  "marketWeight": {
   "side": 0.0,
   "total": 0.0
  },
- "homeCourt": 1.53,
+ "homeCourt": 1.46,
  "coefficients": {
   "margin_base": {
    "r_margin": 0.736,
@@ -566,1986 +566,24 @@
  },
  "games": [
   {
-   "id": "401909452",
-   "date": "2026-12-05",
-   "tip": "2026-12-05T19:30:00-05:00",
-   "away": "BOS",
-   "home": "DET",
-   "margin": -2.6,
-   "total": 213.0,
-   "ratings_margin": 0.7,
-   "pace": 98.6,
-   "market_ratings_margin": -0.4,
-   "mkt_spread": -5.5,
-   "mkt_total": 205.5,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
-   "projection": -5.5,
-   "projection_total": 205.5,
-   "win_prob": 0.313,
-   "model_win_prob": 0.408,
-   "win_prob_from": "market",
-   "rest": {
-    "away": 2,
-    "home": 2
-   },
-   "build": {
-    "margin": [
-     {
-      "label": "DET team rating (+5.0 per 100)",
-      "pts": 0.71,
-      "kind": "team"
-     },
-     {
-      "label": "BOS team rating (+5.8 per 100)",
-      "pts": -0.82,
-      "kind": "team"
-     },
-     {
-      "label": "Home court",
-      "pts": 0.21,
-      "kind": "site"
-     },
-     {
-      "label": "Market's view of the teams (earlier closing lines)",
-      "pts": -0.32,
-      "kind": "market"
-     },
-     {
-      "label": "DET without Javonte Green",
-      "pts": -0.28,
-      "kind": "missing"
-     },
-     {
-      "label": "DET without Cade Cunningham",
-      "pts": -2.95,
-      "kind": "missing"
-     },
-     {
-      "label": "Lineup strength from player impact ratings (DET +14.6, BOS +11.9 per 48)",
-      "pts": 0.85,
-      "kind": "players"
-     }
-    ],
-    "total": [
-     {
-      "label": "League baseline",
-      "pts": -7.66,
-      "kind": "base"
-     },
-     {
-      "label": "Ratings: 98.6 possessions at each side's efficiency",
-      "pts": 170.91,
-      "kind": "team"
-     },
-     {
-      "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 51.4,
-      "kind": "market"
-     },
-     {
-      "label": "Players out, both teams",
-      "pts": -1.64,
-      "kind": "missing"
-     }
-    ]
-   },
-   "imp": {
-    "home": 14.612,
-    "away": 11.902
-   },
-   "missing": {
-    "away": 0.0,
-    "home": 9.9,
-    "away_names": [],
-    "home_names": [
-     "Cade Cunningham"
-    ],
-    "later_day": false,
-    "started": []
-   },
-   "players": {
-    "out": {
-     "home": [
-      "Cade Cunningham",
-      "Javonte Green"
-     ],
-     "away": []
-    },
-    "home": [
-     {
-      "id": 5107199,
-      "name": "Daniss Jenkins",
-      "team": "DET",
-      "opp": "BOS",
-      "minutes": 32.5,
-      "points": 13.8,
-      "rebounds": 3.7,
-      "assists": 5.1,
-      "threes": 2.0,
-      "avg": {
-       "minutes": 31.0,
-       "points": 13.8,
-       "rebounds": 3.7,
-       "assists": 4.4,
-       "threes": 2.0
-      }
-     },
-     {
-      "id": 4684742,
-      "name": "Ausar Thompson",
-      "team": "DET",
-      "opp": "BOS",
-      "minutes": 30.5,
-      "points": 10.6,
-      "rebounds": 7.5,
-      "assists": 4.9,
-      "threes": 0.1,
-      "avg": {
-       "minutes": 29.7,
-       "points": 10.8,
-       "rebounds": 8.0,
-       "assists": 5.5,
-       "threes": 0.0
-      }
-     },
-     {
-      "id": 4395702,
-      "name": "Isaiah Joe",
-      "team": "DET",
-      "opp": "BOS",
-      "minutes": 28.4,
-      "points": 14.8,
-      "rebounds": 3.0,
-      "assists": 2.3,
-      "threes": 3.5,
-      "avg": {
-       "minutes": 23.5,
-       "points": 14.5,
-       "rebounds": 2.3,
-       "assists": 2.4,
-       "threes": 2.9
-      }
-     },
-     {
-      "id": 3157465,
-      "name": "Duncan Robinson",
-      "team": "DET",
-      "opp": "BOS",
-      "minutes": 27.6,
-      "points": 13.1,
-      "rebounds": 2.2,
-      "assists": 2.0,
-      "threes": 3.2,
-      "avg": {
-       "minutes": 29.6,
-       "points": 16.2,
-       "rebounds": 1.8,
-       "assists": 2.0,
-       "threes": 3.6
-      }
-     },
-     {
-      "id": 4066372,
-      "name": "Kevin Huerter",
-      "team": "DET",
-      "opp": "BOS",
-      "minutes": 27.4,
-      "points": 10.3,
-      "rebounds": 3.5,
-      "assists": 3.1,
-      "threes": 1.6,
-      "avg": {
-       "minutes": 27.0,
-       "points": 9.9,
-       "rebounds": 3.1,
-       "assists": 3.0,
-       "threes": 1.4
-      }
-     },
-     {
-      "id": 4278562,
-      "name": "Paul Reed",
-      "team": "DET",
-      "opp": "BOS",
-      "minutes": 25.3,
-      "points": 11.8,
-      "rebounds": 7.4,
-      "assists": 2.1,
-      "threes": 0.5,
-      "avg": {
-       "minutes": 25.9,
-       "points": 11.8,
-       "rebounds": 7.2,
-       "assists": 2.1,
-       "threes": 0.4
-      }
-     },
-     {
-      "id": 3908845,
-      "name": "John Collins",
-      "team": "DET",
-      "opp": "BOS",
-      "minutes": 24.9,
-      "points": 11.2,
-      "rebounds": 5.0,
-      "assists": 0.8,
-      "threes": 1.5,
-      "avg": {
-       "minutes": 25.6,
-       "points": 11.8,
-       "rebounds": 5.4,
-       "assists": 0.7,
-       "threes": 1.5
-      }
-     },
-     {
-      "id": 4683771,
-      "name": "Ronald Holland II",
-      "team": "DET",
-      "opp": "BOS",
-      "minutes": 16.8,
-      "points": 6.0,
-      "rebounds": 3.5,
-      "assists": 1.4,
-      "threes": 0.7,
-      "avg": {
-       "minutes": 16.3,
-       "points": 5.9,
-       "rebounds": 3.8,
-       "assists": 1.8,
-       "threes": 0.7
-      }
-     },
-     {
-      "id": 4397449,
-      "name": "Elijah Harkless",
-      "team": "DET",
-      "opp": "BOS",
-      "minutes": 14.1,
-      "points": 4.4,
-      "rebounds": 1.6,
-      "assists": 2.5,
-      "threes": 0.7,
-      "avg": {
-       "minutes": 11.8,
-       "points": 4.2,
-       "rebounds": 1.6,
-       "assists": 3.1,
-       "threes": 0.7
-      }
-     },
-     {
-      "id": 4700852,
-      "name": "Chaz Lanier",
-      "team": "DET",
-      "opp": "BOS",
-      "minutes": 11.8,
-      "points": 3.8,
-      "rebounds": 1.1,
-      "assists": 0.6,
-      "threes": 1.0,
-      "avg": {
-       "minutes": 10.1,
-       "points": 4.1,
-       "rebounds": 0.7,
-       "assists": 0.3,
-       "threes": 1.1
-      }
-     }
-    ],
-    "away": [
-     {
-      "id": 4065648,
-      "name": "Jayson Tatum",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 33.4,
-      "points": 23.5,
-      "rebounds": 7.9,
-      "assists": 6.2,
-      "threes": 2.5,
-      "avg": {
-       "minutes": 34.6,
-       "points": 25.9,
-       "rebounds": 7.2,
-       "assists": 6.9,
-       "threes": 2.5
-      }
-     },
-     {
-      "id": 4251,
-      "name": "Paul George",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 29.1,
-      "points": 17.4,
-      "rebounds": 5.2,
-      "assists": 3.6,
-      "threes": 2.8,
-      "avg": {
-       "minutes": 30.2,
-       "points": 19.3,
-       "rebounds": 5.0,
-       "assists": 4.0,
-       "threes": 3.2
-      }
-     },
-     {
-      "id": 3078576,
-      "name": "Derrick White",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 27.7,
-      "points": 11.9,
-      "rebounds": 3.2,
-      "assists": 4.4,
-      "threes": 1.9,
-      "avg": {
-       "minutes": 29.7,
-       "points": 12.7,
-       "rebounds": 3.1,
-       "assists": 4.9,
-       "threes": 1.9
-      }
-     },
-     {
-      "id": 4066354,
-      "name": "Payton Pritchard",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 26.4,
-      "points": 12.6,
-      "rebounds": 3.0,
-      "assists": 3.9,
-      "threes": 2.2,
-      "avg": {
-       "minutes": 27.9,
-       "points": 13.0,
-       "rebounds": 3.0,
-       "assists": 4.1,
-       "threes": 2.4
-      }
-     },
-     {
-      "id": 4397424,
-      "name": "Neemias Queta",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 23.2,
-      "points": 9.2,
-      "rebounds": 7.6,
-      "assists": 1.7,
-      "threes": 0.2,
-      "avg": {
-       "minutes": 23.6,
-       "points": 10.7,
-       "rebounds": 7.4,
-       "assists": 1.9,
-       "threes": 0.2
-      }
-     },
-     {
-      "id": 4065804,
-      "name": "Sam Hauser",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 20.1,
-      "points": 7.1,
-      "rebounds": 3.1,
-      "assists": 1.1,
-      "threes": 2.1,
-      "avg": {
-       "minutes": 21.1,
-       "points": 8.1,
-       "rebounds": 3.0,
-       "assists": 1.2,
-       "threes": 2.3
-      }
-     },
-     {
-      "id": 4593841,
-      "name": "Baylor Scheierman",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 17.3,
-      "points": 5.0,
-      "rebounds": 3.3,
-      "assists": 1.3,
-      "threes": 1.2,
-      "avg": {
-       "minutes": 18.6,
-       "points": 6.1,
-       "rebounds": 3.6,
-       "assists": 1.3,
-       "threes": 1.3
-      }
-     },
-     {
-      "id": 4351852,
-      "name": "Mitchell Robinson",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 17.2,
-      "points": 4.5,
-      "rebounds": 6.7,
-      "assists": 0.8,
-      "threes": 0.1,
-      "avg": {
-       "minutes": 17.7,
-       "points": 4.9,
-       "rebounds": 5.5,
-       "assists": 0.8,
-       "threes": 0.0
-      }
-     },
-     {
-      "id": 5175647,
-      "name": "Hugo Gonzalez",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 15.0,
-      "points": 3.7,
-      "rebounds": 3.1,
-      "assists": 0.7,
-      "threes": 0.6,
-      "avg": {
-       "minutes": 14.3,
-       "points": 4.0,
-       "rebounds": 2.7,
-       "assists": 0.8,
-       "threes": 0.6
-      }
-     },
-     {
-      "id": 4683689,
-      "name": "Jordan Walsh",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 14.4,
-      "points": 4.0,
-      "rebounds": 3.1,
-      "assists": 0.5,
-      "threes": 0.6,
-      "avg": {
-       "minutes": 14.6,
-       "points": 4.7,
-       "rebounds": 2.9,
-       "assists": 0.5,
-       "threes": 0.7
-      }
-     },
-     {
-      "id": 4277951,
-      "name": "Luka Garza",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 11.4,
-      "points": 4.6,
-      "rebounds": 2.8,
-      "assists": 0.8,
-      "threes": 0.6,
-      "avg": {
-       "minutes": 12.8,
-       "points": 5.3,
-       "rebounds": 2.7,
-       "assists": 1.2,
-       "threes": 0.8
-      }
-     },
-     {
-      "id": 3195,
-      "name": "Mike Conley",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 9.7,
-      "points": 2.8,
-      "rebounds": 1.0,
-      "assists": 1.4,
-      "threes": 0.8,
-      "avg": {
-       "minutes": 9.9,
-       "points": 5.7,
-       "rebounds": 1.2,
-       "assists": 1.6,
-       "threes": 1.6
-      }
-     },
-     {
-      "id": 5142621,
-      "name": "Chris Cenac Jr.",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 8.7,
-      "points": 2.8,
-      "rebounds": 2.3,
-      "assists": 0.6,
-      "threes": 0.3,
-      "avg": {
-       "minutes": 8.0,
-       "points": 2.6,
-       "rebounds": 2.6,
-       "assists": 0.4,
-       "threes": 0.2
-      }
-     },
-     {
-      "id": 4397251,
-      "name": "Ron Harper Jr.",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 8.5,
-      "points": 2.7,
-      "rebounds": 1.0,
-      "assists": 0.5,
-      "threes": 0.6,
-      "avg": {
-       "minutes": 7.9,
-       "points": 2.7,
-       "rebounds": 0.5,
-       "assists": 0.3,
-       "threes": 0.5
-      }
-     },
-     {
-      "id": 4433188,
-      "name": "Devin Carter",
-      "team": "BOS",
-      "opp": "DET",
-      "minutes": 8.0,
-      "points": 2.6,
-      "rebounds": 1.5,
-      "assists": 0.9,
-      "threes": 0.3,
-      "avg": {
-       "minutes": 8.0,
-       "points": 0.0,
-       "rebounds": 2.0,
-       "assists": 0.5,
-       "threes": 0.0
-      }
-     }
-    ]
-   }
-  },
-  {
-   "id": "401909453",
-   "date": "2026-12-05",
-   "tip": "2026-12-05T22:00:00-05:00",
-   "away": "MEM",
-   "home": "POR",
-   "margin": 2.8,
-   "total": 228.5,
-   "ratings_margin": 3.8,
-   "pace": 102.8,
-   "market_ratings_margin": 4.1,
-   "mkt_spread": 3.5,
-   "mkt_total": 222.5,
-   "mkt_ml_home": -170.0,
-   "mkt_ml_away": 142.0,
-   "projection": 3.5,
-   "projection_total": 222.5,
-   "win_prob": 0.622,
-   "model_win_prob": 0.597,
-   "win_prob_from": "market",
-   "rest": {
-    "away": 2,
-    "home": 1
-   },
-   "build": {
-    "margin": [
-     {
-      "label": "POR team rating (+3.2 per 100)",
-      "pts": 0.47,
-      "kind": "team"
-     },
-     {
-      "label": "MEM team rating (+1.0 per 100)",
-      "pts": -0.15,
-      "kind": "team"
-     },
-     {
-      "label": "Home court",
-      "pts": 0.22,
-      "kind": "site"
-     },
-     {
-      "label": "Market's view of the teams (earlier closing lines)",
-      "pts": 2.96,
-      "kind": "market"
-     },
-     {
-      "label": "Rest days",
-      "pts": -0.04,
-      "kind": "schedule"
-     },
-     {
-      "label": "POR without Jrue Holiday",
-      "pts": -1.18,
-      "kind": "missing"
-     },
-     {
-      "label": "POR without Damian Lillard",
-      "pts": -1.34,
-      "kind": "missing"
-     },
-     {
-      "label": "MEM without Jerami Grant",
-      "pts": 0.61,
-      "kind": "missing"
-     },
-     {
-      "label": "MEM without Cameron Boozer",
-      "pts": 1.04,
-      "kind": "missing"
-     },
-     {
-      "label": "Lineup strength from player impact ratings (POR +11.0, MEM +10.5 per 48)",
-      "pts": 0.14,
-      "kind": "players"
-     }
-    ],
-    "total": [
-     {
-      "label": "League baseline",
-      "pts": -7.66,
-      "kind": "base"
-     },
-     {
-      "label": "Ratings: 102.8 possessions at each side's efficiency",
-      "pts": 183.47,
-      "kind": "team"
-     },
-     {
-      "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 54.8,
-      "kind": "market"
-     },
-     {
-      "label": "Players out, both teams",
-      "pts": -2.12,
-      "kind": "missing"
-     }
-    ]
-   },
-   "imp": {
-    "home": 10.956,
-    "away": 10.497
-   },
-   "missing": {
-    "away": 5.1,
-    "home": 7.7,
-    "away_names": [
-     "Jerami Grant",
-     "Cameron Boozer"
-    ],
-    "home_names": [
-     "Jrue Holiday",
-     "Damian Lillard"
-    ],
-    "later_day": false,
-    "started": []
-   },
-   "players": {
-    "out": {
-     "home": [
-      "Damian Lillard",
-      "Jrue Holiday"
-     ],
-     "away": [
-      "Cameron Boozer",
-      "Jerami Grant"
-     ]
-    },
-    "home": [
-     {
-      "id": 4431736,
-      "name": "Toumani Camara",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 33.3,
-      "points": 13.5,
-      "rebounds": 4.6,
-      "assists": 1.9,
-      "threes": 2.6,
-      "avg": {
-       "minutes": 30.7,
-       "points": 12.6,
-       "rebounds": 4.2,
-       "assists": 1.4,
-       "threes": 2.6
-      },
-      "props": {
-       "assists": {
-        "line": 1.5,
-        "over": -115,
-        "under": -112,
-        "books": 6,
-        "best_over": -107,
-        "best_over_book": "kalshi",
-        "best_under": -103,
-        "best_under_book": "betrivers",
-        "mine_over": -107,
-        "mine_over_book": "kalshi",
-        "mine_under": -112,
-        "mine_under_book": "kalshi",
-        "kalshi_over": -107,
-        "kalshi_under": -112
-       },
-       "points": {
-        "line": 13.5,
-        "over": -105,
-        "under": -124,
-        "books": 7,
-        "best_over": -103,
-        "best_over_book": "draftkings",
-        "best_under": -122,
-        "best_under_book": "fanduel",
-        "mine_over": -103,
-        "mine_over_book": "draftkings",
-        "mine_under": -122,
-        "mine_under_book": "fanduel"
-       },
-       "rebounds": {
-        "line": 4.5,
-        "over": -152,
-        "under": 115,
-        "books": 7,
-        "best_over": -148,
-        "best_over_book": "draftkings",
-        "best_under": 119,
-        "best_under_book": "williamhill_us",
-        "mine_over": -148,
-        "mine_over_book": "draftkings",
-        "mine_under": 113,
-        "mine_under_book": "draftkings"
-       },
-       "threes": {
-        "line": 2.5,
-        "over": 100,
-        "under": -135,
-        "books": 7,
-        "best_over": 108,
-        "best_over_book": "fanduel",
-        "best_under": -121,
-        "best_under_book": "kalshi",
-        "mine_over": 108,
-        "mine_over_book": "fanduel",
-        "mine_under": -121,
-        "mine_under_book": "kalshi",
-        "kalshi_over": 101,
-        "kalshi_under": -121
-       }
-      }
-     },
-     {
-      "id": 4683021,
-      "name": "Deni Avdija",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 32.5,
-      "points": 23.4,
-      "rebounds": 6.7,
-      "assists": 6.2,
-      "threes": 2.0,
-      "avg": {
-       "minutes": 32.2,
-       "points": 23.9,
-       "rebounds": 7.1,
-       "assists": 6.1,
-       "threes": 2.1
-      },
-      "props": {
-       "assists": {
-        "line": 6.5,
-        "over": -110,
-        "under": -118,
-        "books": 8,
-        "best_over": -104,
-        "best_over_book": "fanduel",
-        "best_under": -114,
-        "best_under_book": "williamhill_us",
-        "mine_over": -104,
-        "mine_over_book": "fanduel",
-        "mine_under": -117,
-        "mine_under_book": "draftkings"
-       },
-       "points": {
-        "line": 26.5,
-        "over": -104,
-        "under": -123,
-        "books": 8,
-        "best_over": 102,
-        "best_over_book": "williamhill_us",
-        "best_under": -115,
-        "best_under_book": "draftkings",
-        "mine_over": -102,
-        "mine_over_book": "fanduel",
-        "mine_under": -115,
-        "mine_under_book": "draftkings"
-       },
-       "rebounds": {
-        "line": 7.5,
-        "over": -105,
-        "under": -127,
-        "books": 8,
-        "best_over": 109,
-        "best_over_book": "kalshi",
-        "best_under": -108,
-        "best_under_book": "betrivers",
-        "mine_over": 109,
-        "mine_over_book": "kalshi",
-        "mine_under": -121,
-        "mine_under_book": "draftkings",
-        "kalshi_over": 109,
-        "kalshi_under": -131
-       },
-       "threes": {
-        "line": 1.5,
-        "over": -155,
-        "under": 119,
-        "books": 8,
-        "best_over": -138,
-        "best_over_book": "fanduel",
-        "best_under": 130,
-        "best_under_book": "betmgm",
-        "mine_over": -138,
-        "mine_over_book": "fanduel",
-        "mine_under": 118,
-        "mine_under_book": "kalshi",
-        "kalshi_over": -143,
-        "kalshi_under": 118
-       }
-      }
-     },
-     {
-      "id": 5105565,
-      "name": "Donovan Clingan",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 30.4,
-      "points": 13.0,
-      "rebounds": 12.0,
-      "assists": 2.3,
-      "threes": 1.1,
-      "avg": {
-       "minutes": 27.3,
-       "points": 11.5,
-       "rebounds": 11.5,
-       "assists": 2.1,
-       "threes": 0.9
-      },
-      "props": {
-       "assists": {
-        "line": 2.5,
-        "over": 133,
-        "under": -176,
-        "books": 5,
-        "best_over": 142,
-        "best_over_book": "fanduel",
-        "best_under": -143,
-        "best_under_book": "betrivers",
-        "mine_over": 142,
-        "mine_over_book": "fanduel",
-        "mine_under": -176,
-        "mine_under_book": "draftkings"
-       },
-       "points": {
-        "line": 12.5,
-        "over": -124,
-        "under": -105,
-        "books": 8,
-        "best_over": -107,
-        "best_over_book": "betrivers",
-        "best_under": 102,
-        "best_under_book": "fanduel",
-        "mine_over": -121,
-        "mine_over_book": "draftkings",
-        "mine_under": 102,
-        "mine_under_book": "fanduel"
-       },
-       "rebounds": {
-        "line": 12.5,
-        "over": -101,
-        "under": -129,
-        "books": 8,
-        "best_over": 110,
-        "best_over_book": "fanduel",
-        "best_under": -118,
-        "best_under_book": "betrivers",
-        "mine_over": 110,
-        "mine_over_book": "fanduel",
-        "mine_under": -128,
-        "mine_under_book": "draftkings"
-       },
-       "threes": {
-        "line": 0.5,
-        "over": -202,
-        "under": 151,
-        "books": 3,
-        "best_over": -167,
-        "best_over_book": "kalshi",
-        "best_under": 155,
-        "best_under_book": "betmgm",
-        "mine_over": -167,
-        "mine_over_book": "kalshi",
-        "mine_under": 151,
-        "mine_under_book": "draftkings",
-        "kalshi_over": -167,
-        "kalshi_under": 134
-       }
-      }
-     },
-     {
-      "id": 4683678,
-      "name": "Scoot Henderson",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 28.9,
-      "points": 14.3,
-      "rebounds": 3.0,
-      "assists": 2.8,
-      "threes": 1.7,
-      "avg": {
-       "minutes": 24.7,
-       "points": 11.5,
-       "rebounds": 2.6,
-       "assists": 1.9,
-       "threes": 1.3
-      },
-      "props": {
-       "assists": {
-        "line": 3.5,
-        "over": 125,
-        "under": -163,
-        "books": 7,
-        "best_over": 146,
-        "best_over_book": "kalshi",
-        "best_under": -157,
-        "best_under_book": "williamhill_us",
-        "mine_over": 146,
-        "mine_over_book": "kalshi",
-        "mine_under": -162,
-        "mine_under_book": "fanduel",
-        "kalshi_over": 146,
-        "kalshi_under": -175
-       },
-       "points": {
-        "line": 15.5,
-        "over": -117,
-        "under": -112,
-        "books": 7,
-        "best_over": -111,
-        "best_over_book": "fanduel",
-        "best_under": -110,
-        "best_under_book": "williamhill_us",
-        "mine_over": -111,
-        "mine_over_book": "fanduel",
-        "mine_under": -112,
-        "mine_under_book": "draftkings"
-       },
-       "rebounds": {
-        "line": 3.5,
-        "over": 125,
-        "under": -164,
-        "books": 7,
-        "best_over": 129,
-        "best_over_book": "kalshi",
-        "best_under": -129,
-        "best_under_book": "betrivers",
-        "mine_over": 129,
-        "mine_over_book": "kalshi",
-        "mine_under": -161,
-        "mine_under_book": "kalshi",
-        "kalshi_over": 129,
-        "kalshi_under": -161
-       },
-       "threes": {
-        "line": 1.5,
-        "over": -152,
-        "under": 115,
-        "books": 6,
-        "best_over": -146,
-        "best_over_book": "draftkings",
-        "best_under": 130,
-        "best_under_book": "betrivers",
-        "mine_over": -146,
-        "mine_over_book": "draftkings",
-        "mine_under": 129,
-        "mine_under_book": "kalshi",
-        "kalshi_over": -155,
-        "kalshi_under": 129
-       }
-      }
-     },
-     {
-      "id": 5081727,
-      "name": "Sidy Cissoko",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 28.2,
-      "points": 8.3,
-      "rebounds": 3.6,
-      "assists": 2.0,
-      "threes": 1.3,
-      "avg": {
-       "minutes": 25.7,
-       "points": 8.1,
-       "rebounds": 3.8,
-       "assists": 1.7,
-       "threes": 1.4
-      },
-      "props": {
-       "assists": {
-        "line": 1.5,
-        "over": -164,
-        "under": 125,
-        "books": 6,
-        "best_over": -154,
-        "best_over_book": "fanduel",
-        "best_under": 140,
-        "best_under_book": "betmgm",
-        "mine_over": -154,
-        "mine_over_book": "fanduel",
-        "mine_under": 129,
-        "mine_under_book": "draftkings",
-        "kalshi_over": -155,
-        "kalshi_under": 124
-       },
-       "points": {
-        "line": 8.5,
-        "over": -101,
-        "under": -130,
-        "books": 7,
-        "best_over": 106,
-        "best_over_book": "fanduel",
-        "best_under": -124,
-        "best_under_book": "betrivers",
-        "mine_over": 106,
-        "mine_over_book": "fanduel",
-        "mine_under": -127,
-        "mine_under_book": "draftkings"
-       },
-       "rebounds": {
-        "line": 3.5,
-        "over": -143,
-        "under": 107,
-        "books": 7,
-        "best_over": -121,
-        "best_over_book": "kalshi",
-        "best_under": 116,
-        "best_under_book": "williamhill_us",
-        "mine_over": -121,
-        "mine_over_book": "kalshi",
-        "mine_under": 114,
-        "mine_under_book": "draftkings",
-        "kalshi_over": -121,
-        "kalshi_under": 101
-       },
-       "threes": {
-        "line": 1.5,
-        "over": 120,
-        "under": -159,
-        "books": 6,
-        "best_over": 124,
-        "best_over_book": "kalshi",
-        "best_under": -145,
-        "best_under_book": "betmgm",
-        "mine_over": 124,
-        "mine_over_book": "kalshi",
-        "mine_under": -148,
-        "mine_under_book": "kalshi",
-        "kalshi_over": 124,
-        "kalshi_under": -148
-       }
-      }
-     },
-     {
-      "id": 4279888,
-      "name": "Ja Morant",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 27.6,
-      "points": 17.3,
-      "rebounds": 3.0,
-      "assists": 6.3,
-      "threes": 1.3,
-      "avg": {
-       "minutes": 26.7,
-       "points": 16.1,
-       "rebounds": 2.6,
-       "assists": 5.6,
-       "threes": 1.6
-      },
-      "props": {
-       "assists": {
-        "line": 6.5,
-        "over": -115,
-        "under": -113,
-        "books": 8,
-        "best_over": -113,
-        "best_over_book": "fanduel",
-        "best_under": -109,
-        "best_under_book": "betrivers",
-        "mine_over": -113,
-        "mine_over_book": "fanduel",
-        "mine_under": -113,
-        "mine_under_book": "fanduel"
-       },
-       "points": {
-        "line": 19.5,
-        "over": -106,
-        "under": -121,
-        "books": 8,
-        "best_over": 101,
-        "best_over_book": "kalshi",
-        "best_under": -118,
-        "best_under_book": "fanduel",
-        "mine_over": 101,
-        "mine_over_book": "kalshi",
-        "mine_under": -118,
-        "mine_under_book": "fanduel",
-        "kalshi_over": 101,
-        "kalshi_under": -121
-       },
-       "rebounds": {
-        "line": 3.5,
-        "over": 110,
-        "under": -147,
-        "books": 7,
-        "best_over": 118,
-        "best_over_book": "kalshi",
-        "best_under": -141,
-        "best_under_book": "williamhill_us",
-        "mine_over": 118,
-        "mine_over_book": "kalshi",
-        "mine_under": -143,
-        "mine_under_book": "draftkings",
-        "kalshi_over": 118,
-        "kalshi_under": -143
-       },
-       "threes": {
-        "line": 1.5,
-        "over": 130,
-        "under": -168,
-        "books": 8,
-        "best_over": 136,
-        "best_over_book": "draftkings",
-        "best_under": -155,
-        "best_under_book": "circasports",
-        "mine_over": 136,
-        "mine_over_book": "draftkings",
-        "mine_under": -161,
-        "mine_under_book": "kalshi",
-        "kalshi_over": 129,
-        "kalshi_under": -161
-       }
-      }
-     },
-     {
-      "id": 4066211,
-      "name": "Robert Williams III",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 16.2,
-      "points": 6.2,
-      "rebounds": 5.9,
-      "assists": 1.0,
-      "threes": 0.1,
-      "avg": {
-       "minutes": 16.6,
-       "points": 6.5,
-       "rebounds": 6.2,
-       "assists": 1.0,
-       "threes": 0.0
-      },
-      "props": {
-       "points": {
-        "line": 4.5,
-        "over": -123,
-        "under": -104,
-        "books": 6,
-        "best_over": -104,
-        "best_over_book": "betrivers",
-        "best_under": 105,
-        "best_under_book": "kalshi",
-        "mine_over": -121,
-        "mine_over_book": "draftkings",
-        "mine_under": 105,
-        "mine_under_book": "kalshi",
-        "kalshi_over": -126,
-        "kalshi_under": 105
-       },
-       "rebounds": {
-        "line": 5.5,
-        "over": 102,
-        "under": -130,
-        "books": 6,
-        "best_over": 104,
-        "best_over_book": "betrivers",
-        "best_under": -121,
-        "best_under_book": "kalshi",
-        "mine_over": 102,
-        "mine_over_book": "fanduel",
-        "mine_under": -121,
-        "mine_under_book": "kalshi",
-        "kalshi_over": 101,
-        "kalshi_under": -121
-       }
-      }
-     },
-     {
-      "id": 4706557,
-      "name": "Chris Youngblood",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 14.0,
-      "points": 5.5,
-      "rebounds": 1.8,
-      "assists": 1.0,
-      "threes": 1.1,
-      "avg": {
-       "minutes": 12.7,
-       "points": 5.1,
-       "rebounds": 1.4,
-       "assists": 0.9,
-       "threes": 1.1
-      }
-     },
-     {
-      "id": 4066399,
-      "name": "Micah Potter",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 12.4,
-      "points": 5.2,
-      "rebounds": 3.0,
-      "assists": 0.8,
-      "threes": 0.8,
-      "avg": {
-       "minutes": 8.8,
-       "points": 3.1,
-       "rebounds": 2.7,
-       "assists": 0.5,
-       "threes": 0.5
-      }
-     },
-     {
-      "id": 4703889,
-      "name": "Jayson Kent",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 11.5,
-      "points": 3.9,
-      "rebounds": 1.6,
-      "assists": 0.6,
-      "threes": 0.8,
-      "avg": {
-       "minutes": 11.7,
-       "points": 3.6,
-       "rebounds": 1.5,
-       "assists": 0.4,
-       "threes": 0.9
-      }
-     },
-     {
-      "id": 4592435,
-      "name": "Branden Carlson",
-      "team": "POR",
-      "opp": "MEM",
-      "minutes": 8.3,
-      "points": 2.8,
-      "rebounds": 1.9,
-      "assists": 0.4,
-      "threes": 0.3,
-      "avg": {
-       "minutes": 8.5,
-       "points": 2.1,
-       "rebounds": 2.1,
-       "assists": 0.3,
-       "threes": 0.1
-      }
-     }
-    ],
-    "away": [
-     {
-      "id": 4903027,
-      "name": "Cedric Coward",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 28.3,
-      "points": 15.1,
-      "rebounds": 7.2,
-      "assists": 3.0,
-      "threes": 2.0,
-      "avg": {
-       "minutes": 29.0,
-       "points": 15.9,
-       "rebounds": 8.0,
-       "assists": 3.3,
-       "threes": 2.3
-      },
-      "props": {
-       "assists": {
-        "line": 3.5,
-        "over": -106,
-        "under": -122,
-        "books": 8,
-        "best_over": 105,
-        "best_over_book": "kalshi",
-        "best_under": -114,
-        "best_under_book": "draftkings",
-        "mine_over": 105,
-        "mine_over_book": "kalshi",
-        "mine_under": -114,
-        "mine_under_book": "draftkings",
-        "kalshi_over": 105,
-        "kalshi_under": -126
-       },
-       "points": {
-        "line": 17.5,
-        "over": -106,
-        "under": -124,
-        "books": 9,
-        "best_over": 104,
-        "best_over_book": "fanduel",
-        "best_under": -115,
-        "best_under_book": "betmgm",
-        "mine_over": 104,
-        "mine_over_book": "fanduel",
-        "mine_under": -120,
-        "mine_under_book": "draftkings"
-       },
-       "rebounds": {
-        "line": 7.5,
-        "over": 101,
-        "under": -135,
-        "books": 7,
-        "best_over": 110,
-        "best_over_book": "fanduel",
-        "best_under": -124,
-        "best_under_book": "draftkings",
-        "mine_over": 110,
-        "mine_over_book": "fanduel",
-        "mine_under": -124,
-        "mine_under_book": "draftkings",
-        "kalshi_over": 109,
-        "kalshi_under": -131
-       },
-       "threes": {
-        "line": 2.5,
-        "over": 144,
-        "under": -189,
-        "books": 9,
-        "best_over": 155,
-        "best_over_book": "circasports",
-        "best_under": -182,
-        "best_under_book": "draftkings",
-        "mine_over": 154,
-        "mine_over_book": "fanduel",
-        "mine_under": -182,
-        "mine_under_book": "draftkings",
-        "kalshi_over": 152,
-        "kalshi_under": -182
-       }
-      }
-     },
-     {
-      "id": 4065733,
-      "name": "Ty Jerome",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 26.9,
-      "points": 20.5,
-      "rebounds": 3.1,
-      "assists": 4.7,
-      "threes": 2.3,
-      "avg": {
-       "minutes": 29.3,
-       "points": 22.3,
-       "rebounds": 3.4,
-       "assists": 4.9,
-       "threes": 2.4
-      },
-      "props": {
-       "assists": {
-        "line": 4.5,
-        "over": 104,
-        "under": -138,
-        "books": 8,
-        "best_over": 110,
-        "best_over_book": "draftkings",
-        "best_under": -125,
-        "best_under_book": "betmgm",
-        "mine_over": 110,
-        "mine_over_book": "draftkings",
-        "mine_under": -132,
-        "mine_under_book": "fanduel"
-       },
-       "points": {
-        "line": 20.5,
-        "over": -114,
-        "under": -117,
-        "books": 8,
-        "best_over": 100,
-        "best_over_book": "circasports",
-        "best_under": -115,
-        "best_under_book": "betmgm",
-        "mine_over": -108,
-        "mine_over_book": "draftkings",
-        "mine_under": -118,
-        "mine_under_book": "draftkings"
-       },
-       "rebounds": {
-        "line": 2.5,
-        "over": -165,
-        "under": 123,
-        "books": 7,
-        "best_over": -160,
-        "best_over_book": "draftkings",
-        "best_under": 130,
-        "best_under_book": "betmgm",
-        "mine_over": -160,
-        "mine_over_book": "draftkings",
-        "mine_under": 121,
-        "mine_under_book": "draftkings"
-       },
-       "threes": {
-        "line": 2.5,
-        "over": 117,
-        "under": -156,
-        "books": 8,
-        "best_over": 130,
-        "best_over_book": "circasports",
-        "best_under": -139,
-        "best_under_book": "draftkings",
-        "mine_over": 129,
-        "mine_over_book": "kalshi",
-        "mine_under": -139,
-        "mine_under_book": "draftkings",
-        "kalshi_over": 129,
-        "kalshi_under": -155
-       }
-      }
-     },
-     {
-      "id": 4433083,
-      "name": "Cam Spencer",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 24.8,
-      "points": 12.1,
-      "rebounds": 2.8,
-      "assists": 5.5,
-      "threes": 2.0,
-      "avg": {
-       "minutes": 23.7,
-       "points": 12.3,
-       "rebounds": 3.1,
-       "assists": 5.6,
-       "threes": 1.9
-      },
-      "props": {
-       "assists": {
-        "line": 5.5,
-        "over": 120,
-        "under": -157,
-        "books": 8,
-        "best_over": 128,
-        "best_over_book": "fanduel",
-        "best_under": -148,
-        "best_under_book": "kalshi",
-        "mine_over": 128,
-        "mine_over_book": "fanduel",
-        "mine_under": -148,
-        "mine_under_book": "kalshi",
-        "kalshi_over": 124,
-        "kalshi_under": -148
-       },
-       "points": {
-        "line": 12.5,
-        "over": -113,
-        "under": -120,
-        "books": 8,
-        "best_over": -104,
-        "best_over_book": "fanduel",
-        "best_under": -110,
-        "best_under_book": "betmgm",
-        "mine_over": -104,
-        "mine_over_book": "fanduel",
-        "mine_under": -120,
-        "mine_under_book": "draftkings"
-       },
-       "rebounds": {
-        "line": 3.5,
-        "over": 120,
-        "under": -160,
-        "books": 6,
-        "best_over": 146,
-        "best_over_book": "kalshi",
-        "best_under": -157,
-        "best_under_book": "betrivers",
-        "mine_over": 146,
-        "mine_over_book": "kalshi",
-        "mine_under": -159,
-        "mine_under_book": "draftkings",
-        "kalshi_over": 146,
-        "kalshi_under": -175
-       },
-       "threes": {
-        "line": 1.5,
-        "over": -135,
-        "under": 102,
-        "books": 7,
-        "best_over": -122,
-        "best_over_book": "fanduel",
-        "best_under": 113,
-        "best_under_book": "draftkings",
-        "mine_over": -122,
-        "mine_over_book": "fanduel",
-        "mine_under": 113,
-        "mine_under_book": "draftkings",
-        "kalshi_over": -126,
-        "kalshi_under": 101
-       }
-      }
-     },
-     {
-      "id": 5112087,
-      "name": "Jaylen Wells",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 24.3,
-      "points": 10.7,
-      "rebounds": 3.0,
-      "assists": 1.2,
-      "threes": 1.7,
-      "avg": {
-       "minutes": 26.2,
-       "points": 11.1,
-       "rebounds": 3.3,
-       "assists": 1.2,
-       "threes": 2.0
-      },
-      "props": {
-       "points": {
-        "line": 9.5,
-        "over": -111,
-        "under": -115,
-        "books": 7,
-        "best_over": -103,
-        "best_over_book": "kalshi",
-        "best_under": -105,
-        "best_under_book": "betmgm",
-        "mine_over": -103,
-        "mine_over_book": "kalshi",
-        "mine_under": -115,
-        "mine_under_book": "draftkings",
-        "kalshi_over": -103,
-        "kalshi_under": -116
-       },
-       "rebounds": {
-        "line": 3.5,
-        "over": 126,
-        "under": -167,
-        "books": 7,
-        "best_over": 148,
-        "best_over_book": "fanduel",
-        "best_under": -152,
-        "best_under_book": "betrivers",
-        "mine_over": 148,
-        "mine_over_book": "fanduel",
-        "mine_under": -167,
-        "mine_under_book": "draftkings",
-        "kalshi_over": 140,
-        "kalshi_under": -167
-       },
-       "threes": {
-        "line": 1.5,
-        "over": -122,
-        "under": -109,
-        "books": 7,
-        "best_over": -107,
-        "best_over_book": "kalshi",
-        "best_under": 102,
-        "best_under_book": "draftkings",
-        "mine_over": -107,
-        "mine_over_book": "kalshi",
-        "mine_under": 102,
-        "mine_under_book": "draftkings",
-        "kalshi_over": -107,
-        "kalshi_under": -112
-       }
-      }
-     },
-     {
-      "id": 4594326,
-      "name": "Kris Murray",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 22.6,
-      "points": 5.3,
-      "rebounds": 3.2,
-      "assists": 1.3,
-      "threes": 0.6,
-      "avg": {
-       "minutes": 16.8,
-       "points": 3.8,
-       "rebounds": 2.4,
-       "assists": 1.1,
-       "threes": 0.4
-      },
-      "props": {
-       "assists": {
-        "line": 1.5,
-        "over": -130,
-        "under": 100,
-        "books": 6,
-        "best_over": -112,
-        "best_over_book": "kalshi",
-        "best_under": 105,
-        "best_under_book": "betmgm",
-        "mine_over": -112,
-        "mine_over_book": "kalshi",
-        "mine_under": 100,
-        "mine_under_book": "draftkings",
-        "kalshi_over": -112,
-        "kalshi_under": -107
-       },
-       "points": {
-        "line": 6.5,
-        "over": -123,
-        "under": -105,
-        "books": 7,
-        "best_over": -118,
-        "best_over_book": "betrivers",
-        "best_under": 100,
-        "best_under_book": "fanduel",
-        "mine_over": -123,
-        "mine_over_book": "draftkings",
-        "mine_under": 100,
-        "mine_under_book": "fanduel"
-       },
-       "rebounds": {
-        "line": 4.5,
-        "over": 110,
-        "under": -145,
-        "books": 7,
-        "best_over": 116,
-        "best_over_book": "fanduel",
-        "best_under": -139,
-        "best_under_book": "draftkings",
-        "mine_over": 116,
-        "mine_over_book": "fanduel",
-        "mine_under": -139,
-        "mine_under_book": "draftkings"
-       },
-       "threes": {
-        "line": 0.5,
-        "over": -185,
-        "under": 135,
-        "books": 3,
-        "best_over": -155,
-        "best_over_book": "kalshi",
-        "best_under": 138,
-        "best_under_book": "betrivers",
-        "mine_over": -155,
-        "mine_over_book": "kalshi",
-        "mine_under": 129,
-        "mine_under_book": "kalshi",
-        "kalshi_over": -155,
-        "kalshi_under": 129
-       }
-      }
-     },
-     {
-      "id": 4684806,
-      "name": "Taylor Hendricks",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 20.0,
-      "points": 8.3,
-      "rebounds": 3.8,
-      "assists": 1.0,
-      "threes": 1.1,
-      "avg": {
-       "minutes": 17.6,
-       "points": 8.6,
-       "rebounds": 3.6,
-       "assists": 0.9,
-       "threes": 1.1
-      },
-      "props": {
-       "points": {
-        "line": 7.5,
-        "over": -123,
-        "under": -105,
-        "books": 7,
-        "best_over": -117,
-        "best_over_book": "betrivers",
-        "best_under": 101,
-        "best_under_book": "draftkings",
-        "mine_over": -118,
-        "mine_over_book": "fanduel",
-        "mine_under": 101,
-        "mine_under_book": "draftkings"
-       },
-       "rebounds": {
-        "line": 4.5,
-        "over": 120,
-        "under": -158,
-        "books": 7,
-        "best_over": 132,
-        "best_over_book": "fanduel",
-        "best_under": -150,
-        "best_under_book": "betrivers",
-        "mine_over": 132,
-        "mine_over_book": "fanduel",
-        "mine_under": -156,
-        "mine_under_book": "draftkings"
-       },
-       "threes": {
-        "line": 1.5,
-        "over": 167,
-        "under": -225,
-        "books": 5,
-        "best_over": 189,
-        "best_over_book": "kalshi",
-        "best_under": -220,
-        "best_under_book": "draftkings",
-        "mine_over": 189,
-        "mine_over_book": "kalshi",
-        "mine_under": -220,
-        "mine_under_book": "draftkings",
-        "kalshi_over": 189,
-        "kalshi_under": -239
-       }
-      }
-     },
-     {
-      "id": 4600663,
-      "name": "Zach Edey",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 18.7,
-      "points": 8.5,
-      "rebounds": 6.3,
-      "assists": 0.8,
-      "threes": 0.2,
-      "avg": {
-       "minutes": 19.9,
-       "points": 8.6,
-       "rebounds": 6.9,
-       "assists": 0.8,
-       "threes": 0.1
-      },
-      "props": {
-       "points": {
-        "line": 8.5,
-        "over": -110,
-        "under": -116,
-        "books": 8,
-        "best_over": -105,
-        "best_over_book": "circasports",
-        "best_under": 100,
-        "best_under_book": "fanduel",
-        "mine_over": -111,
-        "mine_over_book": "draftkings",
-        "mine_under": 100,
-        "mine_under_book": "fanduel"
-       },
-       "rebounds": {
-        "line": 6.5,
-        "over": -140,
-        "under": 107,
-        "books": 8,
-        "best_over": -135,
-        "best_over_book": "circasports",
-        "best_under": 112,
-        "best_under_book": "fanduel",
-        "mine_over": -142,
-        "mine_over_book": "fanduel",
-        "mine_under": 112,
-        "mine_under_book": "fanduel"
-       }
-      }
-     },
-     {
-      "id": 4432810,
-      "name": "Isaiah Stewart",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 18.4,
-      "points": 9.1,
-      "rebounds": 3.8,
-      "assists": 0.8,
-      "threes": 0.7,
-      "avg": {
-       "minutes": 18.5,
-       "points": 10.4,
-       "rebounds": 3.8,
-       "assists": 0.7,
-       "threes": 0.9
-      },
-      "props": {
-       "points": {
-        "line": 8.5,
-        "over": -123,
-        "under": -105,
-        "books": 7,
-        "best_over": -120,
-        "best_over_book": "draftkings",
-        "best_under": -102,
-        "best_under_book": "williamhill_us",
-        "mine_over": -120,
-        "mine_over_book": "draftkings",
-        "mine_under": -106,
-        "mine_under_book": "draftkings"
-       },
-       "rebounds": {
-        "line": 4.5,
-        "over": 109,
-        "under": -144,
-        "books": 7,
-        "best_over": 124,
-        "best_over_book": "fanduel",
-        "best_under": -132,
-        "best_under_book": "draftkings",
-        "mine_over": 124,
-        "mine_over_book": "fanduel",
-        "mine_under": -132,
-        "mine_under_book": "draftkings"
-       },
-       "threes": {
-        "line": 0.5,
-        "over": -157,
-        "under": 120,
-        "books": 3,
-        "best_over": -136,
-        "best_over_book": "kalshi",
-        "best_under": 123,
-        "best_under_book": "betrivers",
-        "mine_over": -136,
-        "mine_over_book": "kalshi",
-        "mine_under": 120,
-        "mine_under_book": "fanduel",
-        "kalshi_over": -136,
-        "kalshi_under": 114
-       }
-      }
-     },
-     {
-      "id": 4781746,
-      "name": "Javon Small",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 17.7,
-      "points": 7.8,
-      "rebounds": 2.6,
-      "assists": 3.4,
-      "threes": 1.1,
-      "avg": {
-       "minutes": 19.9,
-       "points": 8.4,
-       "rebounds": 2.9,
-       "assists": 4.3,
-       "threes": 1.2
-      }
-     },
-     {
-      "id": 4683934,
-      "name": "Jahmai Mashack",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 13.4,
-      "points": 2.8,
-      "rebounds": 1.6,
-      "assists": 1.4,
-      "threes": 0.4,
-      "avg": {
-       "minutes": 11.3,
-       "points": 1.2,
-       "rebounds": 1.5,
-       "assists": 1.5,
-       "threes": 0.2
-      }
-     },
-     {
-      "id": 4595400,
-      "name": "Olivier-Maxence Prosper",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 12.4,
-      "points": 5.9,
-      "rebounds": 2.2,
-      "assists": 0.6,
-      "threes": 0.6,
-      "avg": {
-       "minutes": 12.6,
-       "points": 5.6,
-       "rebounds": 2.4,
-       "assists": 0.6,
-       "threes": 0.4
-      }
-     },
-     {
-      "id": 4593016,
-      "name": "Quinten Post",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 9.8,
-      "points": 3.7,
-      "rebounds": 2.0,
-      "assists": 0.5,
-      "threes": 0.6,
-      "avg": {
-       "minutes": 11.4,
-       "points": 4.1,
-       "rebounds": 2.3,
-       "assists": 0.4,
-       "threes": 0.5
-      }
-     },
-     {
-      "id": 4596528,
-      "name": "Lawson Lovering",
-      "team": "MEM",
-      "opp": "POR",
-      "minutes": 9.4,
-      "points": 2.5,
-      "rebounds": 1.7,
-      "assists": 0.6,
-      "threes": 0.2,
-      "avg": {
-       "minutes": 8.7,
-       "points": 1.2,
-       "rebounds": 1.5,
-       "assists": 0.3,
-       "threes": 0.0
-      }
-     }
-    ]
-   }
-  },
-  {
    "id": "401937096",
    "date": "2026-12-06",
    "tip": "2026-12-06T15:30:00-05:00",
    "away": "PHX",
    "home": "HOU",
    "margin": 10.1,
-   "total": 225.6,
+   "total": 225.7,
    "ratings_margin": 7.8,
    "pace": 98.9,
    "market_ratings_margin": 7.9,
    "mkt_spread": 9.5,
    "mkt_total": 220.5,
-   "mkt_ml_home": -410.0,
-   "mkt_ml_away": 322.0,
+   "mkt_ml_home": -438.0,
+   "mkt_ml_away": 341.0,
    "projection": 9.5,
    "projection_total": 220.5,
    "win_prob": 0.795,
-   "model_win_prob": 0.809,
+   "model_win_prob": 0.808,
    "win_prob_from": "market",
    "rest": {
     "away": 3,
@@ -2565,12 +603,12 @@
      },
      {
       "label": "Home court",
-      "pts": 0.21,
+      "pts": 0.2,
       "kind": "site"
      },
      {
       "label": "Market's view of the teams (earlier closing lines)",
-      "pts": 5.68,
+      "pts": 5.65,
       "kind": "market"
      },
      {
@@ -2587,12 +625,12 @@
      },
      {
       "label": "Ratings: 98.9 possessions at each side's efficiency",
-      "pts": 179.88,
+      "pts": 179.91,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 53.43,
+      "pts": 53.42,
       "kind": "market"
      }
     ]
@@ -2606,7 +644,7 @@
     "home": 0.0,
     "away_names": [],
     "home_names": [],
-    "later_day": true,
+    "later_day": false,
     "started": []
    },
    "players": {
@@ -2621,8 +659,8 @@
       "team": "HOU",
       "opp": "PHX",
       "minutes": 32.6,
-      "points": 21.6,
-      "rebounds": 8.8,
+      "points": 21.5,
+      "rebounds": 9.0,
       "assists": 6.9,
       "threes": 0.9,
       "avg": {
@@ -2631,6 +669,52 @@
        "rebounds": 8.9,
        "assists": 7.2,
        "threes": 1.0
+      },
+      "props": {
+       "assists": {
+        "line": 6.5,
+        "over": -117,
+        "under": -111,
+        "books": 7,
+        "best_over": -112,
+        "best_over_book": "betrivers",
+        "best_under": -110,
+        "best_under_book": "fanduel",
+        "mine_over": -115,
+        "mine_over_book": "draftkings",
+        "mine_under": -110,
+        "mine_under_book": "fanduel"
+       },
+       "points": {
+        "line": 19.5,
+        "over": -123,
+        "under": -106,
+        "books": 7,
+        "best_over": -113,
+        "best_over_book": "betrivers",
+        "best_under": 105,
+        "best_under_book": "kalshi",
+        "mine_over": -117,
+        "mine_over_book": "draftkings",
+        "mine_under": 105,
+        "mine_under_book": "kalshi",
+        "kalshi_over": -126,
+        "kalshi_under": 105
+       },
+       "rebounds": {
+        "line": 8.5,
+        "over": -140,
+        "under": 106,
+        "books": 7,
+        "best_over": -139,
+        "best_over_book": "draftkings",
+        "best_under": 110,
+        "best_under_book": "fanduel",
+        "mine_over": -139,
+        "mine_over_book": "draftkings",
+        "mine_under": 110,
+        "mine_under_book": "fanduel"
+       }
       }
      },
      {
@@ -2639,7 +723,7 @@
       "team": "HOU",
       "opp": "PHX",
       "minutes": 32.2,
-      "points": 21.8,
+      "points": 21.4,
       "rebounds": 5.2,
       "assists": 4.0,
       "threes": 1.8,
@@ -2649,6 +733,70 @@
        "rebounds": 5.4,
        "assists": 3.8,
        "threes": 1.7
+      },
+      "props": {
+       "assists": {
+        "line": 3.5,
+        "over": -112,
+        "under": -118,
+        "books": 7,
+        "best_over": -103,
+        "best_over_book": "kalshi",
+        "best_under": -111,
+        "best_under_book": "betmgm",
+        "mine_over": -103,
+        "mine_over_book": "kalshi",
+        "mine_under": -116,
+        "mine_under_book": "kalshi",
+        "kalshi_over": -103,
+        "kalshi_under": -116
+       },
+       "points": {
+        "line": 20.5,
+        "over": -120,
+        "under": -109,
+        "books": 7,
+        "best_over": -117,
+        "best_over_book": "betrivers",
+        "best_under": -104,
+        "best_under_book": "williamhill_us",
+        "mine_over": -122,
+        "mine_over_book": "fanduel",
+        "mine_under": -108,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 5.5,
+        "over": 120,
+        "under": -160,
+        "books": 8,
+        "best_over": 130,
+        "best_over_book": "fanduel",
+        "best_under": -154,
+        "best_under_book": "draftkings",
+        "mine_over": 130,
+        "mine_over_book": "fanduel",
+        "mine_under": -154,
+        "mine_under_book": "draftkings",
+        "kalshi_over": 129,
+        "kalshi_under": -155
+       },
+       "threes": {
+        "line": 1.5,
+        "over": -151,
+        "under": 114,
+        "books": 7,
+        "best_over": -130,
+        "best_over_book": "betmgm",
+        "best_under": 118,
+        "best_under_book": "betrivers",
+        "mine_over": -136,
+        "mine_over_book": "kalshi",
+        "mine_under": 115,
+        "mine_under_book": "draftkings",
+        "kalshi_over": -136,
+        "kalshi_under": 114
+       }
       }
      },
      {
@@ -2657,7 +805,7 @@
       "team": "HOU",
       "opp": "PHX",
       "minutes": 31.8,
-      "points": 16.6,
+      "points": 16.9,
       "rebounds": 6.6,
       "assists": 3.7,
       "threes": 0.4,
@@ -2667,6 +815,52 @@
        "rebounds": 6.7,
        "assists": 3.2,
        "threes": 0.4
+      },
+      "props": {
+       "assists": {
+        "line": 3.5,
+        "over": -114,
+        "under": -114,
+        "books": 7,
+        "best_over": -107,
+        "best_over_book": "kalshi",
+        "best_under": -110,
+        "best_under_book": "betrivers",
+        "mine_over": -107,
+        "mine_over_book": "kalshi",
+        "mine_under": -112,
+        "mine_under_book": "kalshi",
+        "kalshi_over": -107,
+        "kalshi_under": -112
+       },
+       "points": {
+        "line": 17.5,
+        "over": -108,
+        "under": -122,
+        "books": 7,
+        "best_over": -104,
+        "best_over_book": "draftkings",
+        "best_under": -114,
+        "best_under_book": "betrivers",
+        "mine_over": -104,
+        "mine_over_book": "draftkings",
+        "mine_under": -122,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 6.5,
+        "over": -132,
+        "under": 100,
+        "books": 7,
+        "best_over": -128,
+        "best_over_book": "fanduel",
+        "best_under": 110,
+        "best_under_book": "draftkings",
+        "mine_over": -128,
+        "mine_over_book": "fanduel",
+        "mine_under": 110,
+        "mine_under_book": "draftkings"
+       }
       }
      },
      {
@@ -2675,8 +869,8 @@
       "team": "HOU",
       "opp": "PHX",
       "minutes": 28.5,
-      "points": 13.8,
-      "rebounds": 5.6,
+      "points": 13.7,
+      "rebounds": 5.5,
       "assists": 1.7,
       "threes": 2.0,
       "avg": {
@@ -2685,6 +879,68 @@
        "rebounds": 6.2,
        "assists": 1.9,
        "threes": 2.4
+      },
+      "props": {
+       "points": {
+        "line": 13.5,
+        "over": -107,
+        "under": -121,
+        "books": 7,
+        "best_over": 100,
+        "best_over_book": "fanduel",
+        "best_under": -116,
+        "best_under_book": "draftkings",
+        "mine_over": 100,
+        "mine_over_book": "fanduel",
+        "mine_under": -116,
+        "mine_under_book": "draftkings"
+       },
+       "rebounds": {
+        "line": 6.5,
+        "over": 112,
+        "under": -149,
+        "books": 7,
+        "best_over": 116,
+        "best_over_book": "fanduel",
+        "best_under": -129,
+        "best_under_book": "betrivers",
+        "mine_over": 116,
+        "mine_over_book": "fanduel",
+        "mine_under": -153,
+        "mine_under_book": "draftkings"
+       },
+       "threes": {
+        "line": 1.5,
+        "over": -192,
+        "under": 142,
+        "books": 6,
+        "best_over": -175,
+        "best_over_book": "kalshi",
+        "best_under": 146,
+        "best_under_book": "draftkings",
+        "mine_over": -175,
+        "mine_over_book": "kalshi",
+        "mine_under": 146,
+        "mine_under_book": "draftkings",
+        "kalshi_over": -175,
+        "kalshi_under": 146
+       },
+       "assists": {
+        "line": 1.5,
+        "over": -125,
+        "under": -105,
+        "books": 3,
+        "best_over": -107,
+        "best_over_book": "kalshi",
+        "best_under": -103,
+        "best_under_book": "draftkings",
+        "mine_over": -107,
+        "mine_over_book": "kalshi",
+        "mine_under": -103,
+        "mine_under_book": "draftkings",
+        "kalshi_over": -107,
+        "kalshi_under": -112
+       }
       }
      },
      {
@@ -2693,7 +949,7 @@
       "team": "HOU",
       "opp": "PHX",
       "minutes": 25.7,
-      "points": 11.9,
+      "points": 11.8,
       "rebounds": 2.6,
       "assists": 5.0,
       "threes": 2.3,
@@ -2703,6 +959,68 @@
        "rebounds": 2.7,
        "assists": 5.7,
        "threes": 2.8
+      },
+      "props": {
+       "assists": {
+        "line": 5.5,
+        "over": 115,
+        "under": -152,
+        "books": 7,
+        "best_over": 124,
+        "best_over_book": "kalshi",
+        "best_under": -148,
+        "best_under_book": "kalshi",
+        "mine_over": 124,
+        "mine_over_book": "kalshi",
+        "mine_under": -148,
+        "mine_under_book": "kalshi",
+        "kalshi_over": 124,
+        "kalshi_under": -148
+       },
+       "points": {
+        "line": 12.5,
+        "over": -116,
+        "under": -113,
+        "books": 7,
+        "best_over": -111,
+        "best_over_book": "betmgm",
+        "best_under": -108,
+        "best_under_book": "williamhill_us",
+        "mine_over": -118,
+        "mine_over_book": "fanduel",
+        "mine_under": -108,
+        "mine_under_book": "draftkings"
+       },
+       "rebounds": {
+        "line": 2.5,
+        "over": -114,
+        "under": -114,
+        "books": 6,
+        "best_over": -112,
+        "best_over_book": "draftkings",
+        "best_under": -108,
+        "best_under_book": "betrivers",
+        "mine_over": -112,
+        "mine_over_book": "draftkings",
+        "mine_under": -114,
+        "mine_under_book": "fanduel"
+       },
+       "threes": {
+        "line": 2.5,
+        "over": -105,
+        "under": -125,
+        "books": 7,
+        "best_over": 102,
+        "best_over_book": "fanduel",
+        "best_under": -121,
+        "best_under_book": "kalshi",
+        "mine_over": 102,
+        "mine_over_book": "fanduel",
+        "mine_under": -121,
+        "mine_under_book": "kalshi",
+        "kalshi_over": 101,
+        "kalshi_under": -121
+       }
       }
      },
      {
@@ -2721,6 +1039,38 @@
        "rebounds": 2.4,
        "assists": 2.8,
        "threes": 1.2
+      },
+      "props": {
+       "points": {
+        "line": 5.5,
+        "over": -106,
+        "under": -125,
+        "books": 6,
+        "best_over": -103,
+        "best_over_book": "draftkings",
+        "best_under": -124,
+        "best_under_book": "williamhill_us",
+        "mine_over": -103,
+        "mine_over_book": "draftkings",
+        "mine_under": -124,
+        "mine_under_book": "draftkings"
+       },
+       "threes": {
+        "line": 1.5,
+        "over": 169,
+        "under": -230,
+        "books": 6,
+        "best_over": 174,
+        "best_over_book": "kalshi",
+        "best_under": -208,
+        "best_under_book": "kalshi",
+        "mine_over": 174,
+        "mine_over_book": "kalshi",
+        "mine_under": -208,
+        "mine_under_book": "kalshi",
+        "kalshi_over": 174,
+        "kalshi_under": -208
+       }
       }
      },
      {
@@ -2729,7 +1079,7 @@
       "team": "HOU",
       "opp": "PHX",
       "minutes": 22.3,
-      "points": 9.4,
+      "points": 9.2,
       "rebounds": 5.5,
       "assists": 1.6,
       "threes": 1.1,
@@ -2739,6 +1089,50 @@
        "rebounds": 5.9,
        "assists": 1.7,
        "threes": 1.0
+      },
+      "props": {
+       "points": {
+        "line": 8.5,
+        "over": 101,
+        "under": -133,
+        "books": 6,
+        "best_over": 102,
+        "best_over_book": "fanduel",
+        "best_under": -125,
+        "best_under_book": "draftkings",
+        "mine_over": 102,
+        "mine_over_book": "fanduel",
+        "mine_under": -125,
+        "mine_under_book": "draftkings"
+       },
+       "rebounds": {
+        "line": 4.5,
+        "over": 102,
+        "under": -136,
+        "books": 6,
+        "best_over": 104,
+        "best_over_book": "betrivers",
+        "best_under": -132,
+        "best_under_book": "williamhill_us",
+        "mine_over": 103,
+        "mine_over_book": "draftkings",
+        "mine_under": -136,
+        "mine_under_book": "fanduel"
+       },
+       "threes": {
+        "line": 0.5,
+        "over": -239,
+        "under": 175,
+        "books": 5,
+        "best_over": -239,
+        "best_over_book": "draftkings",
+        "best_under": 178,
+        "best_under_book": "draftkings",
+        "mine_over": -239,
+        "mine_over_book": "draftkings",
+        "mine_under": 178,
+        "mine_under_book": "draftkings"
+       }
       }
      },
      {
@@ -2766,7 +1160,7 @@
       "opp": "PHX",
       "minutes": 14.7,
       "points": 4.0,
-      "rebounds": 5.0,
+      "rebounds": 5.1,
       "assists": 1.1,
       "threes": 0.1,
       "avg": {
@@ -2802,7 +1196,7 @@
       "opp": "PHX",
       "minutes": 11.4,
       "points": 3.1,
-      "rebounds": 4.1,
+      "rebounds": 4.2,
       "assists": 1.0,
       "threes": 0.0,
       "avg": {
@@ -2821,8 +1215,8 @@
       "team": "PHX",
       "opp": "HOU",
       "minutes": 33.5,
-      "points": 24.4,
-      "rebounds": 3.0,
+      "points": 24.2,
+      "rebounds": 2.9,
       "assists": 5.4,
       "threes": 2.0,
       "avg": {
@@ -2831,6 +1225,68 @@
        "rebounds": 2.9,
        "assists": 5.2,
        "threes": 2.1
+      },
+      "props": {
+       "assists": {
+        "line": 4.5,
+        "over": -154,
+        "under": 114,
+        "books": 8,
+        "best_over": -144,
+        "best_over_book": "fanduel",
+        "best_under": 117,
+        "best_under_book": "draftkings",
+        "mine_over": -144,
+        "mine_over_book": "fanduel",
+        "mine_under": 117,
+        "mine_under_book": "draftkings"
+       },
+       "points": {
+        "line": 25.5,
+        "over": -115,
+        "under": -114,
+        "books": 8,
+        "best_over": -108,
+        "best_over_book": "draftkings",
+        "best_under": -108,
+        "best_under_book": "fanduel",
+        "mine_over": -108,
+        "mine_over_book": "draftkings",
+        "mine_under": -108,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 3.5,
+        "over": 124,
+        "under": -166,
+        "books": 7,
+        "best_over": 134,
+        "best_over_book": "kalshi",
+        "best_under": -160,
+        "best_under_book": "draftkings",
+        "mine_over": 134,
+        "mine_over_book": "kalshi",
+        "mine_under": -160,
+        "mine_under_book": "draftkings",
+        "kalshi_over": 134,
+        "kalshi_under": -161
+       },
+       "threes": {
+        "line": 2.5,
+        "over": 138,
+        "under": -190,
+        "books": 8,
+        "best_over": 159,
+        "best_over_book": "kalshi",
+        "best_under": -179,
+        "best_under_book": "draftkings",
+        "mine_over": 159,
+        "mine_over_book": "kalshi",
+        "mine_under": -179,
+        "mine_under_book": "draftkings",
+        "kalshi_over": 159,
+        "kalshi_under": -191
+       }
       }
      },
      {
@@ -2839,7 +1295,7 @@
       "team": "PHX",
       "opp": "HOU",
       "minutes": 27.7,
-      "points": 14.1,
+      "points": 13.8,
       "rebounds": 5.7,
       "assists": 3.0,
       "threes": 1.6,
@@ -2849,6 +1305,66 @@
        "rebounds": 7.0,
        "assists": 3.1,
        "threes": 1.6
+      },
+      "props": {
+       "assists": {
+        "line": 2.5,
+        "over": -135,
+        "under": 102,
+        "books": 5,
+        "best_over": -134,
+        "best_over_book": "draftkings",
+        "best_under": 102,
+        "best_under_book": "fanduel",
+        "mine_over": -134,
+        "mine_over_book": "draftkings",
+        "mine_under": 102,
+        "mine_under_book": "fanduel"
+       },
+       "points": {
+        "line": 13.5,
+        "over": -118,
+        "under": -110,
+        "books": 7,
+        "best_over": -114,
+        "best_over_book": "betrivers",
+        "best_under": -107,
+        "best_under_book": "williamhill_us",
+        "mine_over": -116,
+        "mine_over_book": "draftkings",
+        "mine_under": -110,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 6.5,
+        "over": 110,
+        "under": -144,
+        "books": 7,
+        "best_over": 115,
+        "best_over_book": "betmgm",
+        "best_under": -130,
+        "best_under_book": "betrivers",
+        "mine_over": 108,
+        "mine_over_book": "fanduel",
+        "mine_under": -138,
+        "mine_under_book": "draftkings"
+       },
+       "threes": {
+        "line": 1.5,
+        "over": -123,
+        "under": -110,
+        "books": 6,
+        "best_over": -107,
+        "best_over_book": "kalshi",
+        "best_under": -104,
+        "best_under_book": "draftkings",
+        "mine_over": -107,
+        "mine_over_book": "kalshi",
+        "mine_under": -104,
+        "mine_under_book": "draftkings",
+        "kalshi_over": -107,
+        "kalshi_under": -116
+       }
       }
      },
      {
@@ -2857,7 +1373,7 @@
       "team": "PHX",
       "opp": "HOU",
       "minutes": 27.4,
-      "points": 15.9,
+      "points": 15.6,
       "rebounds": 3.2,
       "assists": 2.1,
       "threes": 1.9,
@@ -2867,6 +1383,70 @@
        "rebounds": 3.7,
        "assists": 2.5,
        "threes": 2.0
+      },
+      "props": {
+       "assists": {
+        "line": 2.5,
+        "over": 141,
+        "under": -189,
+        "books": 5,
+        "best_over": 142,
+        "best_over_book": "draftkings",
+        "best_under": -178,
+        "best_under_book": "fanduel",
+        "mine_over": 142,
+        "mine_over_book": "draftkings",
+        "mine_under": -178,
+        "mine_under_book": "fanduel"
+       },
+       "points": {
+        "line": 14.5,
+        "over": -123,
+        "under": -106,
+        "books": 7,
+        "best_over": -116,
+        "best_over_book": "kalshi",
+        "best_under": -103,
+        "best_under_book": "kalshi",
+        "mine_over": -116,
+        "mine_over_book": "kalshi",
+        "mine_under": -103,
+        "mine_under_book": "kalshi",
+        "kalshi_over": -116,
+        "kalshi_under": -103
+       },
+       "rebounds": {
+        "line": 3.5,
+        "over": -100,
+        "under": -133,
+        "books": 7,
+        "best_over": 114,
+        "best_over_book": "kalshi",
+        "best_under": -131,
+        "best_under_book": "draftkings",
+        "mine_over": 114,
+        "mine_over_book": "kalshi",
+        "mine_under": -131,
+        "mine_under_book": "draftkings",
+        "kalshi_over": 114,
+        "kalshi_under": -136
+       },
+       "threes": {
+        "line": 1.5,
+        "over": -156,
+        "under": 117,
+        "books": 6,
+        "best_over": -143,
+        "best_over_book": "kalshi",
+        "best_under": 123,
+        "best_under_book": "draftkings",
+        "mine_over": -143,
+        "mine_over_book": "kalshi",
+        "mine_under": 123,
+        "mine_under_book": "draftkings",
+        "kalshi_over": -143,
+        "kalshi_under": 118
+       }
       }
      },
      {
@@ -2875,8 +1455,8 @@
       "team": "PHX",
       "opp": "HOU",
       "minutes": 24.6,
-      "points": 10.4,
-      "rebounds": 3.1,
+      "points": 10.3,
+      "rebounds": 3.0,
       "assists": 3.7,
       "threes": 2.3,
       "avg": {
@@ -2885,6 +1465,70 @@
        "rebounds": 3.3,
        "assists": 3.6,
        "threes": 2.1
+      },
+      "props": {
+       "assists": {
+        "line": 3.5,
+        "over": -125,
+        "under": -105,
+        "books": 6,
+        "best_over": -107,
+        "best_over_book": "kalshi",
+        "best_under": -103,
+        "best_under_book": "williamhill_us",
+        "mine_over": -107,
+        "mine_over_book": "kalshi",
+        "mine_under": -104,
+        "mine_under_book": "fanduel",
+        "kalshi_over": -107,
+        "kalshi_under": -112
+       },
+       "points": {
+        "line": 10.5,
+        "over": -111,
+        "under": -116,
+        "books": 6,
+        "best_over": -106,
+        "best_over_book": "betrivers",
+        "best_under": -112,
+        "best_under_book": "fanduel",
+        "mine_over": -107,
+        "mine_over_book": "draftkings",
+        "mine_under": -112,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 3.5,
+        "over": -101,
+        "under": -130,
+        "books": 6,
+        "best_over": 109,
+        "best_over_book": "kalshi",
+        "best_under": -121,
+        "best_under_book": "draftkings",
+        "mine_over": 109,
+        "mine_over_book": "kalshi",
+        "mine_under": -121,
+        "mine_under_book": "draftkings",
+        "kalshi_over": 109,
+        "kalshi_under": -131
+       },
+       "threes": {
+        "line": 2.5,
+        "over": 121,
+        "under": -159,
+        "books": 6,
+        "best_over": 129,
+        "best_over_book": "kalshi",
+        "best_under": -154,
+        "best_under_book": "williamhill_us",
+        "mine_over": 129,
+        "mine_over_book": "kalshi",
+        "mine_under": -155,
+        "mine_under_book": "kalshi",
+        "kalshi_over": 129,
+        "kalshi_under": -155
+       }
       }
      },
      {
@@ -2893,8 +1537,8 @@
       "team": "PHX",
       "opp": "HOU",
       "minutes": 23.5,
-      "points": 13.0,
-      "rebounds": 3.0,
+      "points": 12.8,
+      "rebounds": 2.9,
       "assists": 2.6,
       "threes": 1.4,
       "avg": {
@@ -2911,7 +1555,7 @@
       "team": "PHX",
       "opp": "HOU",
       "minutes": 23.1,
-      "points": 6.4,
+      "points": 6.3,
       "rebounds": 4.7,
       "assists": 2.8,
       "threes": 0.1,
@@ -2921,6 +1565,50 @@
        "rebounds": 5.1,
        "assists": 3.3,
        "threes": 0.0
+      },
+      "props": {
+       "assists": {
+        "line": 2.5,
+        "over": 115,
+        "under": -149,
+        "books": 5,
+        "best_over": 118,
+        "best_over_book": "fanduel",
+        "best_under": -143,
+        "best_under_book": "draftkings",
+        "mine_over": 118,
+        "mine_over_book": "fanduel",
+        "mine_under": -143,
+        "mine_under_book": "draftkings"
+       },
+       "points": {
+        "line": 6.5,
+        "over": -101,
+        "under": -130,
+        "books": 6,
+        "best_over": 108,
+        "best_over_book": "betrivers",
+        "best_under": -130,
+        "best_under_book": "fanduel",
+        "mine_over": -102,
+        "mine_over_book": "fanduel",
+        "mine_under": -130,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 4.5,
+        "over": -118,
+        "under": -110,
+        "books": 5,
+        "best_over": -115,
+        "best_over_book": "betrivers",
+        "best_under": -106,
+        "best_under_book": "draftkings",
+        "mine_over": -124,
+        "mine_over_book": "draftkings",
+        "mine_under": -106,
+        "mine_under_book": "draftkings"
+       }
       }
      },
      {
@@ -2929,8 +1617,8 @@
       "team": "PHX",
       "opp": "HOU",
       "minutes": 21.5,
-      "points": 8.2,
-      "rebounds": 4.2,
+      "points": 8.3,
+      "rebounds": 4.1,
       "assists": 2.5,
       "threes": 1.6,
       "avg": {
@@ -2947,7 +1635,7 @@
       "team": "PHX",
       "opp": "HOU",
       "minutes": 19.5,
-      "points": 7.6,
+      "points": 7.4,
       "rebounds": 5.6,
       "assists": 0.7,
       "threes": 0.2,
@@ -2957,6 +1645,36 @@
        "rebounds": 6.0,
        "assists": 0.8,
        "threes": 0.1
+      },
+      "props": {
+       "points": {
+        "line": 8.5,
+        "over": 102,
+        "under": -136,
+        "books": 7,
+        "best_over": 107,
+        "best_over_book": "draftkings",
+        "best_under": -136,
+        "best_under_book": "fanduel",
+        "mine_over": 107,
+        "mine_over_book": "draftkings",
+        "mine_under": -136,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 6.5,
+        "over": -114,
+        "under": -115,
+        "books": 7,
+        "best_over": -111,
+        "best_over_book": "betmgm",
+        "best_under": -111,
+        "best_under_book": "draftkings",
+        "mine_over": -112,
+        "mine_over_book": "fanduel",
+        "mine_under": -111,
+        "mine_under_book": "draftkings"
+       }
       }
      },
      {
@@ -2965,8 +1683,8 @@
       "team": "PHX",
       "opp": "HOU",
       "minutes": 18.5,
-      "points": 7.4,
-      "rebounds": 1.8,
+      "points": 7.3,
+      "rebounds": 1.7,
       "assists": 1.7,
       "threes": 1.5,
       "avg": {
@@ -2983,7 +1701,7 @@
       "team": "PHX",
       "opp": "HOU",
       "minutes": 13.5,
-      "points": 3.8,
+      "points": 3.7,
       "rebounds": 2.9,
       "assists": 1.0,
       "threes": 0.6,
@@ -3004,19 +1722,19 @@
    "tip": "2026-12-06T17:00:00-05:00",
    "away": "MIL",
    "home": "UTAH",
-   "margin": 3.4,
-   "total": 233.3,
-   "ratings_margin": 2.0,
+   "margin": 3.1,
+   "total": 233.2,
+   "ratings_margin": 1.9,
    "pace": 102.9,
    "market_ratings_margin": 4.3,
-   "mkt_spread": 3.5,
-   "mkt_total": 229.5,
-   "mkt_ml_home": -162.0,
-   "mkt_ml_away": 136.0,
-   "projection": 3.5,
-   "projection_total": 229.5,
-   "win_prob": 0.622,
-   "model_win_prob": 0.618,
+   "mkt_spread": 2.5,
+   "mkt_total": 230.5,
+   "mkt_ml_home": -143.0,
+   "mkt_ml_away": 121.0,
+   "projection": 2.5,
+   "projection_total": 230.5,
+   "win_prob": 0.588,
+   "model_win_prob": 0.608,
    "win_prob_from": "market",
    "rest": {
     "away": 3,
@@ -3036,12 +1754,12 @@
      },
      {
       "label": "Home court",
-      "pts": 0.22,
+      "pts": 0.21,
       "kind": "site"
      },
      {
       "label": "Market's view of the teams (earlier closing lines)",
-      "pts": 3.13,
+      "pts": 3.12,
       "kind": "market"
      },
      {
@@ -3055,8 +1773,13 @@
       "kind": "missing"
      },
      {
-      "label": "Lineup strength from player impact ratings (UTAH -2.4, MIL -1.3 per 48)",
-      "pts": -0.32,
+      "label": "MIL without Kasparas Jakucionis",
+      "pts": 0.22,
+      "kind": "missing"
+     },
+     {
+      "label": "Lineup strength from player impact ratings (UTAH -2.4, MIL +0.2 per 48)",
+      "pts": -0.8,
       "kind": "players"
      }
     ],
@@ -3068,31 +1791,31 @@
      },
      {
       "label": "Ratings: 102.9 possessions at each side's efficiency",
-      "pts": 186.22,
+      "pts": 186.27,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 54.87,
+      "pts": 54.88,
       "kind": "market"
      },
      {
       "label": "Players out, both teams",
-      "pts": -0.15,
+      "pts": -0.26,
       "kind": "missing"
      }
     ]
    },
    "imp": {
     "home": -2.367,
-    "away": -1.342
+    "away": 0.195
    },
    "missing": {
-    "away": 0.9,
+    "away": 1.6,
     "home": 0.0,
     "away_names": [],
     "home_names": [],
-    "later_day": true,
+    "later_day": false,
     "started": []
    },
    "players": {
@@ -3149,7 +1872,7 @@
       "team": "UTAH",
       "opp": "MIL",
       "minutes": 32.5,
-      "points": 16.1,
+      "points": 16.2,
       "rebounds": 6.1,
       "assists": 2.3,
       "threes": 2.1,
@@ -3167,7 +1890,7 @@
       "team": "UTAH",
       "opp": "MIL",
       "minutes": 24.1,
-      "points": 14.9,
+      "points": 15.1,
       "rebounds": 3.8,
       "assists": 2.3,
       "threes": 2.4,
@@ -3186,7 +1909,7 @@
       "opp": "MIL",
       "minutes": 23.8,
       "points": 10.0,
-      "rebounds": 6.2,
+      "rebounds": 6.3,
       "assists": 1.6,
       "threes": 0.1,
       "avg": {
@@ -3204,7 +1927,7 @@
       "opp": "MIL",
       "minutes": 20.8,
       "points": 8.7,
-      "rebounds": 7.9,
+      "rebounds": 8.0,
       "assists": 5.5,
       "threes": 0.7,
       "avg": {
@@ -3222,7 +1945,7 @@
       "opp": "MIL",
       "minutes": 17.9,
       "points": 7.4,
-      "rebounds": 5.8,
+      "rebounds": 5.9,
       "assists": 1.1,
       "threes": 0.5,
       "avg": {
@@ -3293,8 +2016,8 @@
       "team": "UTAH",
       "opp": "MIL",
       "minutes": 12.8,
-      "points": 5.9,
-      "rebounds": 3.9,
+      "points": 6.0,
+      "rebounds": 4.0,
       "assists": 1.4,
       "threes": 0.5,
       "avg": {
@@ -3312,7 +2035,7 @@
       "opp": "MIL",
       "minutes": 10.8,
       "points": 3.4,
-      "rebounds": 3.0,
+      "rebounds": 3.1,
       "assists": 0.5,
       "threes": 0.1,
       "avg": {
@@ -3331,8 +2054,8 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 32.5,
-      "points": 22.7,
-      "rebounds": 4.7,
+      "points": 22.8,
+      "rebounds": 4.6,
       "assists": 4.5,
       "threes": 2.7,
       "avg": {
@@ -3349,7 +2072,7 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 28.4,
-      "points": 14.3,
+      "points": 14.4,
       "rebounds": 4.6,
       "assists": 4.7,
       "threes": 2.1,
@@ -3367,7 +2090,7 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 28.4,
-      "points": 14.1,
+      "points": 14.0,
       "rebounds": 5.2,
       "assists": 2.6,
       "threes": 1.7,
@@ -3385,7 +2108,7 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 26.3,
-      "points": 14.2,
+      "points": 14.1,
       "rebounds": 4.7,
       "assists": 3.3,
       "threes": 1.2,
@@ -3403,8 +2126,8 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 24.4,
-      "points": 12.6,
-      "rebounds": 9.0,
+      "points": 12.3,
+      "rebounds": 9.1,
       "assists": 1.2,
       "threes": 1.1,
       "avg": {
@@ -3421,7 +2144,7 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 23.0,
-      "points": 11.8,
+      "points": 11.9,
       "rebounds": 5.5,
       "assists": 2.4,
       "threes": 1.1,
@@ -3439,7 +2162,7 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 20.1,
-      "points": 7.8,
+      "points": 7.6,
       "rebounds": 3.1,
       "assists": 2.5,
       "threes": 1.2,
@@ -3457,7 +2180,7 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 18.4,
-      "points": 6.5,
+      "points": 6.3,
       "rebounds": 3.1,
       "assists": 1.5,
       "threes": 1.1,
@@ -3493,7 +2216,7 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 16.6,
-      "points": 6.0,
+      "points": 5.8,
       "rebounds": 2.9,
       "assists": 0.6,
       "threes": 0.8,
@@ -3511,7 +2234,7 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 12.2,
-      "points": 4.4,
+      "points": 4.3,
       "rebounds": 0.7,
       "assists": 0.5,
       "threes": 1.0,
@@ -3547,7 +2270,7 @@
       "team": "MIL",
       "opp": "UTAH",
       "minutes": 9.8,
-      "points": 3.4,
+      "points": 3.3,
       "rebounds": 1.1,
       "assists": 1.1,
       "threes": 0.4,
@@ -3573,14 +2296,14 @@
    "ratings_margin": 2.4,
    "pace": 101.3,
    "market_ratings_margin": 4.4,
-   "mkt_spread": 2.5,
-   "mkt_total": 221.5,
-   "mkt_ml_home": -134.0,
-   "mkt_ml_away": 113.0,
-   "projection": 2.5,
-   "projection_total": 221.5,
-   "win_prob": 0.588,
-   "model_win_prob": 0.568,
+   "mkt_spread": 1.5,
+   "mkt_total": 223.5,
+   "mkt_ml_home": -113.0,
+   "mkt_ml_away": -104.0,
+   "projection": 1.5,
+   "projection_total": 223.5,
+   "win_prob": 0.553,
+   "model_win_prob": 0.567,
    "win_prob_from": "market",
    "rest": {
     "away": 3,
@@ -3600,12 +2323,12 @@
      },
      {
       "label": "Home court",
-      "pts": 0.22,
+      "pts": 0.21,
       "kind": "site"
      },
      {
       "label": "Market's view of the teams (earlier closing lines)",
-      "pts": 3.2,
+      "pts": 3.19,
       "kind": "market"
      },
      {
@@ -3642,12 +2365,12 @@
      },
      {
       "label": "Ratings: 101.3 possessions at each side's efficiency",
-      "pts": 184.41,
+      "pts": 184.38,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 54.36,
+      "pts": 54.37,
       "kind": "market"
      },
      {
@@ -3668,7 +2391,7 @@
     "home_names": [
      "Evan Mobley"
     ],
-    "later_day": true,
+    "later_day": false,
     "started": []
    },
    "players": {
@@ -3686,8 +2409,8 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 32.9,
-      "points": 25.7,
-      "rebounds": 4.2,
+      "points": 25.8,
+      "rebounds": 4.1,
       "assists": 5.4,
       "threes": 2.6,
       "avg": {
@@ -3705,7 +2428,7 @@
       "opp": "ORL",
       "minutes": 32.2,
       "points": 19.7,
-      "rebounds": 4.3,
+      "rebounds": 4.2,
       "assists": 6.8,
       "threes": 2.7,
       "avg": {
@@ -3722,7 +2445,7 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 28.7,
-      "points": 14.8,
+      "points": 14.4,
       "rebounds": 8.4,
       "assists": 1.9,
       "threes": 0.2,
@@ -3740,8 +2463,8 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 26.5,
-      "points": 11.9,
-      "rebounds": 4.2,
+      "points": 11.6,
+      "rebounds": 4.1,
       "assists": 2.3,
       "threes": 1.2,
       "avg": {
@@ -3758,8 +2481,8 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 25.3,
-      "points": 10.4,
-      "rebounds": 4.1,
+      "points": 10.1,
+      "rebounds": 4.0,
       "assists": 2.4,
       "threes": 1.6,
       "avg": {
@@ -3776,7 +2499,7 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 22.9,
-      "points": 9.6,
+      "points": 9.3,
       "rebounds": 2.5,
       "assists": 2.0,
       "threes": 2.1,
@@ -3794,7 +2517,7 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 20.7,
-      "points": 11.0,
+      "points": 10.9,
       "rebounds": 2.4,
       "assists": 1.8,
       "threes": 2.0,
@@ -3812,7 +2535,7 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 20.2,
-      "points": 8.7,
+      "points": 8.5,
       "rebounds": 2.5,
       "assists": 2.6,
       "threes": 1.4,
@@ -3830,7 +2553,7 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 15.0,
-      "points": 7.4,
+      "points": 7.3,
       "rebounds": 3.9,
       "assists": 0.7,
       "threes": 0.9,
@@ -3848,8 +2571,8 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 14.5,
-      "points": 6.3,
-      "rebounds": 3.9,
+      "points": 6.2,
+      "rebounds": 3.8,
       "assists": 1.4,
       "threes": 0.9,
       "avg": {
@@ -3866,7 +2589,7 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 13.5,
-      "points": 4.9,
+      "points": 4.8,
       "rebounds": 1.9,
       "assists": 0.7,
       "threes": 0.7,
@@ -3902,7 +2625,7 @@
       "team": "CLE",
       "opp": "ORL",
       "minutes": 9.5,
-      "points": 3.3,
+      "points": 3.2,
       "rebounds": 1.5,
       "assists": 0.7,
       "threes": 0.3,
@@ -3923,7 +2646,7 @@
       "opp": "CLE",
       "minutes": 34.3,
       "points": 24.5,
-      "rebounds": 6.4,
+      "rebounds": 6.3,
       "assists": 6.7,
       "threes": 1.4,
       "avg": {
@@ -3940,7 +2663,7 @@
       "team": "ORL",
       "opp": "CLE",
       "minutes": 32.7,
-      "points": 19.3,
+      "points": 19.4,
       "rebounds": 3.8,
       "assists": 3.5,
       "threes": 3.3,
@@ -3958,8 +2681,8 @@
       "team": "ORL",
       "opp": "CLE",
       "minutes": 31.7,
-      "points": 13.0,
-      "rebounds": 8.3,
+      "points": 12.6,
+      "rebounds": 8.4,
       "assists": 2.0,
       "threes": 1.0,
       "avg": {
@@ -3976,7 +2699,7 @@
       "team": "ORL",
       "opp": "CLE",
       "minutes": 29.7,
-      "points": 14.8,
+      "points": 14.7,
       "rebounds": 4.3,
       "assists": 4.8,
       "threes": 1.6,
@@ -3994,7 +2717,7 @@
       "team": "ORL",
       "opp": "CLE",
       "minutes": 28.5,
-      "points": 13.7,
+      "points": 13.8,
       "rebounds": 4.0,
       "assists": 1.8,
       "threes": 2.8,
@@ -4012,8 +2735,8 @@
       "team": "ORL",
       "opp": "CLE",
       "minutes": 26.2,
-      "points": 11.1,
-      "rebounds": 4.3,
+      "points": 10.9,
+      "rebounds": 4.2,
       "assists": 5.1,
       "threes": 1.7,
       "avg": {
@@ -4030,8 +2753,8 @@
       "team": "ORL",
       "opp": "CLE",
       "minutes": 17.8,
-      "points": 6.3,
-      "rebounds": 5.4,
+      "points": 6.1,
+      "rebounds": 5.5,
       "assists": 1.3,
       "threes": 0.1,
       "avg": {
@@ -4049,7 +2772,7 @@
       "opp": "CLE",
       "minutes": 15.4,
       "points": 7.1,
-      "rebounds": 4.2,
+      "rebounds": 4.3,
       "assists": 1.7,
       "threes": 0.8,
       "avg": {
@@ -4160,18 +2883,18 @@
    "away": "WSH",
    "home": "NY",
    "margin": 13.2,
-   "total": 225.4,
-   "ratings_margin": 11.4,
+   "total": 225.5,
+   "ratings_margin": 11.2,
    "pace": 100.0,
    "market_ratings_margin": 10.5,
-   "mkt_spread": 11.5,
+   "mkt_spread": 10.5,
    "mkt_total": 216.5,
-   "mkt_ml_home": -497.0,
-   "mkt_ml_away": 380.0,
-   "projection": 11.5,
+   "mkt_ml_home": -468.0,
+   "mkt_ml_away": 361.0,
+   "projection": 10.5,
    "projection_total": 216.5,
-   "win_prob": 0.838,
-   "model_win_prob": 0.869,
+   "win_prob": 0.818,
+   "model_win_prob": 0.868,
    "win_prob_from": "market",
    "rest": {
     "away": 2,
@@ -4180,23 +2903,23 @@
    "build": {
     "margin": [
      {
-      "label": "NY team rating (+3.2 per 100)",
+      "label": "NY team rating (+3.1 per 100)",
       "pts": 0.45,
       "kind": "team"
      },
      {
       "label": "WSH team rating (-6.7 per 100)",
-      "pts": 0.96,
+      "pts": 0.95,
       "kind": "team"
      },
      {
       "label": "Home court",
-      "pts": 0.22,
+      "pts": 0.21,
       "kind": "site"
      },
      {
       "label": "Market's view of the teams (earlier closing lines)",
-      "pts": 7.6,
+      "pts": 7.57,
       "kind": "market"
      },
      {
@@ -4218,12 +2941,12 @@
      },
      {
       "label": "Ratings: 100.0 possessions at each side's efficiency",
-      "pts": 180.17,
+      "pts": 180.18,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 52.98,
+      "pts": 53.0,
       "kind": "market"
      },
      {
@@ -4242,7 +2965,7 @@
     "home": 0.2,
     "away_names": [],
     "home_names": [],
-    "later_day": true,
+    "later_day": false,
     "started": []
    },
    "players": {
@@ -4259,8 +2982,8 @@
       "team": "NY",
       "opp": "WSH",
       "minutes": 33.7,
-      "points": 25.8,
-      "rebounds": 3.3,
+      "points": 25.6,
+      "rebounds": 3.2,
       "assists": 6.7,
       "threes": 2.6,
       "avg": {
@@ -4277,7 +3000,7 @@
       "team": "NY",
       "opp": "WSH",
       "minutes": 33.3,
-      "points": 17.0,
+      "points": 17.2,
       "rebounds": 5.6,
       "assists": 2.4,
       "threes": 2.1,
@@ -4296,7 +3019,7 @@
       "opp": "WSH",
       "minutes": 31.3,
       "points": 10.2,
-      "rebounds": 7.3,
+      "rebounds": 7.4,
       "assists": 5.2,
       "threes": 1.5,
       "avg": {
@@ -4313,8 +3036,8 @@
       "team": "NY",
       "opp": "WSH",
       "minutes": 30.0,
-      "points": 11.9,
-      "rebounds": 3.9,
+      "points": 12.0,
+      "rebounds": 3.8,
       "assists": 3.2,
       "threes": 1.5,
       "avg": {
@@ -4331,8 +3054,8 @@
       "team": "NY",
       "opp": "WSH",
       "minutes": 28.1,
-      "points": 19.3,
-      "rebounds": 11.6,
+      "points": 19.6,
+      "rebounds": 12.0,
       "assists": 3.8,
       "threes": 1.7,
       "avg": {
@@ -4386,7 +3109,7 @@
       "opp": "WSH",
       "minutes": 13.6,
       "points": 5.0,
-      "rebounds": 3.8,
+      "rebounds": 3.9,
       "assists": 0.7,
       "threes": 0.2,
       "avg": {
@@ -4422,7 +3145,7 @@
       "opp": "WSH",
       "minutes": 12.7,
       "points": 3.8,
-      "rebounds": 6.2,
+      "rebounds": 6.4,
       "assists": 0.9,
       "threes": 0.3,
       "avg": {
@@ -4495,7 +3218,7 @@
       "team": "WSH",
       "opp": "NY",
       "minutes": 33.7,
-      "points": 23.2,
+      "points": 23.1,
       "rebounds": 10.1,
       "assists": 2.6,
       "threes": 0.8,
@@ -4513,7 +3236,7 @@
       "team": "WSH",
       "opp": "NY",
       "minutes": 33.2,
-      "points": 16.3,
+      "points": 16.2,
       "rebounds": 6.9,
       "assists": 3.1,
       "threes": 1.1,
@@ -4531,7 +3254,7 @@
       "team": "WSH",
       "opp": "NY",
       "minutes": 31.3,
-      "points": 16.4,
+      "points": 16.2,
       "rebounds": 4.6,
       "assists": 4.5,
       "threes": 2.4,
@@ -4549,8 +3272,8 @@
       "team": "WSH",
       "opp": "NY",
       "minutes": 30.7,
-      "points": 16.4,
-      "rebounds": 2.4,
+      "points": 16.0,
+      "rebounds": 2.3,
       "assists": 8.3,
       "threes": 2.2,
       "avg": {
@@ -4567,8 +3290,8 @@
       "team": "WSH",
       "opp": "NY",
       "minutes": 25.5,
-      "points": 11.9,
-      "rebounds": 6.2,
+      "points": 11.3,
+      "rebounds": 6.1,
       "assists": 1.9,
       "threes": 1.1,
       "avg": {
@@ -4586,7 +3309,7 @@
       "opp": "NY",
       "minutes": 22.3,
       "points": 7.6,
-      "rebounds": 3.5,
+      "rebounds": 3.4,
       "assists": 1.3,
       "threes": 0.9,
       "avg": {
@@ -4603,7 +3326,7 @@
       "team": "WSH",
       "opp": "NY",
       "minutes": 18.5,
-      "points": 8.4,
+      "points": 8.2,
       "rebounds": 1.9,
       "assists": 1.2,
       "threes": 1.5,
@@ -4621,7 +3344,7 @@
       "team": "WSH",
       "opp": "NY",
       "minutes": 13.2,
-      "points": 5.2,
+      "points": 5.1,
       "rebounds": 1.5,
       "assists": 0.9,
       "threes": 0.6,
@@ -4639,7 +3362,7 @@
       "team": "WSH",
       "opp": "NY",
       "minutes": 12.6,
-      "points": 4.3,
+      "points": 4.2,
       "rebounds": 1.7,
       "assists": 1.3,
       "threes": 0.6,
@@ -4657,7 +3380,7 @@
       "team": "WSH",
       "opp": "NY",
       "minutes": 11.4,
-      "points": 3.9,
+      "points": 3.8,
       "rebounds": 3.3,
       "assists": 0.5,
       "threes": 0.0,
@@ -4696,19 +3419,19 @@
    "tip": "2026-12-06T19:00:00-05:00",
    "away": "LAC",
    "home": "MIN",
-   "margin": 9.2,
-   "total": 225.5,
-   "ratings_margin": 8.8,
-   "pace": 101.5,
+   "margin": 9.1,
+   "total": 225.6,
+   "ratings_margin": 8.7,
+   "pace": 101.6,
    "market_ratings_margin": 8.7,
-   "mkt_spread": 6.5,
-   "mkt_total": 219.5,
-   "mkt_ml_home": -277.0,
-   "mkt_ml_away": 227.0,
-   "projection": 6.5,
-   "projection_total": 219.5,
-   "win_prob": 0.717,
-   "model_win_prob": 0.788,
+   "mkt_spread": 8.5,
+   "mkt_total": 215.5,
+   "mkt_ml_home": -337.0,
+   "mkt_ml_away": 271.0,
+   "projection": 8.5,
+   "projection_total": 215.5,
+   "win_prob": 0.771,
+   "model_win_prob": 0.787,
    "win_prob_from": "market",
    "rest": {
     "away": 3,
@@ -4718,7 +3441,7 @@
     "margin": [
      {
       "label": "MIN team rating (+5.1 per 100)",
-      "pts": 0.75,
+      "pts": 0.74,
       "kind": "team"
      },
      {
@@ -4728,12 +3451,12 @@
      },
      {
       "label": "Home court",
-      "pts": 0.22,
+      "pts": 0.21,
       "kind": "site"
      },
      {
       "label": "Market's view of the teams (earlier closing lines)",
-      "pts": 6.27,
+      "pts": 6.24,
       "kind": "market"
      },
      {
@@ -4754,13 +3477,13 @@
       "kind": "base"
      },
      {
-      "label": "Ratings: 101.5 possessions at each side's efficiency",
-      "pts": 180.56,
+      "label": "Ratings: 101.6 possessions at each side's efficiency",
+      "pts": 180.71,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 53.5,
+      "pts": 53.51,
       "kind": "market"
      },
      {
@@ -4781,7 +3504,7 @@
     "home_names": [
      "LaMelo Ball"
     ],
-    "later_day": true,
+    "later_day": false,
     "started": []
    },
    "players": {
@@ -4819,8 +3542,8 @@
       "team": "MIN",
       "opp": "LAC",
       "minutes": 31.7,
-      "points": 15.3,
-      "rebounds": 6.3,
+      "points": 15.0,
+      "rebounds": 6.4,
       "assists": 3.1,
       "threes": 1.5,
       "avg": {
@@ -4855,7 +3578,7 @@
       "team": "MIN",
       "opp": "LAC",
       "minutes": 26.0,
-      "points": 13.9,
+      "points": 14.0,
       "rebounds": 3.2,
       "assists": 2.9,
       "threes": 1.5,
@@ -4873,8 +3596,8 @@
       "team": "MIN",
       "opp": "LAC",
       "minutes": 25.6,
-      "points": 8.3,
-      "rebounds": 9.1,
+      "points": 8.2,
+      "rebounds": 9.2,
       "assists": 1.7,
       "threes": 0.1,
       "avg": {
@@ -4892,7 +3615,7 @@
       "opp": "LAC",
       "minutes": 22.8,
       "points": 8.2,
-      "rebounds": 7.2,
+      "rebounds": 7.3,
       "assists": 0.9,
       "threes": 0.1,
       "avg": {
@@ -4909,7 +3632,7 @@
       "team": "MIN",
       "opp": "LAC",
       "minutes": 20.3,
-      "points": 7.3,
+      "points": 7.2,
       "rebounds": 4.4,
       "assists": 1.5,
       "threes": 1.2,
@@ -4927,7 +3650,7 @@
       "team": "MIN",
       "opp": "LAC",
       "minutes": 19.9,
-      "points": 12.2,
+      "points": 12.4,
       "rebounds": 2.1,
       "assists": 3.7,
       "threes": 2.2,
@@ -4983,7 +3706,7 @@
       "team": "LAC",
       "opp": "MIN",
       "minutes": 27.8,
-      "points": 10.6,
+      "points": 10.7,
       "rebounds": 4.0,
       "assists": 1.3,
       "threes": 1.4,
@@ -5001,7 +3724,7 @@
       "team": "LAC",
       "opp": "MIN",
       "minutes": 27.4,
-      "points": 12.2,
+      "points": 12.0,
       "rebounds": 4.6,
       "assists": 1.4,
       "threes": 1.8,
@@ -5019,7 +3742,7 @@
       "team": "LAC",
       "opp": "MIN",
       "minutes": 26.3,
-      "points": 15.1,
+      "points": 14.9,
       "rebounds": 4.7,
       "assists": 3.4,
       "threes": 1.2,
@@ -5037,7 +3760,7 @@
       "team": "LAC",
       "opp": "MIN",
       "minutes": 25.1,
-      "points": 8.9,
+      "points": 8.6,
       "rebounds": 4.3,
       "assists": 2.9,
       "threes": 2.1,
@@ -5055,7 +3778,7 @@
       "team": "LAC",
       "opp": "MIN",
       "minutes": 24.1,
-      "points": 12.1,
+      "points": 11.8,
       "rebounds": 4.7,
       "assists": 1.6,
       "threes": 1.7,
@@ -5073,7 +3796,7 @@
       "team": "LAC",
       "opp": "MIN",
       "minutes": 24.1,
-      "points": 6.4,
+      "points": 6.2,
       "rebounds": 3.5,
       "assists": 3.4,
       "threes": 0.7,
@@ -5109,7 +3832,7 @@
       "team": "LAC",
       "opp": "MIN",
       "minutes": 18.2,
-      "points": 6.2,
+      "points": 6.0,
       "rebounds": 2.1,
       "assists": 1.6,
       "threes": 1.1,
@@ -5127,7 +3850,7 @@
       "team": "LAC",
       "opp": "MIN",
       "minutes": 15.0,
-      "points": 6.3,
+      "points": 6.2,
       "rebounds": 4.4,
       "assists": 1.2,
       "threes": 0.1,
@@ -5145,7 +3868,7 @@
       "team": "LAC",
       "opp": "MIN",
       "minutes": 13.5,
-      "points": 5.4,
+      "points": 5.3,
       "rebounds": 2.1,
       "assists": 0.6,
       "threes": 0.7,
@@ -5163,7 +3886,7 @@
       "team": "LAC",
       "opp": "MIN",
       "minutes": 10.7,
-      "points": 4.2,
+      "points": 4.1,
       "rebounds": 2.2,
       "assists": 1.0,
       "threes": 0.4,
@@ -5185,18 +3908,18 @@
    "away": "LAL",
    "home": "OKC",
    "margin": 1.4,
-   "total": 228.4,
-   "ratings_margin": 2.4,
+   "total": 228.6,
+   "ratings_margin": 2.3,
    "pace": 101.0,
    "market_ratings_margin": 3.0,
-   "mkt_spread": -2.5,
-   "mkt_total": 224.5,
-   "mkt_ml_home": 120.0,
-   "mkt_ml_away": -142.0,
-   "projection": -2.5,
-   "projection_total": 224.5,
-   "win_prob": 0.412,
-   "model_win_prob": 0.551,
+   "mkt_spread": 1.5,
+   "mkt_total": 225.5,
+   "mkt_ml_home": -107.0,
+   "mkt_ml_away": -111.0,
+   "projection": 1.5,
+   "projection_total": 225.5,
+   "win_prob": 0.553,
+   "model_win_prob": 0.55,
    "win_prob_from": "market",
    "rest": {
     "away": 3,
@@ -5210,18 +3933,18 @@
       "kind": "team"
      },
      {
-      "label": "LAL team rating (+2.8 per 100)",
+      "label": "LAL team rating (+2.7 per 100)",
       "pts": -0.4,
       "kind": "team"
      },
      {
       "label": "Home court",
-      "pts": 0.22,
+      "pts": 0.21,
       "kind": "site"
      },
      {
       "label": "Market's view of the teams (earlier closing lines)",
-      "pts": 2.15,
+      "pts": 2.14,
       "kind": "market"
      },
      {
@@ -5238,12 +3961,12 @@
      },
      {
       "label": "Ratings: 101.0 possessions at each side's efficiency",
-      "pts": 181.77,
+      "pts": 181.89,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 54.33,
+      "pts": 54.34,
       "kind": "market"
      }
     ]
@@ -5257,7 +3980,7 @@
     "home": 0.0,
     "away_names": [],
     "home_names": [],
-    "later_day": true,
+    "later_day": false,
     "started": []
    },
    "players": {
@@ -5272,8 +3995,8 @@
       "team": "OKC",
       "opp": "LAL",
       "minutes": 33.3,
-      "points": 31.6,
-      "rebounds": 4.1,
+      "points": 31.4,
+      "rebounds": 4.0,
       "assists": 5.7,
       "threes": 2.2,
       "avg": {
@@ -5290,7 +4013,7 @@
       "team": "OKC",
       "opp": "LAL",
       "minutes": 29.2,
-      "points": 16.8,
+      "points": 16.7,
       "rebounds": 3.7,
       "assists": 4.1,
       "threes": 1.2,
@@ -5326,9 +4049,9 @@
       "team": "OKC",
       "opp": "LAL",
       "minutes": 26.4,
-      "points": 8.8,
-      "rebounds": 10.3,
-      "assists": 3.9,
+      "points": 8.6,
+      "rebounds": 10.4,
+      "assists": 4.0,
       "threes": 0.1,
       "avg": {
        "minutes": 26.3,
@@ -5345,7 +4068,7 @@
       "opp": "LAL",
       "minutes": 23.0,
       "points": 10.5,
-      "rebounds": 6.7,
+      "rebounds": 6.8,
       "assists": 2.1,
       "threes": 0.3,
       "avg": {
@@ -5380,7 +4103,7 @@
       "team": "OKC",
       "opp": "LAL",
       "minutes": 22.1,
-      "points": 9.0,
+      "points": 9.1,
       "rebounds": 4.2,
       "assists": 1.8,
       "threes": 1.5,
@@ -5398,7 +4121,7 @@
       "team": "OKC",
       "opp": "LAL",
       "minutes": 20.5,
-      "points": 8.4,
+      "points": 8.5,
       "rebounds": 1.8,
       "assists": 1.7,
       "threes": 1.8,
@@ -5490,8 +4213,8 @@
       "team": "LAL",
       "opp": "OKC",
       "minutes": 34.9,
-      "points": 34.4,
-      "rebounds": 6.8,
+      "points": 33.4,
+      "rebounds": 6.7,
       "assists": 7.9,
       "threes": 4.6,
       "avg": {
@@ -5508,7 +4231,7 @@
       "team": "LAL",
       "opp": "OKC",
       "minutes": 34.7,
-      "points": 23.4,
+      "points": 22.8,
       "rebounds": 4.2,
       "assists": 4.9,
       "threes": 2.6,
@@ -5526,7 +4249,7 @@
       "team": "LAL",
       "opp": "OKC",
       "minutes": 30.6,
-      "points": 13.3,
+      "points": 13.4,
       "rebounds": 10.6,
       "assists": 1.9,
       "threes": 0.3,
@@ -5544,7 +4267,7 @@
       "team": "LAL",
       "opp": "OKC",
       "minutes": 27.6,
-      "points": 12.0,
+      "points": 11.9,
       "rebounds": 3.2,
       "assists": 3.1,
       "threes": 1.8,
@@ -5563,7 +4286,7 @@
       "opp": "OKC",
       "minutes": 24.0,
       "points": 6.7,
-      "rebounds": 4.1,
+      "rebounds": 4.2,
       "assists": 1.8,
       "threes": 1.0,
       "avg": {
@@ -5580,7 +4303,7 @@
       "team": "LAL",
       "opp": "OKC",
       "minutes": 21.1,
-      "points": 8.9,
+      "points": 8.8,
       "rebounds": 2.4,
       "assists": 1.3,
       "threes": 1.6,
@@ -5616,8 +4339,8 @@
       "team": "LAL",
       "opp": "OKC",
       "minutes": 19.6,
-      "points": 8.7,
-      "rebounds": 4.1,
+      "points": 8.5,
+      "rebounds": 4.2,
       "assists": 1.6,
       "threes": 1.3,
       "avg": {
@@ -5634,7 +4357,7 @@
       "team": "LAL",
       "opp": "OKC",
       "minutes": 15.5,
-      "points": 9.3,
+      "points": 9.1,
       "rebounds": 1.6,
       "assists": 2.1,
       "threes": 1.0,
@@ -5653,7 +4376,7 @@
       "opp": "OKC",
       "minutes": 10.0,
       "points": 1.8,
-      "rebounds": 2.8,
+      "rebounds": 2.9,
       "assists": 0.8,
       "threes": 0.2,
       "avg": {
@@ -5671,7 +4394,7 @@
       "opp": "OKC",
       "minutes": 8.8,
       "points": 1.9,
-      "rebounds": 2.9,
+      "rebounds": 3.0,
       "assists": 0.7,
       "threes": 0.2,
       "avg": {
@@ -5691,19 +4414,19 @@
    "tip": "2026-12-06T21:00:00-05:00",
    "away": "SAC",
    "home": "DEN",
-   "margin": 16.8,
-   "total": 233.6,
-   "ratings_margin": 11.3,
+   "margin": 16.7,
+   "total": 233.7,
+   "ratings_margin": 11.2,
    "pace": 101.7,
-   "market_ratings_margin": 12.8,
+   "market_ratings_margin": 12.7,
    "mkt_spread": 14.5,
    "mkt_total": 228.5,
-   "mkt_ml_home": -840.0,
-   "mkt_ml_away": 580.0,
+   "mkt_ml_home": -940.0,
+   "mkt_ml_away": 630.0,
    "projection": 14.5,
    "projection_total": 228.5,
    "win_prob": 0.888,
-   "model_win_prob": 0.917,
+   "model_win_prob": 0.916,
    "win_prob_from": "market",
    "rest": {
     "away": 3,
@@ -5723,12 +4446,12 @@
      },
      {
       "label": "Home court",
-      "pts": 0.22,
+      "pts": 0.21,
       "kind": "site"
      },
      {
       "label": "Market's view of the teams (earlier closing lines)",
-      "pts": 9.19,
+      "pts": 9.14,
       "kind": "market"
      },
      {
@@ -5750,12 +4473,12 @@
      },
      {
       "label": "Ratings: 101.7 possessions at each side's efficiency",
-      "pts": 186.8,
+      "pts": 186.88,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 55.0,
+      "pts": 55.01,
       "kind": "market"
      },
      {
@@ -5776,7 +4499,7 @@
      "Zach LaVine"
     ],
     "home_names": [],
-    "later_day": true,
+    "later_day": false,
     "started": []
    },
    "players": {
@@ -5795,8 +4518,8 @@
       "team": "DEN",
       "opp": "SAC",
       "minutes": 36.0,
-      "points": 26.7,
-      "rebounds": 11.6,
+      "points": 27.1,
+      "rebounds": 11.7,
       "assists": 9.8,
       "threes": 1.5,
       "avg": {
@@ -5831,8 +4554,8 @@
       "team": "DEN",
       "opp": "SAC",
       "minutes": 31.8,
-      "points": 13.5,
-      "rebounds": 4.6,
+      "points": 13.8,
+      "rebounds": 4.5,
       "assists": 2.8,
       "threes": 1.4,
       "avg": {
@@ -5849,7 +4572,7 @@
       "team": "DEN",
       "opp": "SAC",
       "minutes": 29.9,
-      "points": 13.3,
+      "points": 13.4,
       "rebounds": 3.6,
       "assists": 2.6,
       "threes": 2.1,
@@ -5867,7 +4590,7 @@
       "team": "DEN",
       "opp": "SAC",
       "minutes": 26.2,
-      "points": 12.8,
+      "points": 12.9,
       "rebounds": 4.8,
       "assists": 2.3,
       "threes": 1.2,
@@ -5903,7 +4626,7 @@
       "team": "DEN",
       "opp": "SAC",
       "minutes": 17.9,
-      "points": 9.5,
+      "points": 9.6,
       "rebounds": 1.7,
       "assists": 2.1,
       "threes": 0.3,
@@ -5939,7 +4662,7 @@
       "team": "DEN",
       "opp": "SAC",
       "minutes": 15.0,
-      "points": 5.1,
+      "points": 5.2,
       "rebounds": 1.5,
       "assists": 3.7,
       "threes": 0.5,
@@ -6031,8 +4754,8 @@
       "team": "SAC",
       "opp": "DEN",
       "minutes": 34.8,
-      "points": 24.4,
-      "rebounds": 3.5,
+      "points": 23.8,
+      "rebounds": 3.4,
       "assists": 7.1,
       "threes": 2.8,
       "avg": {
@@ -6049,8 +4772,8 @@
       "team": "SAC",
       "opp": "DEN",
       "minutes": 33.7,
-      "points": 15.8,
-      "rebounds": 4.7,
+      "points": 16.1,
+      "rebounds": 4.6,
       "assists": 2.5,
       "threes": 2.0,
       "avg": {
@@ -6068,7 +4791,7 @@
       "opp": "DEN",
       "minutes": 30.2,
       "points": 11.7,
-      "rebounds": 4.6,
+      "rebounds": 4.5,
       "assists": 1.7,
       "threes": 1.1,
       "avg": {
@@ -6085,7 +4808,7 @@
       "team": "SAC",
       "opp": "DEN",
       "minutes": 29.5,
-      "points": 14.8,
+      "points": 15.0,
       "rebounds": 11.6,
       "assists": 5.0,
       "threes": 0.3,
@@ -6103,7 +4826,7 @@
       "team": "SAC",
       "opp": "DEN",
       "minutes": 20.3,
-      "points": 6.8,
+      "points": 6.7,
       "rebounds": 1.7,
       "assists": 1.3,
       "threes": 1.5,
@@ -6121,7 +4844,7 @@
       "team": "SAC",
       "opp": "DEN",
       "minutes": 18.3,
-      "points": 7.9,
+      "points": 8.0,
       "rebounds": 4.7,
       "assists": 1.1,
       "threes": 0.3,
@@ -6157,7 +4880,7 @@
       "team": "SAC",
       "opp": "DEN",
       "minutes": 16.1,
-      "points": 8.6,
+      "points": 8.4,
       "rebounds": 1.3,
       "assists": 3.0,
       "threes": 1.3,
@@ -6176,7 +4899,7 @@
       "opp": "DEN",
       "minutes": 13.8,
       "points": 3.5,
-      "rebounds": 4.7,
+      "rebounds": 4.8,
       "assists": 1.0,
       "threes": 0.1,
       "avg": {
@@ -6193,7 +4916,7 @@
       "team": "SAC",
       "opp": "DEN",
       "minutes": 12.2,
-      "points": 4.3,
+      "points": 4.2,
       "rebounds": 1.3,
       "assists": 0.6,
       "threes": 0.8,
@@ -6211,7 +4934,7 @@
       "team": "SAC",
       "opp": "DEN",
       "minutes": 11.9,
-      "points": 3.6,
+      "points": 3.5,
       "rebounds": 0.7,
       "assists": 0.9,
       "threes": 1.0,
@@ -6230,7 +4953,7 @@
       "opp": "DEN",
       "minutes": 11.4,
       "points": 5.3,
-      "rebounds": 2.8,
+      "rebounds": 2.9,
       "assists": 1.0,
       "threes": 0.2,
       "avg": {
@@ -6269,7 +4992,7 @@
    "away": "MIA",
    "home": "IND",
    "margin": -3.9,
-   "total": 239.1,
+   "total": 239.0,
    "ratings_margin": -4.1,
    "pace": 105.6,
    "market_ratings_margin": -2.0,
@@ -6278,7 +5001,7 @@
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "projection": -3.9,
-   "projection_total": 239.1,
+   "projection_total": 239.0,
    "win_prob": 0.365,
    "model_win_prob": 0.365,
    "win_prob_from": "model",
@@ -6290,7 +5013,7 @@
     "margin": [
      {
       "label": "IND team rating (-3.6 per 100)",
-      "pts": -0.55,
+      "pts": -0.54,
       "kind": "team"
      },
      {
@@ -6300,12 +5023,12 @@
      },
      {
       "label": "Home court",
-      "pts": 0.23,
+      "pts": 0.22,
       "kind": "site"
      },
      {
       "label": "Market's view of the teams (earlier closing lines)",
-      "pts": -1.42,
+      "pts": -1.41,
       "kind": "market"
      },
      {
@@ -6327,12 +5050,12 @@
      },
      {
       "label": "Ratings: 105.6 possessions at each side's efficiency",
-      "pts": 190.91,
+      "pts": 190.87,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 56.12,
+      "pts": 56.11,
       "kind": "market"
      },
      {
@@ -6370,7 +5093,7 @@
       "team": "IND",
       "opp": "MIA",
       "minutes": 32.0,
-      "points": 16.3,
+      "points": 16.4,
       "rebounds": 2.6,
       "assists": 8.1,
       "threes": 2.0,
@@ -6826,7 +5549,7 @@
    "away": "CHA",
    "home": "TOR",
    "margin": 4.9,
-   "total": 219.1,
+   "total": 219.2,
    "ratings_margin": 4.6,
    "pace": 98.1,
    "market_ratings_margin": 5.9,
@@ -6835,9 +5558,9 @@
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "projection": 4.9,
-   "projection_total": 219.1,
-   "win_prob": 0.669,
-   "model_win_prob": 0.669,
+   "projection_total": 219.2,
+   "win_prob": 0.668,
+   "model_win_prob": 0.668,
    "win_prob_from": "model",
    "rest": {
     "away": 4,
@@ -6852,17 +5575,17 @@
      },
      {
       "label": "CHA team rating (-2.2 per 100)",
-      "pts": 0.31,
+      "pts": 0.3,
       "kind": "team"
      },
      {
       "label": "Home court",
-      "pts": 0.21,
+      "pts": 0.2,
       "kind": "site"
      },
      {
       "label": "Market's view of the teams (earlier closing lines)",
-      "pts": 4.26,
+      "pts": 4.24,
       "kind": "market"
      },
      {
@@ -6889,12 +5612,12 @@
      },
      {
       "label": "Ratings: 98.1 possessions at each side's efficiency",
-      "pts": 176.09,
+      "pts": 176.1,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 51.52,
+      "pts": 51.56,
       "kind": "market"
      },
      {
@@ -7043,7 +5766,7 @@
       "points": 9.4,
       "rebounds": 2.9,
       "assists": 0.7,
-      "threes": 1.8,
+      "threes": 1.9,
       "avg": {
        "minutes": 19.6,
        "points": 8.8,
@@ -7243,7 +5966,7 @@
       "points": 14.3,
       "rebounds": 2.9,
       "assists": 3.2,
-      "threes": 2.6,
+      "threes": 2.7,
       "avg": {
        "minutes": 27.0,
        "points": 14.4,
@@ -7425,7 +6148,7 @@
    "home": "CHI",
    "margin": 1.6,
    "total": 236.8,
-   "ratings_margin": 4.9,
+   "ratings_margin": 4.8,
    "pace": 103.7,
    "market_ratings_margin": 2.7,
    "mkt_spread": null,
@@ -7434,8 +6157,8 @@
    "mkt_ml_away": null,
    "projection": 1.6,
    "projection_total": 236.8,
-   "win_prob": 0.558,
-   "model_win_prob": 0.558,
+   "win_prob": 0.557,
+   "model_win_prob": 0.557,
    "win_prob_from": "model",
    "rest": {
     "away": 4,
@@ -7455,7 +6178,7 @@
      },
      {
       "label": "Home court",
-      "pts": 0.22,
+      "pts": 0.21,
       "kind": "site"
      },
      {
@@ -7492,12 +6215,12 @@
      },
      {
       "label": "Ratings: 103.7 possessions at each side's efficiency",
-      "pts": 189.28,
+      "pts": 189.25,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 56.06,
+      "pts": 56.05,
       "kind": "market"
      },
      {
@@ -7846,7 +6569,7 @@
       "team": "BKN",
       "opp": "CHI",
       "minutes": 23.8,
-      "points": 10.1,
+      "points": 10.2,
       "rebounds": 5.4,
       "assists": 2.4,
       "threes": 1.6,
@@ -7976,18 +6699,18 @@
    "away": "GS",
    "home": "NO",
    "margin": -1.1,
-   "total": 232.7,
-   "ratings_margin": -2.5,
-   "pace": 103.5,
+   "total": 232.8,
+   "ratings_margin": -2.6,
+   "pace": 103.6,
    "market_ratings_margin": -1.3,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "projection": -1.1,
-   "projection_total": 232.7,
-   "win_prob": 0.461,
-   "model_win_prob": 0.461,
+   "projection_total": 232.8,
+   "win_prob": 0.46,
+   "model_win_prob": 0.46,
    "win_prob_from": "model",
    "rest": {
     "away": 4,
@@ -7996,7 +6719,7 @@
    "build": {
     "margin": [
      {
-      "label": "NO team rating (-4.8 per 100)",
+      "label": "NO team rating (-4.7 per 100)",
       "pts": -0.7,
       "kind": "team"
      },
@@ -8007,7 +6730,7 @@
      },
      {
       "label": "Home court",
-      "pts": 0.22,
+      "pts": 0.21,
       "kind": "site"
      },
      {
@@ -8028,13 +6751,13 @@
       "kind": "base"
      },
      {
-      "label": "Ratings: 103.5 possessions at each side's efficiency",
-      "pts": 185.88,
+      "label": "Ratings: 103.6 possessions at each side's efficiency",
+      "pts": 185.99,
       "kind": "team"
      },
      {
       "label": "Market's view of the teams (earlier closing totals)",
-      "pts": 54.43,
+      "pts": 54.45,
       "kind": "market"
      }
     ]
@@ -8103,7 +6826,7 @@
       "minutes": 31.7,
       "points": 17.0,
       "rebounds": 4.7,
-      "assists": 5.6,
+      "assists": 5.7,
       "threes": 1.3,
       "avg": {
        "minutes": 31.3,
@@ -8155,7 +6878,7 @@
       "team": "NO",
       "opp": "GS",
       "minutes": 21.3,
-      "points": 12.1,
+      "points": 12.2,
       "rebounds": 1.7,
       "assists": 2.9,
       "threes": 2.0,
@@ -8549,11 +7272,1106 @@
      }
     ]
    }
+  },
+  {
+   "id": "401937079",
+   "date": "2026-12-08",
+   "tip": "2026-12-08T19:00:00-05:00",
+   "away": "BOS",
+   "home": "ATL",
+   "margin": -4.1,
+   "total": 221.9,
+   "ratings_margin": -2.5,
+   "pace": 101.2,
+   "market_ratings_margin": -2.8,
+   "mkt_spread": -3.5,
+   "mkt_total": 213.5,
+   "mkt_ml_home": 124.0,
+   "mkt_ml_away": -147.0,
+   "projection": -3.5,
+   "projection_total": 213.5,
+   "win_prob": 0.378,
+   "model_win_prob": 0.358,
+   "win_prob_from": "market",
+   "rest": {
+    "away": 2,
+    "home": 3
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "ATL team rating (+2.4 per 100)",
+      "pts": 0.34,
+      "kind": "team"
+     },
+     {
+      "label": "BOS team rating (+6.3 per 100)",
+      "pts": -0.91,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 0.21,
+      "kind": "site"
+     },
+     {
+      "label": "Market's view of the teams (earlier closing lines)",
+      "pts": -2.03,
+      "kind": "market"
+     },
+     {
+      "label": "Rest days",
+      "pts": 0.04,
+      "kind": "schedule"
+     },
+     {
+      "label": "ATL without CJ McCollum",
+      "pts": -1.12,
+      "kind": "missing"
+     },
+     {
+      "label": "Lineup strength from player impact ratings (ATL +10.0, BOS +11.9 per 48)",
+      "pts": -0.61,
+      "kind": "players"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": -7.66,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 101.2 possessions at each side's efficiency",
+      "pts": 176.75,
+      "kind": "team"
+     },
+     {
+      "label": "Market's view of the teams (earlier closing totals)",
+      "pts": 53.34,
+      "kind": "market"
+     },
+     {
+      "label": "Players out, both teams",
+      "pts": -0.57,
+      "kind": "missing"
+     }
+    ]
+   },
+   "imp": {
+    "home": 9.961,
+    "away": 11.899
+   },
+   "missing": {
+    "away": 0.0,
+    "home": 3.5,
+    "away_names": [],
+    "home_names": [
+     "CJ McCollum"
+    ],
+    "later_day": true,
+    "started": []
+   },
+   "players": {
+    "out": {
+     "home": [
+      "CJ McCollum"
+     ],
+     "away": []
+    },
+    "home": [
+     {
+      "id": 4869342,
+      "name": "Dyson Daniels",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 32.8,
+      "points": 10.2,
+      "rebounds": 7.5,
+      "assists": 5.7,
+      "threes": 0.5,
+      "avg": {
+       "minutes": 32.4,
+       "points": 9.7,
+       "rebounds": 8.0,
+       "assists": 5.7,
+       "threes": 0.4
+      }
+     },
+     {
+      "id": 4701230,
+      "name": "Jalen Johnson",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 32.5,
+      "points": 19.6,
+      "rebounds": 8.9,
+      "assists": 6.5,
+      "threes": 1.3,
+      "avg": {
+       "minutes": 34.1,
+       "points": 20.8,
+       "rebounds": 9.4,
+       "assists": 6.5,
+       "threes": 0.9
+      }
+     },
+     {
+      "id": 4278039,
+      "name": "Nickeil Alexander-Walker",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 29.7,
+      "points": 18.4,
+      "rebounds": 3.1,
+      "assists": 2.9,
+      "threes": 3.1,
+      "avg": {
+       "minutes": 31.4,
+       "points": 20.4,
+       "rebounds": 3.3,
+       "assists": 2.8,
+       "threes": 3.2
+      }
+     },
+     {
+      "id": 4431680,
+      "name": "Onyeka Okongwu",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 29.1,
+      "points": 12.9,
+      "rebounds": 7.2,
+      "assists": 2.5,
+      "threes": 1.7,
+      "avg": {
+       "minutes": 30.8,
+       "points": 13.5,
+       "rebounds": 7.9,
+       "assists": 2.4,
+       "threes": 1.6
+      }
+     },
+     {
+      "id": 4397183,
+      "name": "Aaron Wiggins",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 25.2,
+      "points": 12.1,
+      "rebounds": 3.4,
+      "assists": 2.2,
+      "threes": 2.4,
+      "avg": {
+       "minutes": 25.5,
+       "points": 14.0,
+       "rebounds": 3.5,
+       "assists": 2.3,
+       "threes": 2.7
+      }
+     },
+     {
+      "id": 5149077,
+      "name": "Kingston Flemings",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 24.8,
+      "points": 7.6,
+      "rebounds": 3.3,
+      "assists": 4.5,
+      "threes": 0.8,
+      "avg": {
+       "minutes": 23.2,
+       "points": 7.0,
+       "rebounds": 3.1,
+       "assists": 4.4,
+       "threes": 0.6
+      }
+     },
+     {
+      "id": 4397020,
+      "name": "Luguentz Dort",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 19.7,
+      "points": 6.9,
+      "rebounds": 2.5,
+      "assists": 1.0,
+      "threes": 1.4,
+      "avg": {
+       "minutes": 24.5,
+       "points": 9.8,
+       "rebounds": 3.0,
+       "assists": 1.3,
+       "threes": 1.6
+      }
+     },
+     {
+      "id": 5106262,
+      "name": "Zuby Ejiofor",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 16.1,
+      "points": 5.5,
+      "rebounds": 3.5,
+      "assists": 1.6,
+      "threes": 0.7,
+      "avg": {
+       "minutes": 13.9,
+       "points": 4.9,
+       "rebounds": 3.3,
+       "assists": 1.4,
+       "threes": 0.5
+      }
+     },
+     {
+      "id": 4280151,
+      "name": "Corey Kispert",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 15.7,
+      "points": 8.0,
+      "rebounds": 2.1,
+      "assists": 1.2,
+      "threes": 1.6,
+      "avg": {
+       "minutes": 13.7,
+       "points": 9.0,
+       "rebounds": 2.2,
+       "assists": 1.1,
+       "threes": 1.9
+      }
+     },
+     {
+      "id": 3146557,
+      "name": "Jock Landale",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 11.4,
+      "points": 4.8,
+      "rebounds": 3.1,
+      "assists": 1.0,
+      "threes": 0.5,
+      "avg": {
+       "minutes": 14.3,
+       "points": 6.3,
+       "rebounds": 4.4,
+       "assists": 1.5,
+       "threes": 0.5
+      }
+     },
+     {
+      "id": 4431941,
+      "name": "RayJ Dennis",
+      "team": "ATL",
+      "opp": "BOS",
+      "minutes": 8.3,
+      "points": 3.0,
+      "rebounds": 1.4,
+      "assists": 1.5,
+      "threes": 0.5,
+      "avg": {
+       "minutes": 9.0,
+       "points": 4.2,
+       "rebounds": 2.0,
+       "assists": 2.4,
+       "threes": 0.4
+      }
+     }
+    ],
+    "away": [
+     {
+      "id": 4065648,
+      "name": "Jayson Tatum",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 33.6,
+      "points": 24.8,
+      "rebounds": 7.6,
+      "assists": 6.7,
+      "threes": 2.6,
+      "avg": {
+       "minutes": 34.7,
+       "points": 26.0,
+       "rebounds": 7.1,
+       "assists": 6.9,
+       "threes": 2.6
+      }
+     },
+     {
+      "id": 4251,
+      "name": "Paul George",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 29.6,
+      "points": 18.2,
+      "rebounds": 5.2,
+      "assists": 3.9,
+      "threes": 2.8,
+      "avg": {
+       "minutes": 30.4,
+       "points": 19.1,
+       "rebounds": 5.3,
+       "assists": 3.9,
+       "threes": 3.1
+      }
+     },
+     {
+      "id": 3078576,
+      "name": "Derrick White",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 29.0,
+      "points": 13.2,
+      "rebounds": 3.5,
+      "assists": 5.0,
+      "threes": 2.0,
+      "avg": {
+       "minutes": 29.9,
+       "points": 12.7,
+       "rebounds": 3.3,
+       "assists": 5.0,
+       "threes": 1.9
+      }
+     },
+     {
+      "id": 4066354,
+      "name": "Payton Pritchard",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 28.0,
+      "points": 14.1,
+      "rebounds": 3.1,
+      "assists": 4.5,
+      "threes": 2.3,
+      "avg": {
+       "minutes": 28.1,
+       "points": 13.4,
+       "rebounds": 2.9,
+       "assists": 4.2,
+       "threes": 2.3
+      }
+     },
+     {
+      "id": 4397424,
+      "name": "Neemias Queta",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 21.9,
+      "points": 9.5,
+      "rebounds": 6.9,
+      "assists": 1.7,
+      "threes": 0.2,
+      "avg": {
+       "minutes": 23.4,
+       "points": 10.6,
+       "rebounds": 7.3,
+       "assists": 1.9,
+       "threes": 0.3
+      }
+     },
+     {
+      "id": 4065804,
+      "name": "Sam Hauser",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 18.8,
+      "points": 7.0,
+      "rebounds": 2.8,
+      "assists": 1.1,
+      "threes": 1.9,
+      "avg": {
+       "minutes": 20.9,
+       "points": 7.8,
+       "rebounds": 3.0,
+       "assists": 1.1,
+       "threes": 2.2
+      }
+     },
+     {
+      "id": 4351852,
+      "name": "Mitchell Robinson",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 18.3,
+      "points": 5.1,
+      "rebounds": 6.8,
+      "assists": 0.9,
+      "threes": 0.1,
+      "avg": {
+       "minutes": 17.9,
+       "points": 4.9,
+       "rebounds": 5.5,
+       "assists": 0.8,
+       "threes": 0.0
+      }
+     },
+     {
+      "id": 4593841,
+      "name": "Baylor Scheierman",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 17.0,
+      "points": 5.2,
+      "rebounds": 3.3,
+      "assists": 1.4,
+      "threes": 1.1,
+      "avg": {
+       "minutes": 18.5,
+       "points": 6.0,
+       "rebounds": 3.7,
+       "assists": 1.4,
+       "threes": 1.2
+      }
+     },
+     {
+      "id": 4683689,
+      "name": "Jordan Walsh",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 15.3,
+      "points": 4.8,
+      "rebounds": 3.2,
+      "assists": 0.6,
+      "threes": 0.7,
+      "avg": {
+       "minutes": 14.8,
+       "points": 5.2,
+       "rebounds": 3.0,
+       "assists": 0.4,
+       "threes": 0.8
+      }
+     },
+     {
+      "id": 5175647,
+      "name": "Hugo Gonzalez",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 13.2,
+      "points": 3.4,
+      "rebounds": 2.7,
+      "assists": 0.7,
+      "threes": 0.5,
+      "avg": {
+       "minutes": 14.0,
+       "points": 3.8,
+       "rebounds": 2.6,
+       "assists": 0.8,
+       "threes": 0.6
+      }
+     },
+     {
+      "id": 4277951,
+      "name": "Luka Garza",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 10.1,
+      "points": 4.4,
+      "rebounds": 2.3,
+      "assists": 0.8,
+      "threes": 0.6,
+      "avg": {
+       "minutes": 12.4,
+       "points": 5.1,
+       "rebounds": 2.6,
+       "assists": 1.1,
+       "threes": 0.8
+      }
+     },
+     {
+      "id": 3195,
+      "name": "Mike Conley",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 9.3,
+      "points": 2.8,
+      "rebounds": 0.9,
+      "assists": 1.5,
+      "threes": 0.7,
+      "avg": {
+       "minutes": 9.9,
+       "points": 5.7,
+       "rebounds": 1.2,
+       "assists": 1.6,
+       "threes": 1.6
+      }
+     },
+     {
+      "id": 5142621,
+      "name": "Chris Cenac Jr.",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 8.7,
+      "points": 3.0,
+      "rebounds": 2.2,
+      "assists": 0.6,
+      "threes": 0.3,
+      "avg": {
+       "minutes": 8.0,
+       "points": 2.6,
+       "rebounds": 2.6,
+       "assists": 0.4,
+       "threes": 0.2
+      }
+     },
+     {
+      "id": 4433188,
+      "name": "Devin Carter",
+      "team": "BOS",
+      "opp": "ATL",
+      "minutes": 8.0,
+      "points": 2.9,
+      "rebounds": 1.5,
+      "assists": 1.0,
+      "threes": 0.3,
+      "avg": {
+       "minutes": 8.0,
+       "points": 0.0,
+       "rebounds": 2.0,
+       "assists": 0.5,
+       "threes": 0.0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "401937080",
+   "date": "2026-12-08",
+   "tip": "2026-12-08T21:30:00-05:00",
+   "away": "SA",
+   "home": "MEM",
+   "margin": -8.2,
+   "total": 228.7,
+   "ratings_margin": -4.1,
+   "pace": 101.4,
+   "market_ratings_margin": -5.8,
+   "mkt_spread": -6.5,
+   "mkt_total": 220.5,
+   "mkt_ml_home": 234.0,
+   "mkt_ml_away": -287.0,
+   "projection": -6.5,
+   "projection_total": 220.5,
+   "win_prob": 0.283,
+   "model_win_prob": 0.237,
+   "win_prob_from": "market",
+   "rest": {
+    "away": 3,
+    "home": 2
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "MEM team rating (+1.6 per 100)",
+      "pts": 0.23,
+      "kind": "team"
+     },
+     {
+      "label": "SA team rating (+7.0 per 100)",
+      "pts": -1.02,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 0.21,
+      "kind": "site"
+     },
+     {
+      "label": "Market's view of the teams (earlier closing lines)",
+      "pts": -4.17,
+      "kind": "market"
+     },
+     {
+      "label": "Rest days",
+      "pts": -0.04,
+      "kind": "schedule"
+     },
+     {
+      "label": "MEM without Jerami Grant",
+      "pts": -0.6,
+      "kind": "missing"
+     },
+     {
+      "label": "MEM without Cameron Boozer",
+      "pts": -1.04,
+      "kind": "missing"
+     },
+     {
+      "label": "Lineup strength from player impact ratings (MEM +10.5, SA +16.1 per 48)",
+      "pts": -1.76,
+      "kind": "players"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": -7.66,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 101.4 possessions at each side's efficiency",
+      "pts": 182.81,
+      "kind": "team"
+     },
+     {
+      "label": "Market's view of the teams (earlier closing totals)",
+      "pts": 54.4,
+      "kind": "market"
+     },
+     {
+      "label": "Players out, both teams",
+      "pts": -0.83,
+      "kind": "missing"
+     }
+    ]
+   },
+   "imp": {
+    "home": 10.464,
+    "away": 16.07
+   },
+   "missing": {
+    "away": 0.0,
+    "home": 5.0,
+    "away_names": [],
+    "home_names": [
+     "Jerami Grant",
+     "Cameron Boozer"
+    ],
+    "later_day": true,
+    "started": []
+   },
+   "players": {
+    "out": {
+     "home": [
+      "Cameron Boozer",
+      "Jerami Grant"
+     ],
+     "away": []
+    },
+    "home": [
+     {
+      "id": 4903027,
+      "name": "Cedric Coward",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 27.7,
+      "points": 14.7,
+      "rebounds": 7.1,
+      "assists": 3.1,
+      "threes": 1.9,
+      "avg": {
+       "minutes": 28.9,
+       "points": 15.6,
+       "rebounds": 8.0,
+       "assists": 3.2,
+       "threes": 2.3
+      }
+     },
+     {
+      "id": 4065733,
+      "name": "Ty Jerome",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 26.7,
+      "points": 20.2,
+      "rebounds": 3.3,
+      "assists": 4.9,
+      "threes": 2.2,
+      "avg": {
+       "minutes": 29.2,
+       "points": 21.9,
+       "rebounds": 3.4,
+       "assists": 4.8,
+       "threes": 2.3
+      }
+     },
+     {
+      "id": 4433083,
+      "name": "Cam Spencer",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 26.0,
+      "points": 12.9,
+      "rebounds": 3.2,
+      "assists": 6.1,
+      "threes": 2.1,
+      "avg": {
+       "minutes": 24.0,
+       "points": 12.8,
+       "rebounds": 3.2,
+       "assists": 5.7,
+       "threes": 2.0
+      }
+     },
+     {
+      "id": 5112087,
+      "name": "Jaylen Wells",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 24.7,
+      "points": 10.8,
+      "rebounds": 3.1,
+      "assists": 1.3,
+      "threes": 1.8,
+      "avg": {
+       "minutes": 26.2,
+       "points": 11.0,
+       "rebounds": 3.4,
+       "assists": 1.2,
+       "threes": 2.0
+      }
+     },
+     {
+      "id": 4594326,
+      "name": "Kris Murray",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 22.3,
+      "points": 5.3,
+      "rebounds": 3.3,
+      "assists": 1.5,
+      "threes": 0.6,
+      "avg": {
+       "minutes": 17.3,
+       "points": 4.0,
+       "rebounds": 2.6,
+       "assists": 1.2,
+       "threes": 0.4
+      }
+     },
+     {
+      "id": 4600663,
+      "name": "Zach Edey",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 19.3,
+      "points": 8.5,
+      "rebounds": 6.6,
+      "assists": 0.9,
+      "threes": 0.2,
+      "avg": {
+       "minutes": 20.1,
+       "points": 8.6,
+       "rebounds": 6.9,
+       "assists": 0.8,
+       "threes": 0.1
+      }
+     },
+     {
+      "id": 4684806,
+      "name": "Taylor Hendricks",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 19.2,
+      "points": 8.1,
+      "rebounds": 3.7,
+      "assists": 1.0,
+      "threes": 1.1,
+      "avg": {
+       "minutes": 17.6,
+       "points": 8.6,
+       "rebounds": 3.6,
+       "assists": 0.8,
+       "threes": 1.1
+      }
+     },
+     {
+      "id": 4432810,
+      "name": "Isaiah Stewart",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 19.0,
+      "points": 9.2,
+      "rebounds": 4.0,
+      "assists": 0.9,
+      "threes": 0.7,
+      "avg": {
+       "minutes": 18.7,
+       "points": 10.6,
+       "rebounds": 4.0,
+       "assists": 0.8,
+       "threes": 0.8
+      }
+     },
+     {
+      "id": 4683934,
+      "name": "Jahmai Mashack",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 15.8,
+      "points": 3.3,
+      "rebounds": 2.0,
+      "assists": 1.6,
+      "threes": 0.4,
+      "avg": {
+       "minutes": 12.2,
+       "points": 1.1,
+       "rebounds": 1.7,
+       "assists": 1.3,
+       "threes": 0.2
+      }
+     },
+     {
+      "id": 4781746,
+      "name": "Javon Small",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 15.5,
+      "points": 6.8,
+      "rebounds": 2.3,
+      "assists": 3.2,
+      "threes": 1.0,
+      "avg": {
+       "minutes": 19.2,
+       "points": 8.2,
+       "rebounds": 2.9,
+       "assists": 4.1,
+       "threes": 1.1
+      }
+     },
+     {
+      "id": 4595400,
+      "name": "Olivier-Maxence Prosper",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 11.7,
+      "points": 5.4,
+      "rebounds": 2.2,
+      "assists": 0.6,
+      "threes": 0.5,
+      "avg": {
+       "minutes": 12.2,
+       "points": 5.2,
+       "rebounds": 2.4,
+       "assists": 0.5,
+       "threes": 0.4
+      }
+     },
+     {
+      "id": 4593016,
+      "name": "Quinten Post",
+      "team": "MEM",
+      "opp": "SA",
+      "minutes": 8.5,
+      "points": 3.1,
+      "rebounds": 1.8,
+      "assists": 0.5,
+      "threes": 0.5,
+      "avg": {
+       "minutes": 10.7,
+       "points": 3.8,
+       "rebounds": 2.2,
+       "assists": 0.3,
+       "threes": 0.5
+      }
+     }
+    ],
+    "away": [
+     {
+      "id": 5104157,
+      "name": "Victor Wembanyama",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 31.4,
+      "points": 29.7,
+      "rebounds": 11.6,
+      "assists": 3.2,
+      "threes": 2.1,
+      "avg": {
+       "minutes": 31.2,
+       "points": 31.4,
+       "rebounds": 12.2,
+       "assists": 3.1,
+       "threes": 2.1
+      }
+     },
+     {
+      "id": 4845367,
+      "name": "Stephon Castle",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 31.0,
+      "points": 17.4,
+      "rebounds": 5.4,
+      "assists": 6.8,
+      "threes": 2.0,
+      "avg": {
+       "minutes": 30.8,
+       "points": 17.5,
+       "rebounds": 5.6,
+       "assists": 6.5,
+       "threes": 2.5
+      }
+     },
+     {
+      "id": 5037871,
+      "name": "Dylan Harper",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 30.0,
+      "points": 17.6,
+      "rebounds": 4.6,
+      "assists": 4.5,
+      "threes": 1.2,
+      "avg": {
+       "minutes": 31.2,
+       "points": 19.6,
+       "rebounds": 5.1,
+       "assists": 4.5,
+       "threes": 1.2
+      }
+     },
+     {
+      "id": 4395630,
+      "name": "Devin Vassell",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 30.0,
+      "points": 12.2,
+      "rebounds": 3.7,
+      "assists": 2.8,
+      "threes": 1.9,
+      "avg": {
+       "minutes": 31.0,
+       "points": 11.7,
+       "rebounds": 3.8,
+       "assists": 3.0,
+       "threes": 1.8
+      }
+     },
+     {
+      "id": 4066259,
+      "name": "De'Aaron Fox",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 29.5,
+      "points": 14.5,
+      "rebounds": 3.7,
+      "assists": 5.6,
+      "threes": 1.2,
+      "avg": {
+       "minutes": 29.6,
+       "points": 12.7,
+       "rebounds": 4.0,
+       "assists": 5.7,
+       "threes": 0.8
+      }
+     },
+     {
+      "id": 4592479,
+      "name": "Julian Champagnie",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 25.8,
+      "points": 10.3,
+      "rebounds": 4.4,
+      "assists": 1.5,
+      "threes": 2.4,
+      "avg": {
+       "minutes": 27.5,
+       "points": 11.0,
+       "rebounds": 4.5,
+       "assists": 1.7,
+       "threes": 2.8
+      }
+     },
+     {
+      "id": 4395723,
+      "name": "Keldon Johnson",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 21.6,
+      "points": 9.3,
+      "rebounds": 4.7,
+      "assists": 1.8,
+      "threes": 0.7,
+      "avg": {
+       "minutes": 23.6,
+       "points": 8.4,
+       "rebounds": 5.3,
+       "assists": 2.2,
+       "threes": 0.5
+      }
+     },
+     {
+      "id": 5061568,
+      "name": "Carter Bryant",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 16.0,
+      "points": 5.0,
+      "rebounds": 2.7,
+      "assists": 0.9,
+      "threes": 1.1,
+      "avg": {
+       "minutes": 13.3,
+       "points": 4.0,
+       "rebounds": 2.0,
+       "assists": 0.8,
+       "threes": 1.0
+      }
+     },
+     {
+      "id": 3064560,
+      "name": "Luke Kornet",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 14.4,
+      "points": 3.9,
+      "rebounds": 3.7,
+      "assists": 1.2,
+      "threes": 0.0,
+      "avg": {
+       "minutes": 15.0,
+       "points": 3.9,
+       "rebounds": 3.8,
+       "assists": 1.2,
+       "threes": 0.0
+      }
+     },
+     {
+      "id": 6578,
+      "name": "Harrison Barnes",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 11.9,
+      "points": 4.1,
+      "rebounds": 1.1,
+      "assists": 0.7,
+      "threes": 0.8,
+      "avg": {
+       "minutes": 14.0,
+       "points": 5.0,
+       "rebounds": 1.2,
+       "assists": 0.8,
+       "threes": 1.0
+      }
+     },
+     {
+      "id": 3134916,
+      "name": "Jordan McLaughlin",
+      "team": "SA",
+      "opp": "MEM",
+      "minutes": 10.1,
+      "points": 2.6,
+      "rebounds": 1.3,
+      "assists": 1.3,
+      "threes": 0.4,
+      "avg": {
+       "minutes": 10.4,
+       "points": 2.6,
+       "rebounds": 1.6,
+       "assists": 1.4,
+       "threes": 0.2
+      }
+     }
+    ]
+   }
   }
  ],
  "teams": {
   "ATL": {
-   "off": 111.3,
+   "off": 111.2,
    "def": 108.9,
    "net": 2.4,
    "pace": 103.9,
@@ -8582,10 +8400,10 @@
      "def_efg": 12,
      "off_tov": 13,
      "def_tov": 4,
-     "off_orb": 9,
+     "off_orb": 8,
      "def_orb": 11,
      "off_ftr": 30,
-     "def_ftr": 16,
+     "def_ftr": 17,
      "off_tpr": 12,
      "def_tpr": 19,
      "off_ortg": 20,
@@ -8688,48 +8506,57 @@
    ]
   },
   "BOS": {
-   "off": 113.0,
+   "off": 113.4,
    "def": 107.2,
-   "net": 5.8,
-   "pace": 99.1,
+   "net": 6.3,
+   "pace": 99.0,
    "stats": {
-    "games": 22,
+    "games": 23,
     "off": {
-     "efg": 53.7,
+     "efg": 53.9,
      "tov": 15.1,
      "orb": 30.0,
-     "ftr": 18.0,
-     "tpr": 49.7,
-     "ortg": 111.4,
-     "pace": 99.7
+     "ftr": 18.1,
+     "tpr": 49.1,
+     "ortg": 111.7,
+     "pace": 99.6
     },
     "def": {
-     "efg": 50.5,
-     "tov": 17.0,
-     "orb": 28.6,
-     "ftr": 21.2,
-     "tpr": 48.8,
-     "ortg": 104.6,
-     "pace": 98.5
+     "efg": 50.6,
+     "tov": 16.7,
+     "orb": 28.1,
+     "ftr": 20.8,
+     "tpr": 48.3,
+     "ortg": 104.8,
+     "pace": 98.3
     },
     "ranks": {
-     "off_efg": 14,
+     "off_efg": 11,
      "def_efg": 3,
-     "off_tov": 16,
+     "off_tov": 17,
      "def_tov": 5,
      "off_orb": 3,
-     "def_orb": 21,
+     "def_orb": 19,
      "off_ftr": 27,
-     "def_ftr": 17,
+     "def_ftr": 16,
      "off_tpr": 3,
-     "def_tpr": 1,
-     "off_ortg": 14,
+     "def_tpr": 2,
+     "off_ortg": 13,
      "def_ortg": 2,
      "off_pace": 25,
      "def_pace": 29
     }
    },
    "last10": [
+    {
+     "date": "2026-12-05",
+     "opp": "DET",
+     "site": "at",
+     "score": "117-103",
+     "result": "W",
+     "line": -5.5,
+     "ats": "W"
+    },
     {
      "date": "2026-12-02",
      "opp": "CHA",
@@ -8810,22 +8637,13 @@
      "result": "L",
      "line": -8.5,
      "ats": "L"
-    },
-    {
-     "date": "2026-11-15",
-     "opp": "DAL",
-     "site": "vs",
-     "score": "131-94",
-     "result": "W",
-     "line": -14.5,
-     "ats": "W"
     }
    ]
   },
   "NO": {
    "off": 110.1,
    "def": 114.9,
-   "net": -4.8,
+   "net": -4.7,
    "pace": 103.8,
    "stats": {
     "games": 23,
@@ -8958,8 +8776,8 @@
    ]
   },
   "CHI": {
-   "off": 110.9,
-   "def": 114.2,
+   "off": 110.8,
+   "def": 114.1,
    "net": -3.3,
    "pace": 104.8,
    "stats": {
@@ -8985,7 +8803,7 @@
     "ranks": {
      "off_efg": 17,
      "def_efg": 22,
-     "off_tov": 19,
+     "off_tov": 20,
      "def_tov": 24,
      "off_orb": 16,
      "def_orb": 27,
@@ -9124,13 +8942,13 @@
      "def_tov": 28,
      "off_orb": 21,
      "def_orb": 12,
-     "off_ftr": 17,
+     "off_ftr": 15,
      "def_ftr": 15,
      "off_tpr": 13,
      "def_tpr": 13,
      "off_ortg": 5,
      "def_ortg": 24,
-     "off_pace": 7,
+     "off_pace": 6,
      "def_pace": 8
     }
    },
@@ -9229,8 +9047,8 @@
   },
   "DAL": {
    "off": 110.2,
-   "def": 112.0,
-   "net": -1.8,
+   "def": 111.9,
+   "net": -1.7,
    "pace": 102.8,
    "stats": {
     "games": 22,
@@ -9255,7 +9073,7 @@
     "ranks": {
      "off_efg": 20,
      "def_efg": 20,
-     "off_tov": 17,
+     "off_tov": 16,
      "def_tov": 8,
      "off_orb": 11,
      "def_orb": 26,
@@ -9265,7 +9083,7 @@
      "def_tpr": 9,
      "off_ortg": 16,
      "def_ortg": 15,
-     "off_pace": 15,
+     "off_pace": 14,
      "def_pace": 13
     }
    },
@@ -9393,12 +9211,12 @@
      "off_tov": 7,
      "def_tov": 17,
      "off_orb": 27,
-     "def_orb": 19,
-     "off_ftr": 4,
+     "def_orb": 20,
+     "off_ftr": 3,
      "def_ftr": 2,
      "off_tpr": 28,
      "def_tpr": 14,
-     "off_ortg": 9,
+     "off_ortg": 8,
      "def_ortg": 21,
      "off_pace": 17,
      "def_pace": 14
@@ -9499,37 +9317,37 @@
   },
   "DET": {
    "off": 111.9,
-   "def": 106.9,
-   "net": 5.0,
+   "def": 107.3,
+   "net": 4.5,
    "pace": 101.2,
    "stats": {
-    "games": 21,
+    "games": 22,
     "off": {
      "efg": 53.9,
-     "tov": 14.2,
-     "orb": 25.5,
-     "ftr": 21.2,
-     "tpr": 42.0,
-     "ortg": 112.0,
-     "pace": 99.5
+     "tov": 14.0,
+     "orb": 25.2,
+     "ftr": 20.8,
+     "tpr": 41.8,
+     "ortg": 111.9,
+     "pace": 99.3
     },
     "def": {
-     "efg": 50.7,
+     "efg": 51.2,
      "tov": 17.8,
-     "orb": 30.4,
-     "ftr": 21.4,
-     "tpr": 42.1,
-     "ortg": 104.7,
-     "pace": 100.9
+     "orb": 30.5,
+     "ftr": 21.3,
+     "tpr": 41.7,
+     "ortg": 105.3,
+     "pace": 100.8
     },
     "ranks": {
      "off_efg": 12,
      "def_efg": 4,
      "off_tov": 10,
      "def_tov": 1,
-     "off_orb": 23,
+     "off_orb": 24,
      "def_orb": 28,
-     "off_ftr": 16,
+     "off_ftr": 18,
      "def_ftr": 18,
      "off_tpr": 18,
      "def_tpr": 20,
@@ -9540,6 +9358,15 @@
     }
    },
    "last10": [
+    {
+     "date": "2026-12-05",
+     "opp": "BOS",
+     "site": "vs",
+     "score": "103-117",
+     "result": "L",
+     "line": 5.5,
+     "ats": "L"
+    },
     {
      "date": "2026-12-02",
      "opp": "MEM",
@@ -9620,15 +9447,6 @@
      "result": "W",
      "line": 9.5,
      "ats": "W"
-    },
-    {
-     "date": "2026-11-14",
-     "opp": "MIA",
-     "site": "at",
-     "score": "117-137",
-     "result": "L",
-     "line": -4.5,
-     "ats": "L"
     }
    ]
   },
@@ -9928,13 +9746,13 @@
      "pace": 103.2
     },
     "ranks": {
-     "off_efg": 16,
+     "off_efg": 15,
      "def_efg": 19,
      "off_tov": 6,
      "def_tov": 18,
      "off_orb": 30,
      "def_orb": 5,
-     "off_ftr": 18,
+     "off_ftr": 17,
      "def_ftr": 9,
      "off_tpr": 23,
      "def_tpr": 15,
@@ -10063,12 +9881,12 @@
      "pace": 101.6
     },
     "ranks": {
-     "off_efg": 15,
+     "off_efg": 14,
      "def_efg": 26,
      "off_tov": 24,
      "def_tov": 11,
      "off_orb": 26,
-     "def_orb": 20,
+     "def_orb": 21,
      "off_ftr": 12,
      "def_ftr": 12,
      "off_tpr": 16,
@@ -10175,7 +9993,7 @@
   "LAL": {
    "off": 114.1,
    "def": 111.3,
-   "net": 2.8,
+   "net": 2.7,
    "pace": 101.2,
    "stats": {
     "games": 22,
@@ -10210,7 +10028,7 @@
      "def_tpr": 4,
      "off_ortg": 3,
      "def_ortg": 10,
-     "off_pace": 14,
+     "off_pace": 13,
      "def_pace": 10
     }
    },
@@ -10443,7 +10261,7 @@
    ]
   },
   "MIL": {
-   "off": 110.3,
+   "off": 110.2,
    "def": 115.2,
    "net": -5.0,
    "pace": 101.5,
@@ -10475,7 +10293,7 @@
      "off_orb": 12,
      "def_orb": 22,
      "off_ftr": 29,
-     "def_ftr": 20,
+     "def_ftr": 21,
      "off_tpr": 5,
      "def_tpr": 3,
      "off_ortg": 27,
@@ -10578,10 +10396,10 @@
    ]
   },
   "MIN": {
-   "off": 112.6,
+   "off": 112.7,
    "def": 107.5,
    "net": 5.1,
-   "pace": 102.8,
+   "pace": 102.9,
    "stats": {
     "games": 23,
     "off": {
@@ -10605,7 +10423,7 @@
     "ranks": {
      "off_efg": 2,
      "def_efg": 1,
-     "off_tov": 18,
+     "off_tov": 19,
      "def_tov": 9,
      "off_orb": 10,
      "def_orb": 7,
@@ -10615,7 +10433,7 @@
      "def_tpr": 28,
      "off_ortg": 7,
      "def_ortg": 1,
-     "off_pace": 6,
+     "off_pace": 5,
      "def_pace": 6
     }
    },
@@ -10850,7 +10668,7 @@
   "NY": {
    "off": 112.6,
    "def": 109.5,
-   "net": 3.2,
+   "net": 3.1,
    "pace": 99.2,
    "stats": {
     "games": 22,
@@ -10983,7 +10801,7 @@
    ]
   },
   "ORL": {
-   "off": 110.9,
+   "off": 110.8,
    "def": 111.3,
    "net": -0.5,
    "pace": 100.8,
@@ -11011,7 +10829,7 @@
      "off_efg": 13,
      "def_efg": 16,
      "off_tov": 25,
-     "def_tov": 15,
+     "def_tov": 14,
      "off_orb": 17,
      "def_orb": 2,
      "off_ftr": 23,
@@ -11152,8 +10970,8 @@
      "off_ftr": 8,
      "def_ftr": 11,
      "off_tpr": 24,
-     "def_tpr": 23,
-     "off_ortg": 10,
+     "def_tpr": 24,
+     "off_ortg": 9,
      "def_ortg": 14,
      "off_pace": 23,
      "def_pace": 23
@@ -11285,10 +11103,10 @@
      "off_orb": 18,
      "def_orb": 30,
      "off_ftr": 25,
-     "def_ftr": 19,
+     "def_ftr": 20,
      "off_tpr": 20,
      "def_tpr": 18,
-     "off_ortg": 13,
+     "off_ortg": 14,
      "def_ortg": 19,
      "off_pace": 22,
      "def_pace": 18
@@ -11388,48 +11206,57 @@
    ]
   },
   "POR": {
-   "off": 112.3,
-   "def": 109.0,
-   "net": 3.2,
-   "pace": 102.8,
+   "off": 111.6,
+   "def": 108.9,
+   "net": 2.7,
+   "pace": 102.5,
    "stats": {
-    "games": 22,
+    "games": 23,
     "off": {
-     "efg": 54.0,
-     "tov": 15.5,
-     "orb": 29.1,
-     "ftr": 25.2,
+     "efg": 53.5,
+     "tov": 15.3,
+     "orb": 28.6,
+     "ftr": 24.3,
      "tpr": 49.8,
-     "ortg": 112.9,
-     "pace": 102.8
+     "ortg": 112.0,
+     "pace": 102.5
     },
     "def": {
      "efg": 50.2,
-     "tov": 13.9,
+     "tov": 13.8,
      "orb": 25.9,
-     "ftr": 24.7,
-     "tpr": 40.7,
-     "ortg": 107.5,
-     "pace": 102.0
+     "ftr": 24.3,
+     "tpr": 40.5,
+     "ortg": 107.4,
+     "pace": 101.7
     },
     "ranks": {
-     "off_efg": 11,
+     "off_efg": 16,
      "def_efg": 2,
-     "off_tov": 20,
+     "off_tov": 18,
      "def_tov": 25,
-     "off_orb": 8,
+     "off_orb": 9,
      "def_orb": 9,
-     "off_ftr": 3,
+     "off_ftr": 4,
      "def_ftr": 26,
      "off_tpr": 2,
      "def_tpr": 26,
-     "off_ortg": 8,
+     "off_ortg": 10,
      "def_ortg": 6,
-     "off_pace": 5,
-     "def_pace": 11
+     "off_pace": 7,
+     "def_pace": 12
     }
    },
    "last10": [
+    {
+     "date": "2026-12-05",
+     "opp": "MEM",
+     "site": "vs",
+     "score": "88-102",
+     "result": "L",
+     "line": -3.5,
+     "ats": "L"
+    },
     {
      "date": "2026-12-03",
      "opp": "UTAH",
@@ -11510,21 +11337,12 @@
      "result": "L",
      "line": 4.5,
      "ats": "W"
-    },
-    {
-     "date": "2026-11-16",
-     "opp": "MIN",
-     "site": "at",
-     "score": "98-106",
-     "result": "L",
-     "line": 2.5,
-     "ats": "L"
     }
    ]
   },
   "SAC": {
    "off": 107.7,
-   "def": 116.1,
+   "def": 116.0,
    "net": -8.4,
    "pace": 101.7,
    "stats": {
@@ -11552,7 +11370,7 @@
      "def_efg": 30,
      "off_tov": 26,
      "def_tov": 20,
-     "off_orb": 24,
+     "off_orb": 23,
      "def_orb": 18,
      "off_ftr": 22,
      "def_ftr": 25,
@@ -11660,7 +11478,7 @@
   "SA": {
    "off": 115.6,
    "def": 108.6,
-   "net": 7.1,
+   "net": 7.0,
    "pace": 101.6,
    "stats": {
     "games": 24,
@@ -11827,10 +11645,10 @@
      "off_ftr": 28,
      "def_ftr": 4,
      "off_tpr": 29,
-     "def_tpr": 2,
+     "def_tpr": 1,
      "off_ortg": 15,
      "def_ortg": 11,
-     "off_pace": 16,
+     "off_pace": 15,
      "def_pace": 19
     }
    },
@@ -12064,9 +11882,9 @@
   },
   "WSH": {
    "off": 109.4,
-   "def": 116.1,
+   "def": 116.0,
    "net": -6.7,
-   "pace": 102.5,
+   "pace": 102.4,
    "stats": {
     "games": 22,
     "off": {
@@ -12101,7 +11919,7 @@
      "off_ortg": 25,
      "def_ortg": 25,
      "off_pace": 19,
-     "def_pace": 12
+     "def_pace": 11
     }
    },
    "last10": [
@@ -12198,7 +12016,7 @@
    ]
   },
   "TOR": {
-   "off": 112.6,
+   "off": 112.5,
    "def": 111.5,
    "net": 1.0,
    "pace": 100.8,
@@ -12227,12 +12045,12 @@
      "def_efg": 27,
      "off_tov": 4,
      "def_tov": 3,
-     "off_orb": 5,
+     "off_orb": 4,
      "def_orb": 14,
      "off_ftr": 20,
      "def_ftr": 30,
      "off_tpr": 27,
-     "def_tpr": 24,
+     "def_tpr": 25,
      "off_ortg": 12,
      "def_ortg": 18,
      "off_pace": 24,
@@ -12333,48 +12151,57 @@
    ]
   },
   "MEM": {
-   "off": 112.6,
-   "def": 111.5,
-   "net": 1.0,
-   "pace": 101.8,
+   "off": 112.4,
+   "def": 110.9,
+   "net": 1.6,
+   "pace": 101.5,
    "stats": {
-    "games": 23,
+    "games": 24,
     "off": {
-     "efg": 55.2,
-     "tov": 15.7,
-     "orb": 29.9,
-     "ftr": 21.3,
-     "tpr": 43.9,
-     "ortg": 114.5,
-     "pace": 101.6
+     "efg": 55.1,
+     "tov": 15.6,
+     "orb": 29.8,
+     "ftr": 21.0,
+     "tpr": 43.5,
+     "ortg": 114.2,
+     "pace": 101.4
     },
     "def": {
-     "efg": 51.9,
-     "tov": 14.7,
-     "orb": 27.4,
-     "ftr": 22.1,
-     "tpr": 40.9,
-     "ortg": 109.2,
-     "pace": 100.1
+     "efg": 51.5,
+     "tov": 14.5,
+     "orb": 27.0,
+     "ftr": 21.3,
+     "tpr": 41.3,
+     "ortg": 108.5,
+     "pace": 100.0
     },
     "ranks": {
      "off_efg": 5,
      "def_efg": 6,
      "off_tov": 21,
-     "def_tov": 14,
-     "off_orb": 4,
+     "def_tov": 15,
+     "off_orb": 5,
      "def_orb": 16,
-     "off_ftr": 15,
-     "def_ftr": 21,
+     "off_ftr": 16,
+     "def_ftr": 19,
      "off_tpr": 14,
-     "def_tpr": 25,
+     "def_tpr": 23,
      "off_ortg": 4,
      "def_ortg": 8,
-     "off_pace": 13,
+     "off_pace": 16,
      "def_pace": 24
     }
    },
    "last10": [
+    {
+     "date": "2026-12-05",
+     "opp": "POR",
+     "site": "at",
+     "score": "102-88",
+     "result": "W",
+     "line": 3.5,
+     "ats": "W"
+    },
     {
      "date": "2026-12-02",
      "opp": "DET",
@@ -12455,21 +12282,12 @@
      "result": "W",
      "line": 4.5,
      "ats": "W"
-    },
-    {
-     "date": "2026-11-16",
-     "opp": "WSH",
-     "site": "at",
-     "score": "136-120",
-     "result": "W",
-     "line": -3.5,
-     "ats": "W"
     }
    ]
   },
   "CHA": {
    "off": 110.2,
-   "def": 112.4,
+   "def": 112.3,
    "net": -2.2,
    "pace": 99.1,
    "stats": {

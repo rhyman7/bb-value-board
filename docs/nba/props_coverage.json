@@ -1,42 +1,20 @@
 {
- "written": "2026-12-06T04:07:02Z",
+ "written": "2026-12-06T15:06:20Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
- "board_built": "2026-12-06T02:33:19Z",
- "newest_price": "2026-12-06T02:33:19Z",
+ "board_built": "2026-12-06T15:03:09Z",
+ "newest_price": "2026-12-06T15:03:09Z",
  "close": "kept",
  "games": [
-  {
-   "id": "401909452",
-   "date": "2026-12-05",
-   "label": "BOS at DET",
-   "tip": "2026-12-06T00:30:00Z",
-   "players_with_lines": 15,
-   "pretip_read": null,
-   "picks": 9,
-   "picks_closed": 9,
-   "close_read": "2026-12-06T00:07:00Z"
-  },
-  {
-   "id": "401909453",
-   "date": "2026-12-05",
-   "label": "MEM at POR",
-   "tip": "2026-12-06T03:00:00Z",
-   "players_with_lines": 15,
-   "pretip_read": null,
-   "picks": 15,
-   "picks_closed": 8,
-   "close_read": "2026-12-06T02:37:00Z"
-  },
   {
    "id": "401937096",
    "date": "2026-12-06",
    "label": "PHX at HOU",
    "tip": "2026-12-06T20:30:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 13,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 6,
    "picks_closed": 0,
    "close_read": null
   },
@@ -144,6 +122,28 @@
    "date": "2026-12-07",
    "label": "GS at NO",
    "tip": "2026-12-08T01:00:00Z",
+   "players_with_lines": 0,
+   "pretip_read": null,
+   "picks": 0,
+   "picks_closed": 0,
+   "close_read": null
+  },
+  {
+   "id": "401937079",
+   "date": "2026-12-08",
+   "label": "BOS at ATL",
+   "tip": "2026-12-09T00:00:00Z",
+   "players_with_lines": 0,
+   "pretip_read": null,
+   "picks": 0,
+   "picks_closed": 0,
+   "close_read": null
+  },
+  {
+   "id": "401937080",
+   "date": "2026-12-08",
+   "label": "SA at MEM",
+   "tip": "2026-12-09T02:30:00Z",
    "players_with_lines": 0,
    "pretip_read": null,
    "picks": 0,

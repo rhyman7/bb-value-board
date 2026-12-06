@@ -1,248 +1,248 @@
 {
- "nights": 18,
- "lastNight": "2026-12-04",
+ "nights": 19,
+ "lastNight": "2026-12-05",
  "last_night": {
-  "player_games": 310,
+  "player_games": 1997,
   "minutes": {
-   "model_mae": 5.19,
-   "season_avg_mae": 5.21,
-   "model_closer_pct": 47.4
+   "model_mae": 5.3,
+   "season_avg_mae": 5.48,
+   "model_closer_pct": 54.0
   },
   "points": {
-   "model_mae": 4.0,
+   "model_mae": 4.11,
    "season_avg_mae": 4.17,
-   "model_closer_pct": 51.3
+   "model_closer_pct": 50.7
+  },
+  "rebounds": {
+   "model_mae": 1.77,
+   "season_avg_mae": 1.83,
+   "model_closer_pct": 49.4
+  },
+  "assists": {
+   "model_mae": 1.01,
+   "season_avg_mae": 1.03,
+   "model_closer_pct": 43.9
+  },
+  "threes": {
+   "model_mae": 0.73,
+   "season_avg_mae": 0.72,
+   "model_closer_pct": 36.6
+  }
+ },
+ "last_7_days": {
+  "player_games": 5721,
+  "minutes": {
+   "model_mae": 5.13,
+   "season_avg_mae": 5.25,
+   "model_closer_pct": 51.0
+  },
+  "points": {
+   "model_mae": 4.1,
+   "season_avg_mae": 4.16,
+   "model_closer_pct": 50.1
+  },
+  "rebounds": {
+   "model_mae": 1.75,
+   "season_avg_mae": 1.8,
+   "model_closer_pct": 49.8
+  },
+  "assists": {
+   "model_mae": 1.03,
+   "season_avg_mae": 1.05,
+   "model_closer_pct": 44.6
+  },
+  "threes": {
+   "model_mae": 0.74,
+   "season_avg_mae": 0.74,
+   "model_closer_pct": 36.9
+  }
+ },
+ "season": {
+  "player_games": 16144,
+  "minutes": {
+   "model_mae": 5.16,
+   "season_avg_mae": 5.25,
+   "model_closer_pct": 50.5
+  },
+  "points": {
+   "model_mae": 4.18,
+   "season_avg_mae": 4.27,
+   "model_closer_pct": 50.7
   },
   "rebounds": {
    "model_mae": 1.75,
    "season_avg_mae": 1.83,
-   "model_closer_pct": 51.9
-  },
-  "assists": {
-   "model_mae": 0.92,
-   "season_avg_mae": 0.94,
-   "model_closer_pct": 45.5
-  },
-  "threes": {
-   "model_mae": 0.72,
-   "season_avg_mae": 0.7,
-   "model_closer_pct": 36.5
-  }
- },
- "last_7_days": {
-  "player_games": 4829,
-  "minutes": {
-   "model_mae": 5.02,
-   "season_avg_mae": 5.15,
-   "model_closer_pct": 50.6
-  },
-  "points": {
-   "model_mae": 4.09,
-   "season_avg_mae": 4.15,
-   "model_closer_pct": 49.4
-  },
-  "rebounds": {
-   "model_mae": 1.74,
-   "season_avg_mae": 1.79,
-   "model_closer_pct": 49.9
+   "model_closer_pct": 50.5
   },
   "assists": {
    "model_mae": 1.04,
-   "season_avg_mae": 1.06,
-   "model_closer_pct": 44.8
+   "season_avg_mae": 1.07,
+   "model_closer_pct": 45.7
   },
   "threes": {
    "model_mae": 0.75,
    "season_avg_mae": 0.74,
-   "model_closer_pct": 36.2
-  }
- },
- "season": {
-  "player_games": 14147,
-  "minutes": {
-   "model_mae": 5.14,
-   "season_avg_mae": 5.22,
-   "model_closer_pct": 49.9
-  },
-  "points": {
-   "model_mae": 4.19,
-   "season_avg_mae": 4.29,
-   "model_closer_pct": 50.7
-  },
-  "rebounds": {
-   "model_mae": 1.75,
-   "season_avg_mae": 1.83,
-   "model_closer_pct": 50.7
-  },
-  "assists": {
-   "model_mae": 1.05,
-   "season_avg_mae": 1.08,
-   "model_closer_pct": 45.9
-  },
-  "threes": {
-   "model_mae": 0.76,
-   "season_avg_mae": 0.75,
-   "model_closer_pct": 37.3
+   "model_closer_pct": 37.2
   }
  },
  "props": {},
  "props_last_night": {},
  "last_night_top": [
   {
-   "name": "Tim Ibukunoluwa",
-   "team": "SIE",
-   "opp": "MRMK",
-   "p_points": 21.9,
-   "a_points": 33.0,
-   "p_rebounds": 9.9,
-   "a_rebounds": 15.0,
+   "name": "Paulius Murauskas",
+   "team": "ASU",
+   "opp": "OU",
+   "p_points": 23.1,
+   "a_points": 24.0,
+   "p_rebounds": 8.6,
+   "a_rebounds": 14.0,
+   "p_assists": 2.5,
+   "a_assists": 4.0,
+   "p_threes": 1.3,
+   "a_threes": 0.0
+  },
+  {
+   "name": "Jake Hall",
+   "team": "UNM",
+   "opp": "NMSU",
+   "p_points": 22.8,
+   "a_points": 15.0,
+   "p_rebounds": 3.4,
+   "a_rebounds": 8.0,
+   "p_assists": 2.1,
+   "a_assists": 2.0,
+   "p_threes": 3.3,
+   "a_threes": 1.0
+  },
+  {
+   "name": "Money Williams",
+   "team": "BC",
+   "opp": "UML",
+   "p_points": 22.5,
+   "a_points": 4.0,
+   "p_rebounds": 5.0,
+   "a_rebounds": 9.0,
+   "p_assists": 4.1,
+   "a_assists": 6.0,
+   "p_threes": 1.5,
+   "a_threes": 0.0
+  },
+  {
+   "name": "Trey Beamer",
+   "team": "FIU",
+   "opp": "JAX",
+   "p_points": 22.4,
+   "a_points": 15.0,
+   "p_rebounds": 3.8,
+   "a_rebounds": 6.0,
+   "p_assists": 3.2,
+   "a_assists": 4.0,
+   "p_threes": 1.8,
+   "a_threes": 0.0
+  },
+  {
+   "name": "Cooper Noard",
+   "team": "SAM",
+   "opp": "TNTC",
+   "p_points": 21.4,
+   "a_points": 39.0,
+   "p_rebounds": 4.7,
+   "a_rebounds": 5.0,
    "p_assists": 2.3,
    "a_assists": 2.0,
-   "p_threes": 1.4,
-   "a_threes": 0.0
+   "p_threes": 3.1,
+   "a_threes": 10.0
   },
   {
-   "name": "Jaxson Thompson",
-   "team": "RICE",
-   "opp": "SHSU",
-   "p_points": 18.3,
-   "a_points": 9.0,
-   "p_rebounds": 2.1,
-   "a_rebounds": 2.0,
-   "p_assists": 3.8,
-   "a_assists": 4.0,
-   "p_threes": 1.5,
+   "name": "Jalen Langsy",
+   "team": "USA",
+   "opp": "UTSA",
+   "p_points": 20.5,
+   "a_points": 29.0,
+   "p_rebounds": 3.2,
+   "a_rebounds": 8.0,
+   "p_assists": 3.3,
+   "a_assists": 3.0,
+   "p_threes": 2.7,
+   "a_threes": 4.0
+  },
+  {
+   "name": "Zyree Collins",
+   "team": "APSU",
+   "opp": "KENN",
+   "p_points": 20.5,
+   "a_points": 32.0,
+   "p_rebounds": 4.0,
+   "a_rebounds": 9.0,
+   "p_assists": 3.9,
+   "a_assists": 3.0,
+   "p_threes": 1.2,
    "a_threes": 1.0
   },
   {
-   "name": "Ty-Laur Johnson",
-   "team": "TNST",
-   "opp": "GRAM",
-   "p_points": 17.9,
-   "a_points": 24.0,
-   "p_rebounds": 4.1,
-   "a_rebounds": 2.0,
-   "p_assists": 4.9,
-   "a_assists": 3.0,
-   "p_threes": 1.3,
-   "a_threes": 5.0
+   "name": "Anthony Ruffolo",
+   "team": "CHSO",
+   "opp": "SCST",
+   "p_points": 20.4,
+   "a_points": 21.0,
+   "p_rebounds": 7.0,
+   "a_rebounds": 8.0,
+   "p_assists": 3.9,
+   "a_assists": 2.0,
+   "p_threes": 3.3,
+   "a_threes": 6.0
   },
   {
-   "name": "Je'Shawn Stevenson",
-   "team": "UNT",
-   "opp": "BRAD",
-   "p_points": 17.3,
-   "a_points": 13.0,
-   "p_rebounds": 3.3,
-   "a_rebounds": 6.0,
+   "name": "Alijah Arenas",
+   "team": "USC",
+   "opp": "ORE",
+   "p_points": 20.4,
+   "a_points": 20.0,
+   "p_rebounds": 3.7,
+   "a_rebounds": 2.0,
    "p_assists": 2.4,
    "a_assists": 3.0,
-   "p_threes": 2.0,
-   "a_threes": 1.0
-  },
-  {
-   "name": "Andrej Stojakovic",
-   "team": "ILL",
-   "opp": "CONN",
-   "p_points": 17.1,
-   "a_points": 19.0,
-   "p_rebounds": 4.6,
-   "a_rebounds": 3.0,
-   "p_assists": 1.8,
-   "a_assists": 3.0,
-   "p_threes": 0.7,
-   "a_threes": 0.0
-  },
-  {
-   "name": "Redd Thompson Jr.",
-   "team": "MSM",
-   "opp": "NIA",
-   "p_points": 16.6,
-   "a_points": 14.0,
-   "p_rebounds": 2.8,
-   "a_rebounds": 3.0,
-   "p_assists": 3.7,
-   "a_assists": 2.0,
-   "p_threes": 2.1,
-   "a_threes": 2.0
-  },
-  {
-   "name": "Quentin Coleman",
-   "team": "ILL",
-   "opp": "CONN",
-   "p_points": 16.5,
-   "a_points": 16.0,
-   "p_rebounds": 5.5,
-   "a_rebounds": 8.0,
-   "p_assists": 3.5,
-   "a_assists": 5.0,
-   "p_threes": 1.6,
+   "p_threes": 1.4,
    "a_threes": 3.0
   },
   {
-   "name": "Isaiah Howard",
-   "team": "GRAM",
-   "opp": "TNST",
-   "p_points": 16.1,
-   "a_points": 11.0,
-   "p_rebounds": 3.7,
-   "a_rebounds": 2.0,
-   "p_assists": 3.9,
-   "a_assists": 5.0,
-   "p_threes": 1.3,
-   "a_threes": 1.0
-  },
-  {
-   "name": "Michael Wilson Jr.",
-   "team": "CAN",
-   "opp": "RID",
-   "p_points": 16.1,
+   "name": "Hamad Mousa",
+   "team": "CP",
+   "opp": "UCSB",
+   "p_points": 20.1,
    "a_points": 14.0,
    "p_rebounds": 5.2,
    "a_rebounds": 5.0,
    "p_assists": 1.7,
-   "a_assists": 2.0,
-   "p_threes": 1.0,
-   "a_threes": 2.0
-  },
-  {
-   "name": "Cooper Kesler",
-   "team": "LAF",
-   "opp": "FDU",
-   "p_points": 15.6,
-   "a_points": 12.0,
-   "p_rebounds": 2.8,
-   "a_rebounds": 2.0,
-   "p_assists": 3.1,
-   "a_assists": 3.0,
-   "p_threes": 2.9,
-   "a_threes": 2.0
-  },
-  {
-   "name": "Jacob Dar",
-   "team": "RICE",
-   "opp": "SHSU",
-   "p_points": 15.4,
-   "a_points": 14.0,
-   "p_rebounds": 7.9,
-   "a_rebounds": 6.0,
-   "p_assists": 1.4,
    "a_assists": 1.0,
-   "p_threes": 1.3,
+   "p_threes": 2.6,
    "a_threes": 2.0
   },
   {
-   "name": "Robert Hinton",
-   "team": "HARV",
-   "opp": "DUKE",
-   "p_points": 15.1,
-   "a_points": 11.0,
-   "p_rebounds": 4.2,
-   "a_rebounds": 6.0,
-   "p_assists": 2.1,
+   "name": "Ross Candelino",
+   "team": "FRES",
+   "opp": "SOU",
+   "p_points": 19.5,
+   "a_points": 14.0,
+   "p_rebounds": 5.5,
+   "a_rebounds": 3.0,
+   "p_assists": 2.3,
+   "a_assists": 1.0,
+   "p_threes": 3.8,
+   "a_threes": 3.0
+  },
+  {
+   "name": "Kanaan Carlyle",
+   "team": "FAU",
+   "opp": "SBU",
+   "p_points": 19.5,
+   "a_points": 10.0,
+   "p_rebounds": 4.9,
+   "a_rebounds": 3.0,
+   "p_assists": 3.0,
    "a_assists": 2.0,
-   "p_threes": 1.0,
-   "a_threes": 0.0
+   "p_threes": 2.8,
+   "a_threes": 1.0
   }
  ]
 }
