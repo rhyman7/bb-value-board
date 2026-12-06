@@ -1685,3 +1685,13 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-06 00:07,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,pinnacle,totals,under,206.0,-110,2026-12-06T00:06:42Z
 2026-12-06 00:07,nba,c831f17ecf92e2899770e70dd077daad,2026-12-06T03:10:00Z,Portland Trail Blazers,Memphis Grizzlies,pinnacle,totals,over,223.0,-102,2026-12-06T00:06:42Z
 2026-12-06 00:07,nba,c831f17ecf92e2899770e70dd077daad,2026-12-06T03:10:00Z,Portland Trail Blazers,Memphis Grizzlies,pinnacle,totals,under,223.0,-110,2026-12-06T00:06:42Z
+2026-12-06 00:37,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,pinnacle,h2h,away,,-182,2026-12-06T00:36:53Z
+2026-12-06 00:37,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,pinnacle,h2h,home,,166,2026-12-06T00:36:53Z
+2026-12-06 00:37,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,pinnacle,spreads,away,-5.5,102,2026-12-06T00:36:53Z
+2026-12-06 00:37,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,pinnacle,spreads,home,5.5,-112,2026-12-06T00:36:53Z
+2026-12-06 00:37,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,pinnacle,totals,over,206.0,-103,2026-12-06T00:36:53Z
+2026-12-06 00:37,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,pinnacle,totals,under,206.0,-109,2026-12-06T00:36:53Z
+2026-12-06 00:37,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,circasports,h2h,away,,-180,2026-12-06T00:36:44Z
+2026-12-06 00:37,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,circasports,h2h,home,,155,2026-12-06T00:36:44Z
+2026-12-06 00:37,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,circasports,spreads,away,-5.0,-105,2026-12-06T00:36:44Z
+2026-12-06 00:37,nba,660e53501179ad96e6e960f9b259529e,2026-12-06T00:40:00Z,Detroit Pistons,Boston Celtics,circasports,spreads,home,5.0,-115,2026-12-06T00:36:44Z
