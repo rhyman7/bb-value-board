@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "generated": "2026-12-07T16:32:24+00:00",
+ "generated": "2026-12-07T21:05:25+00:00",
  "first_tip": "2026-12-07T19:00:00-05:00",
  "games": [
   {
@@ -52,7 +52,10 @@
      "Gary Payton II",
      "Stephen Curry"
     ],
-    "home": []
+    "home": [
+     "Karlo Matkovic",
+     "Bennedict Mathurin"
+    ]
    }
   }
  ],
@@ -72,7 +75,7 @@
    "ast": 5.4,
    "avg": 46.2,
    "out_team": [],
-   "chance": 0.3988
+   "chance": 0.3971
   },
   {
    "game_id": "401937105",
@@ -90,7 +93,7 @@
     "Nolan Traore",
     "Moritz Wagner"
    ],
-   "chance": 0.0819
+   "chance": 0.0812
   },
   {
    "game_id": "401937105",
@@ -108,7 +111,7 @@
     "Nolan Traore",
     "Moritz Wagner"
    ],
-   "chance": 0.0762
+   "chance": 0.0756
   },
   {
    "game_id": "401937103",
@@ -125,7 +128,7 @@
    "out_team": [
     "Quenton Jackson"
    ],
-   "chance": 0.0606
+   "chance": 0.0601
   },
   {
    "game_id": "401937103",
@@ -140,7 +143,7 @@
    "ast": 3.7,
    "avg": 31.4,
    "out_team": [],
-   "chance": 0.0564
+   "chance": 0.056
   },
   {
    "game_id": "401937104",
@@ -157,7 +160,25 @@
    "out_team": [
     "RJ Barrett"
    ],
-   "chance": 0.0524
+   "chance": 0.052
+  },
+  {
+   "game_id": "401937106",
+   "athlete_id": 4395628,
+   "name": "Zion Williamson",
+   "team": "NO",
+   "opp": "GS",
+   "tip": "2026-12-07T20:00:00-05:00",
+   "proj": 32.1,
+   "pts": 22.7,
+   "reb": 5.9,
+   "ast": 3.5,
+   "avg": 31.2,
+   "out_team": [
+    "Karlo Matkovic",
+    "Bennedict Mathurin"
+   ],
+   "chance": 0.049
   },
   {
    "game_id": "401937106",
@@ -175,22 +196,7 @@
     "Gary Payton II",
     "Stephen Curry"
    ],
-   "chance": 0.0485
-  },
-  {
-   "game_id": "401937106",
-   "athlete_id": 4395628,
-   "name": "Zion Williamson",
-   "team": "NO",
-   "opp": "GS",
-   "tip": "2026-12-07T20:00:00-05:00",
-   "proj": 31.6,
-   "pts": 22.4,
-   "reb": 5.8,
-   "ast": 3.4,
-   "avg": 31.2,
-   "out_team": [],
-   "chance": 0.0446
+   "chance": 0.0479
   },
   {
    "game_id": "401937105",
@@ -207,24 +213,25 @@
    "out_team": [
     "Norman Powell"
    ],
-   "chance": 0.0175
+   "chance": 0.0173
   },
   {
-   "game_id": "401937103",
-   "athlete_id": 4395712,
-   "name": "Andrew Nembhard",
-   "team": "IND",
-   "opp": "MIA",
-   "tip": "2026-12-07T19:00:00-05:00",
-   "proj": 27.3,
-   "pts": 16.6,
-   "reb": 2.6,
-   "ast": 8.1,
-   "avg": 24.5,
+   "game_id": "401937106",
+   "athlete_id": 5144091,
+   "name": "Jeremiah Fears",
+   "team": "NO",
+   "opp": "GS",
+   "tip": "2026-12-07T20:00:00-05:00",
+   "proj": 27.2,
+   "pts": 16.9,
+   "reb": 4.6,
+   "ast": 5.7,
+   "avg": 26.5,
    "out_team": [
-    "Quenton Jackson"
+    "Karlo Matkovic",
+    "Bennedict Mathurin"
    ],
-   "chance": 0.0153
+   "chance": 0.0156
   }
  ],
  "record": {
