@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T14:04:27+00:00",
+ "generatedAt": "2026-12-07T16:32:24+00:00",
  "season": 2027,
  "injuryReport": true,
  "injurySource": "espn",
@@ -13,6 +13,7 @@
   "3102531",
   "3133602",
   "3133628",
+  "3134903",
   "3138160",
   "3150844",
   "3907387",
@@ -26,6 +27,7 @@
   "4277961",
   "4395625",
   "4396818",
+  "4397020",
   "4431684",
   "4431785",
   "4432158",
@@ -574,8 +576,8 @@
    "market_ratings_margin": -2.0,
    "mkt_spread": 1.5,
    "mkt_total": 235.5,
-   "mkt_ml_home": -114.0,
-   "mkt_ml_away": -104.0,
+   "mkt_ml_home": -119.0,
+   "mkt_ml_away": 100.0,
    "projection": 1.5,
    "projection_total": 235.5,
    "win_prob": 0.553,
@@ -1746,11 +1748,11 @@
    "pace": 103.7,
    "market_ratings_margin": 2.7,
    "mkt_spread": 3.5,
-   "mkt_total": 230.5,
+   "mkt_total": 228.5,
    "mkt_ml_home": -161.0,
    "mkt_ml_away": 136.0,
    "projection": 3.5,
-   "projection_total": 230.5,
+   "projection_total": 228.5,
    "win_prob": 0.622,
    "model_win_prob": 0.58,
    "win_prob_from": "market",
@@ -2300,18 +2302,18 @@
    "away": "GS",
    "home": "NO",
    "margin": 1.4,
-   "total": 231.6,
+   "total": 231.4,
    "ratings_margin": -2.6,
    "pace": 103.6,
    "market_ratings_margin": -1.3,
    "mkt_spread": -3.5,
-   "mkt_total": 231.5,
+   "mkt_total": 232.5,
    "mkt_ml_home": 130.0,
    "mkt_ml_away": -155.0,
    "projection": -3.5,
-   "projection_total": 231.5,
+   "projection_total": 232.5,
    "win_prob": 0.378,
-   "model_win_prob": 0.548,
+   "model_win_prob": 0.551,
    "win_prob_from": "market",
    "rest": {
     "away": 4,
@@ -2345,8 +2347,13 @@
       "kind": "missing"
      },
      {
-      "label": "Lineup strength from player impact ratings (NO +2.3, GS +1.7 per 48)",
-      "pts": 0.19,
+      "label": "GS without Gary Payton II",
+      "pts": 0.4,
+      "kind": "missing"
+     },
+     {
+      "label": "Lineup strength from player impact ratings (NO +2.3, GS +2.8 per 48)",
+      "pts": -0.15,
       "kind": "players"
      }
     ],
@@ -2368,20 +2375,21 @@
      },
      {
       "label": "Players out, both teams",
-      "pts": -1.26,
+      "pts": -1.47,
       "kind": "missing"
      }
     ]
    },
    "imp": {
     "home": 2.308,
-    "away": 1.695
+    "away": 2.777
    },
    "missing": {
-    "away": 7.6,
+    "away": 8.9,
     "home": 0.0,
     "away_names": [
-     "Stephen Curry"
+     "Stephen Curry",
+     "Gary Payton II"
     ],
     "home_names": [],
     "later_day": false,
@@ -2391,6 +2399,7 @@
     "out": {
      "home": [],
      "away": [
+      "Gary Payton II",
       "Stephen Curry"
      ]
     },
@@ -2654,11 +2663,11 @@
       "name": "Brandin Podziemski",
       "team": "GS",
       "opp": "NO",
-      "minutes": 32.1,
-      "points": 17.4,
-      "rebounds": 4.8,
-      "assists": 4.1,
-      "threes": 2.5,
+      "minutes": 33.0,
+      "points": 17.8,
+      "rebounds": 5.0,
+      "assists": 4.2,
+      "threes": 2.6,
       "avg": {
        "minutes": 32.8,
        "points": 16.5,
@@ -2672,10 +2681,10 @@
       "name": "Yaxel Lendeborg",
       "team": "GS",
       "opp": "NO",
-      "minutes": 31.3,
-      "points": 20.2,
-      "rebounds": 7.3,
-      "assists": 3.7,
+      "minutes": 32.2,
+      "points": 20.7,
+      "rebounds": 7.5,
+      "assists": 3.8,
       "threes": 2.0,
       "avg": {
        "minutes": 32.0,
@@ -2690,10 +2699,10 @@
       "name": "Draymond Green",
       "team": "GS",
       "opp": "NO",
-      "minutes": 24.2,
-      "points": 5.6,
-      "rebounds": 4.6,
-      "assists": 5.5,
+      "minutes": 24.9,
+      "points": 5.8,
+      "rebounds": 4.8,
+      "assists": 5.6,
       "threes": 1.0,
       "avg": {
        "minutes": 25.7,
@@ -2708,10 +2717,10 @@
       "name": "De'Anthony Melton",
       "team": "GS",
       "opp": "NO",
-      "minutes": 23.7,
-      "points": 12.0,
-      "rebounds": 3.6,
-      "assists": 3.2,
+      "minutes": 24.4,
+      "points": 12.4,
+      "rebounds": 3.7,
+      "assists": 3.3,
       "threes": 2.0,
       "avg": {
        "minutes": 23.2,
@@ -2726,9 +2735,9 @@
       "name": "Charles Bassey",
       "team": "GS",
       "opp": "NO",
-      "minutes": 19.7,
-      "points": 10.9,
-      "rebounds": 7.0,
+      "minutes": 20.3,
+      "points": 11.2,
+      "rebounds": 7.2,
       "assists": 1.2,
       "threes": 0.2,
       "avg": {
@@ -2744,9 +2753,9 @@
       "name": "Gui Santos",
       "team": "GS",
       "opp": "NO",
-      "minutes": 19.2,
-      "points": 8.5,
-      "rebounds": 3.9,
+      "minutes": 19.7,
+      "points": 8.7,
+      "rebounds": 4.0,
       "assists": 2.1,
       "threes": 1.0,
       "avg": {
@@ -2762,10 +2771,10 @@
       "name": "Will Richard",
       "team": "GS",
       "opp": "NO",
-      "minutes": 16.5,
-      "points": 5.7,
+      "minutes": 16.9,
+      "points": 5.9,
       "rebounds": 2.1,
-      "assists": 1.1,
+      "assists": 1.2,
       "threes": 0.9,
       "avg": {
        "minutes": 18.7,
@@ -2776,13 +2785,31 @@
       }
      },
      {
+      "id": 3213,
+      "name": "Al Horford",
+      "team": "GS",
+      "opp": "NO",
+      "minutes": 16.7,
+      "points": 5.5,
+      "rebounds": 3.8,
+      "assists": 2.1,
+      "threes": 1.1,
+      "avg": {
+       "minutes": 16.8,
+       "points": 4.0,
+       "rebounds": 4.1,
+       "assists": 2.0,
+       "threes": 0.8
+      }
+     },
+     {
       "id": 2990969,
       "name": "Georges Niang",
       "team": "GS",
       "opp": "NO",
-      "minutes": 16.3,
-      "points": 6.3,
-      "rebounds": 2.5,
+      "minutes": 16.7,
+      "points": 6.5,
+      "rebounds": 2.6,
       "assists": 1.3,
       "threes": 1.2,
       "avg": {
@@ -2794,33 +2821,15 @@
       }
      },
      {
-      "id": 3213,
-      "name": "Al Horford",
-      "team": "GS",
-      "opp": "NO",
-      "minutes": 16.3,
-      "points": 5.3,
-      "rebounds": 3.7,
-      "assists": 2.0,
-      "threes": 1.1,
-      "avg": {
-       "minutes": 16.8,
-       "points": 4.0,
-       "rebounds": 4.1,
-       "assists": 2.0,
-       "threes": 0.8
-      }
-     },
-     {
       "id": 4397040,
       "name": "Brandon Williams",
       "team": "GS",
       "opp": "NO",
-      "minutes": 15.4,
-      "points": 9.9,
+      "minutes": 15.8,
+      "points": 10.1,
       "rebounds": 2.1,
       "assists": 2.7,
-      "threes": 0.5,
+      "threes": 0.6,
       "avg": {
        "minutes": 15.7,
        "points": 10.6,
@@ -2830,31 +2839,13 @@
       }
      },
      {
-      "id": 3134903,
-      "name": "Gary Payton II",
-      "team": "GS",
-      "opp": "NO",
-      "minutes": 14.3,
-      "points": 6.4,
-      "rebounds": 2.7,
-      "assists": 1.1,
-      "threes": 0.5,
-      "avg": {
-       "minutes": 14.1,
-       "points": 5.1,
-       "rebounds": 1.9,
-       "assists": 0.6,
-       "threes": 0.4
-      }
-     },
-     {
       "id": 4433149,
       "name": "LJ Cryer",
       "team": "GS",
       "opp": "NO",
-      "minutes": 10.3,
-      "points": 5.6,
-      "rebounds": 0.7,
+      "minutes": 10.6,
+      "points": 5.8,
+      "rebounds": 0.8,
       "assists": 1.3,
       "threes": 1.3,
       "avg": {
@@ -2870,8 +2861,8 @@
       "name": "Graham Ike",
       "team": "GS",
       "opp": "NO",
-      "minutes": 8.3,
-      "points": 3.8,
+      "minutes": 8.5,
+      "points": 3.9,
       "rebounds": 1.9,
       "assists": 1.0,
       "threes": 0.4,
@@ -2892,7 +2883,7 @@
    "tip": "2026-12-08T19:00:00-05:00",
    "away": "BOS",
    "home": "ATL",
-   "margin": -4.1,
+   "margin": -3.3,
    "total": 221.9,
    "ratings_margin": -2.5,
    "pace": 101.2,
@@ -2904,7 +2895,7 @@
    "projection": -3.5,
    "projection_total": 215.5,
    "win_prob": 0.378,
-   "model_win_prob": 0.358,
+   "model_win_prob": 0.384,
    "win_prob_from": "market",
    "rest": {
     "away": 2,
@@ -2943,8 +2934,8 @@
       "kind": "missing"
      },
      {
-      "label": "Lineup strength from player impact ratings (ATL +10.0, BOS +11.9 per 48)",
-      "pts": -0.61,
+      "label": "Lineup strength from player impact ratings (ATL +12.4, BOS +11.9 per 48)",
+      "pts": 0.17,
       "kind": "players"
      }
     ],
@@ -2972,7 +2963,7 @@
     ]
    },
    "imp": {
-    "home": 9.961,
+    "home": 12.447,
     "away": 11.899
    },
    "missing": {
@@ -2988,7 +2979,8 @@
    "players": {
     "out": {
      "home": [
-      "CJ McCollum"
+      "CJ McCollum",
+      "Luguentz Dort"
      ],
      "away": []
     },
@@ -2998,10 +2990,10 @@
       "name": "Dyson Daniels",
       "team": "ATL",
       "opp": "BOS",
-      "minutes": 32.8,
-      "points": 10.2,
-      "rebounds": 7.5,
-      "assists": 5.7,
+      "minutes": 34.2,
+      "points": 10.7,
+      "rebounds": 7.8,
+      "assists": 5.9,
       "threes": 0.5,
       "avg": {
        "minutes": 32.4,
@@ -3016,10 +3008,10 @@
       "name": "Jalen Johnson",
       "team": "ATL",
       "opp": "BOS",
-      "minutes": 32.5,
-      "points": 19.6,
-      "rebounds": 8.9,
-      "assists": 6.5,
+      "minutes": 33.8,
+      "points": 20.3,
+      "rebounds": 9.2,
+      "assists": 6.8,
       "threes": 1.3,
       "avg": {
        "minutes": 34.1,
@@ -3034,11 +3026,11 @@
       "name": "Nickeil Alexander-Walker",
       "team": "ATL",
       "opp": "BOS",
-      "minutes": 29.7,
-      "points": 18.4,
-      "rebounds": 3.1,
-      "assists": 2.9,
-      "threes": 3.1,
+      "minutes": 30.9,
+      "points": 19.1,
+      "rebounds": 3.2,
+      "assists": 3.0,
+      "threes": 3.2,
       "avg": {
        "minutes": 31.4,
        "points": 20.4,
@@ -3052,11 +3044,11 @@
       "name": "Onyeka Okongwu",
       "team": "ATL",
       "opp": "BOS",
-      "minutes": 29.1,
-      "points": 12.9,
-      "rebounds": 7.2,
-      "assists": 2.5,
-      "threes": 1.7,
+      "minutes": 30.2,
+      "points": 13.4,
+      "rebounds": 7.4,
+      "assists": 2.6,
+      "threes": 1.8,
       "avg": {
        "minutes": 30.8,
        "points": 13.5,
@@ -3070,11 +3062,11 @@
       "name": "Aaron Wiggins",
       "team": "ATL",
       "opp": "BOS",
-      "minutes": 25.2,
-      "points": 12.1,
-      "rebounds": 3.4,
+      "minutes": 26.2,
+      "points": 12.6,
+      "rebounds": 3.6,
       "assists": 2.2,
-      "threes": 2.4,
+      "threes": 2.5,
       "avg": {
        "minutes": 25.5,
        "points": 14.0,
@@ -3088,10 +3080,10 @@
       "name": "Kingston Flemings",
       "team": "ATL",
       "opp": "BOS",
-      "minutes": 24.8,
-      "points": 7.6,
-      "rebounds": 3.3,
-      "assists": 4.5,
+      "minutes": 25.8,
+      "points": 7.9,
+      "rebounds": 3.5,
+      "assists": 4.6,
       "threes": 0.8,
       "avg": {
        "minutes": 23.2,
@@ -3102,32 +3094,14 @@
       }
      },
      {
-      "id": 4397020,
-      "name": "Luguentz Dort",
-      "team": "ATL",
-      "opp": "BOS",
-      "minutes": 19.7,
-      "points": 6.9,
-      "rebounds": 2.5,
-      "assists": 1.0,
-      "threes": 1.4,
-      "avg": {
-       "minutes": 24.5,
-       "points": 9.8,
-       "rebounds": 3.0,
-       "assists": 1.3,
-       "threes": 1.6
-      }
-     },
-     {
       "id": 5106262,
       "name": "Zuby Ejiofor",
       "team": "ATL",
       "opp": "BOS",
-      "minutes": 16.1,
-      "points": 5.5,
-      "rebounds": 3.5,
-      "assists": 1.6,
+      "minutes": 16.8,
+      "points": 5.8,
+      "rebounds": 3.6,
+      "assists": 1.7,
       "threes": 0.7,
       "avg": {
        "minutes": 13.9,
@@ -3142,11 +3116,11 @@
       "name": "Corey Kispert",
       "team": "ATL",
       "opp": "BOS",
-      "minutes": 15.7,
-      "points": 8.0,
+      "minutes": 16.3,
+      "points": 8.3,
       "rebounds": 2.1,
-      "assists": 1.2,
-      "threes": 1.6,
+      "assists": 1.3,
+      "threes": 1.7,
       "avg": {
        "minutes": 13.7,
        "points": 9.0,
@@ -3160,11 +3134,11 @@
       "name": "Jock Landale",
       "team": "ATL",
       "opp": "BOS",
-      "minutes": 11.4,
-      "points": 4.8,
-      "rebounds": 3.1,
+      "minutes": 11.9,
+      "points": 5.0,
+      "rebounds": 3.2,
       "assists": 1.0,
-      "threes": 0.5,
+      "threes": 0.6,
       "avg": {
        "minutes": 14.3,
        "points": 6.3,
@@ -3178,10 +3152,10 @@
       "name": "RayJ Dennis",
       "team": "ATL",
       "opp": "BOS",
-      "minutes": 8.3,
-      "points": 3.0,
+      "minutes": 8.7,
+      "points": 3.1,
       "rebounds": 1.4,
-      "assists": 1.5,
+      "assists": 1.6,
       "threes": 0.5,
       "avg": {
        "minutes": 9.0,
@@ -3460,11 +3434,11 @@
    "pace": 101.5,
    "market_ratings_margin": -5.8,
    "mkt_spread": -7.5,
-   "mkt_total": 221.5,
+   "mkt_total": 220.5,
    "mkt_ml_home": 251.0,
    "mkt_ml_away": -310.0,
    "projection": -7.5,
-   "projection_total": 221.5,
+   "projection_total": 220.5,
    "win_prob": 0.255,
    "model_win_prob": 0.253,
    "win_prob_from": "market",

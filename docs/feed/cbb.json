@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T14:14:05+00:00",
+ "generatedAt": "2026-12-07T16:46:10+00:00",
  "season": 2027,
  "gamesRated": 1606,
  "marketWeight": 0.0,
@@ -26,10 +26,10 @@
    "pace": 69.7,
    "win_prob": 0.959,
    "projection": 20.4,
-   "mkt_spread": 26.5,
+   "mkt_spread": 25.5,
    "mkt_total": 145.5,
-   "mkt_ml_home": -20000.0,
-   "mkt_ml_away": 3500.0,
+   "mkt_ml_home": -9000.0,
+   "mkt_ml_away": 2500.0,
    "spots": [
     "AAMU off an emotional win (letdown spot)"
    ],
@@ -92,9 +92,9 @@
    "win_prob": 0.657,
    "projection": 4.2,
    "mkt_spread": 1.5,
-   "mkt_total": 138.5,
-   "mkt_ml_home": -130.0,
-   "mkt_ml_away": 110.0,
+   "mkt_total": 137.5,
+   "mkt_ml_home": -122.0,
+   "mkt_ml_away": 102.0,
    "spots": [],
    "missing": {
     "home": [
@@ -162,9 +162,9 @@
    "win_prob": 0.391,
    "projection": -2.9,
    "mkt_spread": -4.5,
-   "mkt_total": 149.5,
-   "mkt_ml_home": 160.0,
-   "mkt_ml_away": -192.0,
+   "mkt_total": 151.5,
+   "mkt_ml_home": 154.0,
+   "mkt_ml_away": -185.0,
    "spots": [
     "PENN off an emotional win (letdown spot)",
     "Rivalry game, LAF a home underdog"
@@ -233,9 +233,9 @@
    "win_prob": 0.87,
    "projection": 12.4,
    "mkt_spread": 10.5,
-   "mkt_total": 152.5,
-   "mkt_ml_home": -650.0,
-   "mkt_ml_away": 470.0,
+   "mkt_total": 151.5,
+   "mkt_ml_home": -600.0,
+   "mkt_ml_away": 440.0,
    "spots": [
     "ETAM on a second straight road game in 4 days"
    ],
@@ -297,10 +297,10 @@
    "pace": 66.7,
    "win_prob": 0.9,
    "projection": 14.2,
-   "mkt_spread": 16.5,
+   "mkt_spread": 17.5,
    "mkt_total": 139.5,
-   "mkt_ml_home": -2100.0,
-   "mkt_ml_away": 1100.0,
+   "mkt_ml_home": -2800.0,
+   "mkt_ml_away": 1300.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -365,10 +365,10 @@
    "pace": 66.2,
    "win_prob": 0.417,
    "projection": -2.2,
-   "mkt_spread": -2.5,
+   "mkt_spread": -1.5,
    "mkt_total": 140.5,
-   "mkt_ml_home": 114.0,
-   "mkt_ml_away": -135.0,
+   "mkt_ml_home": 100.0,
+   "mkt_ml_away": -120.0,
    "spots": [
     "HCU on a second straight road game in 4 days"
    ],
@@ -431,9 +431,9 @@
    "win_prob": 0.52,
    "projection": 0.5,
    "mkt_spread": -2.5,
-   "mkt_total": 129.5,
-   "mkt_ml_home": 120.0,
-   "mkt_ml_away": -142.0,
+   "mkt_total": 128.5,
+   "mkt_ml_home": 114.0,
+   "mkt_ml_away": -135.0,
    "spots": [
     "MERC on a second straight road game in 4 days"
    ],
@@ -500,10 +500,10 @@
    "pace": 68.6,
    "win_prob": 0.988,
    "projection": 28.9,
-   "mkt_spread": 26.5,
+   "mkt_spread": 25.5,
    "mkt_total": 136.5,
-   "mkt_ml_home": -50000.0,
-   "mkt_ml_away": 4000.0,
+   "mkt_ml_home": -20000.0,
+   "mkt_ml_away": 3500.0,
    "spots": [
     "HALL has a key game next (lookahead spot)"
    ],
@@ -639,9 +639,9 @@
    "win_prob": 0.721,
    "projection": 6.2,
    "mkt_spread": 7.5,
-   "mkt_total": 145.5,
-   "mkt_ml_home": -355.0,
-   "mkt_ml_away": 280.0,
+   "mkt_total": 146.5,
+   "mkt_ml_home": -325.0,
+   "mkt_ml_away": 260.0,
    "spots": [
     "FGCU on a second straight road game in 4 days",
     "FGCU is 2+ time zones from home"
@@ -715,9 +715,9 @@
    "win_prob": 0.95,
    "projection": 19.1,
    "mkt_spread": 17.5,
-   "mkt_total": 142.5,
-   "mkt_ml_home": -2100.0,
-   "mkt_ml_away": 1100.0,
+   "mkt_total": 143.5,
+   "mkt_ml_home": -3200.0,
+   "mkt_ml_away": 1400.0,
    "spots": [
     "UIW on a second straight road game in 4 days"
    ],
@@ -781,8 +781,8 @@
    "projection": -5.9,
    "mkt_spread": -3.5,
    "mkt_total": 146.5,
-   "mkt_ml_home": 142.0,
-   "mkt_ml_away": -170.0,
+   "mkt_ml_home": 136.0,
+   "mkt_ml_away": -162.0,
    "spots": [
     "AMCC on a second straight road game in 4 days"
    ],
@@ -845,9 +845,9 @@
    "win_prob": 0.968,
    "projection": 22.2,
    "mkt_spread": 21.5,
-   "mkt_total": 157.5,
-   "mkt_ml_home": -4500.0,
-   "mkt_ml_away": 1700.0,
+   "mkt_total": 156.5,
+   "mkt_ml_home": -6500.0,
+   "mkt_ml_away": 2000.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -907,10 +907,10 @@
    "pace": 67.1,
    "win_prob": 0.929,
    "projection": 16.7,
-   "mkt_spread": 25.5,
-   "mkt_total": 141.5,
-   "mkt_ml_home": -10000.0,
-   "mkt_ml_away": 3000.0,
+   "mkt_spread": 24.5,
+   "mkt_total": 140.5,
+   "mkt_ml_home": -9000.0,
+   "mkt_ml_away": 2500.0,
    "spots": [
     "OU has a key game next (lookahead spot)"
    ],

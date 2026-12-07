@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "generated": "2026-12-07T14:04:27+00:00",
+ "generated": "2026-12-07T16:32:24+00:00",
  "first_tip": "2026-12-07T19:00:00-05:00",
  "games": [
   {
@@ -49,6 +49,7 @@
    "tip": "2026-12-07T20:00:00-05:00",
    "out": {
     "away": [
+     "Gary Payton II",
      "Stephen Curry"
     ],
     "home": []
@@ -71,7 +72,7 @@
    "ast": 5.4,
    "avg": 46.2,
    "out_team": [],
-   "chance": 0.4015
+   "chance": 0.3988
   },
   {
    "game_id": "401937105",
@@ -89,7 +90,7 @@
     "Nolan Traore",
     "Moritz Wagner"
    ],
-   "chance": 0.083
+   "chance": 0.0819
   },
   {
    "game_id": "401937105",
@@ -107,7 +108,7 @@
     "Nolan Traore",
     "Moritz Wagner"
    ],
-   "chance": 0.0771
+   "chance": 0.0762
   },
   {
    "game_id": "401937103",
@@ -124,7 +125,7 @@
    "out_team": [
     "Quenton Jackson"
    ],
-   "chance": 0.0613
+   "chance": 0.0606
   },
   {
    "game_id": "401937103",
@@ -139,7 +140,7 @@
    "ast": 3.7,
    "avg": 31.4,
    "out_team": [],
-   "chance": 0.0571
+   "chance": 0.0564
   },
   {
    "game_id": "401937104",
@@ -156,7 +157,25 @@
    "out_team": [
     "RJ Barrett"
    ],
-   "chance": 0.053
+   "chance": 0.0524
+  },
+  {
+   "game_id": "401937106",
+   "athlete_id": 5175737,
+   "name": "Yaxel Lendeborg",
+   "team": "GS",
+   "opp": "NO",
+   "tip": "2026-12-07T20:00:00-05:00",
+   "proj": 32.0,
+   "pts": 20.7,
+   "reb": 7.5,
+   "ast": 3.8,
+   "avg": 30.4,
+   "out_team": [
+    "Gary Payton II",
+    "Stephen Curry"
+   ],
+   "chance": 0.0485
   },
   {
    "game_id": "401937106",
@@ -171,24 +190,7 @@
    "ast": 3.4,
    "avg": 31.2,
    "out_team": [],
-   "chance": 0.0451
-  },
-  {
-   "game_id": "401937106",
-   "athlete_id": 5175737,
-   "name": "Yaxel Lendeborg",
-   "team": "GS",
-   "opp": "NO",
-   "tip": "2026-12-07T20:00:00-05:00",
-   "proj": 31.2,
-   "pts": 20.2,
-   "reb": 7.3,
-   "ast": 3.7,
-   "avg": 30.4,
-   "out_team": [
-    "Stephen Curry"
-   ],
-   "chance": 0.0414
+   "chance": 0.0446
   },
   {
    "game_id": "401937105",
@@ -205,7 +207,7 @@
    "out_team": [
     "Norman Powell"
    ],
-   "chance": 0.0178
+   "chance": 0.0175
   },
   {
    "game_id": "401937103",
@@ -222,7 +224,7 @@
    "out_team": [
     "Quenton Jackson"
    ],
-   "chance": 0.0155
+   "chance": 0.0153
   }
  ],
  "record": {
