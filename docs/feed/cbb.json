@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T16:32:07+00:00",
+ "generatedAt": "2026-12-08T21:05:08+00:00",
  "season": 2027,
  "gamesRated": 1620,
  "marketWeight": 0.0,
@@ -26,10 +26,10 @@
    "pace": 70.8,
    "win_prob": 0.681,
    "projection": 4.9,
-   "mkt_spread": 4.5,
-   "mkt_total": 141.5,
-   "mkt_ml_home": -180.0,
-   "mkt_ml_away": 150.0,
+   "mkt_spread": 3.5,
+   "mkt_total": 140.5,
+   "mkt_ml_home": -166.0,
+   "mkt_ml_away": 140.0,
    "spots": [
     "BUCK off an emotional win (letdown spot)"
    ],
@@ -232,7 +232,7 @@
    "pace": 70.1,
    "win_prob": 0.996,
    "projection": 35.1,
-   "mkt_spread": 39.5,
+   "mkt_spread": 38.5,
    "mkt_total": 142.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
@@ -365,7 +365,7 @@
    "pace": 70.9,
    "win_prob": 0.98,
    "projection": 25.4,
-   "mkt_spread": 32.5,
+   "mkt_spread": 31.5,
    "mkt_total": 153.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
@@ -435,8 +435,8 @@
    "pace": 66.5,
    "win_prob": 0.995,
    "projection": 35.0,
-   "mkt_spread": 43.5,
-   "mkt_total": 142.5,
+   "mkt_spread": 42.5,
+   "mkt_total": 141.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [
@@ -504,7 +504,7 @@
    "margin": 0.9,
    "total": 138.6,
    "pace": 67.2,
-   "win_prob": 0.535,
+   "win_prob": 0.536,
    "projection": 0.9,
    "mkt_spread": 3.5,
    "mkt_total": 140.5,
@@ -578,10 +578,10 @@
    "pace": 71.7,
    "win_prob": 0.617,
    "projection": 3.1,
-   "mkt_spread": 1.5,
+   "mkt_spread": -1.5,
    "mkt_total": 147.5,
-   "mkt_ml_home": -112.0,
-   "mkt_ml_away": -108.0,
+   "mkt_ml_home": 102.0,
+   "mkt_ml_away": -122.0,
    "spots": [
     "LAS off an emotional win (letdown spot)",
     "LAS on a second straight road game in 4 days"
@@ -646,8 +646,8 @@
    "projection": 8.9,
    "mkt_spread": 4.5,
    "mkt_total": 133.5,
-   "mkt_ml_home": -205.0,
-   "mkt_ml_away": 170.0,
+   "mkt_ml_home": -218.0,
+   "mkt_ml_away": 180.0,
    "spots": [
     "HOF on a second straight road game, new time zone"
    ],
@@ -715,9 +715,9 @@
    "win_prob": 0.925,
    "projection": 16.3,
    "mkt_spread": 10.5,
-   "mkt_total": 159.5,
-   "mkt_ml_home": -650.0,
-   "mkt_ml_away": 470.0,
+   "mkt_total": 160.5,
+   "mkt_ml_home": -675.0,
+   "mkt_ml_away": 490.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -777,10 +777,10 @@
    "pace": 69.7,
    "win_prob": 0.934,
    "projection": 17.2,
-   "mkt_spread": 23.5,
-   "mkt_total": 138.5,
-   "mkt_ml_home": -6500.0,
-   "mkt_ml_away": 2000.0,
+   "mkt_spread": 22.5,
+   "mkt_total": 140.5,
+   "mkt_ml_home": -4500.0,
+   "mkt_ml_away": 1700.0,
    "spots": [
     "FAIR on a second straight road game in 4 days"
    ],
@@ -797,7 +797,7 @@
      },
      {
       "label": "FAIR team rating (-9.5 per 100)",
-      "pts": 6.22,
+      "pts": 6.23,
       "kind": "team"
      },
      {
@@ -848,7 +848,7 @@
    "win_prob": 0.802,
    "projection": 9.1,
    "mkt_spread": 8.5,
-   "mkt_total": 144.5,
+   "mkt_total": 145.5,
    "mkt_ml_home": -470.0,
    "mkt_ml_away": 360.0,
    "spots": [],
@@ -865,7 +865,7 @@
      },
      {
       "label": "BU team rating (-5.1 per 100)",
-      "pts": 3.41,
+      "pts": 3.42,
       "kind": "team"
      },
      {
@@ -948,7 +948,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.7,
+      "pts": 0.69,
       "kind": "blend"
      }
     ],
@@ -1043,10 +1043,10 @@
    "pace": 68.7,
    "win_prob": 0.662,
    "projection": 4.4,
-   "mkt_spread": 6.5,
+   "mkt_spread": 7.5,
    "mkt_total": 146.5,
-   "mkt_ml_home": -298.0,
-   "mkt_ml_away": 240.0,
+   "mkt_ml_home": -325.0,
+   "mkt_ml_away": 260.0,
    "spots": [
     "UAB off an emotional win (letdown spot)",
     "BEL off an emotional win (letdown spot)"
@@ -1177,10 +1177,10 @@
    "pace": 68.4,
    "win_prob": 0.864,
    "projection": 12.0,
-   "mkt_spread": 12.5,
+   "mkt_spread": 13.5,
    "mkt_total": 141.5,
-   "mkt_ml_home": -1050.0,
-   "mkt_ml_away": 675.0,
+   "mkt_ml_home": -1100.0,
+   "mkt_ml_away": 700.0,
    "spots": [
     "COLG off an emotional win (letdown spot)",
     "Rivalry game"
@@ -1312,7 +1312,7 @@
    "win_prob": 0.738,
    "projection": 6.7,
    "mkt_spread": 6.5,
-   "mkt_total": 135.5,
+   "mkt_total": 133.5,
    "mkt_ml_home": -278.0,
    "mkt_ml_away": 225.0,
    "spots": [
@@ -1376,10 +1376,10 @@
    "pace": 67.6,
    "win_prob": 0.514,
    "projection": 0.4,
-   "mkt_spread": -1.5,
-   "mkt_total": 134.5,
-   "mkt_ml_home": -110.0,
-   "mkt_ml_away": -110.0,
+   "mkt_spread": 1.5,
+   "mkt_total": 135.5,
+   "mkt_ml_home": -122.0,
+   "mkt_ml_away": 102.0,
    "spots": [],
    "missing": {
     "home": [
@@ -1452,7 +1452,7 @@
    "win_prob": 0.97,
    "projection": 22.6,
    "mkt_spread": 24.5,
-   "mkt_total": 143.5,
+   "mkt_total": 144.5,
    "mkt_ml_home": -8000.0,
    "mkt_ml_away": 2200.0,
    "spots": [
@@ -1522,7 +1522,7 @@
    "win_prob": 0.988,
    "projection": 28.6,
    "mkt_spread": 32.5,
-   "mkt_total": 143.5,
+   "mkt_total": 142.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [
@@ -1593,9 +1593,9 @@
    "win_prob": 0.515,
    "projection": 0.4,
    "mkt_spread": 1.5,
-   "mkt_total": 133.5,
-   "mkt_ml_home": -125.0,
-   "mkt_ml_away": 105.0,
+   "mkt_total": 135.5,
+   "mkt_ml_home": -130.0,
+   "mkt_ml_away": 110.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -1727,9 +1727,9 @@
    "win_prob": 0.257,
    "projection": -6.9,
    "mkt_spread": -7.5,
-   "mkt_total": 152.5,
-   "mkt_ml_home": 295.0,
-   "mkt_ml_away": -375.0,
+   "mkt_total": 153.5,
+   "mkt_ml_home": 280.0,
+   "mkt_ml_away": -355.0,
    "spots": [
     "NEB off an emotional win (letdown spot)",
     "NEB on a second straight road game, new time zone"
@@ -2010,7 +2010,7 @@
    "pace": 65.9,
    "win_prob": 0.917,
    "projection": 15.6,
-   "mkt_spread": 12.5,
+   "mkt_spread": 11.5,
    "mkt_total": 138.5,
    "mkt_ml_home": -1000.0,
    "mkt_ml_away": 650.0,
@@ -2141,9 +2141,9 @@
    "win_prob": 0.64,
    "projection": 3.7,
    "mkt_spread": 1.5,
-   "mkt_total": 149.5,
-   "mkt_ml_home": -118.0,
-   "mkt_ml_away": -102.0,
+   "mkt_total": 150.5,
+   "mkt_ml_home": -122.0,
+   "mkt_ml_away": 102.0,
    "spots": [
     "NDSU off an emotional win (letdown spot)",
     "NDSU on a second straight road game, new time zone"
@@ -2211,10 +2211,10 @@
    "pace": 71.5,
    "win_prob": 0.855,
    "projection": 11.5,
-   "mkt_spread": 10.5,
-   "mkt_total": 165.5,
-   "mkt_ml_home": -600.0,
-   "mkt_ml_away": 440.0,
+   "mkt_spread": 11.5,
+   "mkt_total": 166.5,
+   "mkt_ml_home": -625.0,
+   "mkt_ml_away": 455.0,
    "spots": [
     "QUC on a second straight road game, new time zone",
     "QUC is 2+ time zones from home"
@@ -2345,10 +2345,10 @@
    "pace": 65.4,
    "win_prob": 0.597,
    "projection": 2.5,
-   "mkt_spread": 2.5,
+   "mkt_spread": 3.5,
    "mkt_total": 139.5,
-   "mkt_ml_home": -148.0,
-   "mkt_ml_away": 124.0,
+   "mkt_ml_home": -162.0,
+   "mkt_ml_away": 136.0,
    "spots": [
     "PUR on a second straight road game in 4 days"
    ],
@@ -2477,7 +2477,7 @@
    "win_prob": 0.87,
    "projection": 12.4,
    "mkt_spread": 14.5,
-   "mkt_total": 162.5,
+   "mkt_total": 164.5,
    "mkt_ml_home": -1450.0,
    "mkt_ml_away": 850.0,
    "spots": [],
@@ -2608,7 +2608,7 @@
    "win_prob": 0.704,
    "projection": 5.6,
    "mkt_spread": 5.5,
-   "mkt_total": 142.5,
+   "mkt_total": 139.5,
    "mkt_ml_home": -218.0,
    "mkt_ml_away": 180.0,
    "spots": [
@@ -2739,7 +2739,7 @@
    "win_prob": 0.734,
    "projection": 6.6,
    "mkt_spread": 8.5,
-   "mkt_total": 143.5,
+   "mkt_total": 144.5,
    "mkt_ml_home": -440.0,
    "mkt_ml_away": 340.0,
    "spots": [
@@ -2805,7 +2805,7 @@
    "win_prob": 0.923,
    "projection": 16.1,
    "mkt_spread": 19.5,
-   "mkt_total": 151.5,
+   "mkt_total": 152.5,
    "mkt_ml_home": -3600.0,
    "mkt_ml_away": 1500.0,
    "spots": [
@@ -3212,10 +3212,10 @@
    "pace": 66.4,
    "win_prob": 0.461,
    "projection": -1.0,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -1.5,
+   "mkt_total": 136.5,
+   "mkt_ml_home": 105.0,
+   "mkt_ml_away": -125.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -3345,10 +3345,10 @@
    "pace": 74.7,
    "win_prob": 0.462,
    "projection": -1.0,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -4.5,
+   "mkt_total": 161.5,
+   "mkt_ml_home": 154.0,
+   "mkt_ml_away": -185.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -4905,10 +4905,10 @@
    "pace": 68.6,
    "win_prob": 0.344,
    "projection": -4.2,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -3.5,
+   "mkt_total": 145.5,
+   "mkt_ml_home": 145.0,
+   "mkt_ml_away": -175.0,
    "spots": [
     "MD off an emotional win (letdown spot)"
    ],
@@ -5340,10 +5340,10 @@
    "pace": 70.6,
    "win_prob": 0.898,
    "projection": 14.1,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 14.5,
+   "mkt_total": 147.5,
+   "mkt_ml_home": -1100.0,
+   "mkt_ml_away": 700.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -5473,10 +5473,10 @@
    "pace": 73.2,
    "win_prob": 0.474,
    "projection": -0.7,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 4.5,
+   "mkt_total": 163.5,
+   "mkt_ml_home": -185.0,
+   "mkt_ml_away": 154.0,
    "spots": [
     "Rivalry game"
    ],

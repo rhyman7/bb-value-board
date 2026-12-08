@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "generated": "2026-12-08T16:29:48+00:00",
+ "generated": "2026-12-08T21:02:46+00:00",
  "first_tip": "2026-12-08T19:00:00-05:00",
  "games": [
   {
@@ -22,16 +22,19 @@
    "home": "MEM",
    "tip": "2026-12-08T21:30:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Luke Kornet"
+    ],
     "home": [
      "Cameron Boozer",
+     "Ty Jerome",
      "Jerami Grant"
     ]
    }
   }
  ],
  "median_winning_pra": 52.0,
- "tie_rate": 0.052,
+ "tie_rate": 0.049,
  "players": [
   {
    "game_id": "401937080",
@@ -40,13 +43,15 @@
    "team": "SA",
    "opp": "MEM",
    "tip": "2026-12-08T21:30:00-05:00",
-   "proj": 44.2,
-   "pts": 29.5,
-   "reb": 11.5,
+   "proj": 45.2,
+   "pts": 30.2,
+   "reb": 11.8,
    "ast": 3.2,
    "avg": 46.7,
-   "out_team": [],
-   "chance": 0.4021
+   "out_team": [
+    "Luke Kornet"
+   ],
+   "chance": 0.4294
   },
   {
    "game_id": "401937079",
@@ -61,7 +66,7 @@
    "ast": 6.7,
    "avg": 40.0,
    "out_team": [],
-   "chance": 0.2262
+   "chance": 0.2218
   },
   {
    "game_id": "401937079",
@@ -79,7 +84,7 @@
     "CJ McCollum",
     "Luguentz Dort"
    ],
-   "chance": 0.1458
+   "chance": 0.1404
   },
   {
    "game_id": "401937080",
@@ -88,31 +93,15 @@
    "team": "SA",
    "opp": "MEM",
    "tip": "2026-12-08T21:30:00-05:00",
-   "proj": 29.5,
-   "pts": 17.4,
-   "reb": 5.3,
-   "ast": 6.8,
+   "proj": 30.1,
+   "pts": 17.8,
+   "reb": 5.4,
+   "ast": 6.9,
    "avg": 29.6,
-   "out_team": [],
-   "chance": 0.0469
-  },
-  {
-   "game_id": "401937080",
-   "athlete_id": 4065733,
-   "name": "Ty Jerome",
-   "team": "MEM",
-   "opp": "SA",
-   "tip": "2026-12-08T21:30:00-05:00",
-   "proj": 28.3,
-   "pts": 20.1,
-   "reb": 3.3,
-   "ast": 4.9,
-   "avg": 30.1,
    "out_team": [
-    "Cameron Boozer",
-    "Jerami Grant"
+    "Luke Kornet"
    ],
-   "chance": 0.0374
+   "chance": 0.0516
   },
   {
    "game_id": "401937079",
@@ -127,7 +116,7 @@
    "ast": 3.9,
    "avg": 28.3,
    "out_team": [],
-   "chance": 0.0289
+   "chance": 0.0291
   },
   {
    "game_id": "401937080",
@@ -136,13 +125,34 @@
    "team": "SA",
    "opp": "MEM",
    "tip": "2026-12-08T21:30:00-05:00",
-   "proj": 26.6,
-   "pts": 17.6,
-   "reb": 4.5,
-   "ast": 4.5,
+   "proj": 27.2,
+   "pts": 18.0,
+   "reb": 4.6,
+   "ast": 4.6,
    "avg": 29.2,
-   "out_team": [],
-   "chance": 0.0241
+   "out_team": [
+    "Luke Kornet"
+   ],
+   "chance": 0.0286
+  },
+  {
+   "game_id": "401937080",
+   "athlete_id": 4903027,
+   "name": "Cedric Coward",
+   "team": "MEM",
+   "opp": "SA",
+   "tip": "2026-12-08T21:30:00-05:00",
+   "proj": 26.0,
+   "pts": 15.3,
+   "reb": 7.4,
+   "ast": 3.3,
+   "avg": 26.8,
+   "out_team": [
+    "Cameron Boozer",
+    "Ty Jerome",
+    "Jerami Grant"
+   ],
+   "chance": 0.0202
   },
   {
    "game_id": "401937079",
@@ -160,25 +170,24 @@
     "CJ McCollum",
     "Luguentz Dort"
    ],
-   "chance": 0.0163
+   "chance": 0.0159
   },
   {
    "game_id": "401937080",
-   "athlete_id": 4903027,
-   "name": "Cedric Coward",
-   "team": "MEM",
-   "opp": "SA",
+   "athlete_id": 4066259,
+   "name": "De'Aaron Fox",
+   "team": "SA",
+   "opp": "MEM",
    "tip": "2026-12-08T21:30:00-05:00",
-   "proj": 24.6,
-   "pts": 14.5,
-   "reb": 7.0,
-   "ast": 3.1,
-   "avg": 26.8,
+   "proj": 24.4,
+   "pts": 14.9,
+   "reb": 3.7,
+   "ast": 5.8,
+   "avg": 22.4,
    "out_team": [
-    "Cameron Boozer",
-    "Jerami Grant"
+    "Luke Kornet"
    ],
-   "chance": 0.0146
+   "chance": 0.0137
   },
   {
    "game_id": "401937079",
@@ -196,7 +205,7 @@
     "CJ McCollum",
     "Luguentz Dort"
    ],
-   "chance": 0.0127
+   "chance": 0.0125
   }
  ],
  "record": {
