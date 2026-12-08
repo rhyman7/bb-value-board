@@ -39,7 +39,7 @@ def test_a_second_provisional_change_in_a_named_file_is_a_problem(tmp_path, monk
     (tmp_path / "nbamodel").mkdir()
     (tmp_path / "nbamodel" / "x.py").write_text("A = 1  # provisional [whats_live: a]\nB = 2  # provisional, another change\n")
     monkeypatch.setattr(m, "ROOT", tmp_path)
-    data = {"applied": [{"id": "a", "status": "live", "league": "NBA", "since": "2026-12-03", "title": "t", "what": "w", "off": "o", "unseen": "u", "rule": "r",
+    data = {"applied": [{"id": "a", "status": "live", "league": "NBA", "since": "2026-12-02", "title": "t", "what": "w", "off": "o", "unseen": "u", "rule": "r",
                          "settings": [{"label": "A", "file": "nbamodel/x.py", "regex": "^A = (\\S+)"}]}], "waiting": []}
     bad = m.problems(data)
     assert bad == ['nbamodel/x.py:2 says "provisional" without naming its row: add "[whats_live: <row id>]"']
@@ -61,4 +61,7 @@ def test_trade_offs_wait_and_never_go_live():
     assert any('without "kept"' in b for b in got) and any("basis says trade-off" in b for b in got)
     assert not bad(applied=[dict(late, basis="Kept under the rule", kept="rule")])
     assert not bad(waiting=[dict(row, since="2026-12-05", status="waiting")])
-    assert not bad(applied=[dict(row, since="2026-12-03", status="live", basis="Ryan's call; a trade-off")])          # not retroactive
+    assert not bad(applied=[dict(row, since="2026-12-02", status="live", basis="Ryan's call; a trade-off")])          # not retroactive
+    # Dec 3 itself counts (Dec 7, 2026; it was "after"), unless the row went live before the decision that evening
+    assert any('without "kept"' in b for b in bad(applied=[dict(row, since="2026-12-03", status="live", basis="Ryan's call; a trade-off")]))
+    assert not bad(applied=[dict(row, since="2026-12-03", status="live", basis="Ryan's call; a trade-off", before_0_3=True)])
