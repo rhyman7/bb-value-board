@@ -62,12 +62,19 @@ is applied:
   has none.)
 - **Add a row in the same pull request that applies a provisional change or records a trade-off.**
   Remove or move it when the recheck decides it.
-- `python scripts/whats_live.py` prints the list with each setting's current value read from the
+- **The page (Dec 9, 2026):** `python scripts/whats_live.py` writes `docs/whats-live/index.html`
+  (live at /bb-value-board/docs/whats-live/), the football page's layout for this list, with each
+  setting's current value read from the code. Regenerate and commit it in any pull request that
+  changes a row or a listed setting. `--check` also fails when the committed page is stale; the
+  What's live reach Action runs `--check` on pull requests. The tests don't check the page, because
+  the NBA board build runs pytest and a stale page must never stop a board. The page and football's
+  link to each other; the site bar's footer link still goes to football's.
+- `python scripts/whats_live.py --list` prints the list with each setting's current value read from the
   code. `--check` fails if a listed setting is no longer in the code, or if a line under
   `nbamodel/`, `cbbmodel/` or `oddsapi/` says "provisional" without naming its row. Since fix D3 it
   also fails if a row's `status` doesn't match its list, if a `waiting` row has no flip to turn it
   on, if a row is listed twice, or if a row applied after Dec 3, 2026 has no `"kept": "rule"`/`"fix"`
-  or a basis that says trade-off. `tests/test_whats_live.py` runs the same check.
+  or a basis that says trade-off. `tests/test_whats_live.py` runs the same check (not the page).
 - **Mark provisional code with its row (Dec 3, 2026, fix A4):** a comment or docstring that says
   "provisional" carries `[whats_live: <row id>]` on the same line or the next two, so a second
   provisional change in a file another row already names is caught too.

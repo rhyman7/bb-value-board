@@ -2,6 +2,8 @@
   "_about": "Every basketball model change that is live but provisional, with where its setting is and the rule that decides it. scripts/whats_live.py --check reads each setting's current value from the code. Every row has a \"status\": \"live\" (in force on the boards; list \"applied\") or \"waiting\" (a trade-off recorded but not applied: its switch is off and its shadow column logs the board with it on until its recheck; list \"waiting\"; decision 0.3, Dec 3, 2026). Add a row here in the same pull request that applies a provisional change or records a trade-off, and remove or move it when the recheck decides it. A row applied after Dec 3, 2026 also says how it was kept (\"kept\": \"rule\" or \"fix\"); a trade-off is never applied, it waits. CONVENTIONS.md, \"What's live\".",
   "recheck": {
     "when": "After the 2026-27 NBA season",
+    "date": "2027-04-19",
+    "task": "Basketball end-of-season rechecks (NBA + college)",
     "bar": "From Dec 7, 2026 (Ryan): every live row in \"applied\" is judged at its recheck by the same bar as a waiting row (stays on only if it passes the keep rule on its window; otherwise moves to waiting). Project doc claude/fix-decisions.md, Dec 7.",
     "reads": [
       "claude/nba-matchup-grades-test-results-2026-11-30.md",
@@ -13,7 +15,7 @@
     {
       "id": "nba-matchup-adjustment",
       "status": "live",
-      "flip": {"boards": ["nba"], "edits": [{"file": "nbamodel/matchup.py", "find": "APPLY = {\"points\": 0.15, \"rebounds\": 0.15}", "to": "APPLY = {}"}]},
+      "flip": {"boards": ["nba"], "edits": [{"file": "nbamodel/matchup.py", "find": "APPLY = {\"points\": 0.15, \"rebounds\": 0.15}", "to": "APPLY = {}"}], "quiet": "it acts only on NBA games played today (matchup grades are built for today's games only); on a day with no NBA games, such as Dec 9, 2026, there is nothing for it to move."},
       "league": "NBA",
       "area": "Player projections",
       "since": "2026-11-30",

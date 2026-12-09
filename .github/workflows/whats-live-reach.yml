@@ -11,8 +11,10 @@ on:
   pull_request:
     paths:
       - "data/whats_live.json"
+      - "scripts/whats_live.py"
       - "scripts/whats_live_reach.py"
       - "scripts/reach_net.py"
+      - "docs/whats-live/**"
       - "nbamodel/**"
       - "cbbmodel/**"
       - ".github/workflows/whats-live-reach.yml"
@@ -38,6 +40,8 @@ jobs:
           python-version: "3.12"
       - name: Every row has a flip that applies
         run: python scripts/whats_live_reach.py --static
+      - name: The list agrees with the code and the What's live page is up to date
+        run: python scripts/whats_live.py --check
 
   reach:
     needs: static
