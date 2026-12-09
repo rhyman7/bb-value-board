@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T16:34:53+00:00",
+ "generatedAt": "2026-12-09T21:06:53+00:00",
  "season": 2027,
  "gamesRated": 1663,
  "marketWeight": 0.0,
@@ -98,8 +98,8 @@
    "projection": -6.2,
    "mkt_spread": -7.5,
    "mkt_total": 159.5,
-   "mkt_ml_home": 260.0,
-   "mkt_ml_away": -325.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [
     "WEB off an emotional win (letdown spot)"
    ],
@@ -166,10 +166,10 @@
    "pace": 70.6,
    "win_prob": 0.192,
    "projection": -9.4,
-   "mkt_spread": -7.5,
-   "mkt_total": 146.5,
-   "mkt_ml_home": 260.0,
-   "mkt_ml_away": -325.0,
+   "mkt_spread": -6.5,
+   "mkt_total": 147.5,
+   "mkt_ml_home": 261.0,
+   "mkt_ml_away": -326.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -241,8 +241,8 @@
    "projection": 4.6,
    "mkt_spread": 5.5,
    "mkt_total": 165.5,
-   "mkt_ml_home": -245.0,
-   "mkt_ml_away": 200.0,
+   "mkt_ml_home": -244.0,
+   "mkt_ml_away": 199.0,
    "spots": [],
    "missing": {
     "home": [
@@ -311,8 +311,8 @@
    "projection": -1.0,
    "mkt_spread": -2.5,
    "mkt_total": 138.5,
-   "mkt_ml_home": 120.0,
-   "mkt_ml_away": -142.0,
+   "mkt_ml_home": 128.0,
+   "mkt_ml_away": -155.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -373,9 +373,9 @@
    "win_prob": 0.983,
    "projection": 26.5,
    "mkt_spread": 28.5,
-   "mkt_total": 147.5,
-   "mkt_ml_home": -50000.0,
-   "mkt_ml_away": 4000.0,
+   "mkt_total": 146.5,
+   "mkt_ml_home": -10000.0,
+   "mkt_ml_away": 4600.0,
    "spots": [
     "RID on a second straight road game in 4 days"
    ],
@@ -443,9 +443,9 @@
    "win_prob": 0.812,
    "projection": 9.5,
    "mkt_spread": 10.5,
-   "mkt_total": 138.5,
-   "mkt_ml_home": -625.0,
-   "mkt_ml_away": 455.0,
+   "mkt_total": 139.5,
+   "mkt_ml_home": -596.0,
+   "mkt_ml_away": 452.0,
    "spots": [
     "EIU on a second straight road game, new time zone"
    ],
@@ -517,10 +517,10 @@
    "pace": 74.7,
    "win_prob": 0.458,
    "projection": -1.1,
-   "mkt_spread": -5.5,
+   "mkt_spread": -6.5,
    "mkt_total": 163.5,
-   "mkt_ml_home": 190.0,
-   "mkt_ml_away": -230.0,
+   "mkt_ml_home": 209.0,
+   "mkt_ml_away": -257.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -581,9 +581,9 @@
    "win_prob": 0.472,
    "projection": -0.7,
    "mkt_spread": -1.5,
-   "mkt_total": 153.5,
-   "mkt_ml_home": -105.0,
-   "mkt_ml_away": -115.0,
+   "mkt_total": 152.5,
+   "mkt_ml_home": -106.0,
+   "mkt_ml_away": -114.0,
    "spots": [
     "KENN on a second straight road game, new time zone"
    ],
@@ -646,9 +646,9 @@
    "win_prob": 0.577,
    "projection": 2.0,
    "mkt_spread": 3.5,
-   "mkt_total": 140.5,
-   "mkt_ml_home": -162.0,
-   "mkt_ml_away": 136.0,
+   "mkt_total": 141.5,
+   "mkt_ml_home": -161.0,
+   "mkt_ml_away": 133.0,
    "spots": [
     "UND off an emotional win (letdown spot)",
     "UND on a second straight road game in 4 days"
@@ -713,8 +713,8 @@
    "projection": 12.4,
    "mkt_spread": 15.5,
    "mkt_total": 154.5,
-   "mkt_ml_home": -1600.0,
-   "mkt_ml_away": 900.0,
+   "mkt_ml_home": -1460.0,
+   "mkt_ml_away": 950.0,
    "spots": [
     "GT has a key game next (lookahead spot)",
     "CIT on a second straight road game in 4 days"
@@ -784,7 +784,7 @@
    "projection": 20.8,
    "mkt_spread": 18.5,
    "mkt_total": 154.5,
-   "mkt_ml_home": -2800.0,
+   "mkt_ml_home": -2200.0,
    "mkt_ml_away": 1300.0,
    "spots": [],
    "missing": {
@@ -846,8 +846,8 @@
    "win_prob": 0.762,
    "projection": 7.6,
    "mkt_spread": 5.5,
-   "mkt_total": 144.5,
-   "mkt_ml_home": -250.0,
+   "mkt_total": 146.5,
+   "mkt_ml_home": -252.0,
    "mkt_ml_away": 205.0,
    "spots": [
     "CCU off an emotional win (letdown spot)"
@@ -910,10 +910,10 @@
    "pace": 67.9,
    "win_prob": 0.485,
    "projection": -0.4,
-   "mkt_spread": -5.5,
-   "mkt_total": 146.5,
-   "mkt_ml_home": 190.0,
-   "mkt_ml_away": -230.0,
+   "mkt_spread": -4.5,
+   "mkt_total": 147.5,
+   "mkt_ml_home": 172.0,
+   "mkt_ml_away": -210.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -980,8 +980,8 @@
    "projection": 13.7,
    "mkt_spread": 14.5,
    "mkt_total": 144.5,
-   "mkt_ml_home": -1350.0,
-   "mkt_ml_away": 800.0,
+   "mkt_ml_home": -1260.0,
+   "mkt_ml_away": 850.0,
    "spots": [
     "AMER on a second straight road game in 4 days"
    ],
@@ -1050,8 +1050,8 @@
    "projection": -0.6,
    "mkt_spread": -2.5,
    "mkt_total": 163.5,
-   "mkt_ml_home": 114.0,
-   "mkt_ml_away": -135.0,
+   "mkt_ml_home": 123.0,
+   "mkt_ml_away": -149.0,
    "spots": [
     "Rivalry game, SIE a home underdog"
    ],
@@ -1120,8 +1120,8 @@
    "projection": 23.4,
    "mkt_spread": 27.5,
    "mkt_total": 155.5,
-   "mkt_ml_home": -20000.0,
-   "mkt_ml_away": 3500.0,
+   "mkt_ml_home": -10000.0,
+   "mkt_ml_away": 4000.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -1188,10 +1188,10 @@
    "pace": 70.7,
    "win_prob": 0.531,
    "projection": 0.8,
-   "mkt_spread": 1.5,
+   "mkt_spread": 2.5,
    "mkt_total": 143.5,
-   "mkt_ml_home": -130.0,
-   "mkt_ml_away": 110.0,
+   "mkt_ml_home": -132.0,
+   "mkt_ml_away": 109.0,
    "spots": [
     "WMU on a second straight road game in 4 days"
    ],
@@ -1260,8 +1260,8 @@
    "projection": 7.9,
    "mkt_spread": 1.5,
    "mkt_total": 131.5,
-   "mkt_ml_home": -122.0,
-   "mkt_ml_away": 102.0,
+   "mkt_ml_home": -112.0,
+   "mkt_ml_away": -108.0,
    "spots": [
     "NJIT on a second straight road game in 4 days"
    ],
@@ -1330,8 +1330,8 @@
    "projection": -1.5,
    "mkt_spread": -4.5,
    "mkt_total": 148.5,
-   "mkt_ml_home": 154.0,
-   "mkt_ml_away": -185.0,
+   "mkt_ml_home": 155.0,
+   "mkt_ml_away": -188.0,
    "spots": [
     "KENT off an emotional win (letdown spot)",
     "KENT on a second straight road game in 4 days"
@@ -1408,10 +1408,10 @@
    "pace": 69.3,
    "win_prob": 0.658,
    "projection": 4.2,
-   "mkt_spread": 3.5,
-   "mkt_total": 142.5,
-   "mkt_ml_home": -155.0,
-   "mkt_ml_away": 130.0,
+   "mkt_spread": 2.5,
+   "mkt_total": 143.5,
+   "mkt_ml_home": -156.0,
+   "mkt_ml_away": 129.0,
    "spots": [
     "EMU on a second straight road game in 4 days"
    ],
@@ -1473,8 +1473,8 @@
    "pace": 68.3,
    "win_prob": 0.989,
    "projection": 29.2,
-   "mkt_spread": 33.5,
-   "mkt_total": 136.5,
+   "mkt_spread": 32.5,
+   "mkt_total": 135.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [
@@ -1539,10 +1539,10 @@
    "pace": 64.5,
    "win_prob": 0.88,
    "projection": 13.0,
-   "mkt_spread": 10.5,
-   "mkt_total": 142.5,
-   "mkt_ml_home": -675.0,
-   "mkt_ml_away": 490.0,
+   "mkt_spread": 11.5,
+   "mkt_total": 143.5,
+   "mkt_ml_home": -690.0,
+   "mkt_ml_away": 515.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -1609,8 +1609,8 @@
    "projection": 6.6,
    "mkt_spread": 6.5,
    "mkt_total": 150.5,
-   "mkt_ml_home": -310.0,
-   "mkt_ml_away": 250.0,
+   "mkt_ml_home": -313.0,
+   "mkt_ml_away": 251.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -1673,7 +1673,7 @@
    "mkt_spread": -5.5,
    "mkt_total": 144.5,
    "mkt_ml_home": 170.0,
-   "mkt_ml_away": -205.0,
+   "mkt_ml_away": -207.0,
    "spots": [
     "UTM on a second straight road game, new time zone"
    ],
@@ -1736,9 +1736,9 @@
    "win_prob": 0.964,
    "projection": 21.4,
    "mkt_spread": 25.5,
-   "mkt_total": 165.5,
-   "mkt_ml_home": -10000.0,
-   "mkt_ml_away": 3000.0,
+   "mkt_total": 166.5,
+   "mkt_ml_home": -5200.0,
+   "mkt_ml_away": 2200.0,
    "spots": [
     "QUC on a second straight road game, new time zone"
    ],
@@ -1812,8 +1812,8 @@
    "projection": 12.6,
    "mkt_spread": 10.5,
    "mkt_total": 155.5,
-   "mkt_ml_home": -650.0,
-   "mkt_ml_away": 470.0,
+   "mkt_ml_home": -630.0,
+   "mkt_ml_away": 475.0,
    "spots": [
     "SEMO on a second straight road game in 4 days"
    ],
@@ -1887,7 +1887,7 @@
    "pace": 77.7,
    "win_prob": 0.998,
    "projection": 41.3,
-   "mkt_spread": 44.5,
+   "mkt_spread": 45.5,
    "mkt_total": 162.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
@@ -1954,8 +1954,8 @@
    "projection": -8.7,
    "mkt_spread": -9.5,
    "mkt_total": 130.5,
-   "mkt_ml_home": 425.0,
-   "mkt_ml_away": -575.0,
+   "mkt_ml_home": 427.0,
+   "mkt_ml_away": -558.0,
    "spots": [],
    "missing": {
     "home": [
@@ -2023,9 +2023,9 @@
    "win_prob": 0.346,
    "projection": -4.2,
    "mkt_spread": -3.5,
-   "mkt_total": 145.5,
-   "mkt_ml_home": 142.0,
-   "mkt_ml_away": -170.0,
+   "mkt_total": 143.5,
+   "mkt_ml_home": 141.0,
+   "mkt_ml_away": -172.0,
    "spots": [
     "MD off an emotional win (letdown spot)"
    ],
@@ -2092,10 +2092,10 @@
    "pace": 64.7,
    "win_prob": 0.845,
    "projection": 11.0,
-   "mkt_spread": 11.5,
+   "mkt_spread": 12.5,
    "mkt_total": 136.5,
-   "mkt_ml_home": -950.0,
-   "mkt_ml_away": 625.0,
+   "mkt_ml_home": -910.0,
+   "mkt_ml_away": 650.0,
    "spots": [
     "CBU off an emotional win (letdown spot)",
     "CBU on a second straight road game, new time zone"
@@ -2159,9 +2159,9 @@
    "win_prob": 0.895,
    "projection": 13.9,
    "mkt_spread": 15.5,
-   "mkt_total": 142.5,
-   "mkt_ml_home": -1800.0,
-   "mkt_ml_away": 1000.0,
+   "mkt_total": 141.5,
+   "mkt_ml_home": -1700.0,
+   "mkt_ml_away": 1080.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -2226,10 +2226,10 @@
    "pace": 77.4,
    "win_prob": 0.662,
    "projection": 4.4,
-   "mkt_spread": 2.5,
+   "mkt_spread": 1.5,
    "mkt_total": 164.5,
-   "mkt_ml_home": -148.0,
-   "mkt_ml_away": 124.0,
+   "mkt_ml_home": -130.0,
+   "mkt_ml_away": 108.0,
    "spots": [
     "CSUN on a second straight road game in 4 days"
    ],
@@ -2291,7 +2291,7 @@
    "pace": 72.9,
    "win_prob": 0.995,
    "projection": 34.2,
-   "mkt_spread": 36.5,
+   "mkt_spread": 37.5,
    "mkt_total": 150.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
@@ -2375,9 +2375,9 @@
    "win_prob": 0.867,
    "projection": 12.2,
    "mkt_spread": 18.5,
-   "mkt_total": 145.5,
-   "mkt_ml_home": -2400.0,
-   "mkt_ml_away": 1200.0,
+   "mkt_total": 144.5,
+   "mkt_ml_home": -2200.0,
+   "mkt_ml_away": 1280.0,
    "spots": [
     "PV is 2+ time zones from home"
    ],
@@ -2459,8 +2459,8 @@
    "projection": -0.6,
    "mkt_spread": 5.5,
    "mkt_total": 164.5,
-   "mkt_ml_home": -225.0,
-   "mkt_ml_away": 185.0,
+   "mkt_ml_home": -229.0,
+   "mkt_ml_away": 187.0,
    "spots": [
     "Rivalry game"
    ],
@@ -2524,8 +2524,8 @@
    "projection": 14.2,
    "mkt_spread": 12.5,
    "mkt_total": 147.5,
-   "mkt_ml_home": -950.0,
-   "mkt_ml_away": 625.0,
+   "mkt_ml_home": -910.0,
+   "mkt_ml_away": 650.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -2593,7 +2593,7 @@
    "mkt_spread": 17.5,
    "mkt_total": 144.5,
    "mkt_ml_home": -2100.0,
-   "mkt_ml_away": 1100.0,
+   "mkt_ml_away": 1220.0,
    "spots": [
     "NMSU on a second straight road game, new time zone"
    ],
@@ -2650,10 +2650,10 @@
    "pace": 73.8,
    "win_prob": 0.418,
    "projection": -2.2,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 1.5,
+   "mkt_total": 161.5,
+   "mkt_ml_home": -114.0,
+   "mkt_ml_away": -106.0,
    "spots": [
     "LAM is 2+ time zones from home"
    ],
@@ -2732,12 +2732,12 @@
    "pace": 62.8,
    "win_prob": 0.549,
    "projection": 1.3,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -1.5,
+   "mkt_total": 133.5,
+   "mkt_ml_home": 102.0,
+   "mkt_ml_away": -123.0,
    "spots": [
-    "Rivalry game"
+    "Rivalry game, IOWA a home underdog"
    ],
    "missing": {
     "home": [
@@ -2879,10 +2879,10 @@
    "pace": 72.6,
    "win_prob": 0.584,
    "projection": 2.2,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 1.5,
+   "mkt_total": 154.5,
+   "mkt_ml_home": -114.0,
+   "mkt_ml_away": -106.0,
    "spots": [
     "W&M on a second straight road game, new time zone"
    ],
@@ -3082,8 +3082,8 @@
    "pace": 66.2,
    "win_prob": 0.868,
    "projection": 12.3,
-   "mkt_spread": null,
-   "mkt_total": null,
+   "mkt_spread": 12.5,
+   "mkt_total": 140.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [
@@ -3230,8 +3230,8 @@
    "pace": 73.7,
    "win_prob": 0.868,
    "projection": 12.2,
-   "mkt_spread": null,
-   "mkt_total": null,
+   "mkt_spread": 13.5,
+   "mkt_total": 153.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [],
@@ -3298,10 +3298,10 @@
    "pace": 71.0,
    "win_prob": 0.534,
    "projection": 0.9,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -1.5,
+   "mkt_total": 142.5,
+   "mkt_ml_home": -106.0,
+   "mkt_ml_away": -114.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -3361,10 +3361,10 @@
    "pace": 77.8,
    "win_prob": 0.816,
    "projection": 9.7,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 6.5,
+   "mkt_total": 163.5,
+   "mkt_ml_home": -262.0,
+   "mkt_ml_away": 213.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -3620,8 +3620,8 @@
    "pace": 66.9,
    "win_prob": 0.965,
    "projection": 21.5,
-   "mkt_spread": null,
-   "mkt_total": null,
+   "mkt_spread": 19.5,
+   "mkt_total": 143.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [
