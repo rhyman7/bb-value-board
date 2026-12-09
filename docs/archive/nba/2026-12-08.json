@@ -20,7 +20,18 @@
    "mkt_ml_away": -198.0,
    "frozenAt": "2026-12-08T17:29-05:00",
    "frozenBy": "build",
-   "builtAt": "2026-12-08T22:30:05+00:00"
+   "builtAt": "2026-12-08T22:30:05+00:00",
+   "final": {
+    "home": 97,
+    "away": 111
+   },
+   "su": "W",
+   "ats": "L",
+   "ou": null,
+   "err": {
+    "model": 10.7,
+    "line": 8.5
+   }
   },
   "401937080": {
    "id": "401937080",
@@ -41,7 +52,18 @@
    "mkt_ml_away": -395.0,
    "frozenAt": "2026-12-08T21:07-05:00",
    "frozenBy": "pretip",
-   "builtAt": "2026-12-08T22:30:05+00:00"
+   "builtAt": "2026-12-08T22:30:05+00:00",
+   "final": {
+    "home": 91,
+    "away": 109
+   },
+   "su": "W",
+   "ats": "W",
+   "ou": null,
+   "err": {
+    "model": 8.3,
+    "line": 8.5
+   }
   }
  }
 }

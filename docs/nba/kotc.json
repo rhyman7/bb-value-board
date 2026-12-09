@@ -1,219 +1,23 @@
 {
- "date": "2026-12-08",
- "generated": "2026-12-08T22:30:05+00:00",
- "first_tip": "2026-12-08T19:00:00-05:00",
- "games": [
-  {
-   "id": "401937079",
-   "away": "BOS",
-   "home": "ATL",
-   "tip": "2026-12-08T19:00:00-05:00",
-   "out": {
-    "away": [],
-    "home": [
-     "CJ McCollum",
-     "Luguentz Dort"
-    ]
-   }
-  },
-  {
-   "id": "401937080",
-   "away": "SA",
-   "home": "MEM",
-   "tip": "2026-12-08T21:30:00-05:00",
-   "out": {
-    "away": [
-     "Luke Kornet"
-    ],
-    "home": [
-     "Cameron Boozer",
-     "Ty Jerome",
-     "Jerami Grant"
-    ]
-   }
-  }
- ],
- "median_winning_pra": 52.0,
- "tie_rate": 0.049,
- "players": [
-  {
-   "game_id": "401937080",
-   "athlete_id": 5104157,
-   "name": "Victor Wembanyama",
-   "team": "SA",
-   "opp": "MEM",
-   "tip": "2026-12-08T21:30:00-05:00",
-   "proj": 45.2,
-   "pts": 30.2,
-   "reb": 11.8,
-   "ast": 3.2,
-   "avg": 46.7,
-   "out_team": [
-    "Luke Kornet"
-   ],
-   "chance": 0.4294
-  },
-  {
-   "game_id": "401937079",
-   "athlete_id": 4065648,
-   "name": "Jayson Tatum",
-   "team": "BOS",
-   "opp": "ATL",
-   "tip": "2026-12-08T19:00:00-05:00",
-   "proj": 39.1,
-   "pts": 24.7,
-   "reb": 7.7,
-   "ast": 6.7,
-   "avg": 40.0,
-   "out_team": [],
-   "chance": 0.2218
-  },
-  {
-   "game_id": "401937079",
-   "athlete_id": 4701230,
-   "name": "Jalen Johnson",
-   "team": "ATL",
-   "opp": "BOS",
-   "tip": "2026-12-08T19:00:00-05:00",
-   "proj": 35.8,
-   "pts": 19.8,
-   "reb": 9.2,
-   "ast": 6.8,
-   "avg": 36.7,
-   "out_team": [
-    "CJ McCollum",
-    "Luguentz Dort"
-   ],
-   "chance": 0.1404
-  },
-  {
-   "game_id": "401937080",
-   "athlete_id": 4845367,
-   "name": "Stephon Castle",
-   "team": "SA",
-   "opp": "MEM",
-   "tip": "2026-12-08T21:30:00-05:00",
-   "proj": 30.1,
-   "pts": 17.8,
-   "reb": 5.4,
-   "ast": 6.9,
-   "avg": 29.6,
-   "out_team": [
-    "Luke Kornet"
-   ],
-   "chance": 0.0516
-  },
-  {
-   "game_id": "401937079",
-   "athlete_id": 4251,
-   "name": "Paul George",
-   "team": "BOS",
-   "opp": "ATL",
-   "tip": "2026-12-08T19:00:00-05:00",
-   "proj": 27.2,
-   "pts": 18.1,
-   "reb": 5.2,
-   "ast": 3.9,
-   "avg": 28.3,
-   "out_team": [],
-   "chance": 0.0291
-  },
-  {
-   "game_id": "401937080",
-   "athlete_id": 5037871,
-   "name": "Dylan Harper",
-   "team": "SA",
-   "opp": "MEM",
-   "tip": "2026-12-08T21:30:00-05:00",
-   "proj": 27.2,
-   "pts": 18.0,
-   "reb": 4.6,
-   "ast": 4.6,
-   "avg": 29.2,
-   "out_team": [
-    "Luke Kornet"
-   ],
-   "chance": 0.0286
-  },
-  {
-   "game_id": "401937080",
-   "athlete_id": 4903027,
-   "name": "Cedric Coward",
-   "team": "MEM",
-   "opp": "SA",
-   "tip": "2026-12-08T21:30:00-05:00",
-   "proj": 26.0,
-   "pts": 15.3,
-   "reb": 7.4,
-   "ast": 3.3,
-   "avg": 26.8,
-   "out_team": [
-    "Cameron Boozer",
-    "Ty Jerome",
-    "Jerami Grant"
-   ],
-   "chance": 0.0202
-  },
-  {
-   "game_id": "401937079",
-   "athlete_id": 4278039,
-   "name": "Nickeil Alexander-Walker",
-   "team": "ATL",
-   "opp": "BOS",
-   "tip": "2026-12-08T19:00:00-05:00",
-   "proj": 24.9,
-   "pts": 18.8,
-   "reb": 3.1,
-   "ast": 3.0,
-   "avg": 26.5,
-   "out_team": [
-    "CJ McCollum",
-    "Luguentz Dort"
-   ],
-   "chance": 0.0159
-  },
-  {
-   "game_id": "401937080",
-   "athlete_id": 4066259,
-   "name": "De'Aaron Fox",
-   "team": "SA",
-   "opp": "MEM",
-   "tip": "2026-12-08T21:30:00-05:00",
-   "proj": 24.4,
-   "pts": 14.9,
-   "reb": 3.7,
-   "ast": 5.8,
-   "avg": 22.4,
-   "out_team": [
-    "Luke Kornet"
-   ],
-   "chance": 0.0137
-  },
-  {
-   "game_id": "401937079",
-   "athlete_id": 4869342,
-   "name": "Dyson Daniels",
-   "team": "ATL",
-   "opp": "BOS",
-   "tip": "2026-12-08T19:00:00-05:00",
-   "proj": 24.0,
-   "pts": 10.4,
-   "reb": 7.7,
-   "ast": 5.9,
-   "avg": 23.4,
-   "out_team": [
-    "CJ McCollum",
-    "Luguentz Dort"
-   ],
-   "chance": 0.0125
-  }
- ],
+ "date": "2026-12-09",
+ "players": [],
+ "games": [],
  "record": {
-  "nights": 13,
-  "top_pick_won": 1.33,
-  "expected": 3.44,
-  "leader_in_top10": 11,
+  "nights": 14,
+  "top_pick_won": 2.33,
+  "expected": 3.87,
+  "leader_in_top10": 12,
   "recent": [
+   {
+    "date": "2026-12-08",
+    "pick": "Victor Wembanyama",
+    "pick_chance": 0.4294,
+    "pick_pra": 50,
+    "leader": "Victor Wembanyama",
+    "leader_pra": 50,
+    "won": 1.0,
+    "leader_rank": 1
+   },
    {
     "date": "2026-12-07",
     "pick": "Giannis Antetokounmpo",
@@ -303,16 +107,6 @@
     "leader_pra": 55,
     "won": 0.0,
     "leader_rank": 10
-   },
-   {
-    "date": "2026-11-28",
-    "pick": "Shai Gilgeous-Alexander",
-    "pick_chance": 0.275,
-    "pick_pra": 39,
-    "leader": "Coby White / Kel'el Ware",
-    "leader_pra": 44,
-    "won": 0.0,
-    "leader_rank": null
    }
   ]
  },
