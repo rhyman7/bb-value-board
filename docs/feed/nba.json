@@ -1,11 +1,12 @@
 {
- "generatedAt": "2026-12-09T21:03:18+00:00",
+ "generatedAt": "2026-12-09T22:30:19+00:00",
  "season": 2027,
  "injuryReport": true,
  "injurySource": "espn",
  "outIds": [
   "2490149",
   "2528426",
+  "2596112",
   "2990962",
   "2991070",
   "3064440",
@@ -21,6 +22,7 @@
   "4065654",
   "4066336",
   "4277961",
+  "4278562",
   "4395625",
   "4396818",
   "4397020",
@@ -46,6 +48,7 @@
   "4683688",
   "4683692",
   "4701232",
+  "4701233",
   "4702134",
   "4712863",
   "4871141",
@@ -564,19 +567,19 @@
    "tip": "2026-12-10T19:00:00-05:00",
    "away": "NY",
    "home": "CHA",
-   "margin": -8.4,
+   "margin": -8.6,
    "total": 215.3,
    "ratings_margin": -3.3,
    "pace": 96.7,
    "market_ratings_margin": -5.5,
-   "mkt_spread": -5.5,
+   "mkt_spread": -4.5,
    "mkt_total": 207.5,
-   "mkt_ml_home": 180.0,
-   "mkt_ml_away": -217.0,
-   "projection": -5.5,
+   "mkt_ml_home": 154.0,
+   "mkt_ml_away": -184.0,
+   "projection": -4.5,
    "projection_total": 207.5,
-   "win_prob": 0.313,
-   "model_win_prob": 0.231,
+   "win_prob": 0.345,
+   "model_win_prob": 0.227,
    "win_prob_from": "market",
    "rest": {
     "away": 3,
@@ -610,8 +613,8 @@
       "kind": "schedule"
      },
      {
-      "label": "Lineup strength from player impact ratings (CHA -1.8, NY +11.0 per 48)",
-      "pts": -4.0,
+      "label": "Lineup strength from player impact ratings (CHA -1.8, NY +11.5 per 48)",
+      "pts": -4.15,
       "kind": "players"
      }
     ],
@@ -635,7 +638,7 @@
    },
    "imp": {
     "home": -1.777,
-    "away": 10.958
+    "away": 11.458
    },
    "missing": {
     "away": 0.0,
@@ -1154,11 +1157,11 @@
    "pace": 103.5,
    "market_ratings_margin": 5.5,
    "mkt_spread": 8.5,
-   "mkt_total": 221.5,
-   "mkt_ml_home": -327.0,
-   "mkt_ml_away": 264.0,
+   "mkt_total": 222.5,
+   "mkt_ml_home": -344.0,
+   "mkt_ml_away": 276.0,
    "projection": 8.5,
-   "projection_total": 221.5,
+   "projection_total": 222.5,
    "win_prob": 0.771,
    "model_win_prob": 0.701,
    "win_prob_from": "market",
@@ -1755,13 +1758,13 @@
    "ratings_margin": -2.2,
    "pace": 103.2,
    "market_ratings_margin": -0.7,
-   "mkt_spread": -4.5,
+   "mkt_spread": -6.5,
    "mkt_total": 232.5,
-   "mkt_ml_home": 156.0,
-   "mkt_ml_away": -187.0,
-   "projection": -4.5,
+   "mkt_ml_home": 165.0,
+   "mkt_ml_away": -197.0,
+   "projection": -6.5,
    "projection_total": 232.5,
-   "win_prob": 0.345,
+   "win_prob": 0.283,
    "model_win_prob": 0.414,
    "win_prob_from": "market",
    "rest": {
@@ -2312,8 +2315,8 @@
    "tip": "2026-12-10T19:00:00-05:00",
    "away": "DET",
    "home": "PHI",
-   "margin": -2.7,
-   "total": 223.7,
+   "margin": 0.2,
+   "total": 220.2,
    "ratings_margin": -2.7,
    "pace": 100.8,
    "market_ratings_margin": 1.5,
@@ -2321,10 +2324,10 @@
    "mkt_total": null,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
-   "projection": -2.7,
-   "projection_total": 223.7,
-   "win_prob": 0.404,
-   "model_win_prob": 0.404,
+   "projection": 0.2,
+   "projection_total": 220.2,
+   "win_prob": 0.506,
+   "model_win_prob": 0.506,
    "win_prob_from": "model",
    "rest": {
     "away": 4,
@@ -2353,8 +2356,28 @@
       "kind": "market"
      },
      {
-      "label": "Lineup strength from player impact ratings (PHI +3.5, DET +14.5 per 48)",
-      "pts": -3.43,
+      "label": "PHI without Jaylen Brown",
+      "pts": -2.18,
+      "kind": "missing"
+     },
+     {
+      "label": "DET without Javonte Green",
+      "pts": 0.26,
+      "kind": "missing"
+     },
+     {
+      "label": "DET without Paul Reed",
+      "pts": 1.36,
+      "kind": "missing"
+     },
+     {
+      "label": "DET without Cade Cunningham",
+      "pts": 3.04,
+      "kind": "missing"
+     },
+     {
+      "label": "Lineup strength from player impact ratings (PHI +3.5, DET +13.2 per 48)",
+      "pts": -3.02,
       "kind": "players"
      }
     ],
@@ -2373,18 +2396,28 @@
       "label": "Market's view of the teams (earlier closing totals)",
       "pts": 53.06,
       "kind": "market"
+     },
+     {
+      "label": "Players out, both teams",
+      "pts": -3.47,
+      "kind": "missing"
      }
     ]
    },
    "imp": {
     "home": 3.539,
-    "away": 14.472
+    "away": 13.174
    },
    "missing": {
-    "away": 0.0,
-    "home": 0.0,
-    "away_names": [],
-    "home_names": [],
+    "away": 14.3,
+    "home": 6.7,
+    "away_names": [
+     "Paul Reed",
+     "Cade Cunningham"
+    ],
+    "home_names": [
+     "Jaylen Brown"
+    ],
     "later_day": true,
     "started": []
    },
@@ -2395,7 +2428,9 @@
       "Dean Wade"
      ],
      "away": [
-      "Cade Cunningham"
+      "Paul Reed",
+      "Cade Cunningham",
+      "Javonte Green"
      ]
     },
     "home": [
@@ -2640,11 +2675,11 @@
       "name": "Daniss Jenkins",
       "team": "DET",
       "opp": "PHI",
-      "minutes": 32.3,
-      "points": 15.0,
-      "rebounds": 3.8,
-      "assists": 5.2,
-      "threes": 1.9,
+      "minutes": 34.3,
+      "points": 15.9,
+      "rebounds": 4.0,
+      "assists": 5.5,
+      "threes": 2.0,
       "avg": {
        "minutes": 31.3,
        "points": 14.2,
@@ -2658,10 +2693,10 @@
       "name": "Ausar Thompson",
       "team": "DET",
       "opp": "PHI",
-      "minutes": 30.3,
-      "points": 11.6,
-      "rebounds": 7.7,
-      "assists": 5.2,
+      "minutes": 32.2,
+      "points": 12.3,
+      "rebounds": 8.2,
+      "assists": 5.4,
       "threes": 0.1,
       "avg": {
        "minutes": 30.0,
@@ -2672,15 +2707,33 @@
       }
      },
      {
+      "id": 4395702,
+      "name": "Isaiah Joe",
+      "team": "DET",
+      "opp": "PHI",
+      "minutes": 29.3,
+      "points": 16.5,
+      "rebounds": 3.2,
+      "assists": 2.3,
+      "threes": 3.4,
+      "avg": {
+       "minutes": 24.2,
+       "points": 15.1,
+       "rebounds": 2.2,
+       "assists": 2.2,
+       "threes": 3.1
+      }
+     },
+     {
       "id": 4066372,
       "name": "Kevin Huerter",
       "team": "DET",
       "opp": "PHI",
-      "minutes": 27.5,
-      "points": 11.1,
-      "rebounds": 3.7,
-      "assists": 3.2,
-      "threes": 1.5,
+      "minutes": 29.2,
+      "points": 11.7,
+      "rebounds": 3.9,
+      "assists": 3.4,
+      "threes": 1.6,
       "avg": {
        "minutes": 27.2,
        "points": 9.9,
@@ -2694,11 +2747,11 @@
       "name": "Duncan Robinson",
       "team": "DET",
       "opp": "PHI",
-      "minutes": 27.5,
-      "points": 13.7,
-      "rebounds": 2.2,
-      "assists": 2.1,
-      "threes": 2.9,
+      "minutes": 29.1,
+      "points": 14.5,
+      "rebounds": 2.3,
+      "assists": 2.2,
+      "threes": 3.1,
       "avg": {
        "minutes": 29.7,
        "points": 15.8,
@@ -2708,32 +2761,14 @@
       }
      },
      {
-      "id": 4395702,
-      "name": "Isaiah Joe",
-      "team": "DET",
-      "opp": "PHI",
-      "minutes": 27.5,
-      "points": 15.5,
-      "rebounds": 3.0,
-      "assists": 2.2,
-      "threes": 3.2,
-      "avg": {
-       "minutes": 24.2,
-       "points": 15.1,
-       "rebounds": 2.2,
-       "assists": 2.2,
-       "threes": 3.1
-      }
-     },
-     {
       "id": 3908845,
       "name": "John Collins",
       "team": "DET",
       "opp": "PHI",
-      "minutes": 25.1,
-      "points": 12.1,
-      "rebounds": 5.1,
-      "assists": 0.8,
+      "minutes": 26.6,
+      "points": 12.8,
+      "rebounds": 5.4,
+      "assists": 0.9,
       "threes": 1.4,
       "avg": {
        "minutes": 25.7,
@@ -2744,32 +2779,14 @@
       }
      },
      {
-      "id": 4278562,
-      "name": "Paul Reed",
-      "team": "DET",
-      "opp": "PHI",
-      "minutes": 21.2,
-      "points": 10.5,
-      "rebounds": 6.3,
-      "assists": 1.9,
-      "threes": 0.3,
-      "avg": {
-       "minutes": 25.2,
-       "points": 11.3,
-       "rebounds": 6.9,
-       "assists": 2.1,
-       "threes": 0.4
-      }
-     },
-     {
       "id": 4683771,
       "name": "Ronald Holland II",
       "team": "DET",
       "opp": "PHI",
-      "minutes": 15.9,
-      "points": 6.1,
-      "rebounds": 3.4,
-      "assists": 1.4,
+      "minutes": 16.8,
+      "points": 6.4,
+      "rebounds": 3.6,
+      "assists": 1.5,
       "threes": 0.6,
       "avg": {
        "minutes": 16.2,
@@ -2780,32 +2797,14 @@
       }
      },
      {
-      "id": 2596112,
-      "name": "Javonte Green",
-      "team": "DET",
-      "opp": "PHI",
-      "minutes": 14.2,
-      "points": 5.3,
-      "rebounds": 2.3,
-      "assists": 0.4,
-      "threes": 0.9,
-      "avg": {
-       "minutes": 18.5,
-       "points": 7.0,
-       "rebounds": 2.9,
-       "assists": 0.4,
-       "threes": 1.2
-      }
-     },
-     {
       "id": 4397449,
       "name": "Elijah Harkless",
       "team": "DET",
       "opp": "PHI",
-      "minutes": 13.4,
-      "points": 4.3,
-      "rebounds": 1.5,
-      "assists": 2.4,
+      "minutes": 14.2,
+      "points": 4.6,
+      "rebounds": 1.6,
+      "assists": 2.5,
       "threes": 0.6,
       "avg": {
        "minutes": 11.9,
@@ -2820,8 +2819,8 @@
       "name": "Chaz Lanier",
       "team": "DET",
       "opp": "PHI",
-      "minutes": 9.7,
-      "points": 3.3,
+      "minutes": 10.3,
+      "points": 3.5,
       "rebounds": 0.9,
       "assists": 0.5,
       "threes": 0.8,
@@ -2842,8 +2841,8 @@
    "tip": "2026-12-10T19:30:00-05:00",
    "away": "NO",
    "home": "BKN",
-   "margin": -0.9,
-   "total": 234.6,
+   "margin": -1.4,
+   "total": 234.3,
    "ratings_margin": 0.5,
    "pace": 102.7,
    "market_ratings_margin": -0.4,
@@ -2854,7 +2853,7 @@
    "projection": 1.5,
    "projection_total": 231.5,
    "win_prob": 0.553,
-   "model_win_prob": 0.467,
+   "model_win_prob": 0.449,
    "win_prob_from": "market",
    "rest": {
     "away": 2,
@@ -2881,6 +2880,11 @@
       "label": "Market's view of the teams (earlier closing lines)",
       "pts": -0.3,
       "kind": "market"
+     },
+     {
+      "label": "BKN without Moritz Wagner",
+      "pts": -0.51,
+      "kind": "missing"
      },
      {
       "label": "BKN without Nolan Traore",
@@ -2911,7 +2915,7 @@
      },
      {
       "label": "Players out, both teams",
-      "pts": -0.06,
+      "pts": -0.32,
       "kind": "missing"
      }
     ]
@@ -2922,9 +2926,11 @@
    },
    "missing": {
     "away": 0.0,
-    "home": 0.4,
+    "home": 2.0,
     "away_names": [],
-    "home_names": [],
+    "home_names": [
+     "Moritz Wagner"
+    ],
     "later_day": true,
     "started": []
    },
@@ -3434,7 +3440,7 @@
    "tip": "2026-12-10T19:30:00-05:00",
    "away": "CLE",
    "home": "MIA",
-   "margin": 1.2,
+   "margin": 1.4,
    "total": 243.2,
    "ratings_margin": 2.4,
    "pace": 104.8,
@@ -3443,10 +3449,10 @@
    "mkt_total": null,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
-   "projection": 1.2,
+   "projection": 1.4,
    "projection_total": 243.2,
-   "win_prob": 0.543,
-   "model_win_prob": 0.543,
+   "win_prob": 0.552,
+   "model_win_prob": 0.552,
    "win_prob_from": "model",
    "rest": {
     "away": 3,
@@ -3485,8 +3491,8 @@
       "kind": "missing"
      },
      {
-      "label": "Lineup strength from player impact ratings (MIA +8.6, CLE +8.6 per 48)",
-      "pts": -0.0,
+      "label": "Lineup strength from player impact ratings (MIA +8.6, CLE +8.2 per 48)",
+      "pts": 0.14,
       "kind": "players"
      }
     ],
@@ -3508,17 +3514,17 @@
      },
      {
       "label": "Players out, both teams",
-      "pts": -0.09,
+      "pts": -0.13,
       "kind": "missing"
      }
     ]
    },
    "imp": {
     "home": 8.622,
-    "away": 8.63
+    "away": 8.161
    },
    "missing": {
-    "away": 0.5,
+    "away": 0.8,
     "home": 0.0,
     "away_names": [],
     "home_names": [],
@@ -3529,7 +3535,8 @@
     "out": {
      "home": [],
      "away": [
-      "Norchad Omier"
+      "Norchad Omier",
+      "Craig Porter Jr."
      ]
     },
     "home": [
@@ -3756,10 +3763,10 @@
       "name": "Donovan Mitchell",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 33.2,
-      "points": 27.2,
+      "minutes": 33.4,
+      "points": 27.4,
       "rebounds": 4.5,
-      "assists": 5.8,
+      "assists": 5.9,
       "threes": 2.8,
       "avg": {
        "minutes": 33.7,
@@ -3774,11 +3781,11 @@
       "name": "James Harden",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 32.5,
-      "points": 20.6,
-      "rebounds": 4.5,
-      "assists": 7.1,
-      "threes": 2.8,
+      "minutes": 32.7,
+      "points": 20.7,
+      "rebounds": 4.6,
+      "assists": 7.2,
+      "threes": 2.9,
       "avg": {
        "minutes": 33.8,
        "points": 18.8,
@@ -3792,8 +3799,8 @@
       "name": "Jarrett Allen",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 29.0,
-      "points": 15.6,
+      "minutes": 29.2,
+      "points": 15.7,
       "rebounds": 8.9,
       "assists": 2.1,
       "threes": 0.2,
@@ -3810,9 +3817,9 @@
       "name": "Peyton Watson",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 27.2,
-      "points": 13.0,
-      "rebounds": 4.4,
+      "minutes": 27.4,
+      "points": 13.1,
+      "rebounds": 4.5,
       "assists": 2.4,
       "threes": 1.4,
       "avg": {
@@ -3828,8 +3835,8 @@
       "name": "Jaylon Tyson",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 24.4,
-      "points": 10.2,
+      "minutes": 24.6,
+      "points": 10.3,
       "rebounds": 4.1,
       "assists": 2.4,
       "threes": 1.6,
@@ -3846,8 +3853,8 @@
       "name": "Sam Merrill",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 23.4,
-      "points": 10.1,
+      "minutes": 23.5,
+      "points": 10.2,
       "rebounds": 2.6,
       "assists": 2.3,
       "threes": 2.2,
@@ -3864,8 +3871,8 @@
       "name": "Tyrese Proctor",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 20.0,
-      "points": 9.0,
+      "minutes": 20.1,
+      "points": 9.1,
       "rebounds": 2.6,
       "assists": 2.7,
       "threes": 1.5,
@@ -3882,7 +3889,7 @@
       "name": "Meleek Thomas",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 19.2,
+      "minutes": 19.3,
       "points": 10.7,
       "rebounds": 2.3,
       "assists": 1.7,
@@ -3900,7 +3907,7 @@
       "name": "Thomas Bryant",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 15.1,
+      "minutes": 15.2,
       "points": 7.8,
       "rebounds": 4.1,
       "assists": 0.7,
@@ -3918,7 +3925,7 @@
       "name": "Mario Hezonja",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 14.9,
+      "minutes": 15.0,
       "points": 6.9,
       "rebounds": 4.1,
       "assists": 1.5,
@@ -3936,7 +3943,7 @@
       "name": "Riley Minix",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 13.5,
+      "minutes": 13.6,
       "points": 5.2,
       "rebounds": 2.0,
       "assists": 0.8,
@@ -3954,8 +3961,8 @@
       "name": "Tristan Enaruna",
       "team": "CLE",
       "opp": "MIA",
-      "minutes": 8.8,
-      "points": 3.2,
+      "minutes": 8.9,
+      "points": 3.3,
       "rebounds": 1.5,
       "assists": 0.7,
       "threes": 0.3,
@@ -3965,24 +3972,6 @@
        "rebounds": 1.7,
        "assists": 0.3,
        "threes": 0.0
-      }
-     },
-     {
-      "id": 4701233,
-      "name": "Craig Porter Jr.",
-      "team": "CLE",
-      "opp": "MIA",
-      "minutes": 8.4,
-      "points": 1.6,
-      "rebounds": 1.6,
-      "assists": 1.5,
-      "threes": 0.2,
-      "avg": {
-       "minutes": 10.3,
-       "points": 1.7,
-       "rebounds": 2.1,
-       "assists": 1.6,
-       "threes": 0.1
       }
      }
     ]
@@ -4000,11 +3989,11 @@
    "pace": 100.7,
    "market_ratings_margin": -6.4,
    "mkt_spread": -6.5,
-   "mkt_total": 224.5,
+   "mkt_total": 225.5,
    "mkt_ml_home": 217.0,
    "mkt_ml_away": -264.0,
    "projection": -6.5,
-   "projection_total": 224.5,
+   "projection_total": 225.5,
    "win_prob": 0.283,
    "model_win_prob": 0.249,
    "win_prob_from": "market",
@@ -5044,8 +5033,8 @@
    "market_ratings_margin": -3.7,
    "mkt_spread": -2.5,
    "mkt_total": 221.5,
-   "mkt_ml_home": 122.0,
-   "mkt_ml_away": -145.0,
+   "mkt_ml_home": 135.0,
+   "mkt_ml_away": -161.0,
    "projection": -2.5,
    "projection_total": 221.5,
    "win_prob": 0.412,
@@ -7097,11 +7086,11 @@
    "pace": 98.4,
    "market_ratings_margin": -7.7,
    "mkt_spread": -9.5,
-   "mkt_total": 221.5,
+   "mkt_total": 222.5,
    "mkt_ml_home": 312.0,
    "mkt_ml_away": -395.0,
    "projection": -9.5,
-   "projection_total": 221.5,
+   "projection_total": 222.5,
    "win_prob": 0.205,
    "model_win_prob": 0.173,
    "win_prob_from": "market",
