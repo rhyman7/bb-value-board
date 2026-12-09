@@ -4,7 +4,8 @@ the feed the NBA dashboard reads (docs/feed/nba.json) plus a readable board (doc
     python -m nbamodel.pipeline [--backtest]
 
 Missing players come from ESPN's injury report (players listed Out), valued the same way as in the
-backtest. When the report can't be read the projections assume full rosters and say so.
+backtest. When the report can't be read the build carries the last list read if it is under 18 hours
+old (injuryreport.for_build); with none that recent the projections assume full rosters and say so.
 Where a line is posted, the board's projection is the market's number: the spread weight is
 LIVE_SIDE_WEIGHT = 0 (Dec 3, 2026), and the totals weight is the backtest's, floored at 0 (it is
 negative, so 0). The model's own margin is shown beside the line for context. The NBA model's own
@@ -40,7 +41,9 @@ def _json(url):
         return json.load(r)
 
 
-INJURY_SOURCE = None        # where the last injuries() read came from: 'espn', 'nba official report' or None
+INJURY_SOURCE = None        # where the build's list came from: 'espn', 'nba official report', 'carried' (the last list read,
+                            # when none can be read now; injuryreport.for_build, Dec 9, 2026) or None
+INJURY_AS_OF = None         # when that list was read (ISO time); None with no list
 
 
 def injuries(season=None):
@@ -50,6 +53,20 @@ def injuries(season=None):
     global INJURY_SOURCE
     out, INJURY_SOURCE = injuryreport.read(season)
     return out
+
+
+def build_injuries(season, now):
+    """The board build's list: injuries(), or the last list read when none can be read now
+    (injuryreport.for_build). Sets INJURY_SOURCE and INJURY_AS_OF."""
+    global INJURY_SOURCE, INJURY_AS_OF
+    out, INJURY_SOURCE, INJURY_AS_OF = injuryreport.for_build(season, now)
+    return out
+
+
+def picks_allowed() -> bool:
+    """Prop picks are logged only by a build that read an injury list itself (Dec 9, 2026; Ryan's
+    option C): not on a carried list, and not on full rosters."""
+    return INJURY_SOURCE in injuryreport.READ_SOURCES
 
 
 MARKET_GAMES = 0       # this season's games with a close at the last live_market() call
@@ -239,7 +256,7 @@ def run(do_backtest: bool = False):
     R, mean, hca, pmean = ratings.rate_day(pool, day, season, s)
 
     sched = upcoming(season, today)
-    inj = injuries(season)
+    inj = build_injuries(season, now)
     # who is out is settled per game (game_outs): the list as read for tonight, less anyone in a
     # posted starting five, and for later days less anyone expected back by then. The two inputs
     # that depend on it are worked out once per distinct list.
@@ -399,7 +416,11 @@ def run(do_backtest: bool = False):
         try:    # prop picks: only on the run that read prop lines; the morning run grades them
             from . import proppicks
             has_props = any(r.get("props") for e in todays.values() for sd in ("home", "away") for r in e.get(sd, []))
-            if has_props:
+            if has_props and not picks_allowed():
+                # no list read by this build (carried from an earlier one, or none): its player numbers
+                # may predate tonight's news, so no pick is logged on them (Dec 9, 2026; Ryan's option C)
+                print(f"prop picks NOT logged: the injury list was {'carried from ' + str(INJURY_AS_OF) if INJURY_SOURCE == 'carried' else 'not read'}")
+            elif has_props:
                 print(f"prop picks logged: {proppicks.log(today, proppicks.picks(today, todays), set(todays))}")
             tonight = []
             if proppicks.LOG.exists():
@@ -416,6 +437,7 @@ def run(do_backtest: bool = False):
         "season": season,
         "injuryReport": inj is not None,
         "injurySource": INJURY_SOURCE,
+        "injuryAsOf": INJURY_AS_OF,       # when the list was read; earlier than generatedAt when it is "carried"
         # the injury list the player projections were made with, so the pre-tip loop can tell whether
         # a game's news has changed since (fix C4: no prop picks on projections that predate the news)
         "outIds": sorted(str(a) for a in (inj or {})) if inj is not None else None,
@@ -449,7 +471,7 @@ def run(do_backtest: bool = False):
     except Exception as e:
         print("pre-tip grade failed:", repr(e))
     print(f"{len(games)} games projected for {today} to {today + timedelta(days=DAYS_AHEAD - 1)}; "
-          f"injury report {'read' if inj is not None else 'NOT read (full rosters assumed)'}; "
+          f"injury report {'NOT read (full rosters assumed)' if inj is None else 'CARRIED from ' + str(INJURY_AS_OF) if INJURY_SOURCE == 'carried' else 'read'}; "
           f"{sum(1 for x in games if x['mkt_spread'] is not None)} with a market line; {n_players} player projections logged")
     return feed
 

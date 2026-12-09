@@ -155,9 +155,23 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 
 ## Injuries
 
-- The list is ESPN's, then the NBA's official report (`nbamodel/injuryreport.py`). If neither can
-  be read the NBA build carries on with full rosters and says so in capitals in the log (Ryan,
-  Dec 2, 2026).
+- The list is ESPN's, then the NBA's official report (`nbamodel/injuryreport.py`).
+- **When neither can be read, the board build carries the last list read (Dec 9, 2026; Ryan's
+  option C; `injuryreport.for_build`).** Every list a build reads is saved to
+  `docs/nba/injuries_last.json` (under `docs/` because the build commits only `docs/`). A build that
+  reads none uses the saved list if it is under `CARRY_HOURS` (18) old: the feed says
+  `"injurySource": "carried"` and `injuryAsOf` holds when it was read, and the pages say "injury
+  list from 2:05 PM ET (could not be re-read)". With nothing that recent it builds on full rosters
+  and says so in capitals in the log, as before (Ryan, Dec 2, 2026). 18 hours is a judgment (a
+  morning read carried to the evening build), not a fitted value.
+  - **No prop picks are logged by a build that did not read a list itself** (`pipeline.picks_allowed`):
+    not on a carried list, not on full rosters. Picks already logged that day stay.
+  - An empty ESPN list with no official report counts as not read (it stood as "read, nobody out"
+    before): in season the list is never empty.
+  - The same file keeps a `misses` list, one row per build with no fresh list (`carried` or `none`,
+    last 200), so how often it happens can be counted. None was recorded from Nov 18 to Dec 9, 2026.
+  - The pre-tip loop reads the list itself (`pipeline.injuries`) and does not carry one.
+  - This is how an input is read, not a model change: no row in `data/whats_live.json`.
 - **Who counts as out is settled game by game** (`pipeline.game_outs`): tonight, everyone listed
   Out or Doubtful, less anyone in a posted starting five for a game tipping within 90 minutes;
   for a later day, less anyone ESPN expects back by then. Both inputs follow that list: missing

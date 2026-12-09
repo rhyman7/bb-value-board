@@ -38,7 +38,7 @@ def test_espn_is_tried_three_times_then_gives_up(capsys):
     assert "try 3 of 3" in capsys.readouterr().out
 
 
-def test_read_falls_back_only_when_espn_fails_or_is_empty(monkeypatch, capsys):
+def test_read_falls_back_only_when_espn_fails_or_is_empty(monkeypatch, capsys, tmp_path):
     monkeypatch.setattr(IR, "official", lambda season: {7: "out"})
     monkeypatch.setattr(IR, "espn", lambda: {1: "out"})
     assert IR.read(2027) == ({1: "out"}, "espn")
@@ -48,9 +48,12 @@ def test_read_falls_back_only_when_espn_fails_or_is_empty(monkeypatch, capsys):
     monkeypatch.setattr(IR, "espn", lambda: {})
     assert IR.read(2027) == ({7: "out"}, "nba official report")               # an empty ESPN list in season is a failed read
     monkeypatch.setattr(IR, "official", lambda season: None)
-    assert IR.read(2027) == ({}, "espn")                                       # nothing better: ESPN's empty list stands
+    assert IR.read(2027) == (None, None)                                       # an empty list with no fallback is not a read (Dec 9, 2026; it stood as "espn" before)
     monkeypatch.setattr(IR, "espn", lambda: None)
-    assert IR.read(2027) == (None, None) and "NO INJURY LIST READ" in capsys.readouterr().out
+    assert IR.read(2027) == (None, None)
+    capsys.readouterr()
+    assert IR.for_build(2027, datetime(2026, 12, 10, 17, 7, tzinfo=IR.ET), tmp_path / "last.json") == (None, None, None)
+    assert "NO INJURY LIST READ" in capsys.readouterr().out                    # the build says so in capitals
 
 
 def test_report_times_start_at_the_latest_quarter_hour():
@@ -136,3 +139,67 @@ def test_out_list_is_settled_per_game():
     assert set(o["fri"]["out"]) == {1, 2} and o["fri"]["later"]
     none = P.game_outs(sched, None, {}, now, starters=starters)
     assert all(v["out"] is None for v in none.values())
+
+
+# ---- no list can be read: carry the last one (Dec 9, 2026; Ryan's option C) ----
+from datetime import date, datetime, timedelta
+
+
+def _now():
+    return datetime(2026, 12, 10, 17, 7, tzinfo=IR.ET)
+
+
+def test_a_list_read_now_is_saved_and_used_as_it_is(tmp_path, monkeypatch):
+    f = tmp_path / "last.json"
+    monkeypatch.setattr(IR, "LAST_RETURNS", {7: date(2026, 12, 12)})
+    inj, source, as_of = IR.for_build(2027, _now(), f, reader=lambda s: ({7: "out", 9: "doubtful"}, "espn"))
+    assert (inj, source) == ({7: "out", 9: "doubtful"}, "espn") and as_of == _now().isoformat(timespec="seconds")
+    saved = IR.last_list(_now() + timedelta(hours=1), f)
+    assert saved == ({7: "out", 9: "doubtful"}, {7: date(2026, 12, 12)}, as_of)
+
+
+def test_no_list_read_carries_a_saved_list_under_18_hours_old(tmp_path, monkeypatch):
+    f = tmp_path / "last.json"
+    monkeypatch.setattr(IR, "LAST_RETURNS", {7: date(2026, 12, 12)})
+    _, _, read_at = IR.for_build(2027, _now(), f, reader=lambda s: ({7: "out"}, "espn"))
+    monkeypatch.setattr(IR, "LAST_RETURNS", {})
+    later = _now() + timedelta(hours=6)
+    inj, source, as_of = IR.for_build(2027, later, f, reader=lambda s: (None, None))
+    assert (inj, source, as_of) == ({7: "out"}, "carried", read_at)
+    assert IR.LAST_RETURNS == {7: date(2026, 12, 12)}                     # his return date comes with the list
+    assert IR.last_list(later, f)[2] == read_at                          # a carried list is not re-stamped
+    assert [m["kind"] for m in IR._load(f)["misses"]] == ["carried"]
+
+
+def test_a_saved_list_18_hours_old_or_more_is_not_carried(tmp_path):
+    f = tmp_path / "last.json"
+    IR.for_build(2027, _now(), f, reader=lambda s: ({7: "out"}, "espn"))
+    old = _now() + timedelta(hours=IR.CARRY_HOURS)
+    assert IR.for_build(2027, old, f, reader=lambda s: (None, None)) == (None, None, None)
+    assert IR.for_build(2027, _now(), tmp_path / "none.json", reader=lambda s: (None, None)) == (None, None, None)   # nothing saved at all
+    assert [m["kind"] for m in IR._load(f)["misses"]] == ["none"]
+    IR.for_build(2027, old, f, reader=lambda s: ({8: "out"}, "espn"))    # the next good read keeps the count
+    assert len(IR._load(f)["misses"]) == 1 and IR.last_list(old, f)[0] == {8: "out"}
+
+
+def test_an_empty_espn_list_with_no_official_report_is_not_a_read(monkeypatch):
+    monkeypatch.setattr(IR, "espn", lambda: {})
+    monkeypatch.setattr(IR, "official", lambda season: None)
+    assert IR.read(2027) == (None, None)
+    monkeypatch.setattr(IR, "official", lambda season: {5: "out"})
+    assert IR.read(2027) == ({5: "out"}, "nba official report")
+    assert IR.read() == ({}, "espn")                                     # no season: no fallback asked for, ESPN's answer as it is
+
+
+def test_prop_picks_are_logged_only_by_a_build_that_read_a_list(monkeypatch):
+    from nbamodel import pipeline
+    for source, ok in (("espn", True), ("nba official report", True), ("carried", False), (None, False)):
+        monkeypatch.setattr(pipeline, "INJURY_SOURCE", source)
+        assert pipeline.picks_allowed() is ok
+
+
+def test_build_injuries_records_where_and_when_the_list_was_read(monkeypatch):
+    from nbamodel import pipeline
+    monkeypatch.setattr(IR, "for_build", lambda season, now: ({7: "out"}, "carried", "2026-12-10T11:07:00-05:00"))
+    assert pipeline.build_injuries(2027, _now()) == {7: "out"}
+    assert (pipeline.INJURY_SOURCE, pipeline.INJURY_AS_OF) == ("carried", "2026-12-10T11:07:00-05:00")
