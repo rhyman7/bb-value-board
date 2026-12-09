@@ -65,3 +65,19 @@ def test_trade_offs_wait_and_never_go_live():
     # Dec 3 itself counts (Dec 7, 2026; it was "after"), unless the row went live before the decision that evening
     assert any('without "kept"' in b for b in bad(applied=[dict(row, since="2026-12-03", status="live", basis="Ryan's call; a trade-off")]))
     assert not bad(applied=[dict(row, since="2026-12-03", status="live", basis="Ryan's call; a trade-off", before_0_3=True)])
+
+
+def test_the_page_renders_every_row_and_the_check_leaves_it_out_of_the_board_build(tmp_path, monkeypatch):
+    """scripts/whats_live.py writes docs/whats-live/index.html (Dec 9, 2026). A stale page is a problem
+    for --check (pull requests) but never for check(), which the NBA board build's pytest run calls."""
+    import json
+    m = _mod()
+    data = json.loads(m.LIST.read_text())
+    page = m.render(data)
+    for e in data["applied"] + data.get("waiting", []):
+        assert f'id="{e["id"]}"' in page and m.esc(e["title"]) in page
+    assert "NOT FOUND" not in page and "What's live: football" in page
+    monkeypatch.setattr(m, "PAGE", tmp_path / "index.html")          # no page at all
+    assert m.page_problems(data) and m.check() == []
+    (tmp_path / "index.html").write_text(page)
+    assert m.page_problems(data) == []
