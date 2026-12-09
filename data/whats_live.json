@@ -15,7 +15,7 @@
     {
       "id": "nba-matchup-adjustment",
       "status": "live",
-      "flip": {"boards": ["nba"], "edits": [{"file": "nbamodel/matchup.py", "find": "APPLY = {\"points\": 0.15, \"rebounds\": 0.15}", "to": "APPLY = {}"}]},
+      "flip": {"boards": ["nba"], "edits": [{"file": "nbamodel/matchup.py", "find": "APPLY = {\"points\": 0.15, \"rebounds\": 0.15}", "to": "APPLY = {}"}], "quiet": "it acts only on NBA games played today (matchup grades are built for today's games only); on a day with no NBA games, such as Dec 9, 2026, there is nothing for it to move."},
       "league": "NBA",
       "area": "Player projections",
       "since": "2026-11-30",
