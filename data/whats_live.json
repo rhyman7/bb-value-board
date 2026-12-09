@@ -2,6 +2,7 @@
   "_about": "Every basketball model change that is live but provisional, with where its setting is and the rule that decides it. scripts/whats_live.py --check reads each setting's current value from the code. Every row has a \"status\": \"live\" (in force on the boards; list \"applied\") or \"waiting\" (a trade-off recorded but not applied: its switch is off and its shadow column logs the board with it on until its recheck; list \"waiting\"; decision 0.3, Dec 3, 2026). Add a row here in the same pull request that applies a provisional change or records a trade-off, and remove or move it when the recheck decides it. A row applied after Dec 3, 2026 also says how it was kept (\"kept\": \"rule\" or \"fix\"); a trade-off is never applied, it waits. CONVENTIONS.md, \"What's live\".",
   "recheck": {
     "when": "After the 2026-27 NBA season",
+    "bar": "From Dec 7, 2026 (Ryan): every live row in \"applied\" is judged at its recheck by the same bar as a waiting row (stays on only if it passes the keep rule on its window; otherwise moves to waiting). Project doc claude/fix-decisions.md, Dec 7.",
     "reads": [
       "claude/nba-matchup-grades-test-results-2026-11-30.md",
       "claude/nba-threes-attempts-opponent-test-results-2026-11-30.md",
@@ -28,7 +29,7 @@
       ],
       "off": "Empty matchup.APPLY.",
       "unseen": "The full 2026-27 season.",
-      "rule": "Comes off for a stat if the adjusted projection is worse than the unadjusted one on the full 2026-27 season on any of the test's four measures. A mixed result goes to Ryan.",
+      "rule": "One bar (Ryan, Dec 7, 2026): stays on only if it passes the keep rule on the window it is judged on (better on every measure, the main one by at least 1 paired SE), the same bar as a waiting row; anything less, or under about 100 scored games, moves it to waiting (switched off, shadow column) for 2027-28. The rule written when it was applied, now only its measures: Comes off for a stat if the adjusted projection is worse than the unadjusted one on the full 2026-27 season on any of the test's four measures. A mixed result goes to Ryan.",
       "code": [
         "nbamodel/matchup.py",
         "nbamodel/pipeline.py"
@@ -58,7 +59,7 @@
       ],
       "off": "Set State.threes_by_attempts = False in nbamodel/players.py.",
       "unseen": "The full 2026-27 season.",
-      "rule": "Goes back to threes made if the attempts version is worse on the full 2026-27 season on the test's measures.",
+      "rule": "One bar (Ryan, Dec 7, 2026): stays on only if it passes the keep rule on the window it is judged on (better on every measure, the main one by at least 1 paired SE), the same bar as a waiting row; anything less, or under about 100 scored games, moves it to waiting (switched off, shadow column) for 2027-28. The rule written when it was applied, now only its measures: Goes back to threes made if the attempts version is worse on the full 2026-27 season on the test's measures.",
       "code": [
         "nbamodel/players.py"
       ],
@@ -70,6 +71,7 @@
     },
     {
       "id": "nba-win-chance-from-projection",
+      "before_0_3": true,
       "status": "live",
       "flip": {"boards": ["nba"], "edits": [{"file": "nbamodel/pipeline.py", "find": "WIN_FROM_PROJECTION = True", "to": "WIN_FROM_PROJECTION = False"}]},
       "league": "NBA",
@@ -87,7 +89,7 @@
       ],
       "off": "Set pipeline.WIN_FROM_PROJECTION = False.",
       "unseen": "The 2026-27 cards from Dec 3, 2026.",
-      "rule": "Goes back to the raw model margin if, on the 2026-27 games from Dec 3, the projection-based chance is worse than the raw model's on Brier or log loss. A mixed result goes to Ryan.",
+      "rule": "One bar (Ryan, Dec 7, 2026): stays on only if it passes the keep rule on the window it is judged on (better on every measure, the main one by at least 1 paired SE), the same bar as a waiting row; anything less, or under about 100 scored games, moves it to waiting (switched off, shadow column) for 2027-28. The rule written when it was applied, now only its measures: Goes back to the raw model margin if, on the 2026-27 games from Dec 3, the projection-based chance is worse than the raw model's on Brier or log loss. A mixed result goes to Ryan.",
       "code": [
         "nbamodel/pipeline.py"
       ],
@@ -121,7 +123,7 @@
       ],
       "off": "No switch: use the ratings model's number (m_ratings) in place of blend.predict in cbbmodel/pipeline.py and cbbmodel/backtest.py.",
       "unseen": "The full 2026-27 college season (fitted on seasons before it; ESPN spreads exist for 2026-27).",
-      "rule": "Goes back to the ratings model alone if, on the full 2026-27 season, the average is worse on average margin miss, or its record against ESPN's spread is worse. Under decision 0.3 a mixed result does not stay live.",
+      "rule": "One bar (Ryan, Dec 7, 2026): stays on only if it passes the keep rule on the window it is judged on (better on every measure, the main one by at least 1 paired SE), the same bar as a waiting row; anything less, or under about 100 scored games, moves it to waiting (switched off, shadow column) for 2027-28. The rule written when it was applied, now only its measures: Goes back to the ratings model alone if, on the full 2026-27 season, the average is worse on average margin miss, or its record against ESPN's spread is worse. Under decision 0.3 a mixed result does not stay live.",
       "code": [
         "cbbmodel/blend.py",
         "cbbmodel/pipeline.py",

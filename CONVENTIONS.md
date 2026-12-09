@@ -33,8 +33,16 @@ is applied:
    if its pre-set recheck passes the keep rule. Pieces already live on Dec 3 stay as decided in
    `claude/fix-decisions.md` (0.1, 0.2) until their own rechecks; they are not moved to waiting
    retroactively. Bug fixes and input corrections are not trade-offs. There is no "apply anyway":
-   `python scripts/whats_live.py --check` fails if a row applied after Dec 3, 2026 calls itself a
-   trade-off or doesn't say `"kept": "rule"` or `"fix"`.
+   `python scripts/whats_live.py --check` fails if a row applied on or after Dec 3, 2026 calls itself
+   a trade-off or doesn't say `"kept": "rule"` or `"fix"` (it said "after" until Dec 7, 2026). The NBA
+   win chance from the card's projection was applied Dec 3 at 6:33 PM ET, before the decision, and
+   carries `"before_0_3": true`. A trade-off Ryan closes (the NBA prop-picks price, fix E8 P5, Dec 5)
+   gets no row.
+4a. **One bar at the recheck (from Dec 7, 2026, Ryan).** Every live row in `"applied"` is judged at its
+   recheck by the same bar as a waiting row: it stays on only if it passes the keep rule on the
+   window it is judged on (better on every measure, the main one by at least 1 paired SE); anything
+   less, or under about 100 scored games, moves it to waiting (switched off) for the next season. Its
+   old "goes back if worse" text now only names the measures. `whats_live.json` `recheck.bar`.
 5. **Every model test includes a props check** where the change can reach a player prop.
 6. A correction to how an input is read or a number is computed (a bug) is a fix, not a model
    change. If it moves what a board shows, Ryan still approves it first.

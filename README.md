@@ -630,5 +630,6 @@ alone (power method on the median prices); **B** A moved 20% toward the model, a
 and 2025-26 (3,571 at the consensus line; 94.9% of quoted player-nights matched a projection). Brier, version minus
 current: all stats 2024-25 A -0.00007 ± 0.00068, B -0.0004 ± 0.0004; 2025-26 A -0.0018 ± 0.0011, B -0.0014 ±
 0.0009; points, rebounds and threes better for both; **assists worse for both** (A +0.0010 ± 0.0010, B +0.0004 ±
-0.0006). 5 of 6 each, so neither went to the holdout; a trade-off that waits (decision 0.3). The model alone is far
+0.0006). 5 of 6 each, so neither went to the holdout; a trade-off, which Ryan closed on Dec 5 (not waiting; no January
+row; don't re-test unless he asks). The model alone is far
 worse (+0.0085 ± 0.0016). Nothing changed on the board; picks stay 30% model, 70% market.

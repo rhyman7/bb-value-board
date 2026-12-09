@@ -12,7 +12,7 @@ that decides it (the keep rule in CONVENTIONS.md). --check fails when:
   - a row's "status" doesn't match its list ("applied" rows are "live", "waiting" rows are "waiting":
     a trade-off recorded but not applied; decision 0.3, Dec 3, 2026; fix D3), a "waiting" row has no
     flip that turns it on (its shadow column), or a row is listed twice;
-  - a row applied after Dec 3, 2026 doesn't say how it was kept ("kept": "rule" or "fix") or its
+  - a row applied on or after Dec 3, 2026 (not "before_0_3") doesn't say how it was kept ("kept": "rule" or "fix") or its
     basis calls it a trade-off: a trade-off waits, it is never applied.
 scripts/whats_live_reach.py is the other half: it proves each listed setting changes the board.
 It is deliberately not a pytest test of the board builds' own run: tests/test_whats_live.py calls
@@ -32,7 +32,9 @@ ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "data" / "whats_live.json"
 SECTIONS = ("applied", "waiting", "fitted")     # live changes, trade-offs waiting (switched off), fitted values due a check
 STATUS = {"applied": "live", "waiting": "waiting", "fitted": "live"}
-WAITING_FROM = "2026-12-03"                     # decision 0.3: rows applied after this date can't be trade-offs
+WAITING_FROM = "2026-12-03"                     # decision 0.3: rows applied on or after this date can't be trade-offs
+#   (from Dec 7, 2026; it was "after"). nba-win-chance-from-projection was applied Dec 3 at 6:33 PM ET, before the
+#   decision (about 10:10 PM ET); it carries "before_0_3": true and is exempt (decision 0.3 is not retroactive).
 
 
 def value(s: dict):
@@ -63,9 +65,9 @@ def problems(data: dict) -> list[str]:
                 out.append(f"{e.get('id', '?')}: \"status\" is {e.get('status')!r}; rows in \"{sec}\" are {STATUS[sec]!r}")
             if sec == "waiting" and (not e.get("flip") or "skip" in e["flip"]):
                 out.append(f"{e.get('id', '?')}: a waiting row needs a flip that turns it on (its shadow column), not a skip")
-            if sec == "applied" and e.get("since", "") > WAITING_FROM:
+            if sec == "applied" and e.get("since", "") >= WAITING_FROM and not e.get("before_0_3"):
                 if e.get("kept") not in ("rule", "fix"):
-                    out.append(f"{e.get('id', '?')}: applied after Dec 3, 2026 without \"kept\": \"rule\" or \"fix\"; a trade-off waits (decision 0.3)")
+                    out.append(f"{e.get('id', '?')}: applied on or after Dec 3, 2026 without \"kept\": \"rule\" or \"fix\"; a trade-off waits (decision 0.3)")
                 if "trade-off" in e.get("basis", "").lower():
                     out.append(f"{e.get('id', '?')}: its basis says trade-off; since Dec 3, 2026 a trade-off goes in \"waiting\", switched off")
             named.update(e.get("code", []))
