@@ -8,35 +8,22 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/setup-java@v4          # nbainjuries reads the report's PDF with tabula, which needs Java
+      - uses: actions/cache/restore@v4
         with:
-          distribution: temurin
-          java-version: "17"
-      - run: pip install pandas nbainjuries || echo "nbainjuries did not install; the probe records that"
-      - name: Probe
-        run: python experiments/nba_injury_source_probe.py
-      - name: Commit
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add experiments/out/nba_injury_source_probe
-          git diff --cached --quiet || git commit -m "NBA injury source probe"
-          for i in 1 2 3 4; do
-            { [ "$i" = 1 ] || git pull --rebase origin main; } && git push && break
-            [ "$i" = 4 ] && { echo "could not push after 4 attempts"; exit 1; }
-            sleep 15
-          done
+          path: data/cache
+          key: hoopr-none
+          restore-keys: hoopr-
+      - run: pip install -r requirements.txt
+      - name: TEMPORARY (this branch only) staged before-and-after, commits nothing
+        run: python experiments/nba_no_injury_list_before_after.py
