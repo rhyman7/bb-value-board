@@ -166,6 +166,18 @@ hand). Why: on the football boards a build that carried on without an input publ
 2.7 points off. In the 34 runs before this none of these steps had failed. Not covered: the player
 projection blocks, which are not game-model inputs and still skip with a line.
 
+**When no injury list can be read (Dec 9, 2026; Ryan's option C; `injuryreport.for_build`).** It had not
+happened in about 67 builds from Nov 18 to Dec 9, 2026, so this is insurance. Until now such a build went
+out as if nobody was hurt, for the player numbers and for the game model's Model column alike, and could
+log prop picks on those numbers. Now every list a build reads is saved (`docs/nba/injuries_last.json`), and
+a build that can read none carries the saved list if it is under 18 hours old. The pages say "injury list
+from 2:05 PM ET (could not be re-read)" and the feed says `"injurySource": "carried"` with `injuryAsOf`.
+With nothing that recent the build uses full rosters and says so, as before. Either way that build logs no
+prop picks. An empty ESPN list with no official report now counts as not read (it used to show as "injury
+report read" with nobody out). The saved file also counts every build that had no fresh list. The pre-tip
+loop is unchanged. 18 hours is a judgment, not a fitted value; a carried list can miss a player ruled out
+since, or keep out one who has been cleared. Staged before-and-after: `experiments/nba_no_injury_list_before_after.py`.
+
 **Injury list: ESPN, then the NBA's official report (Dec 2, 2026; `nbamodel/injuryreport.py`).** The
 NBA build and the pre-tip updates read ESPN's injury list (three tries). If it can't be read, or comes
 back empty, they read the NBA's official injury report through the `nbainjuries` package (needs Java;
@@ -217,6 +229,7 @@ same-book price move). No page shows it yet; picks before Dec 5 have no close an
   results of those tests have not been re-run.
 - **Left alone:** the NBA build still carries on with full rosters when no injury list can be read
   (Ryan's Dec 2 call, with the log line in capitals).
+  **Changed Dec 9, 2026:** it now carries the last list read when that is under 18 hours old; see "When no injury list can be read" below.
 
 **Prop lines: name matching and the game lookup (Dec 3, 2026; `oddsapi/props.py`; outside review F-12).**
 `_norm` removed "jr." only with its period, so ESPN's "Michael Porter Jr." never met the feed's

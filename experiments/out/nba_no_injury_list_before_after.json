@@ -1,0 +1,726 @@
+{
+ "run_at": "2026-12-09T17:44:58-05:00",
+ "carried_list": {
+  "players": 73,
+  "read_at": "2026-12-09T17:30:19-05:00",
+  "age_hours": 0.2,
+  "age_staged": false,
+  "note": "the last committed build's outIds; statuses and return dates are not in the feed, so every one counts as out with no return date",
+  "in_truth_too": 72,
+  "truth_listed": 72
+ },
+ "read": {
+  "injuryReport": true,
+  "injurySource": "espn",
+  "injuryAsOf": "2026-12-09T17:44:58-05:00",
+  "listed": 72,
+  "games": 14,
+  "players": 341,
+  "log": [
+   "injuries by game: 0 listed players found in a starting lineup; 141 left off later-day games as expected back",
+   "14 games projected for 2026-12-09 to 2026-12-11; injury report read; 8 with a market line; 0 player projections logged"
+  ]
+ },
+ "none": {
+  "injuryReport": false,
+  "injurySource": null,
+  "injuryAsOf": null,
+  "listed": 0,
+  "games": 14,
+  "players": 366,
+  "log": [
+   "NO INJURY LIST READ and none saved in the last 18 hours: full rosters assumed for tonight's numbers; no prop picks from this build",
+   "injuries by game: 0 listed players found in a starting lineup; 0 left off later-day games as expected back",
+   "14 games projected for 2026-12-09 to 2026-12-11; injury report NOT read (full rosters assumed); 8 with a market line; 0 player projections logged"
+  ]
+ },
+ "carry": {
+  "injuryReport": true,
+  "injurySource": "carried",
+  "injuryAsOf": "2026-12-09T17:30:19-05:00",
+  "listed": 73,
+  "games": 14,
+  "players": 340,
+  "log": [
+   "NO INJURY LIST READ: carrying the list read at 2026-12-09T17:30:19-05:00 (73 players); no prop picks from this build",
+   "injuries by game: 0 listed players found in a starting lineup; 0 left off later-day games as expected back",
+   "14 games projected for 2026-12-09 to 2026-12-11; injury report CARRIED from 2026-12-09T17:30:19-05:00; 8 with a market line; 0 player projections logged"
+  ]
+ },
+ "none_vs_read": {
+  "label": "full rosters against the list as read",
+  "players_compared": 341,
+  "players_moved": 7,
+  "projected_here_but_out_in_truth": [
+   "Jordan Clarkson (NY)",
+   "Caleb Wilson (CHI)",
+   "Quenton Jackson (IND)",
+   "Moritz Wagner (BKN)",
+   "Nolan Traore (BKN)",
+   "Evan Mobley (CLE)",
+   "Craig Porter Jr. (CLE)",
+   "Norchad Omier (CLE)",
+   "Myles Turner (MIL)",
+   "RJ Barrett (TOR)",
+   "Trayce Jackson-Davis (TOR)",
+   "Jaylin Williams (OKC)",
+   "Spencer Jones (DEN)",
+   "Svi Mykhailiuk (UTAH)",
+   "Josh Green (UTAH)",
+   "Zach LaVine (SAC)",
+   "Jaylen Clark (MIN)",
+   "LaMelo Ball (MIN)",
+   "Yanic Konan Niederhauser (LAC)",
+   "Javonte Green (DET)",
+   "Dean Wade (PHI)",
+   "Jaylen Brown (PHI)",
+   "Paul Reed (DET)",
+   "Cade Cunningham (DET)",
+   "Damian Lillard (POR)"
+  ],
+  "out_here_but_projected_in_truth": [],
+  "largest_moves": [
+   {
+    "name": "Isaiah Joe",
+    "team": "DET",
+    "minutes": -1.8,
+    "points": -1.0,
+    "rebounds": -0.2,
+    "assists": -0.1,
+    "threes": -0.2
+   },
+   {
+    "name": "Daniss Jenkins",
+    "team": "DET",
+    "minutes": -2.0,
+    "points": -0.9,
+    "rebounds": -0.2,
+    "assists": -0.3,
+    "threes": -0.1
+   },
+   {
+    "name": "Duncan Robinson",
+    "team": "DET",
+    "minutes": -1.6,
+    "points": -0.8,
+    "rebounds": -0.1,
+    "assists": -0.1,
+    "threes": -0.2
+   },
+   {
+    "name": "John Collins",
+    "team": "DET",
+    "minutes": -1.5,
+    "points": -0.7,
+    "rebounds": -0.3,
+    "assists": -0.1,
+    "threes": 0.0
+   },
+   {
+    "name": "Ausar Thompson",
+    "team": "DET",
+    "minutes": -1.9,
+    "points": -0.7,
+    "rebounds": -0.5,
+    "assists": -0.2,
+    "threes": 0.0
+   },
+   {
+    "name": "Keyonte George",
+    "team": "UTAH",
+    "minutes": -1.0,
+    "points": -0.6,
+    "rebounds": -0.1,
+    "assists": -0.2,
+    "threes": -0.1
+   },
+   {
+    "name": "Kevin Huerter",
+    "team": "DET",
+    "minutes": -1.7,
+    "points": -0.6,
+    "rebounds": -0.2,
+    "assists": -0.2,
+    "threes": -0.1
+   }
+  ],
+  "games": [
+   {
+    "game": "NY @ CHA",
+    "date": "2026-12-10",
+    "model_margin": [
+     -8.6,
+     -8.4
+    ],
+    "model_win": [
+     0.227,
+     0.231
+    ],
+    "card_projection": [
+     -4.5,
+     -4.5
+    ],
+    "card_win": [
+     0.345,
+     0.345
+    ]
+   },
+   {
+    "game": "CHI @ ORL",
+    "date": "2026-12-10",
+    "model_margin": [
+     6.0,
+     6.0
+    ],
+    "model_win": [
+     0.701,
+     0.701
+    ],
+    "card_projection": [
+     7.5,
+     7.5
+    ],
+    "card_win": [
+     0.745,
+     0.745
+    ]
+   },
+   {
+    "game": "IND @ WSH",
+    "date": "2026-12-10",
+    "model_margin": [
+     -2.4,
+     -2.9
+    ],
+    "model_win": [
+     0.414,
+     0.397
+    ],
+    "card_projection": [
+     -5.5,
+     -5.5
+    ],
+    "card_win": [
+     0.313,
+     0.313
+    ]
+   },
+   {
+    "game": "DET @ PHI",
+    "date": "2026-12-10",
+    "model_margin": [
+     0.2,
+     -2.7
+    ],
+    "model_win": [
+     0.506,
+     0.404
+    ],
+    "card_projection": [
+     0.2,
+     -2.7
+    ],
+    "card_win": [
+     0.506,
+     0.404
+    ]
+   },
+   {
+    "game": "NO @ BKN",
+    "date": "2026-12-10",
+    "model_margin": [
+     -1.4,
+     -0.8
+    ],
+    "model_win": [
+     0.449,
+     0.471
+    ],
+    "card_projection": [
+     1.5,
+     1.5
+    ],
+    "card_win": [
+     0.553,
+     0.553
+    ]
+   },
+   {
+    "game": "CLE @ MIA",
+    "date": "2026-12-10",
+    "model_margin": [
+     1.4,
+     1.0
+    ],
+    "model_win": [
+     0.552,
+     0.537
+    ],
+    "card_projection": [
+     1.4,
+     1.0
+    ],
+    "card_win": [
+     0.552,
+     0.537
+    ]
+   },
+   {
+    "game": "TOR @ MIL",
+    "date": "2026-12-10",
+    "model_margin": [
+     -7.7,
+     -7.6
+    ],
+    "model_win": [
+     0.249,
+     0.252
+    ],
+    "card_projection": [
+     -6.5,
+     -6.5
+    ],
+    "card_win": [
+     0.283,
+     0.283
+    ]
+   },
+   {
+    "game": "POR @ DAL",
+    "date": "2026-12-10",
+    "model_margin": [
+     -3.3,
+     -3.3
+    ],
+    "model_win": [
+     0.384,
+     0.384
+    ],
+    "card_projection": [
+     -3.3,
+     -3.3
+    ],
+    "card_win": [
+     0.384,
+     0.384
+    ]
+   },
+   {
+    "game": "OKC @ PHX",
+    "date": "2026-12-10",
+    "model_margin": [
+     -3.4,
+     -3.4
+    ],
+    "model_win": [
+     0.38,
+     0.38
+    ],
+    "card_projection": [
+     -2.5,
+     -2.5
+    ],
+    "card_win": [
+     0.412,
+     0.412
+    ]
+   },
+   {
+    "game": "DEN @ GS",
+    "date": "2026-12-10",
+    "model_margin": [
+     -2.4,
+     -2.4
+    ],
+    "model_win": [
+     0.415,
+     0.415
+    ],
+    "card_projection": [
+     -2.4,
+     -2.4
+    ],
+    "card_win": [
+     0.415,
+     0.415
+    ]
+   },
+   {
+    "game": "UTAH @ LAL",
+    "date": "2026-12-10",
+    "model_margin": [
+     12.4,
+     11.5
+    ],
+    "model_win": [
+     0.855,
+     0.837
+    ],
+    "card_projection": [
+     12.4,
+     11.5
+    ],
+    "card_win": [
+     0.855,
+     0.837
+    ]
+   },
+   {
+    "game": "MIN @ SAC",
+    "date": "2026-12-10",
+    "model_margin": [
+     -15.1,
+     -14.0
+    ],
+    "model_win": [
+     0.103,
+     0.119
+    ],
+    "card_projection": [
+     -15.1,
+     -14.0
+    ],
+    "card_win": [
+     0.103,
+     0.119
+    ]
+   },
+   {
+    "game": "HOU @ LAC",
+    "date": "2026-12-10",
+    "model_margin": [
+     -11.0,
+     -11.0
+    ],
+    "model_win": [
+     0.173,
+     0.173
+    ],
+    "card_projection": [
+     -9.5,
+     -9.5
+    ],
+    "card_win": [
+     0.205,
+     0.205
+    ]
+   },
+   {
+    "game": "SA @ BOS",
+    "date": "2026-12-11",
+    "model_margin": [
+     -3.2,
+     -3.2
+    ],
+    "model_win": [
+     0.386,
+     0.386
+    ],
+    "card_projection": [
+     -2.5,
+     -2.5
+    ],
+    "card_win": [
+     0.412,
+     0.412
+    ]
+   }
+  ],
+  "games_model_margin_moved": 8,
+  "games_card_projection_moved": 4
+ },
+ "carry_vs_read": {
+  "label": "carried list against the list as read",
+  "players_compared": 340,
+  "players_moved": 0,
+  "projected_here_but_out_in_truth": [],
+  "out_here_but_projected_in_truth": [
+   "Caleb Martin (DAL)"
+  ],
+  "largest_moves": [],
+  "games": [
+   {
+    "game": "NY @ CHA",
+    "date": "2026-12-10",
+    "model_margin": [
+     -8.6,
+     -8.6
+    ],
+    "model_win": [
+     0.227,
+     0.227
+    ],
+    "card_projection": [
+     -4.5,
+     -4.5
+    ],
+    "card_win": [
+     0.345,
+     0.345
+    ]
+   },
+   {
+    "game": "CHI @ ORL",
+    "date": "2026-12-10",
+    "model_margin": [
+     6.0,
+     6.0
+    ],
+    "model_win": [
+     0.701,
+     0.701
+    ],
+    "card_projection": [
+     7.5,
+     7.5
+    ],
+    "card_win": [
+     0.745,
+     0.745
+    ]
+   },
+   {
+    "game": "IND @ WSH",
+    "date": "2026-12-10",
+    "model_margin": [
+     -2.4,
+     -2.4
+    ],
+    "model_win": [
+     0.414,
+     0.414
+    ],
+    "card_projection": [
+     -5.5,
+     -5.5
+    ],
+    "card_win": [
+     0.313,
+     0.313
+    ]
+   },
+   {
+    "game": "DET @ PHI",
+    "date": "2026-12-10",
+    "model_margin": [
+     0.2,
+     0.2
+    ],
+    "model_win": [
+     0.506,
+     0.506
+    ],
+    "card_projection": [
+     0.2,
+     0.2
+    ],
+    "card_win": [
+     0.506,
+     0.506
+    ]
+   },
+   {
+    "game": "NO @ BKN",
+    "date": "2026-12-10",
+    "model_margin": [
+     -1.4,
+     -1.4
+    ],
+    "model_win": [
+     0.449,
+     0.449
+    ],
+    "card_projection": [
+     1.5,
+     1.5
+    ],
+    "card_win": [
+     0.553,
+     0.553
+    ]
+   },
+   {
+    "game": "CLE @ MIA",
+    "date": "2026-12-10",
+    "model_margin": [
+     1.4,
+     1.4
+    ],
+    "model_win": [
+     0.552,
+     0.552
+    ],
+    "card_projection": [
+     1.4,
+     1.4
+    ],
+    "card_win": [
+     0.552,
+     0.552
+    ]
+   },
+   {
+    "game": "TOR @ MIL",
+    "date": "2026-12-10",
+    "model_margin": [
+     -7.7,
+     -6.1
+    ],
+    "model_win": [
+     0.249,
+     0.295
+    ],
+    "card_projection": [
+     -6.5,
+     -6.5
+    ],
+    "card_win": [
+     0.283,
+     0.283
+    ]
+   },
+   {
+    "game": "POR @ DAL",
+    "date": "2026-12-10",
+    "model_margin": [
+     -3.3,
+     -1.6
+    ],
+    "model_win": [
+     0.384,
+     0.441
+    ],
+    "card_projection": [
+     -3.3,
+     -1.6
+    ],
+    "card_win": [
+     0.384,
+     0.441
+    ]
+   },
+   {
+    "game": "OKC @ PHX",
+    "date": "2026-12-10",
+    "model_margin": [
+     -3.4,
+     -3.4
+    ],
+    "model_win": [
+     0.38,
+     0.38
+    ],
+    "card_projection": [
+     -2.5,
+     -2.5
+    ],
+    "card_win": [
+     0.412,
+     0.412
+    ]
+   },
+   {
+    "game": "DEN @ GS",
+    "date": "2026-12-10",
+    "model_margin": [
+     -2.4,
+     -2.4
+    ],
+    "model_win": [
+     0.415,
+     0.415
+    ],
+    "card_projection": [
+     -2.4,
+     -2.4
+    ],
+    "card_win": [
+     0.415,
+     0.415
+    ]
+   },
+   {
+    "game": "UTAH @ LAL",
+    "date": "2026-12-10",
+    "model_margin": [
+     12.4,
+     12.8
+    ],
+    "model_win": [
+     0.855,
+     0.861
+    ],
+    "card_projection": [
+     12.4,
+     12.8
+    ],
+    "card_win": [
+     0.855,
+     0.861
+    ]
+   },
+   {
+    "game": "MIN @ SAC",
+    "date": "2026-12-10",
+    "model_margin": [
+     -15.1,
+     -13.4
+    ],
+    "model_win": [
+     0.103,
+     0.128
+    ],
+    "card_projection": [
+     -15.1,
+     -13.4
+    ],
+    "card_win": [
+     0.103,
+     0.128
+    ]
+   },
+   {
+    "game": "HOU @ LAC",
+    "date": "2026-12-10",
+    "model_margin": [
+     -11.0,
+     -10.8
+    ],
+    "model_win": [
+     0.173,
+     0.176
+    ],
+    "card_projection": [
+     -9.5,
+     -9.5
+    ],
+    "card_win": [
+     0.205,
+     0.205
+    ]
+   },
+   {
+    "game": "SA @ BOS",
+    "date": "2026-12-11",
+    "model_margin": [
+     -3.2,
+     -3.2
+    ],
+    "model_win": [
+     0.386,
+     0.386
+    ],
+    "card_projection": [
+     -2.5,
+     -2.5
+    ],
+    "card_win": [
+     0.412,
+     0.412
+    ]
+   }
+  ],
+  "games_model_margin_moved": 5,
+  "games_card_projection_moved": 3
+ }
+}

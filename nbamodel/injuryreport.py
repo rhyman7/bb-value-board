@@ -7,6 +7,11 @@ ESPN's endpoint was treated as nobody out, with no line in the log. Now (Ryan, D
      package (it parses the league's PDF; needs Java). Its players are named "Last, First", so names
      are matched to athlete ids from this season's and last season's player box scores.
   3. If neither can be read the caller gets None, as before, and the log says so.
+  4. The board build (for_build, Dec 9, 2026; Ryan's option C) saves every list it reads to
+     docs/nba/injuries_last.json. When neither source can be read it carries that list if it is
+     under CARRY_HOURS old, says so in the feed (injurySource "carried", injuryAsOf), and logs no
+     prop picks from that build. With nothing that recent it builds on full rosters, as before.
+     An empty ESPN list with no official report counts as not read: in season the list is never empty.
 
 The official report only covers teams with a game in the next day or so, which is what tonight's
 numbers need. Players it lists as on G League assignment or two-way are left out, as ESPN's list
@@ -21,6 +26,7 @@ import time
 import unicodedata
 import urllib.request
 from datetime import datetime, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import availability
@@ -30,6 +36,10 @@ ET = ZoneInfo("America/New_York")
 OUT_LIKE = ("out", "doubtful")
 SUFFIX = {"jr", "sr", "ii", "iii", "iv", "v"}
 ESPN_TRIES, ESPN_WAIT = 3, 5
+LAST = Path(__file__).resolve().parents[1] / "docs" / "nba" / "injuries_last.json"   # under docs/: the build commits only docs/
+CARRY_HOURS = 18            # a saved list this old or newer is carried when no list can be read (a morning read to the evening build)
+MISSES_KEPT = 200           # builds with no fresh list, newest last, so how often it happens can be counted
+READ_SOURCES = ("espn", "nba official report")      # a list read now; "carried" is not
 
 
 def _json(url):
@@ -223,7 +233,75 @@ def read(season: int | None = None):
             global LAST_RETURNS
             LAST_RETURNS = {}                    # the official report has no return dates
             return alt, "nba official report"
-    if inj is not None:
+        if inj is not None:     # ESPN answered with nobody listed and the official report could not be read
+            print("ESPN's injury list was empty and the official report was not read: counted as no list read")
+            return None, None
+    if inj is not None:         # no season given (no fallback asked for): the caller gets ESPN's answer as it is
         return inj, "espn"
-    print("NO INJURY LIST READ: full rosters assumed for tonight's numbers")
     return None, None
+
+
+def _load(path: Path) -> dict:
+    try:
+        d = json.loads(path.read_text())
+        return d if isinstance(d, dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def save_last(inj: dict, source: str, returns: dict, now: datetime, path: Path | None = None) -> None:
+    """Keep the list just read, for a later build that can't read one. The misses log is kept."""
+    path = path or LAST
+    d = {"readAt": now.isoformat(timespec="seconds"), "source": source,
+         "out": {str(a): st for a, st in sorted(inj.items())},
+         "returns": {str(a): str(day) for a, day in sorted((returns or {}).items())},
+         "misses": _load(path).get("misses", [])}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(d, indent=1))
+
+
+def last_list(now: datetime, path: Path | None = None, hours: float = CARRY_HOURS):
+    """(injuries, returns, read_at) from the saved list if it is under `hours` old, else None."""
+    d = _load(path or LAST)
+    try:
+        read_at = datetime.fromisoformat(d["readAt"])
+        age = (now - read_at).total_seconds() / 3600
+        if not d.get("out") or not 0 <= age < hours:
+            return None
+        inj = {int(a): str(st) for a, st in d["out"].items()}
+        returns = {int(a): datetime.strptime(day, "%Y-%m-%d").date() for a, day in (d.get("returns") or {}).items()}
+        return inj, returns, d["readAt"]
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def note_miss(kind: str, now: datetime, path: Path | None = None) -> None:
+    """One row per build that had no fresh list: kind is "carried" or "none"."""
+    path = path or LAST
+    d = _load(path)
+    d["misses"] = (d.get("misses", []) + [{"at": now.isoformat(timespec="seconds"), "kind": kind}])[-MISSES_KEPT:]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(d, indent=1))
+
+
+def for_build(season: int, now: datetime | None = None, path: Path | None = None, reader=None):
+    """(injuries, source, as_of) for a board build (Dec 9, 2026; Ryan's option C).
+    A list read now: saved, source "espn" or "nba official report", as_of now.
+    None read and a saved list under CARRY_HOURS old: that list, source "carried", as_of when it was read.
+    Otherwise (None, None, None): full rosters, as before. The pre-tip loop does not come through here."""
+    global LAST_RETURNS
+    now = now or datetime.now(ET)
+    inj, source = (reader or read)(season)
+    if inj is not None:
+        save_last(inj, source, LAST_RETURNS, now, path)
+        return inj, source, now.isoformat(timespec="seconds")
+    last = last_list(now, path)
+    if last is None:
+        note_miss("none", now, path)
+        print("NO INJURY LIST READ and none saved in the last "
+              f"{CARRY_HOURS} hours: full rosters assumed for tonight's numbers; no prop picks from this build")
+        return None, None, None
+    inj, LAST_RETURNS, read_at = last
+    note_miss("carried", now, path)
+    print(f"NO INJURY LIST READ: carrying the list read at {read_at} ({len(inj)} players); no prop picks from this build")
+    return inj, "carried", read_at
