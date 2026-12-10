@@ -90,7 +90,8 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # Circa + Pinnacle game lines, NBA and college, 6 credits
         run: python -m oddsapi.circa_log || echo "circa log failed"
       - name: Opening-line test (Mondays)
-        if: ${{ inputs.backtest || github.event_name == 'schedule' }}
+        # any Monday build, scheduled or started by hand: on Dec 7 the scheduled run had nothing due
+        # and the hand-started ones skipped this step, so the test went a week stale
         run: |
           if [ "${{ inputs.backtest }}" = "true" ] || [ "$(date -u +%u)" = "1" ]; then python -m nbamodel.openers; fi
       - name: Prop coverage
