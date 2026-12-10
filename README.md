@@ -646,3 +646,11 @@ current: all stats 2024-25 A -0.00007 ± 0.00068, B -0.0004 ± 0.0004; 2025-26 A
 0.0006). 5 of 6 each, so neither went to the holdout; a trade-off, which Ryan closed on Dec 5 (not waiting; no January
 row; don't re-test unless he asks). The model alone is far
 worse (+0.0085 ± 0.0016). Nothing changed on the board; picks stay 30% model, 70% market.
+
+### Play types and shot types (Dec 10, 2026)
+
+`nbamodel/playtypes.py` works out play types (transition, putback, cut, post-up, drive, off the dribble,
+spot-up) and jumper types (catch and shoot, pull-up) from ESPN play-by-play, per player and allowed by
+each defence with ranks, for the matchup page's "Play types and shot types" card. NBA.com's own play
+types and defender matchups can't be read: stats.nba.com doesn't answer from GitHub's servers (probe
+Dec 10, 2026). Display only. Plan: CFB/NFL Model project doc `claude/plan-nba-play-types-2026-12-10.md`.
