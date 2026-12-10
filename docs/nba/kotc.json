@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated": "2026-12-10T20:02:48+00:00",
+ "generated": "2026-12-10T22:30:11+00:00",
  "first_tip": "2026-12-10T19:00:00-05:00",
  "games": [
   {
@@ -36,7 +36,9 @@
    "home": "CHA",
    "tip": "2026-12-10T19:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "OG Anunoby"
+    ],
     "home": []
    }
   },
@@ -102,7 +104,8 @@
      "Trayce Jackson-Davis"
     ],
     "home": [
-     "Myles Turner"
+     "Myles Turner",
+     "Gary Trent Jr."
     ]
    }
   },
@@ -189,7 +192,7 @@
    "out_team": [
     "Spencer Jones"
    ],
-   "chance": 0.1676
+   "chance": 0.1661
   },
   {
    "game_id": "401937113",
@@ -204,7 +207,7 @@
    "ast": 6.0,
    "avg": 41.1,
    "out_team": [],
-   "chance": 0.0954
+   "chance": 0.0942
   },
   {
    "game_id": "401937111",
@@ -219,7 +222,7 @@
    "ast": 5.1,
    "avg": 46.2,
    "out_team": [],
-   "chance": 0.0912
+   "chance": 0.0902
   },
   {
    "game_id": "401937112",
@@ -237,7 +240,7 @@
     "RJ Barrett",
     "Trayce Jackson-Davis"
    ],
-   "chance": 0.07
+   "chance": 0.069
   },
   {
    "game_id": "401937108",
@@ -252,7 +255,7 @@
    "ast": 6.7,
    "avg": 40.0,
    "out_team": [],
-   "chance": 0.0561
+   "chance": 0.0553
   },
   {
    "game_id": "401937109",
@@ -267,7 +270,7 @@
    "ast": 2.8,
    "avg": 38.7,
    "out_team": [],
-   "chance": 0.0527
+   "chance": 0.0521
   },
   {
    "game_id": "401938765",
@@ -285,7 +288,7 @@
     "Damian Lillard",
     "Jrue Holiday"
    ],
-   "chance": 0.0464
+   "chance": 0.0458
   },
   {
    "game_id": "401937117",
@@ -300,7 +303,7 @@
    "ast": 7.1,
    "avg": 38.9,
    "out_team": [],
-   "chance": 0.0454
+   "chance": 0.0448
   },
   {
    "game_id": "401937111",
@@ -318,22 +321,24 @@
     "Norchad Omier",
     "Craig Porter Jr."
    ],
-   "chance": 0.0396
+   "chance": 0.0392
   },
   {
-   "game_id": "401938765",
-   "athlete_id": 5041939,
-   "name": "Cooper Flagg",
-   "team": "DAL",
-   "opp": "POR",
-   "tip": "2026-12-10T20:00:00-05:00",
-   "proj": 36.2,
-   "pts": 23.8,
-   "reb": 6.5,
-   "ast": 5.9,
-   "avg": 38.6,
-   "out_team": [],
-   "chance": 0.0278
+   "game_id": "401937107",
+   "athlete_id": 3136195,
+   "name": "Karl-Anthony Towns",
+   "team": "NY",
+   "opp": "CHA",
+   "tip": "2026-12-10T19:00:00-05:00",
+   "proj": 36.4,
+   "pts": 20.7,
+   "reb": 11.8,
+   "ast": 3.9,
+   "avg": 38.9,
+   "out_team": [
+    "OG Anunoby"
+   ],
+   "chance": 0.0285
   }
  ],
  "record": {
