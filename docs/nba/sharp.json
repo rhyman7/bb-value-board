@@ -1,7 +1,25 @@
 {
  "generated": "2026-12-10",
- "read_at": "2026-12-10T20:37:42+00:00",
- "tonight": [],
+ "read_at": "2026-12-10T21:07:00+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-10T21:07:00+00:00",
+   "game_id": "401937110",
+   "home": "Brooklyn Nets",
+   "away": "New Orleans Pelicans",
+   "minutes_to_tip": 202,
+   "side": "home",
+   "team": "Brooklyn Nets",
+   "spread": 1.5,
+   "price": -115,
+   "book": "FanDuel",
+   "pin_spread": -1.0,
+   "pin_home_price": 102,
+   "pin_away_price": -112,
+   "fair": 0.563,
+   "ev": 0.053
+  }
+ ],
  "record": {
   "bets": 6,
   "w": 0,
