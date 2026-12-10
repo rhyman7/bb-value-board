@@ -228,8 +228,14 @@ def build(season, games, out_ids, abbr, today):
                 rec["stats"]["points"]["parts"]["zones"] = z["fit"]
     except Exception as e:
         print("shot zones failed:", repr(e))
+    plays = None
+    try:    # play types and shot types from the play-by-play (display only; plan: claude/plan-nba-play-types-2026-12-10.md)
+        from . import playtypes
+        plays = playtypes.feed(playtypes.classify(playtypes.events(season)), out_players, abbr)
+    except Exception as e:
+        print("play types failed:", repr(e))
     return {"generatedAt": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"), "date": today,
-            "spread": spread, "zones": zones, "applied": APPLY, "factors": factors, "players": out_players, "cards": cards, "defence": allow,
+            "spread": spread, "zones": zones, "plays": plays, "applied": APPLY, "factors": factors, "players": out_players, "cards": cards, "defence": allow,
             "note": "Display only: not in the model's projections. Not proven until the pre-set test passes."}
 
 

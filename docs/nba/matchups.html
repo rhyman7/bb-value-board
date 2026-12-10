@@ -114,6 +114,9 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .zbreakbox{margin-top:22px;border:1px solid var(--border);border-radius:14px;padding:16px;background:rgba(10,15,30,.35)}
 .zbreak{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}@media(max-width:700px){.zbreak{grid-template-columns:1fr}}
 .zbreak th{font-size:13px}.zbreak td.lab{display:table-cell;vertical-align:middle}.zbreak td{padding:6px 4px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+tr.pmain td{background:rgba(255,196,107,.08)}tr.pmain td:first-child{box-shadow:inset 3px 0 0 #ffc46b}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -260,6 +263,7 @@ function playerView(id) {
 
   </div></div>
   ${zonesPanel(p)}
+  ${playsPanel(p)}
   <section class="panel"><div class="ph"><h2>${POS[p.pos][0].toUpperCase()+POS[p.pos].slice(1)} vs ${esc(p.opp)}, ${SHORT[pstat]} against their own average</h2><span>last ${rv.length}: <b class="up">${over} over</b> · <b class="dn">${under} under</b></span></div>
       <div class="scroll"><table><thead><tr><th>Date</th><th>Player</th><th class="r">Min</th><th class="r">Avg</th><th class="r">Result</th></tr></thead><tbody>
       ${rv.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.name)} <span class="lab" style="display:inline">${esc(r.team)}${r.starter ? "" : " · bench"}</span></td><td class="r">${r.min}</td><td class="r">${r.v[0] ?? "–"}</td><td class="r ${r.v[0]==null?"":r.v[1]>r.v[0]?"up":r.v[1]<r.v[0]?"dn":""}"><b>${r.v[1]}</b></td></tr>`).join("")}
@@ -358,6 +362,38 @@ function zonesPanel(p) {
       <p style="margin:14px 0 6px"><b>Why it matters</b> · ${why}</p>
       <p style="margin:0;display:flex;gap:8px;align-items:center"><span style="width:9px;height:9px;border-radius:50%;background:${trendTone};display:inline-block"></span>${trend}</p>
     </div></section>`;
+}
+
+// ---- play types and shot types (from the play-by-play) ------------------------------------------
+function playsPanel(p) {
+  const P = D.plays; if (!P) return "";
+  const me = P.players[String(p.id)], def = P.defence[p.opp] || {};
+  if (!me) return "";
+  const last = esc(p.name.split(" ").slice(-1)[0]), opp = esc(p.opp);
+  const rows = P.plays.filter(k => me[k] && me[k].att >= 3).sort((a, b) => me[b].share - me[a].share);
+  const chip = r => r == null ? "–" : `<span class="rank" style="background:${rankColor(r)}">${r}</span>`;
+  const tone2 = (v, lg) => v == null ? "" : v >= lg + 0.08 ? "up" : v <= lg - 0.08 ? "dn" : "";
+  const main = me.main, md = def[main] || {}, lgm = P.league[main] || {};
+  const read = main && md.pps != null ? `His main play type is <b>${P.names[main].toLowerCase()}</b> (${Math.round(me[main].share)}% of his shots, league ${Math.round(lgm.share)}%). ${opp} allow ${md.pps.toFixed(2)} points a shot on it, league ${lgm.pps.toFixed(2)} (#${md.rank} of 30, 1 = allows the most).` : "";
+  const sh = me.shots_split || {}, dsh = def.shots || {};
+  return `<section class="panel" id="plays"><div class="ph"><h2>Play types and shot types <span style="color:var(--dim);font-weight:500;font-size:15px">· ${opp} rank</span></h2><span>1 = allows the most</span></div>
+    <p style="margin:0 0 12px">${read}</p>
+    <div class="pgrid">
+      <div class="scroll"><table><thead><tr><th>Play type</th><th class="r">Share</th><th class="r">His pts/shot</th><th class="r">${opp} allow</th><th class="r">Rank</th></tr></thead><tbody>
+        ${rows.map(k => { const m = me[k], d = def[k] || {}, lg = P.league[k];
+          return `<tr${k === main ? ' class="pmain"' : ""}><td>${P.names[k]}</td><td class="r">${Math.round(m.share)}% <span class="lab" style="display:inline">${Math.round(lg.share)}%</span></td>
+          <td class="r ${tone2(m.pps, lg.pps)}"><b>${m.pps.toFixed(2)}</b></td><td class="r">${d.pps != null ? d.pps.toFixed(2) : "–"}</td><td class="r">${chip(d.rank)}</td></tr>`; }).join("")}
+      </tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Shot type</th><th class="r">His share</th><th class="r">His eFG</th><th class="r">${opp} allow</th><th class="r">Rank</th></tr></thead><tbody>
+        ${P.shots.map(k => { const m = sh[k] || {}, d = dsh[k] || {}, lg = P.league_shots[k];
+          return `<tr><td>${P.shot_names[k]}</td><td class="r">${m.share != null ? Math.round(m.share) + "%" : "–"} <span class="lab" style="display:inline">${Math.round(lg.share)}%</span></td>
+          <td class="r ${m.efg == null ? "" : m.efg >= lg.efg + 3 ? "up" : m.efg <= lg.efg - 3 ? "dn" : ""}"><b>${m.efg != null ? Math.round(m.efg) + "%" : "–"}</b> <span class="lab" style="display:inline">${m.att || 0}</span></td>
+          <td class="r">${d.efg != null ? Math.round(d.efg) + "%" : "–"}</td><td class="r">${chip(d.rank)}</td></tr>`; }).join("")}
+      </tbody></table>
+      <p class="note">Primary defender: not available. Only NBA.com tracks who guards whom, and its stats site doesn't answer from the servers that build this page.</p></div>
+    </div>
+    <p class="note">Worked out from ESPN's play-by-play, so close to NBA.com's play types but not the same: transition is a shot within 7 seconds of a defensive rebound or turnover; spot-up and catch and shoot are ESPN's plain jump shots; off the dribble and pull-up are pull-ups and step-backs. Points per shot leave out free throws. Small grey numbers: the league's share, and his attempts. ${me.shots} shots in ${me.games} games; ${opp}: ${def.games || 0} games. Display only, not in the grade.</p>
+  </section>`;
 }
 function ordinal(n){ const s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); }
 
