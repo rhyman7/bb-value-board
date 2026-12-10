@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated": "2026-12-10T16:30:49+00:00",
+ "generated": "2026-12-10T20:02:48+00:00",
  "first_tip": "2026-12-10T19:00:00-05:00",
  "games": [
   {
@@ -123,7 +123,8 @@
    "tip": "2026-12-10T22:00:00-05:00",
    "out": {
     "away": [
-     "LaMelo Ball"
+     "LaMelo Ball",
+     "Joan Beringer"
     ],
     "home": [
      "Zach LaVine"
@@ -188,7 +189,7 @@
    "out_team": [
     "Spencer Jones"
    ],
-   "chance": 0.1677
+   "chance": 0.1676
   },
   {
    "game_id": "401937113",
@@ -203,7 +204,7 @@
    "ast": 6.0,
    "avg": 41.1,
    "out_team": [],
-   "chance": 0.0955
+   "chance": 0.0954
   },
   {
    "game_id": "401937111",
@@ -218,7 +219,7 @@
    "ast": 5.1,
    "avg": 46.2,
    "out_team": [],
-   "chance": 0.0914
+   "chance": 0.0912
   },
   {
    "game_id": "401937112",
@@ -236,7 +237,7 @@
     "RJ Barrett",
     "Trayce Jackson-Davis"
    ],
-   "chance": 0.0701
+   "chance": 0.07
   },
   {
    "game_id": "401937108",
@@ -284,7 +285,7 @@
     "Damian Lillard",
     "Jrue Holiday"
    ],
-   "chance": 0.0465
+   "chance": 0.0464
   },
   {
    "game_id": "401937117",
@@ -299,7 +300,7 @@
    "ast": 7.1,
    "avg": 38.9,
    "out_team": [],
-   "chance": 0.0455
+   "chance": 0.0454
   },
   {
    "game_id": "401937111",
@@ -317,7 +318,7 @@
     "Norchad Omier",
     "Craig Porter Jr."
    ],
-   "chance": 0.0397
+   "chance": 0.0396
   },
   {
    "game_id": "401938765",
@@ -332,7 +333,7 @@
    "ast": 5.9,
    "avg": 38.6,
    "out_team": [],
-   "chance": 0.0279
+   "chance": 0.0278
   }
  ],
  "record": {

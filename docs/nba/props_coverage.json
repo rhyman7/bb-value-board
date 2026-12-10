@@ -1,10 +1,10 @@
 {
- "written": "2026-12-10T19:37:02Z",
+ "written": "2026-12-10T20:06:13Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
- "board_built": "2026-12-10T16:30:49Z",
- "newest_price": null,
+ "board_built": "2026-12-10T20:02:48Z",
+ "newest_price": "2026-12-10T20:02:48Z",
  "close": "kept",
  "games": [
   {
@@ -12,9 +12,9 @@
    "date": "2026-12-10",
    "label": "DET at PHI",
    "tip": "2026-12-11T00:00:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 13,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 4,
    "picks_closed": 0,
    "close_read": null
   },
@@ -23,9 +23,9 @@
    "date": "2026-12-10",
    "label": "CHI at ORL",
    "tip": "2026-12-11T00:00:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 14,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 5,
    "picks_closed": 0,
    "close_read": null
   },
@@ -34,9 +34,9 @@
    "date": "2026-12-10",
    "label": "NY at CHA",
    "tip": "2026-12-11T00:00:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 13,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 8,
    "picks_closed": 0,
    "close_read": null
   },
@@ -45,9 +45,9 @@
    "date": "2026-12-10",
    "label": "IND at WSH",
    "tip": "2026-12-11T00:00:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 14,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 8,
    "picks_closed": 0,
    "close_read": null
   },
@@ -56,9 +56,9 @@
    "date": "2026-12-10",
    "label": "CLE at MIA",
    "tip": "2026-12-11T00:30:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 11,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 8,
    "picks_closed": 0,
    "close_read": null
   },
@@ -67,9 +67,9 @@
    "date": "2026-12-10",
    "label": "NO at BKN",
    "tip": "2026-12-11T00:30:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 15,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 4,
    "picks_closed": 0,
    "close_read": null
   },
@@ -78,9 +78,9 @@
    "date": "2026-12-10",
    "label": "POR at DAL",
    "tip": "2026-12-11T01:00:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 13,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 3,
    "picks_closed": 0,
    "close_read": null
   },
@@ -89,9 +89,9 @@
    "date": "2026-12-10",
    "label": "TOR at MIL",
    "tip": "2026-12-11T01:00:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 12,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 7,
    "picks_closed": 0,
    "close_read": null
   },
@@ -100,9 +100,9 @@
    "date": "2026-12-10",
    "label": "OKC at PHX",
    "tip": "2026-12-11T02:00:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 13,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 3,
    "picks_closed": 0,
    "close_read": null
   },
