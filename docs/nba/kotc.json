@@ -1,7 +1,340 @@
 {
- "date": "2026-12-09",
- "players": [],
- "games": [],
+ "date": "2026-12-10",
+ "generated": "2026-12-10T16:30:49+00:00",
+ "first_tip": "2026-12-10T19:00:00-05:00",
+ "games": [
+  {
+   "id": "401938680",
+   "away": "DET",
+   "home": "PHI",
+   "tip": "2026-12-10T19:00:00-05:00",
+   "out": {
+    "away": [
+     "Paul Reed",
+     "Cade Cunningham",
+     "Javonte Green"
+    ],
+    "home": [
+     "Jaylen Brown",
+     "Dean Wade"
+    ]
+   }
+  },
+  {
+   "id": "401937108",
+   "away": "CHI",
+   "home": "ORL",
+   "tip": "2026-12-10T19:00:00-05:00",
+   "out": {
+    "away": [],
+    "home": []
+   }
+  },
+  {
+   "id": "401937107",
+   "away": "NY",
+   "home": "CHA",
+   "tip": "2026-12-10T19:00:00-05:00",
+   "out": {
+    "away": [],
+    "home": []
+   }
+  },
+  {
+   "id": "401937109",
+   "away": "IND",
+   "home": "WSH",
+   "tip": "2026-12-10T19:00:00-05:00",
+   "out": {
+    "away": [
+     "Quenton Jackson"
+    ],
+    "home": []
+   }
+  },
+  {
+   "id": "401937111",
+   "away": "CLE",
+   "home": "MIA",
+   "tip": "2026-12-10T19:30:00-05:00",
+   "out": {
+    "away": [
+     "Norchad Omier",
+     "Craig Porter Jr."
+    ],
+    "home": []
+   }
+  },
+  {
+   "id": "401937110",
+   "away": "NO",
+   "home": "BKN",
+   "tip": "2026-12-10T19:30:00-05:00",
+   "out": {
+    "away": [],
+    "home": [
+     "Nolan Traore",
+     "Moritz Wagner"
+    ]
+   }
+  },
+  {
+   "id": "401938765",
+   "away": "POR",
+   "home": "DAL",
+   "tip": "2026-12-10T20:00:00-05:00",
+   "out": {
+    "away": [
+     "Damian Lillard",
+     "Jrue Holiday"
+    ],
+    "home": []
+   }
+  },
+  {
+   "id": "401937112",
+   "away": "TOR",
+   "home": "MIL",
+   "tip": "2026-12-10T20:00:00-05:00",
+   "out": {
+    "away": [
+     "RJ Barrett",
+     "Trayce Jackson-Davis"
+    ],
+    "home": [
+     "Myles Turner"
+    ]
+   }
+  },
+  {
+   "id": "401937113",
+   "away": "OKC",
+   "home": "PHX",
+   "tip": "2026-12-10T21:00:00-05:00",
+   "out": {
+    "away": [],
+    "home": []
+   }
+  },
+  {
+   "id": "401937116",
+   "away": "MIN",
+   "home": "SAC",
+   "tip": "2026-12-10T22:00:00-05:00",
+   "out": {
+    "away": [
+     "LaMelo Ball"
+    ],
+    "home": [
+     "Zach LaVine"
+    ]
+   }
+  },
+  {
+   "id": "401937115",
+   "away": "UTAH",
+   "home": "LAL",
+   "tip": "2026-12-10T22:00:00-05:00",
+   "out": {
+    "away": [
+     "Josh Green",
+     "Svi Mykhailiuk"
+    ],
+    "home": [
+     "Luka Doncic"
+    ]
+   }
+  },
+  {
+   "id": "401937114",
+   "away": "DEN",
+   "home": "GS",
+   "tip": "2026-12-10T22:00:00-05:00",
+   "out": {
+    "away": [
+     "Spencer Jones"
+    ],
+    "home": []
+   }
+  },
+  {
+   "id": "401937117",
+   "away": "HOU",
+   "home": "LAC",
+   "tip": "2026-12-10T22:30:00-05:00",
+   "out": {
+    "away": [],
+    "home": [
+     "Yanic Konan Niederhauser"
+    ]
+   }
+  }
+ ],
+ "median_winning_pra": 62.0,
+ "tie_rate": 0.077,
+ "players": [
+  {
+   "game_id": "401937114",
+   "athlete_id": 3112335,
+   "name": "Nikola Jokic",
+   "team": "DEN",
+   "opp": "GS",
+   "tip": "2026-12-10T22:00:00-05:00",
+   "proj": 46.5,
+   "pts": 25.3,
+   "reb": 11.4,
+   "ast": 9.8,
+   "avg": 44.5,
+   "out_team": [
+    "Spencer Jones"
+   ],
+   "chance": 0.1677
+  },
+  {
+   "game_id": "401937113",
+   "athlete_id": 4278073,
+   "name": "Shai Gilgeous-Alexander",
+   "team": "OKC",
+   "opp": "PHX",
+   "tip": "2026-12-10T21:00:00-05:00",
+   "proj": 42.7,
+   "pts": 32.4,
+   "reb": 4.3,
+   "ast": 6.0,
+   "avg": 41.1,
+   "out_team": [],
+   "chance": 0.0955
+  },
+  {
+   "game_id": "401937111",
+   "athlete_id": 3032977,
+   "name": "Giannis Antetokounmpo",
+   "team": "MIA",
+   "opp": "CLE",
+   "tip": "2026-12-10T19:30:00-05:00",
+   "proj": 42.4,
+   "pts": 27.0,
+   "reb": 10.3,
+   "ast": 5.1,
+   "avg": 46.2,
+   "out_team": [],
+   "chance": 0.0914
+  },
+  {
+   "game_id": "401937112",
+   "athlete_id": 4433134,
+   "name": "Scottie Barnes",
+   "team": "TOR",
+   "opp": "MIL",
+   "tip": "2026-12-10T20:00:00-05:00",
+   "proj": 40.7,
+   "pts": 27.1,
+   "reb": 7.5,
+   "ast": 6.1,
+   "avg": 41.0,
+   "out_team": [
+    "RJ Barrett",
+    "Trayce Jackson-Davis"
+   ],
+   "chance": 0.0701
+  },
+  {
+   "game_id": "401937108",
+   "athlete_id": 4566434,
+   "name": "Franz Wagner",
+   "team": "ORL",
+   "opp": "CHI",
+   "tip": "2026-12-10T19:00:00-05:00",
+   "proj": 39.6,
+   "pts": 26.2,
+   "reb": 6.7,
+   "ast": 6.7,
+   "avg": 40.0,
+   "out_team": [],
+   "chance": 0.0561
+  },
+  {
+   "game_id": "401937109",
+   "athlete_id": 6583,
+   "name": "Anthony Davis",
+   "team": "WSH",
+   "opp": "IND",
+   "tip": "2026-12-10T19:00:00-05:00",
+   "proj": 39.2,
+   "pts": 25.3,
+   "reb": 11.1,
+   "ast": 2.8,
+   "avg": 38.7,
+   "out_team": [],
+   "chance": 0.0527
+  },
+  {
+   "game_id": "401938765",
+   "athlete_id": 4683021,
+   "name": "Deni Avdija",
+   "team": "POR",
+   "opp": "DAL",
+   "tip": "2026-12-10T20:00:00-05:00",
+   "proj": 38.6,
+   "pts": 24.7,
+   "reb": 7.2,
+   "ast": 6.7,
+   "avg": 37.1,
+   "out_team": [
+    "Damian Lillard",
+    "Jrue Holiday"
+   ],
+   "chance": 0.0465
+  },
+  {
+   "game_id": "401937117",
+   "athlete_id": 4871144,
+   "name": "Alperen Sengun",
+   "team": "HOU",
+   "opp": "LAC",
+   "tip": "2026-12-10T22:30:00-05:00",
+   "proj": 38.5,
+   "pts": 22.4,
+   "reb": 9.0,
+   "ast": 7.1,
+   "avg": 38.9,
+   "out_team": [],
+   "chance": 0.0455
+  },
+  {
+   "game_id": "401937111",
+   "athlete_id": 3908809,
+   "name": "Donovan Mitchell",
+   "team": "CLE",
+   "opp": "MIA",
+   "tip": "2026-12-10T19:30:00-05:00",
+   "proj": 37.9,
+   "pts": 27.5,
+   "reb": 4.5,
+   "ast": 5.9,
+   "avg": 35.1,
+   "out_team": [
+    "Norchad Omier",
+    "Craig Porter Jr."
+   ],
+   "chance": 0.0397
+  },
+  {
+   "game_id": "401938765",
+   "athlete_id": 5041939,
+   "name": "Cooper Flagg",
+   "team": "DAL",
+   "opp": "POR",
+   "tip": "2026-12-10T20:00:00-05:00",
+   "proj": 36.2,
+   "pts": 23.8,
+   "reb": 6.5,
+   "ast": 5.9,
+   "avg": 38.6,
+   "out_team": [],
+   "chance": 0.0279
+  }
+ ],
  "record": {
   "nights": 14,
   "top_pick_won": 2.33,
