@@ -6,6 +6,8 @@ function injuryListTime(iso) {
   return (sameDay ? "" : d.toLocaleDateString("en-US", { ...et, weekday: "short" }) + " ") +
     d.toLocaleTimeString("en-US", { ...et, hour: "numeric", minute: "2-digit" }) + " ET";
 }
+// Which list was read (Ryan, Dec 9, 2026): ESPN's is the usual one and is not named; the NBA's official report is.
+function injuryReadNote(feed) { return feed.injurySource === "nba official report" ? "injury report read (the NBA's official report; ESPN's list could not be read)" : "injury report read"; }
 function injuryCarried(feed) { return feed.injuryReport && feed.injurySource === "carried" && !!feed.injuryAsOf; }
 // NBA player projections page: tonight's projections from the feed, the nightly grades, and the
 // backtest. On the NBA page each projection shows the consensus prop line next to it once the
@@ -73,7 +75,7 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     const days = [...new Set(rows.map((r) => r.date))].sort();
     const st = { day: days[0], q: "", key: "points", asc: false, all: false };
     $("#counts").textContent = `${rows.length} players over ${days.length} day${days.length === 1 ? "" : "s"} · ` +
-      (L === "cbb" ? `no college injury report: ${feed.inferredOut != null ? feed.inferredOut + " regulars" : "regulars"} who sat their team's last 2 games are counted out` : injuryCarried(feed) ? `injury list from ${injuryListTime(feed.injuryAsOf)} (could not be re-read)` : feed.injuryReport ? "injury report read" : "injury report not read, so full rosters are assumed");
+      (L === "cbb" ? `no college injury report: ${feed.inferredOut != null ? feed.inferredOut + " regulars" : "regulars"} who sat their team's last 2 games are counted out` : injuryCarried(feed) ? `injury list from ${injuryListTime(feed.injuryAsOf)} (could not be re-read)` : feed.injuryReport ? injuryReadNote(feed) : "injury report not read, so full rosters are assumed");
     const seg = $("#day-seg");
     seg.innerHTML = days.map((d) => `<button type="button" data-day="${d}">${dayLabel(d)}</button>`).join("");
     const head = `<thead><tr><th class="l"><button class="sort" data-k="name">Player</button></th><th class="l"><button class="sort" data-k="team">Game</button></th>` +

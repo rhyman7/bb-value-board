@@ -6,6 +6,8 @@ function injuryListTime(iso) {
   return (sameDay ? "" : d.toLocaleDateString("en-US", { ...et, weekday: "short" }) + " ") +
     d.toLocaleTimeString("en-US", { ...et, hour: "numeric", minute: "2-digit" }) + " ET";
 }
+// Which list was read (Ryan, Dec 9, 2026): ESPN's is the usual one and is not named; the NBA's official report is.
+function injuryReadNote(feed) { return feed.injurySource === "nba official report" ? "injury report read (the NBA's official report; ESPN's list could not be read)" : "injury report read"; }
 function injuryCarried(feed) { return feed.injuryReport && feed.injurySource === "carried" && !!feed.injuryAsOf; }
 // Basketball value board: reads the model feed, the backtest and the opening-line test and draws
 // the page. LEAGUE ("nba" or "cbb") is set by the page. Nothing here is a bet signal: the backtests
@@ -146,7 +148,7 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     const state = { day: upcomingDay || days[days.length - 1] || null, sort: "time", q: "" };
     const withLine = games.filter((g) => g.mkt_spread != null).length;
     const notes = [`${games.length} games over ${days.length} day${days.length === 1 ? "" : "s"}`, `${withLine} with a market line`];
-    if (L === "nba") notes.push(injuryCarried(feed) ? `injury list from ${injuryListTime(feed.injuryAsOf)} (could not be re-read)` : feed.injuryReport ? "injury report read" : "injury report not read, so full rosters are assumed");
+    if (L === "nba") notes.push(injuryCarried(feed) ? `injury list from ${injuryListTime(feed.injuryAsOf)} (could not be re-read)` : feed.injuryReport ? injuryReadNote(feed) : "injury report not read, so full rosters are assumed");
     $("#games-counts").textContent = notes.join(" · ");
     $("#stamp").textContent = "Updated " + new Date(feed.generatedAt).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     if (L === "nba") staleNote(feed);

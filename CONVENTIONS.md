@@ -156,6 +156,8 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 ## Injuries
 
 - The list is ESPN's, then the NBA's official report (`nbamodel/injuryreport.py`).
+  When the official report is the one read, the board and Players page say so: "injury report read (the NBA's
+  official report; ESPN's list could not be read)" (Dec 9, 2026). ESPN's list, the usual case, is not named.
 - **When neither can be read, the board build carries the last list read (Dec 9, 2026; Ryan's
   option C; `injuryreport.for_build`).** Every list a build reads is saved to
   `docs/nba/injuries_last.json` (under `docs/` because the build commits only `docs/`). A build that
