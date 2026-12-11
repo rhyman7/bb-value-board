@@ -15304,3 +15304,65 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-11 00:07,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,pinnacle,spreads,away,12.5,-105,2026-12-11T00:07:00Z
 2026-12-11 00:07,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,pinnacle,spreads,home,-12.5,-111,2026-12-11T00:07:00Z
 2026-12-11 00:07,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,pinnacle,totals,over,147.5,-108,2026-12-11T00:07:00Z
+2026-12-11 00:37,cbb,cc7d5fcf5c26cb9d3b694fbcca6e113d,2026-12-11T00:00:00Z,Coppin St Eagles,Mt. St. Mary's Mountaineers,pinnacle,h2h,home,,208,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,cc7d5fcf5c26cb9d3b694fbcca6e113d,2026-12-11T00:00:00Z,Coppin St Eagles,Mt. St. Mary's Mountaineers,pinnacle,h2h,away,,-260,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,cc7d5fcf5c26cb9d3b694fbcca6e113d,2026-12-11T00:00:00Z,Coppin St Eagles,Mt. St. Mary's Mountaineers,pinnacle,spreads,home,5.0,-109,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,cc7d5fcf5c26cb9d3b694fbcca6e113d,2026-12-11T00:00:00Z,Coppin St Eagles,Mt. St. Mary's Mountaineers,pinnacle,spreads,away,-5.0,-116,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,cc7d5fcf5c26cb9d3b694fbcca6e113d,2026-12-11T00:00:00Z,Coppin St Eagles,Mt. St. Mary's Mountaineers,pinnacle,totals,over,133.5,-109,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,cc7d5fcf5c26cb9d3b694fbcca6e113d,2026-12-11T00:00:00Z,Coppin St Eagles,Mt. St. Mary's Mountaineers,pinnacle,totals,under,133.5,-115,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6cfc245aadc665d8bde91bb99f490f98,2026-12-11T00:00:00Z,Delaware Blue Hens,William & Mary Tribe,pinnacle,h2h,home,,-219,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6cfc245aadc665d8bde91bb99f490f98,2026-12-11T00:00:00Z,Delaware Blue Hens,William & Mary Tribe,pinnacle,h2h,away,,177,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6cfc245aadc665d8bde91bb99f490f98,2026-12-11T00:00:00Z,Delaware Blue Hens,William & Mary Tribe,pinnacle,spreads,home,-4.5,-111,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6cfc245aadc665d8bde91bb99f490f98,2026-12-11T00:00:00Z,Delaware Blue Hens,William & Mary Tribe,pinnacle,spreads,away,4.5,-113,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6cfc245aadc665d8bde91bb99f490f98,2026-12-11T00:00:00Z,Delaware Blue Hens,William & Mary Tribe,pinnacle,totals,over,156.5,-111,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6cfc245aadc665d8bde91bb99f490f98,2026-12-11T00:00:00Z,Delaware Blue Hens,William & Mary Tribe,pinnacle,totals,under,156.5,-113,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,d7044aba4d9de311772232d21adc1c6d,2026-12-11T00:00:00Z,Illinois St Redbirds,Long Beach St 49ers,pinnacle,spreads,home,-21.0,-112,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,d7044aba4d9de311772232d21adc1c6d,2026-12-11T00:00:00Z,Illinois St Redbirds,Long Beach St 49ers,pinnacle,spreads,away,21.0,-112,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,d7044aba4d9de311772232d21adc1c6d,2026-12-11T00:00:00Z,Illinois St Redbirds,Long Beach St 49ers,pinnacle,totals,over,144.0,-109,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,d7044aba4d9de311772232d21adc1c6d,2026-12-11T00:00:00Z,Illinois St Redbirds,Long Beach St 49ers,pinnacle,totals,under,144.0,-115,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,c5131f1a4e61b2edece6b7856fe6b436,2026-12-11T00:00:00Z,Iowa Hawkeyes,Iowa State Cyclones,pinnacle,h2h,home,,124,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,c5131f1a4e61b2edece6b7856fe6b436,2026-12-11T00:00:00Z,Iowa Hawkeyes,Iowa State Cyclones,pinnacle,h2h,away,,-151,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,c5131f1a4e61b2edece6b7856fe6b436,2026-12-11T00:00:00Z,Iowa Hawkeyes,Iowa State Cyclones,pinnacle,spreads,home,2.5,-117,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,c5131f1a4e61b2edece6b7856fe6b436,2026-12-11T00:00:00Z,Iowa Hawkeyes,Iowa State Cyclones,pinnacle,spreads,away,-2.5,-107,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,c5131f1a4e61b2edece6b7856fe6b436,2026-12-11T00:00:00Z,Iowa Hawkeyes,Iowa State Cyclones,pinnacle,totals,over,127.0,-121,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,c5131f1a4e61b2edece6b7856fe6b436,2026-12-11T00:00:00Z,Iowa Hawkeyes,Iowa State Cyclones,pinnacle,totals,under,127.0,-104,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,c47ba9c9849d50bcec7c95d234f5556f,2026-12-11T00:00:00Z,Merrimack Warriors,Vermont Catamounts,pinnacle,h2h,home,,-179,2026-12-11T00:25:42Z
+2026-12-11 00:37,cbb,c47ba9c9849d50bcec7c95d234f5556f,2026-12-11T00:00:00Z,Merrimack Warriors,Vermont Catamounts,pinnacle,h2h,away,,152,2026-12-11T00:25:42Z
+2026-12-11 00:37,cbb,c47ba9c9849d50bcec7c95d234f5556f,2026-12-11T00:00:00Z,Merrimack Warriors,Vermont Catamounts,pinnacle,spreads,home,-3.5,-105,2026-12-11T00:25:42Z
+2026-12-11 00:37,cbb,c47ba9c9849d50bcec7c95d234f5556f,2026-12-11T00:00:00Z,Merrimack Warriors,Vermont Catamounts,pinnacle,spreads,away,3.5,-111,2026-12-11T00:25:42Z
+2026-12-11 00:37,cbb,c47ba9c9849d50bcec7c95d234f5556f,2026-12-11T00:00:00Z,Merrimack Warriors,Vermont Catamounts,pinnacle,totals,over,131.5,-105,2026-12-11T00:25:42Z
+2026-12-11 00:37,cbb,c47ba9c9849d50bcec7c95d234f5556f,2026-12-11T00:00:00Z,Merrimack Warriors,Vermont Catamounts,pinnacle,totals,under,131.5,-111,2026-12-11T00:25:42Z
+2026-12-11 00:37,cbb,074fd7650b4925f14ffd91fff3591d8a,2026-12-11T00:30:00Z,McNeese Cowboys,Southern Miss Golden Eagles,pinnacle,h2h,home,,-801,2026-12-11T00:29:50Z
+2026-12-11 00:37,cbb,074fd7650b4925f14ffd91fff3591d8a,2026-12-11T00:30:00Z,McNeese Cowboys,Southern Miss Golden Eagles,pinnacle,h2h,away,,569,2026-12-11T00:29:50Z
+2026-12-11 00:37,cbb,074fd7650b4925f14ffd91fff3591d8a,2026-12-11T00:30:00Z,McNeese Cowboys,Southern Miss Golden Eagles,pinnacle,spreads,home,-12.0,-110,2026-12-11T00:29:50Z
+2026-12-11 00:37,cbb,074fd7650b4925f14ffd91fff3591d8a,2026-12-11T00:30:00Z,McNeese Cowboys,Southern Miss Golden Eagles,pinnacle,spreads,away,12.0,-106,2026-12-11T00:29:50Z
+2026-12-11 00:37,cbb,074fd7650b4925f14ffd91fff3591d8a,2026-12-11T00:30:00Z,McNeese Cowboys,Southern Miss Golden Eagles,pinnacle,totals,over,148.5,-112,2026-12-11T00:29:50Z
+2026-12-11 00:37,cbb,074fd7650b4925f14ffd91fff3591d8a,2026-12-11T00:30:00Z,McNeese Cowboys,Southern Miss Golden Eagles,pinnacle,totals,under,148.5,-108,2026-12-11T00:29:50Z
+2026-12-11 00:37,cbb,074fd7650b4925f14ffd91fff3591d8a,2026-12-11T00:30:00Z,McNeese Cowboys,Southern Miss Golden Eagles,circasports,totals,over,149.5,-110,2026-12-11T00:29:51Z
+2026-12-11 00:37,cbb,074fd7650b4925f14ffd91fff3591d8a,2026-12-11T00:30:00Z,McNeese Cowboys,Southern Miss Golden Eagles,circasports,totals,under,149.5,-110,2026-12-11T00:29:51Z
+2026-12-11 00:37,cbb,16b1acc06d3c7493818831bfb6267448,2026-12-11T01:00:00Z,Austin Peay Governors,Air Force Falcons,circasports,totals,over,168.5,-110,2026-12-11T00:36:25Z
+2026-12-11 00:37,cbb,16b1acc06d3c7493818831bfb6267448,2026-12-11T01:00:00Z,Austin Peay Governors,Air Force Falcons,circasports,totals,under,168.5,-110,2026-12-11T00:36:25Z
+2026-12-11 00:37,cbb,16b1acc06d3c7493818831bfb6267448,2026-12-11T01:00:00Z,Austin Peay Governors,Air Force Falcons,pinnacle,h2h,away,,273,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,16b1acc06d3c7493818831bfb6267448,2026-12-11T01:00:00Z,Austin Peay Governors,Air Force Falcons,pinnacle,h2h,home,,-335,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,16b1acc06d3c7493818831bfb6267448,2026-12-11T01:00:00Z,Austin Peay Governors,Air Force Falcons,pinnacle,spreads,away,7.5,-105,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,16b1acc06d3c7493818831bfb6267448,2026-12-11T01:00:00Z,Austin Peay Governors,Air Force Falcons,pinnacle,spreads,home,-7.5,-111,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,16b1acc06d3c7493818831bfb6267448,2026-12-11T01:00:00Z,Austin Peay Governors,Air Force Falcons,pinnacle,totals,over,168.0,-118,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,16b1acc06d3c7493818831bfb6267448,2026-12-11T01:00:00Z,Austin Peay Governors,Air Force Falcons,pinnacle,totals,under,168.0,-103,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,e17dfd6791c0bf6bbf7790c53de7e8a8,2026-12-11T01:00:00Z,Howard Bison,Loyola (Chi) Ramblers,pinnacle,h2h,away,,-122,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,pinnacle,h2h,away,,603,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,pinnacle,h2h,home,,-864,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,pinnacle,spreads,away,12.5,-106,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,pinnacle,spreads,home,-12.5,-110,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,pinnacle,totals,over,146.0,-112,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,pinnacle,totals,under,146.0,-108,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,circasports,h2h,away,,565,2026-12-11T00:36:25Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,circasports,h2h,home,,-780,2026-12-11T00:36:25Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,circasports,spreads,away,12.5,-110,2026-12-11T00:36:25Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,circasports,spreads,home,-12.5,-110,2026-12-11T00:36:25Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,circasports,totals,over,146.0,-110,2026-12-11T00:36:25Z
+2026-12-11 00:37,cbb,6eb259ed76d97a5e5d263f4400819556,2026-12-11T01:00:00Z,Rice Owls,Nicholls St Colonels,circasports,totals,under,146.0,-110,2026-12-11T00:36:25Z
+2026-12-11 00:37,cbb,a528f019105cba71fb6a67d56709ce62,2026-12-11T02:00:00Z,Idaho State Bengals,CSU Fullerton Titans,pinnacle,h2h,away,,-109,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,a528f019105cba71fb6a67d56709ce62,2026-12-11T02:00:00Z,Idaho State Bengals,CSU Fullerton Titans,pinnacle,h2h,home,,-107,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,a528f019105cba71fb6a67d56709ce62,2026-12-11T02:00:00Z,Idaho State Bengals,CSU Fullerton Titans,pinnacle,spreads,away,1.0,-114,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,a528f019105cba71fb6a67d56709ce62,2026-12-11T02:00:00Z,Idaho State Bengals,CSU Fullerton Titans,pinnacle,totals,over,167.0,-106,2026-12-11T00:36:58Z
+2026-12-11 00:37,cbb,a528f019105cba71fb6a67d56709ce62,2026-12-11T02:00:00Z,Idaho State Bengals,CSU Fullerton Titans,pinnacle,totals,under,167.0,-114,2026-12-11T00:36:58Z
