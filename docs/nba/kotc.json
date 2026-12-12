@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "generated": "2026-12-12T16:30:46+00:00",
+ "generated": "2026-12-12T20:33:29+00:00",
  "first_tip": "2026-12-12T17:00:00-05:00",
  "games": [
   {
@@ -48,7 +48,9 @@
    "home": "CLE",
    "tip": "2026-12-12T20:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Draymond Green"
+    ],
     "home": [
      "Norchad Omier"
     ]
@@ -63,7 +65,9 @@
     "away": [
      "Miles McBride"
     ],
-    "home": []
+    "home": [
+     "Pelle Larsson"
+    ]
    }
   },
   {
@@ -111,8 +115,25 @@
   }
  ],
  "median_winning_pra": 59.0,
- "tie_rate": 0.073,
+ "tie_rate": 0.072,
  "players": [
+  {
+   "game_id": "401910094",
+   "athlete_id": 3032977,
+   "name": "Giannis Antetokounmpo",
+   "team": "MIA",
+   "opp": "NY",
+   "tip": "2026-12-12T20:30:00-05:00",
+   "proj": 43.6,
+   "pts": 27.4,
+   "reb": 10.9,
+   "ast": 5.3,
+   "avg": 45.6,
+   "out_team": [
+    "Pelle Larsson"
+   ],
+   "chance": 0.1546
+  },
   {
    "game_id": "401910096",
    "athlete_id": 3112335,
@@ -128,22 +149,7 @@
    "out_team": [
     "Spencer Jones"
    ],
-   "chance": 0.1571
-  },
-  {
-   "game_id": "401910094",
-   "athlete_id": 3032977,
-   "name": "Giannis Antetokounmpo",
-   "team": "MIA",
-   "opp": "NY",
-   "tip": "2026-12-12T20:30:00-05:00",
-   "proj": 41.8,
-   "pts": 26.2,
-   "reb": 10.5,
-   "ast": 5.1,
-   "avg": 45.6,
-   "out_team": [],
-   "chance": 0.123
+   "chance": 0.1506
   },
   {
    "game_id": "401910094",
@@ -160,7 +166,7 @@
    "out_team": [
     "Miles McBride"
    ],
-   "chance": 0.0995
+   "chance": 0.0949
   },
   {
    "game_id": "401910094",
@@ -177,7 +183,7 @@
    "out_team": [
     "Miles McBride"
    ],
-   "chance": 0.0657
+   "chance": 0.0624
   },
   {
    "game_id": "401910092",
@@ -192,7 +198,7 @@
    "ast": 6.6,
    "avg": 39.8,
    "out_team": [],
-   "chance": 0.0641
+   "chance": 0.0611
   },
   {
    "game_id": "401910097",
@@ -210,7 +216,7 @@
     "Damian Lillard",
     "Jrue Holiday"
    ],
-   "chance": 0.0626
+   "chance": 0.0597
   },
   {
    "game_id": "401910097",
@@ -228,7 +234,7 @@
     "Luguentz Dort",
     "CJ McCollum"
    ],
-   "chance": 0.05
+   "chance": 0.0475
   },
   {
    "game_id": "401910091",
@@ -243,7 +249,7 @@
    "ast": 2.8,
    "avg": 38.5,
    "out_team": [],
-   "chance": 0.0479
+   "chance": 0.0455
   },
   {
    "game_id": "401910096",
@@ -260,7 +266,7 @@
    "out_team": [
     "Spencer Jones"
    ],
-   "chance": 0.0422
+   "chance": 0.0402
   },
   {
    "game_id": "401910093",
@@ -277,7 +283,7 @@
    "out_team": [
     "Norchad Omier"
    ],
-   "chance": 0.0304
+   "chance": 0.0287
   }
  ],
  "record": {
