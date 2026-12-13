@@ -1,7 +1,25 @@
 {
  "generated": "2026-12-13",
- "read_at": "2026-12-13T18:07:01+00:00",
- "tonight": [],
+ "read_at": "2026-12-13T18:37:01+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-13T18:37:01+00:00",
+   "game_id": "401910098",
+   "home": "Brooklyn Nets",
+   "away": "Boston Celtics",
+   "minutes_to_tip": 82,
+   "side": "away",
+   "team": "Boston Celtics",
+   "spread": -7.5,
+   "price": -105,
+   "book": "DraftKings",
+   "pin_spread": 8.5,
+   "pin_home_price": -107,
+   "pin_away_price": -105,
+   "fair": 0.53,
+   "ev": 0.034
+  }
+ ],
  "record": {
   "bets": 7,
   "w": 1,
