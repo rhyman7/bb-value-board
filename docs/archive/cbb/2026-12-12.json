@@ -1883,13 +1883,13 @@
    "model_win_prob": null,
    "win_prob_from": null,
    "projection": 2.0,
-   "mkt_spread": 4.5,
+   "mkt_spread": 3.5,
    "mkt_total": 167.5,
-   "mkt_ml_home": -192.0,
-   "mkt_ml_away": 158.0,
-   "frozenAt": "2026-12-12T17:33-05:00",
+   "mkt_ml_home": -182.0,
+   "mkt_ml_away": 150.0,
+   "frozenAt": "2026-12-12T22:04-05:00",
    "frozenBy": "build",
-   "builtAt": "2026-12-12T22:33:22+00:00"
+   "builtAt": "2026-12-13T03:04:29+00:00"
   },
   "401929007": {
    "id": "401929007",
@@ -1908,9 +1908,9 @@
    "mkt_total": 136.5,
    "mkt_ml_home": -700.0,
    "mkt_ml_away": 519.0,
-   "frozenAt": "2026-12-12T17:33-05:00",
+   "frozenAt": "2026-12-12T22:04-05:00",
    "frozenBy": "build",
-   "builtAt": "2026-12-12T22:33:22+00:00"
+   "builtAt": "2026-12-13T03:04:29+00:00"
   }
  }
 }
