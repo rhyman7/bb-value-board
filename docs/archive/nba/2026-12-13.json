@@ -8,19 +8,19 @@
    "away": "BOS",
    "home": "BKN",
    "neutral": null,
-   "margin": -12.6,
-   "total": 218.3,
+   "margin": -11.8,
+   "total": 217.8,
    "win_prob": 0.229,
-   "model_win_prob": 0.142,
+   "model_win_prob": 0.156,
    "win_prob_from": "market",
    "projection": -8.5,
    "mkt_spread": -8.5,
-   "mkt_total": 211.5,
+   "mkt_total": 212.5,
    "mkt_ml_home": 261.0,
    "mkt_ml_away": -324.0,
-   "frozenAt": "2026-12-13T10:02-05:00",
+   "frozenAt": "2026-12-13T11:29-05:00",
    "frozenBy": "build",
-   "builtAt": "2026-12-13T15:03:09+00:00"
+   "builtAt": "2026-12-13T16:30:08+00:00"
   },
   "401910099": {
    "id": "401910099",
@@ -31,17 +31,17 @@
    "neutral": null,
    "margin": 5.0,
    "total": 226.5,
-   "win_prob": 0.687,
+   "win_prob": 0.655,
    "model_win_prob": 0.671,
    "win_prob_from": "market",
-   "projection": 5.5,
-   "mkt_spread": 5.5,
+   "projection": 4.5,
+   "mkt_spread": 4.5,
    "mkt_total": 222.5,
    "mkt_ml_home": -197.0,
    "mkt_ml_away": 164.0,
-   "frozenAt": "2026-12-13T10:02-05:00",
+   "frozenAt": "2026-12-13T11:29-05:00",
    "frozenBy": "build",
-   "builtAt": "2026-12-13T15:03:09+00:00"
+   "builtAt": "2026-12-13T16:30:08+00:00"
   },
   "401910100": {
    "id": "401910100",
@@ -60,9 +60,9 @@
    "mkt_total": 218.5,
    "mkt_ml_home": -121.0,
    "mkt_ml_away": 103.0,
-   "frozenAt": "2026-12-13T10:02-05:00",
+   "frozenAt": "2026-12-13T11:29-05:00",
    "frozenBy": "build",
-   "builtAt": "2026-12-13T15:03:09+00:00"
+   "builtAt": "2026-12-13T16:30:08+00:00"
   },
   "401910101": {
    "id": "401910101",
@@ -81,9 +81,9 @@
    "mkt_total": 226.5,
    "mkt_ml_home": 343.0,
    "mkt_ml_away": -440.0,
-   "frozenAt": "2026-12-13T10:02-05:00",
+   "frozenAt": "2026-12-13T11:29-05:00",
    "frozenBy": "build",
-   "builtAt": "2026-12-13T15:03:09+00:00"
+   "builtAt": "2026-12-13T16:30:08+00:00"
   },
   "401910102": {
    "id": "401910102",
@@ -102,9 +102,9 @@
    "mkt_total": 220.5,
    "mkt_ml_home": -279.0,
    "mkt_ml_away": 228.0,
-   "frozenAt": "2026-12-13T10:02-05:00",
+   "frozenAt": "2026-12-13T11:29-05:00",
    "frozenBy": "build",
-   "builtAt": "2026-12-13T15:03:09+00:00"
+   "builtAt": "2026-12-13T16:30:08+00:00"
   },
   "401910103": {
    "id": "401910103",
@@ -123,9 +123,9 @@
    "mkt_total": 231.5,
    "mkt_ml_home": 150.0,
    "mkt_ml_away": -179.0,
-   "frozenAt": "2026-12-13T10:02-05:00",
+   "frozenAt": "2026-12-13T11:29-05:00",
    "frozenBy": "build",
-   "builtAt": "2026-12-13T15:03:09+00:00"
+   "builtAt": "2026-12-13T16:30:08+00:00"
   }
  }
 }
