@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "generated": "2026-12-14T16:31:34+00:00",
+ "generated": "2026-12-14T22:31:21+00:00",
  "first_tip": "2026-12-14T19:00:00-05:00",
  "games": [
   {
@@ -25,6 +25,7 @@
    "tip": "2026-12-14T19:00:00-05:00",
    "out": {
     "away": [
+     "RJ Barrett",
      "Trayce Jackson-Davis"
     ],
     "home": []
@@ -41,7 +42,9 @@
      "Moritz Wagner"
     ],
     "home": [
-     "Cade Cunningham"
+     "Cade Cunningham",
+     "Paul Reed",
+     "Javonte Green"
     ]
    }
   },
@@ -52,7 +55,11 @@
    "tip": "2026-12-14T19:30:00-05:00",
    "out": {
     "away": [],
-    "home": []
+    "home": [
+     "Jayson Tatum",
+     "Mitchell Robinson",
+     "Payton Pritchard"
+    ]
    }
   },
   {
@@ -75,7 +82,8 @@
    "tip": "2026-12-14T20:00:00-05:00",
    "out": {
     "away": [
-     "Kasparas Jakucionis",
+     "Kyle Kuzma",
+     "Jaime Jaquez Jr.",
      "Myles Turner"
     ],
     "home": []
@@ -100,7 +108,9 @@
     "away": [
      "Miles McBride"
     ],
-    "home": []
+    "home": [
+     "Fred VanVleet"
+    ]
    }
   },
   {
@@ -110,7 +120,8 @@
    "tip": "2026-12-14T21:00:00-05:00",
    "out": {
     "away": [
-     "LaMelo Ball"
+     "LaMelo Ball",
+     "Terrence Shannon Jr."
     ],
     "home": [
      "Josh Green"
@@ -148,8 +159,8 @@
    }
   }
  ],
- "median_winning_pra": 59.0,
- "tie_rate": 0.075,
+ "median_winning_pra": 58.0,
+ "tie_rate": 0.076,
  "players": [
   {
    "game_id": "401910108",
@@ -164,22 +175,7 @@
    "ast": 5.6,
    "avg": 45.7,
    "out_team": [],
-   "chance": 0.2316
-  },
-  {
-   "game_id": "401910107",
-   "athlete_id": 4065648,
-   "name": "Jayson Tatum",
-   "team": "BOS",
-   "opp": "WSH",
-   "tip": "2026-12-14T19:30:00-05:00",
-   "proj": 42.4,
-   "pts": 26.7,
-   "reb": 8.6,
-   "ast": 7.1,
-   "avg": 40.7,
-   "out_team": [],
-   "chance": 0.1302
+   "chance": 0.2453
   },
   {
    "game_id": "401910109",
@@ -194,7 +190,7 @@
    "ast": 6.7,
    "avg": 38.7,
    "out_team": [],
-   "chance": 0.0829
+   "chance": 0.0888
   },
   {
    "game_id": "401910104",
@@ -203,15 +199,16 @@
    "team": "TOR",
    "opp": "CHA",
    "tip": "2026-12-14T19:00:00-05:00",
-   "proj": 37.3,
-   "pts": 24.9,
-   "reb": 6.6,
-   "ast": 5.8,
+   "proj": 38.2,
+   "pts": 25.4,
+   "reb": 6.8,
+   "ast": 6.0,
    "avg": 41.4,
    "out_team": [
+    "RJ Barrett",
     "Trayce Jackson-Davis"
    ],
-   "chance": 0.0553
+   "chance": 0.069
   },
   {
    "game_id": "401910111",
@@ -228,7 +225,7 @@
    "out_team": [
     "Miles McBride"
    ],
-   "chance": 0.0479
+   "chance": 0.0515
   },
   {
    "game_id": "401910114",
@@ -245,7 +242,24 @@
    "out_team": [
     "Luka Doncic"
    ],
-   "chance": 0.0447
+   "chance": 0.0486
+  },
+  {
+   "game_id": "401910111",
+   "athlete_id": 4871144,
+   "name": "Alperen Sengun",
+   "team": "HOU",
+   "opp": "NY",
+   "tip": "2026-12-14T20:30:00-05:00",
+   "proj": 36.0,
+   "pts": 20.3,
+   "reb": 8.6,
+   "ast": 7.1,
+   "avg": 38.9,
+   "out_team": [
+    "Fred VanVleet"
+   ],
+   "chance": 0.046
   },
   {
    "game_id": "401910111",
@@ -262,22 +276,22 @@
    "out_team": [
     "Miles McBride"
    ],
-   "chance": 0.0325
+   "chance": 0.0365
   },
   {
-   "game_id": "401910111",
-   "athlete_id": 4871144,
-   "name": "Alperen Sengun",
-   "team": "HOU",
-   "opp": "NY",
-   "tip": "2026-12-14T20:30:00-05:00",
+   "game_id": "401910107",
+   "athlete_id": 6583,
+   "name": "Anthony Davis",
+   "team": "WSH",
+   "opp": "BOS",
+   "tip": "2026-12-14T19:30:00-05:00",
    "proj": 34.5,
-   "pts": 19.4,
-   "reb": 8.2,
-   "ast": 6.9,
-   "avg": 38.9,
+   "pts": 21.5,
+   "reb": 10.4,
+   "ast": 2.6,
+   "avg": 37.9,
    "out_team": [],
-   "chance": 0.0313
+   "chance": 0.0347
   },
   {
    "game_id": "401910112",
@@ -294,22 +308,26 @@
    "out_team": [
     "Luke Kennard"
    ],
-   "chance": 0.031
+   "chance": 0.0325
   },
   {
-   "game_id": "401910107",
-   "athlete_id": 6583,
-   "name": "Anthony Davis",
-   "team": "WSH",
-   "opp": "BOS",
-   "tip": "2026-12-14T19:30:00-05:00",
-   "proj": 34.5,
-   "pts": 21.5,
-   "reb": 10.4,
-   "ast": 2.6,
-   "avg": 37.9,
-   "out_team": [],
-   "chance": 0.0307
+   "game_id": "401910109",
+   "athlete_id": 4395725,
+   "name": "Tyler Herro",
+   "team": "MIL",
+   "opp": "DAL",
+   "tip": "2026-12-14T20:00:00-05:00",
+   "proj": 33.1,
+   "pts": 23.2,
+   "reb": 4.8,
+   "ast": 5.1,
+   "avg": 30.6,
+   "out_team": [
+    "Kyle Kuzma",
+    "Jaime Jaquez Jr.",
+    "Myles Turner"
+   ],
+   "chance": 0.0237
   }
  ],
  "record": {
