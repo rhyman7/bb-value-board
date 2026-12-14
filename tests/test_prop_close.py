@@ -104,3 +104,32 @@ def test_grade_writes_the_clv_block(tmp_path, monkeypatch):
     import datetime as dt
     d = proppicks.grade(2027, dt.date(2026, 12, 5), [])
     assert d["clv"]["picks"] == 2 and d["clv"]["with_close"] == 1 and d["clv"]["vs_pinnacle"]["n"] == 1
+
+
+# ---- fix H20 (Dec 14, 2026): no re-pick once a game is inside its close window or closed ----------
+
+def test_frozen_games_inside_the_window_tipped_or_closed(tmp_path):
+    from datetime import datetime, timedelta, timezone
+    from nbamodel import prop_close
+    now = datetime(2026, 12, 6, 2, 31, tzinfo=timezone.utc)
+    tips = {"near": now + timedelta(minutes=22), "edge": now + timedelta(minutes=35),
+            "later": now + timedelta(minutes=90), "gone": now - timedelta(minutes=5), "closed": now + timedelta(hours=2)}
+    closes = tmp_path / "closes.csv"
+    closes.write_text("closed_at,date,game_id\n2026-12-06T01:00:00+00:00,2026-12-05,closed\n2026-12-05T01:00:00+00:00,2026-12-04,later\n")
+    assert prop_close.frozen_games("2026-12-05", tips, now, closes) == {"near", "edge", "gone", "closed"}
+
+
+def test_log_keeps_the_picks_of_frozen_games(tmp_path, monkeypatch):
+    from datetime import date
+    import pandas as pd
+    from nbamodel import proppicks
+    monkeypatch.setattr(proppicks, "LOG", tmp_path / "picks.csv")
+    day = date(2026, 12, 5)
+    row = lambda g, name, line: {"date": day.isoformat(), "game_id": g, "athlete_id": 1, "name": name, "team": "POR",
+                                 "opp": "MEM", "stat": "points", "side": "under", "line": line, "price": -110,
+                                 "book": "DraftKings", "chance": 0.55, "edge": 0.04}
+    proppicks.log(day, [row("g1", "Scoot Henderson", 15.5), row("g2", "Ja Morant", 22.5)], {"g1", "g2"})
+    # a later build re-picks both games; g1 is inside its close window
+    proppicks.log(day, [row("g1", "Scoot Henderson", 16.5), row("g2", "Ja Morant", 23.5)], {"g1", "g2"}, frozen={"g1"})
+    lp = pd.read_csv(proppicks.LOG, dtype={"game_id": str})
+    assert set(zip(lp.game_id, lp.line)) == {("g1", 15.5), ("g2", 23.5)}

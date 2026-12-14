@@ -183,6 +183,19 @@ def _key(p) -> tuple:
     return (p["date"], str(p["game_id"]), str(p["athlete_id"]), p["stat"], p["side"], float(p["line"]))
 
 
+def frozen_games(day: str, tips: dict, now: datetime, path: Path | None = None) -> set[str]:
+    """Games whose prop picks must not be replaced any more (fix H20, Dec 14, 2026): tipping within
+    CLOSE_MINUTES or already tipped (tips: game id -> tip time, timezone-aware), or with a close row
+    for `day`. Before this a build could re-pick a game after its close was read, leaving the close
+    row with no pick (4 rows, Dec 5)."""
+    out = {str(g) for g, t in tips.items() if t is not None and (t - now).total_seconds() <= CLOSE_MINUTES * 60}
+    path = path or CLOSES
+    if path.exists():
+        c = pd.read_csv(path, dtype={"game_id": str}, usecols=["date", "game_id"])
+        out |= set(c.game_id[c.date == day])
+    return out
+
+
 def open_picks(day: str, game_ids, closed: set) -> pd.DataFrame:
     """Today's picks for these games that have no close row yet."""
     if not proppicks.LOG.exists():

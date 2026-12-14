@@ -210,11 +210,20 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   same rule (`watchdog.py --gate`) and does nothing when no slot needs it, so a cron GitHub starts
   hours late builds nothing at 2 AM. A build started by hand, the Watchdog or the backstop always
   runs. If ESPN can't be read, only the two daily slots are watched.
-- **The pre-tip loop runs whenever a game is near, not only in the evening (fix C5).** It starts
-  after any successful build if a game (NBA or college) tips before its end time plus 3.5 hours
-  (`watchdog.py --loop-due`), and each 30-minute step works only when a game tips within 3.5 hours.
-  Afternoon games now get injury re-reads, props reads and Past nights freezes like evening ones.
-  A loop still ends by 11:30 PM ET or after 5 h 40 min; the next build's loop waits in the queue.
+- **The pre-tip loop runs whenever a game is near, not only in the evening (fix C5; corrected by
+  fix H20, Dec 14, 2026).** C5 started it after any successful build, but GitHub sends no
+  `workflow_run` event for a build the Watchdog started (the Actions token). So from Dec 5 to Dec 14
+  none of the Watchdog's 38 builds started a loop. With GitHub's crons hours late, Dec 7 and Dec 11-14
+  had no evening loop, and 304 of 432 NBA prop picks got no close. **Since H20 the Watchdog starts the
+  loop itself** (`watchdog.loop_decide`):
+  - when an NBA or college game tips within 3.5 hours and no loop is queued or running;
+  - up to 60 minutes before a running loop reaches its cap, when games still tip after that, it queues
+    the next one (it starts the moment the first ends);
+  - while a game tips within 3.5 hours it checks at least every 30 minutes.
+  A loop does its work only when a game tips within 3.5 hours (`watchdog.py --loop-due`). It ends by
+  11:30 PM ET or after 5 h 40 min, and since H20 as soon as no game tips before its end time plus
+  3.5 hours, so a late cron loop doesn't hold the concurrency group. The `workflow_run` trigger and the
+  00:50 UTC cron stay as backups.
 - **Prop lines are read within six hours of tip** (`oddsapi.props.WINDOW_HOURS`); the pre-tip loop
   starts a build when a game is within three hours of tip with no line logged
   (`scripts/props_backstop.py`), after its own props read (below) has failed.
@@ -250,8 +259,16 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   picks, roughly 500-1,000 a month. `python -m nbamodel.prop_close [since]` prints coverage. A pick
   made after its game's close read gets its own read on the next run before tip; after tip there is
   no close. Nothing here changes a pick, a chance or a page.
-- **A build and the pre-tip loop can clash** on the same files: the build settles it with
-  `scripts/resolve_clash.py`; the loop starts again from the build's commit. Each file has one rule
+- **A game's prop picks stop changing in its last 35 minutes (fix H20, Dec 14, 2026).** Once a game
+  tips within `prop_close.CLOSE_MINUTES` (35), has tipped, or has a close row for the day
+  (`prop_close.frozen_games`), a build or a pre-tip props read keeps its logged picks and drops new
+  ones (`proppicks.log(..., frozen)`). Before this a build could re-pick a game after its close was
+  read, leaving the close row with no pick (4 rows, Dec 5).
+- **A build and the pre-tip loop can clash** on the same files. Both sides settle it with
+  `scripts/resolve_clash.py`: the build as is, and the loop with `--loop` (fix H20; the sides swap,
+  and the rules stay the same). The loop then pushes. Only if the clash can't be settled does the loop
+  start again from the build's commit and redo the run, which loses that run's Circa rows. Each file
+  has one rule
   (`RULES` in the script; fix H19, Dec 14, 2026, review finding bb F-03):
   - **nights** (`docs/archive/<league>/<date>.json`): both copies merged, newer snapshot per game.
   - **union**, the append-only logs (`docs/lines/circa/*.csv`, `nba_pretip.csv`, `nba_sharp.csv`,

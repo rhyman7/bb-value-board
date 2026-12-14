@@ -131,7 +131,8 @@ def test_watchdog_opens_tip_slot_at_its_time_and_sleeps_until_then():
     tips = [et(12), et(18)]
     assert W.open_slot(et(10), tips) == et(10)                 # tip slots have no 20-minute grace
     assert W.open_slot(et(11, 35), tips) == et(11, 7)                 # then the 11:07 anchor
-    assert W.next_sleep(et(9), tips) == (60 + 1) * 60         # wake at 10:00, plus a minute
+    assert W.next_sleep(et(8), tips) == (30 + 1) * 60         # wake at 8:30 (the noon game enters the loop's window), plus a minute
+    assert W.next_sleep(et(9), tips) == 30 * 60               # a game within 3.5 h: every 30 minutes (H20)
     assert W.open_slot(et(16, 5), tips) == et(16)
 
 
@@ -197,3 +198,40 @@ def test_coverage_alert_once_for_a_game_that_tipped_without_prop_lines():   # fi
     assert len(a) == 1 and "PHI at ATL" in a[0]
     assert W.coverage_alerts(cov, tip + timedelta(minutes=5), tip + timedelta(minutes=40)) == []
     assert W.coverage_alerts(None, tip, tip) == []
+
+
+# ---- the pre-tip loop (fix H20, Dec 14, 2026) -----------------------------------------------------
+
+def lrun(status, started=None, d=14):
+    r = {"status": status, "created_at": (started or u(0, d=d)).isoformat().replace("+00:00", "Z")}
+    if started:
+        r["run_started_at"] = r["created_at"]
+    return r
+
+
+def test_watchdog_starts_the_loop_when_a_game_is_near_and_none_runs():
+    now = u(22, 40, d=14)                                      # Dec 14, 5:40 PM ET: 7 PM tips, no loop (as it was)
+    tips = [u(0, 0, d=15), u(3, 0, d=15)]
+    start, why = W.loop_decide([lrun("completed", u(14, 56, d=14))], tips, now)
+    assert start and "no loop is running" in why
+    assert W.loop_decide([], [u(5, 0, d=15)], now)[0] is False                 # nothing within 3.5 h
+    assert W.loop_decide([lrun("queued")], tips, now)[0] is False
+
+
+def test_watchdog_queues_the_next_loop_before_the_running_one_hits_its_cap():
+    # Dec 10: a loop that started 14:53 UTC stops at its cap, 20:33; games at 0:00-3:00 UTC still to come
+    running = lrun("in_progress", u(14, 53, d=10))
+    assert W.loop_end(running) == u(20, 33, d=10)
+    tips = [u(19, 0, d=10), u(0, 0, d=11), u(3, 0, d=11)]
+    assert W.loop_decide([running], tips, u(18, 0, d=10))[0] is False          # 2.5 h left: nothing yet
+    start, why = W.loop_decide([running], tips, u(19, 40, d=10))
+    assert start and "queued the next" in why
+    # an evening loop runs to 04:30 UTC (11:30 PM ET): nothing queued for games it covers
+    eve = lrun("in_progress", u(23, 0, d=10))
+    assert W.loop_end(eve) == u(4, 30, d=11)
+    assert W.loop_decide([eve], [u(3, 0, d=11)], u(3, 45, d=11))[0] is False
+
+
+def test_watchdog_wakes_every_half_hour_while_games_are_near():
+    assert W.next_sleep(u(20, 10, d=14), [u(0, 0, d=15)]) == (20 + 1) * 60    # the game enters the window at 20:30
+    assert W.next_sleep(u(20, 30, d=14), [u(23, 30, d=14)]) == 30 * 60        # within 3.5 h, no slot open

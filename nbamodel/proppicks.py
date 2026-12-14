@@ -107,12 +107,18 @@ def picks(day, todays):
     return sorted(rows, key=lambda x: -x["edge"])
 
 
-def log(day, rows, game_ids):
-    """Replace the picks for the games in this run (all still to tip); picks for other games stay."""
+def log(day, rows, game_ids, frozen=frozenset()):
+    """Replace the picks for the games in this run (all still to tip); picks for other games stay.
+    `frozen` (fix H20, Dec 14, 2026; prop_close.frozen_games): games inside their close window or
+    already closed keep the picks they have, and new rows for them are dropped, so a close row
+    never loses its pick."""
+    frozen = {str(g) for g in frozen}
+    replace = {str(g) for g in game_ids} - frozen
+    rows = [r for r in rows if str(r["game_id"]) not in frozen]
     new = pd.DataFrame(rows, columns=COLS)
     if LOG.exists():
         old = pd.read_csv(LOG, dtype={"game_id": str})
-        old = old[~((old.date == day.isoformat()) & old.game_id.isin({str(g) for g in game_ids}))]
+        old = old[~((old.date == day.isoformat()) & old.game_id.isin(replace))]
         new = pd.concat([old, new], ignore_index=True)
     LOG.parent.mkdir(parents=True, exist_ok=True)
     new.to_csv(LOG, index=False)

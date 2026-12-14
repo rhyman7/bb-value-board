@@ -87,7 +87,7 @@ def test_a_real_rebase_clash_keeps_the_loops_rows(tmp_path, monkeypatch):
     _git(repo, "checkout", "-q", "build")
     assert _git(repo, "rebase", "main").returncode != 0            # the clash
     monkeypatch.setattr(rc, "ROOT", repo)
-    assert rc.main() == 0
+    assert rc.main([]) == 0
     assert _git(repo, "rebase", "--continue").returncode == 0
     rows = f.read_text().splitlines()
     assert rows == ["fetched_at,league,event_id,book,price", "1,nba,a,pinnacle,-110", "2,nba,b,pinnacle,-120",
@@ -131,6 +131,34 @@ def test_a_real_crlf_clash_keeps_bytes(tmp_path, monkeypatch):
     _git(repo, "checkout", "-q", "build")
     assert _git(repo, "rebase", "main").returncode != 0
     monkeypatch.setattr(rc, "ROOT", repo)
-    rc.main()
+    rc.main([])
     assert _git(repo, "rebase", "--continue").returncode == 0
     assert f.read_bytes() == (base + "2,cbb,b,pinnacle,-120\r\n3,cbb,d,pinnacle,-130\r\n").encode()
+
+
+def test_the_loops_own_clash_keeps_both_sides_rows(tmp_path, monkeypatch):
+    """Fix H20: the pre-tip loop's rebase onto a build's commit (sides swapped) runs the same rules:
+    the Circa log keeps both sides' rows; a rebuilt file (the feed) takes the build's copy."""
+    repo = tmp_path / "r"
+    f = repo / "docs" / "lines" / "circa" / "nba_2026-12.csv"
+    feed = repo / "docs" / "feed" / "nba.json"
+    f.parent.mkdir(parents=True); feed.parent.mkdir(parents=True)
+    if _git(repo.parent, "init", "-q", "-b", "main", str(repo)).returncode:
+        pytest.skip("git not available")
+    _git(repo, "config", "core.autocrlf", "false")
+    base = HEAD.replace("\n", "\r\n") + "1,nba,a,pinnacle,-110\r\n"
+    f.write_bytes(base.encode()); feed.write_text('{"v": 0}')
+    _git(repo, "add", "-A"); _git(repo, "commit", "-qm", "base")
+    _git(repo, "checkout", "-qb", "loop")
+    f.write_bytes((base + "2,nba,b,pinnacle,-120\r\n").encode()); feed.write_text('{"v": "loop"}')
+    _git(repo, "commit", "-qam", "Pre-tip update")
+    _git(repo, "checkout", "-q", "main")
+    f.write_bytes((base + "3,nba,d,pinnacle,-130\r\n").encode()); feed.write_text('{"v": "build"}')
+    _git(repo, "commit", "-qam", "Board update")
+    _git(repo, "checkout", "-q", "loop")
+    assert _git(repo, "rebase", "main").returncode != 0
+    monkeypatch.setattr(rc, "ROOT", repo)
+    assert rc.main(["--loop"]) == 0
+    assert _git(repo, "rebase", "--continue").returncode == 0
+    assert f.read_bytes() == (base + "2,nba,b,pinnacle,-120\r\n3,nba,d,pinnacle,-130\r\n").encode()
+    assert feed.read_text() == '{"v": "build"}'
