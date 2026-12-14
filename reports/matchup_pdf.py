@@ -454,22 +454,36 @@ def build(lg: str, day: str | None = None, dash_src: str | None = None, out_dir:
         except Exception:
             pp = None
         picks = (pp or {}).get("tonight") if pp and pp.get("generated") == day else None
-        story += [Spacer(1, 10), Paragraph("Prop picks", S["h2"])]
+        # decision H-D4 (Dec 13, 2026; fix H-D4a): "Tracked props (not picks)" until pp["status"] is "picks"
+        tracked = not pp or pp.get("status") != "picks"
+        story += [Spacer(1, 10), Paragraph("Tracked props (not picks)" if tracked else "Prop picks", S["h2"])]
         if picks:
             sname = {"threes": "3-pointers"}
+            last = (lambda p: f"{100 * p['market_chance']:.0f}%") if tracked else (lambda p: f"+{100 * p['edge']:.1f}%")
             story.append(ranked_table([[i, f"<b>{p['name']}</b> ({p['team']})", f"vs {p['opp']}",
                                         f"<b>{p['side'].title()} {p['line']:g}</b> {sname.get(p['stat'], p['stat'])}",
                                         f"{'+' if p['price'] > 0 else ''}{p['price']} {p.get('book') or ''}",
-                                        f"{100 * p['chance']:.0f}%", f"+{100 * p['edge']:.1f}%"]
+                                        f"{100 * p['chance']:.0f}%", last(p)]
                                        for i, p in enumerate(picks[:20], 1)],
-                                      ["#", "Player", "Opp", "Bet", "Best price", "Chance", "Edge"],
+                                      ["#", "Player", "Opp", "Side" if tracked else "Bet", "Best price",
+                                       "Blend" if tracked else "Chance", "Market" if tracked else "Edge"],
                                       [W * 0.05, W * 0.25, W * 0.09, W * 0.24, W * 0.19, W * 0.09, W * 0.09]))
             more = f" Showing the top 20 of {len(picks)}." if len(picks) > 20 else ""
-            story.append(Paragraph("Chance = 30% model, 70% market (no vig); a pick needs a 3%+ edge at the best "
-                                   "US-regulated price. On past props this method broke even, so these are tracked, "
-                                   "not proven. Record on the NBA board." + more, S["small"]))
+            if tracked:
+                rl = (pp or {}).get("release") or {}
+                close = (f" At your books' price they have closed {abs(rl['mean_pts']):.1f} points "
+                         f"{'worse' if rl['mean_pts'] < 0 else 'better'} than Pinnacle's close ({rl['n']} with a close)."
+                         if rl.get("n") else "")
+                story.append(Paragraph("Blend = 30% model, 70% market (no vig); listed when it sits 3%+ above the best "
+                                       "US-regulated price. Tracked, not picks." + close + " Record on the NBA board." + more,
+                                       S["small"]))
+            else:
+                story.append(Paragraph("Chance = 30% model, 70% market (no vig); a pick needs a 3%+ edge at the best "
+                                       "US-regulated price. On past props this method broke even, so these are tracked, "
+                                       "not proven. Record on the NBA board." + more, S["small"]))
         else:
-            story.append(Paragraph("Prop picks post on the late-afternoon update, once prop lines are read.", S["small"]))
+            story.append(Paragraph(("Tracked props" if tracked else "Prop picks")
+                                   + " post on the late-afternoon update, once prop lines are read.", S["small"]))
 
     # per-game sections
     story.append(PageBreak())

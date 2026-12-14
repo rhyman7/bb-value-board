@@ -11,7 +11,11 @@ even, +0.1% +/- 2.6% over 1,541 bets. So these are tracked, not proven.
 Logged to docs/lines/nba_prop_picks.csv (a later run the same day replaces that day's picks) and
 graded every morning into docs/nba/prop_picks.json with tonight's list. Closing prices are read by
 the pre-tip loop (nbamodel/prop_close.py, fix B6) into docs/lines/nba_prop_closes.csv; the record's
-`clv` block summarises them (no page shows it yet).
+`clv` block summarises them.
+
+Since Dec 13, 2026 (decision H-D4, fix H-D4a) the page shows them as "Tracked props", not picks:
+`status` is "tracked" until `release_stat` (CLV at his books' price against Pinnacle, game-clustered)
+is above 0 by 1 SE on RELEASE_N+ picks with a close; then "picks", and the pick layout returns.
 """
 from __future__ import annotations
 
@@ -115,6 +119,33 @@ def log(day, rows, game_ids):
     return len(rows)
 
 
+# Decision H-D4 (Dec 13, 2026, Ryan; fix H-D4a): the picks close about 2 points of chance worse than
+# Pinnacle at his books' price, so they are shown as "Tracked props", not picks, until this is met:
+# CLV at his books' price against Pinnacle's no-vig close (clv_pin_my), clustered by game, above 0
+# by at least 1 standard error over RELEASE_N or more picks with a close. Set before more data came in.
+RELEASE_N = 100
+RELEASE_RULE = ("Shown as picks again only when, at DraftKings, FanDuel or Kalshi's price, they beat Pinnacle's "
+                "closing price by more than 1 standard error over 100 or more picks with a close.")
+
+
+def release_stat(j: pd.DataFrame) -> dict:
+    """j: logged picks joined to their close rows. Mean and game-clustered SE of clv_pin_my, in points."""
+    v = j[j["clv_pin_my"].notna()] if "clv_pin_my" in j else j.iloc[0:0]
+    n = len(v)
+    out = {"n": int(n), "need": RELEASE_N, "rule": RELEASE_RULE, "mean_pts": None, "se_pts": None, "beat_pct": None,
+           "released": False}
+    if not n:
+        return out
+    g = v.groupby(v["game_id"].astype(str))["clv_pin_my"].agg(["sum", "count"])
+    mu = float(g["sum"].sum() / n)
+    G = len(g)
+    se = float(np.sqrt(G / (G - 1) * ((g["sum"] - mu * g["count"]) ** 2).sum()) / n) if G > 1 else None
+    out.update(mean_pts=round(100 * mu, 2), se_pts=round(100 * se, 2) if se is not None else None,
+               beat_pct=round(100 * float((v["clv_pin_my"] > 0).mean()), 1),
+               released=bool(n >= RELEASE_N and se is not None and mu - se > 0))
+    return out
+
+
 def _record(x):
     n = len(x)
     if not n:
@@ -135,7 +166,7 @@ def grade(season, day, tonight):
     tonight = [{k: (None if isinstance(v, float) and np.isnan(v) else v) for k, v in r.items()} for r in tonight]
     out = {"generated": day.isoformat(), "tonight": tonight, "record": None, "min_edge": params()[2], "my_books": list(MY_BOOKS),
            "method": "Blend = 30% model + 70% market (no vig, power method); a pick needs a 3%+ claimed edge at the best US-regulated price.",
-           "backtest": BACKTEST_NOTE}
+           "backtest": BACKTEST_NOTE, "status": "tracked", "release": release_stat(pd.DataFrame())}
     if LOG.exists():
         lg = pd.read_csv(LOG, dtype={"game_id": str})
         b = NBA.box(season, refresh=False)
@@ -163,6 +194,8 @@ def grade(season, day, tonight):
             if len(j):
                 out["clv"] = {"picks": int(len(lg)), "with_close": int(len(j)), "since": str(c.date.min()),
                               **prop_close.summary(j)}
+                out["release"] = release_stat(j)
+                out["status"] = "picks" if out["release"]["released"] else "tracked"
     except Exception as e:
         print("prop picks CLV not summarised:", repr(e))
     OUT.write_text(json.dumps(out, indent=1, allow_nan=False, default=float))

@@ -209,7 +209,18 @@ line, Ryan's book, Pinnacle (line, prices, no-vig chance) and the US books' medi
 line, one row per pick in `docs/lines/nba_prop_closes.csv`, with CLV in points of chance (no-vig close
 minus the chance the pick's price needed). The morning grade summarises it in `docs/nba/prop_picks.json`
 (`clv`: mean, standard error and share that beat the close, against Pinnacle and the books, plus the
-same-book price move). No page shows it yet; picks before Dec 5 have no close and are not backfilled.
+same-book price move). Since Dec 13, 2026 the page shows it (see below); picks before Dec 5 have no close
+and are not backfilled.
+
+**NBA prop picks shown as "Tracked props" (decision H-D4, fix H-D4a, Dec 13, 2026).** Through Dec 12
+the picks were 413-424 (−27.75 units, −3.3% ± 4.1%), and at DraftKings, FanDuel or Kalshi's price they
+closed 2.35 ± 0.26 points of chance worse than Pinnacle's no-vig close (86 picks, game-clustered; beat it
+9%), overs and unders alike. So the board shows them as tracked props: no "Claimed edge" headline, the
+market's chance beside the blend, the closing-price result in the note and record, and "Tracked props
+(not picks)" in the matchup PDF. Everything behind them is unchanged and still logged. They show as picks
+again only when `proppicks.release_stat` (CLV at his books' price, game-clustered) is above 0 by 1 SE
+on 100+ picks with a close (`status` in `docs/nba/prop_picks.json`). Decision: CFB/NFL Model Project doc
+`claude/fix-decisions.md`, H-D4.
 
 **Small fixes from the outside review (Dec 3, 2026; `tests/test_small_fixes.py`, `tests/test_proppicks.py`).**
 - **Vig on the prop picks is removed by the power method** (`proppicks.no_vig_power`, as football does):
@@ -447,7 +458,7 @@ plain. **Screen only, and print is unchanged**: both boards were printed and com
   the gap in words, who is out, and the situational tags.
 - **King of the Court** shows each player's chance as a bar (the table prints). The **Not proven** note
   and the record stay.
-- **Prop picks** are cards with **Blend**, Price and **Claimed edge** (`edge`), the model and market
+- **Prop picks** (shown as **Tracked props** while `status` is "tracked", decision H-D4: Blend, Market and Price, no claimed edge) are cards with **Blend**, Price and **Claimed edge** (`edge`), the model and market
   chances that make up the blend, and the season record with a **Not proven** tag; the table prints. (Until
   Dec 3, 2026 the cards said True prob, Fair odds and EV per $1; see "NBA prop picks: labels and books".)
 - Sharp-price spreads, team ratings, model record, the opening-line test and softer markets fold under

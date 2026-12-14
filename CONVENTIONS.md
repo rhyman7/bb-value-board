@@ -149,6 +149,17 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   still shows its total.
 - **Prop picks are labelled as a blend with a claimed edge**, never "true probability" or "EV",
   while the blend has not beaten the market's own number.
+- **NBA prop picks are shown as "Tracked props", not picks (decision H-D4, Dec 13, 2026; fix H-D4a).**
+  At Ryan's books' price they closed 2.35 ± 0.26 points of chance worse than Pinnacle's close (86 picks,
+  game-clustered, beat it 9%). While `prop_picks.json` `status` is "tracked": heading and bar link
+  "Tracked props"; cards dashed and muted with Blend / Market / Price, no "Claimed edge", and a
+  "Tracked, not a pick" tag; the section note and record give the closing-price result
+  (`clv.vs_pinnacle`, `release`); the matchup PDF section is "Tracked props (not picks)" with a Market
+  column instead of Edge. Logging, grading, closes, the blend, the 3% bar and the books are unchanged.
+  **Release rule, set before more data:** `proppicks.release_stat` (CLV at his books' price against
+  Pinnacle, `clv_pin_my`, clustered by game) above 0 by at least 1 SE on `RELEASE_N` = 100+ picks with a
+  close sets `status` to "picks" at the morning grade, and today's pick layout returns with no code
+  change; if it falls back, they are tracked again. Don't change the rule after seeing the numbers.
 - **Matchup grades are labelled "Descriptive only"** on the Best / Toughest list (`docs/nba/matchups.html`),
   never as a prediction or a pick, while live cards show no measurable link to results (Dec 3 review:
   correlation about 0 ± 0.07 on 820 cards; fix A7, Dec 4, 2026).
