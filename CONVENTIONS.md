@@ -251,9 +251,22 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   made after its game's close read gets its own read on the next run before tip; after tip there is
   no close. Nothing here changes a pick, a chance or a page.
 - **A build and the pre-tip loop can clash** on the same files: the build settles it with
-  `scripts/resolve_clash.py` (newer snapshot per game, else the build's copy); the loop starts
-  again from the build's commit. A new file either one writes goes in that script's rules and in
-  the loop's `FILES` list in `pretip.yml`.
+  `scripts/resolve_clash.py`; the loop starts again from the build's commit. Each file has one rule
+  (`RULES` in the script; fix H19, Dec 14, 2026, review finding bb F-03):
+  - **nights** (`docs/archive/<league>/<date>.json`): both copies merged, newer snapshot per game.
+  - **union**, the append-only logs (`docs/lines/circa/*.csv`, `nba_pretip.csv`, `nba_sharp.csv`,
+    `nba_props_reads.csv`, `nba_soft.csv`, `nba_prop_closes.csv`): every row of both copies, a row
+    both hold once; the loop's rows first, then the build's new rows, each in the order written.
+    Before H19 these took the build's copy, which deleted the loop's new rows: Circa lost 89 NBA and
+    331 college rows on Dec 6, 9 and 12, 2026, and `nba_soft.csv` 1 row on Dec 12.
+  - **keyed**, logs where a later run replaces a game's rows (`nba_prop_picks.csv` by date and game,
+    `docs/players/*_log.csv` by game): the build's rows per key, except keys only the loop changed
+    since the base, which keep the loop's. Replaced rows never come back.
+  - **build**, files rebuilt whole (`docs/feed/nba.json`, `docs/nba/sharp.json`, `prop_picks.json`,
+    `props_coverage.json`): the build's copy.
+  A file with no rule takes the build's copy and the script names it. A new file either one writes
+  goes in `RULES` and in the loop's `FILES` list in `pretip.yml` (a test checks every `FILES` entry
+  has a rule).
 - **A build that can't load an input stops** once the season is under way (`nbamodel/guard.py`):
   nothing is committed, the last board stays live and the Action shows red. A stale but correct
   board beats a fresh one built without an input.

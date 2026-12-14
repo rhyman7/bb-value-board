@@ -1,0 +1,101 @@
+"""The clash resolver keeps both sides' rows of an append-only log (fix H19, Dec 14, 2026; review
+finding bb F-03). Before H19 it took the build's copy, which deleted the rows the pre-tip loop had
+just appended (Circa logs on Dec 6, 9 and 12, 2026)."""
+import importlib.util
+import os
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("resolve_clash", ROOT / "scripts" / "resolve_clash.py")
+rc = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(rc)
+
+HEAD = "fetched_at,league,event_id,book,price\n"
+
+
+def test_every_pretip_file_has_a_rule():
+    wf = (ROOT / ".github" / "workflows" / "pretip.yml").read_text()
+    files = re.search(r'FILES="([^"]+)"', wf).group(1).split()
+    examples = {"docs/lines/circa": "docs/lines/circa/nba_2026-12.csv",
+                "docs/archive/nba": "docs/archive/nba/2026-12-14.json",
+                "docs/archive/cbb": "docs/archive/cbb/2026-12-14.json"}
+    for f in files:
+        assert rc.rule_for(examples.get(f, f))[0] is not None, f
+
+
+def test_union_keeps_both_sides_rows_once():
+    base = HEAD + "1,nba,a,pinnacle,-110\n"
+    loop = base + "2,nba,b,pinnacle,-120\n2,nba,c,circa,+100\n"
+    build = base + "3,nba,d,pinnacle,-130\n2,nba,b,pinnacle,-120\n"     # one row the loop also wrote
+    out = rc.merge_union(loop, build).splitlines()
+    assert out == ["fetched_at,league,event_id,book,price", "1,nba,a,pinnacle,-110", "2,nba,b,pinnacle,-120",
+                   "2,nba,c,circa,+100", "3,nba,d,pinnacle,-130"]
+
+
+def test_union_with_a_new_column_on_one_side():
+    loop = HEAD + "2,nba,b,pinnacle,-120\n"
+    build = "fetched_at,league,event_id,book,price,limit\n3,nba,d,pinnacle,-130,500\n"
+    out = rc.merge_union(loop, build).splitlines()
+    assert out[0] == "fetched_at,league,event_id,book,price,limit"
+    assert "2,nba,b,pinnacle,-120," in out and "3,nba,d,pinnacle,-130,500" in out
+
+
+def test_keyed_takes_the_loops_rows_only_where_the_build_left_them():
+    h = "date,game_id,name,side\n"
+    base = h + "d1,g1,A,over\nd1,g2,B,over\n"
+    loop = h + "d1,g1,A,over\nd1,g2,B2,under\nd1,g3,C,over\n"    # re-picked g2, added g3
+    build = h + "d1,g1,A1,under\nd1,g2,B,over\nd1,g4,D,over\n"   # re-picked g1, left g2, added g4
+    out = rc.merge_keyed(base, loop, build, ("date", "game_id")).splitlines()[1:]
+    assert out == ["d1,g1,A1,under", "d1,g2,B2,under", "d1,g4,D,over", "d1,g3,C,over"]
+    # a key both changed keeps the build's rows; the replaced rows never come back
+    loop2 = h + "d1,g1,A9,over\nd1,g2,B,over\n"
+    out2 = rc.merge_keyed(base, loop2, build, ("date", "game_id"))
+    assert "A9" not in out2 and "d1,g1,A1,under" in out2 and "d1,g1,A,over" not in out2
+
+
+def test_build_rule_and_unlisted_files_take_the_builds_copy():
+    assert rc.settle("docs/feed/nba.json", "{}", '{"a": 1}', '{"a": 2}')[0] is None
+    text, what = rc.settle("docs/new_thing.json", "{}", "{}", "{}")
+    assert text is None and "NO RULE" in what
+
+
+def _git(repo, *a):
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+               GIT_COMMITTER_EMAIL="t@t", GIT_EDITOR="true")
+    return subprocess.run(["git", *a], cwd=repo, env=env, capture_output=True, text=True)
+
+
+def test_a_real_rebase_clash_keeps_the_loops_rows(tmp_path, monkeypatch):
+    """Two divergent copies of a Circa log, settled the way update-nba.yml does it."""
+    repo = tmp_path / "r"
+    f = repo / "docs" / "lines" / "circa" / "nba_2026-12.csv"
+    f.parent.mkdir(parents=True)
+    if _git(repo.parent, "init", "-q", "-b", "main", str(repo)).returncode:
+        pytest.skip("git not available")
+    f.write_text(HEAD + "1,nba,a,pinnacle,-110\n")
+    _git(repo, "add", "-A"); _git(repo, "commit", "-qm", "base")
+    _git(repo, "checkout", "-qb", "build")
+    f.write_text(f.read_text() + "3,nba,d,pinnacle,-130\n")
+    _git(repo, "commit", "-qam", "Board update")
+    _git(repo, "checkout", "-q", "main")
+    f.write_text(f.read_text() + "2,nba,b,pinnacle,-120\n2,nba,c,circa,+100\n")
+    _git(repo, "commit", "-qam", "Pre-tip update")
+    _git(repo, "checkout", "-q", "build")
+    assert _git(repo, "rebase", "main").returncode != 0            # the clash
+    monkeypatch.setattr(rc, "ROOT", repo)
+    assert rc.main() == 0
+    assert _git(repo, "rebase", "--continue").returncode == 0
+    rows = f.read_text().splitlines()
+    assert rows == ["fetched_at,league,event_id,book,price", "1,nba,a,pinnacle,-110", "2,nba,b,pinnacle,-120",
+                    "2,nba,c,circa,+100", "3,nba,d,pinnacle,-130"]
+
+
+def test_union_keeps_a_row_one_copy_holds_twice():
+    loop = HEAD + "1,nba,a,pinnacle,-110\n2,nba,b,pinnacle,-120\n2,nba,b,pinnacle,-120\n"
+    build = HEAD + "1,nba,a,pinnacle,-110\n3,nba,d,pinnacle,-130\n"
+    out = rc.merge_union(loop, build).splitlines()[1:]
+    assert out == ["1,nba,a,pinnacle,-110", "2,nba,b,pinnacle,-120", "2,nba,b,pinnacle,-120", "3,nba,d,pinnacle,-130"]
