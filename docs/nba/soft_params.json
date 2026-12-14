@@ -1,20 +1,20 @@
 {
  "fitted_on": "2021-2027",
- "games": 7569,
+ "games": 7603,
  "holdout_margin_mae": {
-  "scaled_model": 8.8,
-  "half_of_full": 8.81
+  "scaled_model": 8.82,
+  "half_of_full": 8.82
  },
  "margin": [
-  -0.020696044396341644,
-  0.5757292144484762
+  -0.015792006199094728,
+  0.5751882309545195
  ],
  "holdout_total_mae": {
-  "scaled_model": 9.69,
-  "half_of_full": 9.69
+  "scaled_model": 9.67,
+  "half_of_full": 9.67
  },
  "total": [
-  15.478980927904608,
-  0.4323669982165235
+  15.472746041521487,
+  0.43238676167190454
  ]
 }
