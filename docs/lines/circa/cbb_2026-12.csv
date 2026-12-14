@@ -21140,3 +21140,37 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-14 15:37,cbb,ade0901d6061c1bd87c96db1f08147af,2026-12-14T16:00:00Z,Sacred Heart Pioneers,Queens University Royals,circasports,h2h,home,,210,2026-12-14T15:36:56Z
 2026-12-14 15:37,cbb,ade0901d6061c1bd87c96db1f08147af,2026-12-14T16:00:00Z,Sacred Heart Pioneers,Queens University Royals,circasports,totals,over,164.5,-110,2026-12-14T15:36:56Z
 2026-12-14 15:37,cbb,ade0901d6061c1bd87c96db1f08147af,2026-12-14T16:00:00Z,Sacred Heart Pioneers,Queens University Royals,circasports,totals,under,164.5,-110,2026-12-14T15:36:56Z
+2026-12-14 16:41,cbb,88205a7c65a254c1bbb2729cd125dc05,2026-12-15T00:00:00Z,Tenn-Martin Skyhawks,Northwestern St Demons,circasports,totals,over,132.5,-110,2026-12-14T16:41:45Z
+2026-12-14 16:41,cbb,88205a7c65a254c1bbb2729cd125dc05,2026-12-15T00:00:00Z,Tenn-Martin Skyhawks,Northwestern St Demons,circasports,totals,under,132.5,-110,2026-12-14T16:41:45Z
+2026-12-14 16:41,cbb,961eb66f4e44f40fb414036958624ee0,2026-12-15T00:30:00Z,Belmont Bruins,Charleston Cougars,pinnacle,h2h,home,,-107,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,961eb66f4e44f40fb414036958624ee0,2026-12-15T00:30:00Z,Belmont Bruins,Charleston Cougars,pinnacle,h2h,away,,-109,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,961eb66f4e44f40fb414036958624ee0,2026-12-15T00:30:00Z,Belmont Bruins,Charleston Cougars,pinnacle,spreads,home,1.0,-113,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,961eb66f4e44f40fb414036958624ee0,2026-12-15T00:30:00Z,Belmont Bruins,Charleston Cougars,pinnacle,spreads,away,-1.0,-103,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,961eb66f4e44f40fb414036958624ee0,2026-12-15T00:30:00Z,Belmont Bruins,Charleston Cougars,pinnacle,totals,over,153.0,-104,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,961eb66f4e44f40fb414036958624ee0,2026-12-15T00:30:00Z,Belmont Bruins,Charleston Cougars,pinnacle,totals,under,153.0,-116,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,89593ae8eeeffb9c47ef5f8b672514f8,2026-12-15T02:00:00Z,UC Davis Aggies,Cal Baptist Lancers,pinnacle,h2h,away,,120,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,89593ae8eeeffb9c47ef5f8b672514f8,2026-12-15T02:00:00Z,UC Davis Aggies,Cal Baptist Lancers,pinnacle,h2h,home,,-141,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,89593ae8eeeffb9c47ef5f8b672514f8,2026-12-15T02:00:00Z,UC Davis Aggies,Cal Baptist Lancers,pinnacle,spreads,away,3.0,-119,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,89593ae8eeeffb9c47ef5f8b672514f8,2026-12-15T02:00:00Z,UC Davis Aggies,Cal Baptist Lancers,pinnacle,spreads,home,-3.0,102,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,89593ae8eeeffb9c47ef5f8b672514f8,2026-12-15T02:00:00Z,UC Davis Aggies,Cal Baptist Lancers,pinnacle,totals,over,142.5,-111,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,89593ae8eeeffb9c47ef5f8b672514f8,2026-12-15T02:00:00Z,UC Davis Aggies,Cal Baptist Lancers,pinnacle,totals,under,142.5,-109,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,72ba8af4650cc37abe168217149f248b,2026-12-15T02:00:00Z,Utah Tech Trailblazers,Denver Pioneers,pinnacle,h2h,away,,114,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,72ba8af4650cc37abe168217149f248b,2026-12-15T02:00:00Z,Utah Tech Trailblazers,Denver Pioneers,pinnacle,h2h,home,,-133,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,72ba8af4650cc37abe168217149f248b,2026-12-15T02:00:00Z,Utah Tech Trailblazers,Denver Pioneers,pinnacle,spreads,away,2.5,-118,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,72ba8af4650cc37abe168217149f248b,2026-12-15T02:00:00Z,Utah Tech Trailblazers,Denver Pioneers,pinnacle,spreads,home,-2.5,101,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,72ba8af4650cc37abe168217149f248b,2026-12-15T02:00:00Z,Utah Tech Trailblazers,Denver Pioneers,pinnacle,totals,over,146.0,-110,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,72ba8af4650cc37abe168217149f248b,2026-12-15T02:00:00Z,Utah Tech Trailblazers,Denver Pioneers,pinnacle,totals,under,146.0,-110,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,8967de45fc89cfc8d5ee0ef7321f96b4,2026-12-15T02:00:00Z,Santa Clara Broncos,McNeese Cowboys,circasports,totals,over,153.0,-110,2026-12-14T16:41:45Z
+2026-12-14 16:41,cbb,8967de45fc89cfc8d5ee0ef7321f96b4,2026-12-15T02:00:00Z,Santa Clara Broncos,McNeese Cowboys,circasports,totals,under,153.0,-110,2026-12-14T16:41:45Z
+2026-12-14 16:41,cbb,8fc026fa8e872d36f2492b3fd25d326c,2026-12-15T03:00:00Z,Oregon St Beavers,Arizona St Sun Devils,pinnacle,h2h,away,,-108,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,8fc026fa8e872d36f2492b3fd25d326c,2026-12-15T03:00:00Z,Oregon St Beavers,Arizona St Sun Devils,pinnacle,h2h,home,,-108,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,8fc026fa8e872d36f2492b3fd25d326c,2026-12-15T03:00:00Z,Oregon St Beavers,Arizona St Sun Devils,pinnacle,spreads,away,-1.0,-103,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,8fc026fa8e872d36f2492b3fd25d326c,2026-12-15T03:00:00Z,Oregon St Beavers,Arizona St Sun Devils,pinnacle,spreads,home,1.0,-113,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,8fc026fa8e872d36f2492b3fd25d326c,2026-12-15T03:00:00Z,Oregon St Beavers,Arizona St Sun Devils,pinnacle,totals,over,155.0,-108,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,8fc026fa8e872d36f2492b3fd25d326c,2026-12-15T03:00:00Z,Oregon St Beavers,Arizona St Sun Devils,pinnacle,totals,under,155.0,-112,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,3a614ea3edcbd2d15557dd51c88f13d1,2026-12-15T03:00:00Z,Stanford Cardinal,N Colorado Bears,circasports,totals,over,140.5,-110,2026-12-14T16:41:45Z
+2026-12-14 16:41,cbb,3a614ea3edcbd2d15557dd51c88f13d1,2026-12-15T03:00:00Z,Stanford Cardinal,N Colorado Bears,circasports,totals,under,140.5,-110,2026-12-14T16:41:45Z
+2026-12-14 16:41,cbb,3a614ea3edcbd2d15557dd51c88f13d1,2026-12-15T03:00:00Z,Stanford Cardinal,N Colorado Bears,pinnacle,spreads,away,21.5,-106,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,3a614ea3edcbd2d15557dd51c88f13d1,2026-12-15T03:00:00Z,Stanford Cardinal,N Colorado Bears,pinnacle,spreads,home,-21.5,-110,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,3a614ea3edcbd2d15557dd51c88f13d1,2026-12-15T03:00:00Z,Stanford Cardinal,N Colorado Bears,pinnacle,totals,over,140.5,-105,2026-12-14T16:41:44Z
+2026-12-14 16:41,cbb,3a614ea3edcbd2d15557dd51c88f13d1,2026-12-15T03:00:00Z,Stanford Cardinal,N Colorado Bears,pinnacle,totals,under,140.5,-115,2026-12-14T16:41:44Z

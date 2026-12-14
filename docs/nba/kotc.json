@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "generated": "2026-12-14T14:04:35+00:00",
+ "generated": "2026-12-14T16:31:34+00:00",
  "first_tip": "2026-12-14T19:00:00-05:00",
  "games": [
   {
@@ -25,8 +25,7 @@
    "tip": "2026-12-14T19:00:00-05:00",
    "out": {
     "away": [
-     "Trayce Jackson-Davis",
-     "Collin Murray-Boyles"
+     "Trayce Jackson-Davis"
     ],
     "home": []
    }
@@ -39,13 +38,10 @@
    "out": {
     "away": [
      "Nolan Traore",
-     "Moritz Wagner",
-     "Grant Nelson"
+     "Moritz Wagner"
     ],
     "home": [
-     "Cade Cunningham",
-     "Paul Reed",
-     "Javonte Green"
+     "Cade Cunningham"
     ]
    }
   },
@@ -56,11 +52,7 @@
    "tip": "2026-12-14T19:30:00-05:00",
    "out": {
     "away": [],
-    "home": [
-     "Neemias Queta",
-     "Payton Pritchard",
-     "Paul George"
-    ]
+    "home": []
    }
   },
   {
@@ -83,6 +75,7 @@
    "tip": "2026-12-14T20:00:00-05:00",
    "out": {
     "away": [
+     "Kasparas Jakucionis",
      "Myles Turner"
     ],
     "home": []
@@ -95,9 +88,7 @@
    "tip": "2026-12-14T20:00:00-05:00",
    "out": {
     "away": [],
-    "home": [
-     "Norman Powell"
-    ]
+    "home": []
    }
   },
   {
@@ -157,28 +148,9 @@
    }
   }
  ],
- "median_winning_pra": 60.0,
- "tie_rate": 0.068,
+ "median_winning_pra": 59.0,
+ "tie_rate": 0.075,
  "players": [
-  {
-   "game_id": "401910107",
-   "athlete_id": 4065648,
-   "name": "Jayson Tatum",
-   "team": "BOS",
-   "opp": "WSH",
-   "tip": "2026-12-14T19:30:00-05:00",
-   "proj": 48.8,
-   "pts": 30.8,
-   "reb": 9.9,
-   "ast": 8.1,
-   "avg": 40.7,
-   "out_team": [
-    "Neemias Queta",
-    "Payton Pritchard",
-    "Paul George"
-   ],
-   "chance": 0.2595
-  },
   {
    "game_id": "401910108",
    "athlete_id": 3032977,
@@ -192,7 +164,22 @@
    "ast": 5.6,
    "avg": 45.7,
    "out_team": [],
-   "chance": 0.203
+   "chance": 0.2316
+  },
+  {
+   "game_id": "401910107",
+   "athlete_id": 4065648,
+   "name": "Jayson Tatum",
+   "team": "BOS",
+   "opp": "WSH",
+   "tip": "2026-12-14T19:30:00-05:00",
+   "proj": 42.4,
+   "pts": 26.7,
+   "reb": 8.6,
+   "ast": 7.1,
+   "avg": 40.7,
+   "out_team": [],
+   "chance": 0.1302
   },
   {
    "game_id": "401910109",
@@ -207,7 +194,7 @@
    "ast": 6.7,
    "avg": 38.7,
    "out_team": [],
-   "chance": 0.0699
+   "chance": 0.0829
   },
   {
    "game_id": "401910104",
@@ -216,16 +203,15 @@
    "team": "TOR",
    "opp": "CHA",
    "tip": "2026-12-14T19:00:00-05:00",
-   "proj": 38.2,
-   "pts": 25.4,
-   "reb": 6.8,
-   "ast": 6.0,
+   "proj": 37.3,
+   "pts": 24.9,
+   "reb": 6.6,
+   "ast": 5.8,
    "avg": 41.4,
    "out_team": [
-    "Trayce Jackson-Davis",
-    "Collin Murray-Boyles"
+    "Trayce Jackson-Davis"
    ],
-   "chance": 0.0551
+   "chance": 0.0553
   },
   {
    "game_id": "401910111",
@@ -242,7 +228,7 @@
    "out_team": [
     "Miles McBride"
    ],
-   "chance": 0.0398
+   "chance": 0.0479
   },
   {
    "game_id": "401910114",
@@ -259,7 +245,7 @@
    "out_team": [
     "Luka Doncic"
    ],
-   "chance": 0.0379
+   "chance": 0.0447
   },
   {
    "game_id": "401910111",
@@ -276,7 +262,7 @@
    "out_team": [
     "Miles McBride"
    ],
-   "chance": 0.0272
+   "chance": 0.0325
   },
   {
    "game_id": "401910111",
@@ -291,7 +277,7 @@
    "ast": 6.9,
    "avg": 38.9,
    "out_team": [],
-   "chance": 0.0257
+   "chance": 0.0313
   },
   {
    "game_id": "401910112",
@@ -308,7 +294,7 @@
    "out_team": [
     "Luke Kennard"
    ],
-   "chance": 0.0251
+   "chance": 0.031
   },
   {
    "game_id": "401910107",
@@ -323,7 +309,7 @@
    "ast": 2.6,
    "avg": 37.9,
    "out_team": [],
-   "chance": 0.025
+   "chance": 0.0307
   }
  ],
  "record": {
