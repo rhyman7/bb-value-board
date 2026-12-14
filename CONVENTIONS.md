@@ -264,7 +264,8 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
     since the base, which keep the loop's. Replaced rows never come back.
   - **build**, files rebuilt whole (`docs/feed/nba.json`, `docs/nba/sharp.json`, `prop_picks.json`,
     `props_coverage.json`): the build's copy.
-  A file with no rule takes the build's copy and the script names it. A new file either one writes
+  Merged files keep their bytes, line endings included (the Circa logs end lines with `\r\n`; fix
+  H19b). A file with no rule takes the build's copy and the script names it. A new file either one writes
   goes in `RULES` and in the loop's `FILES` list in `pretip.yml` (a test checks every `FILES` entry
   has a rule).
 - **A build that can't load an input stops** once the season is under way (`nbamodel/guard.py`):

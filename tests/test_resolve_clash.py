@@ -99,3 +99,38 @@ def test_union_keeps_a_row_one_copy_holds_twice():
     build = HEAD + "1,nba,a,pinnacle,-110\n3,nba,d,pinnacle,-130\n"
     out = rc.merge_union(loop, build).splitlines()[1:]
     assert out == ["1,nba,a,pinnacle,-110", "2,nba,b,pinnacle,-120", "2,nba,b,pinnacle,-120", "3,nba,d,pinnacle,-130"]
+
+
+def test_line_endings_are_kept_byte_for_byte():
+    """The Circa logs end lines with \\r\\n (csv.writer); a merge must not rewrite every line (H19b)."""
+    for p in [*sorted((ROOT / "docs" / "lines").glob("*.csv")), *sorted((ROOT / "docs" / "lines" / "circa").glob("*.csv"))]:
+        t = p.read_bytes().decode("utf-8")
+        if rc.merge_union(t, t) != t:                     # no assert diff: these files are large
+            pytest.fail(f"{p.name}: a merge with itself changed its bytes")
+    crlf = HEAD.replace("\n", "\r\n")
+    loop = crlf + "2,nba,b,pinnacle,-120\r\n"
+    build = crlf + "3,nba,d,pinnacle,-130\r\n"
+    assert rc.merge_union(loop, build) == crlf + "2,nba,b,pinnacle,-120\r\n3,nba,d,pinnacle,-130\r\n"
+    h = "date,game_id,name\r\n"
+    assert rc.merge_keyed(h, h + "d1,g1,A\r\n", h + "d1,g2,B\r\n", ("date", "game_id")) == h + "d1,g2,B\r\nd1,g1,A\r\n"
+
+
+def test_a_real_crlf_clash_keeps_bytes(tmp_path, monkeypatch):
+    repo = tmp_path / "r"
+    f = repo / "docs" / "lines" / "circa" / "cbb_2026-12.csv"
+    f.parent.mkdir(parents=True)
+    if _git(repo.parent, "init", "-q", "-b", "main", str(repo)).returncode:
+        pytest.skip("git not available")
+    _git(repo, "config", "core.autocrlf", "false")
+    base = HEAD.replace("\n", "\r\n") + "1,cbb,a,pinnacle,-110\r\n"
+    f.write_bytes(base.encode()); _git(repo, "add", "-A"); _git(repo, "commit", "-qm", "base")
+    _git(repo, "checkout", "-qb", "build")
+    f.write_bytes((base + "3,cbb,d,pinnacle,-130\r\n").encode()); _git(repo, "commit", "-qam", "Board update")
+    _git(repo, "checkout", "-q", "main")
+    f.write_bytes((base + "2,cbb,b,pinnacle,-120\r\n").encode()); _git(repo, "commit", "-qam", "Pre-tip update")
+    _git(repo, "checkout", "-q", "build")
+    assert _git(repo, "rebase", "main").returncode != 0
+    monkeypatch.setattr(rc, "ROOT", repo)
+    rc.main()
+    assert _git(repo, "rebase", "--continue").returncode == 0
+    assert f.read_bytes() == (base + "2,cbb,b,pinnacle,-120\r\n3,cbb,d,pinnacle,-130\r\n").encode()

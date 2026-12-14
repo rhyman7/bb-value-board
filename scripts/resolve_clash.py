@@ -72,8 +72,9 @@ def git(*a, check=True):
 
 def stage(path: str, n: int):
     """A file's copy at merge stage n (1 = base, 2 = upstream in a rebase, 3 = the commit replayed), or None."""
-    r = subprocess.run(["git", "show", f":{n}:{path}"], cwd=ROOT, capture_output=True, text=True)
-    return r.stdout if r.returncode == 0 else None
+    r = subprocess.run(["git", "show", f":{n}:{path}"], cwd=ROOT, capture_output=True)
+    # bytes, decoded without newline translation: the Circa logs end lines with \r\n (H19b)
+    return r.stdout.decode("utf-8") if r.returncode == 0 else None
 
 
 # ---- CSV merges ---------------------------------------------------------------------------------
@@ -82,7 +83,7 @@ def _read(text):
     """(header, rows as lists) of a CSV text; an empty or missing copy is ([], [])."""
     if not text or not text.strip():
         return [], []
-    rd = list(csv.reader(io.StringIO(text)))
+    rd = list(csv.reader(io.StringIO(text, newline="")))
     return rd[0], [r for r in rd[1:] if r]
 
 
@@ -99,9 +100,18 @@ def _align(head, rows, cols):
     return [tuple(r[ix[c]] if c in ix and ix[c] < len(r) else "" for c in cols) for r in rows]
 
 
-def _write(cols, rows) -> str:
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
+def _eol(*texts) -> str:
+    """The copy's own line ending (the build's first): \r\n for csv.writer logs (Circa), else \n."""
+    for t in texts:
+        if t:
+            first = t.split("\n", 1)[0]
+            return "\r\n" if first.endswith("\r") else "\n"
+    return "\n"
+
+
+def _write(cols, rows, eol="\n") -> str:
+    buf = io.StringIO(newline="")
+    w = csv.writer(buf, lineterminator=eol)
     w.writerow(cols)
     w.writerows(rows)
     return buf.getvalue()
@@ -121,7 +131,7 @@ def merge_union(loop: str | None, build: str | None) -> str:
             have[r] -= 1
         else:
             out.append(r)
-    return _write(cols, out)
+    return _write(cols, out, _eol(build, loop))
 
 
 def merge_keyed(base: str | None, loop: str | None, build: str | None, key) -> str:
@@ -152,7 +162,7 @@ def merge_keyed(base: str | None, loop: str | None, build: str | None, key) -> s
     for k in gl:                                   # keys only the loop added
         if k in take_loop and k not in done:
             out += gl[k]
-    return _write(cols, out)
+    return _write(cols, out, _eol(build, loop, base))
 
 
 # ---- main ---------------------------------------------------------------------------------------
@@ -188,7 +198,7 @@ def main() -> int:
             git("checkout", "--theirs", "--", p)
             git("add", p)
         else:
-            (ROOT / p).write_text(text)
+            (ROOT / p).write_bytes(text.encode("utf-8"))
             git("add", p)
         print(f"resolve_clash: {p}: {what}")
     return 0
