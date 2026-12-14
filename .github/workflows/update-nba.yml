@@ -105,7 +105,7 @@ jobs:
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "Board update ($(date -u +%Y-%m-%d))"
           # the pre-tip loop also writes Past nights snapshots, prop lines and picks (fix C4): a clash
-          # is settled by scripts/resolve_clash.py (newer snapshot per game, else the build's copy)
+          # is settled by scripts/resolve_clash.py (a rule per file: append-only logs keep both sides' rows)
           for i in 1 2 3; do
             if ! git pull --rebase origin main; then
               n=0
