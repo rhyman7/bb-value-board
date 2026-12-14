@@ -147,6 +147,12 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   `game.js`), and Past nights stops grading NBA O/U after `archive.OU_GRADED_THROUGH` (Dec 3), with
   the record before that kept as history. It comes back only if E7 passes the keep rule. College
   still shows its total.
+- **The matchup report PDFs follow the same rules (fix H18, Dec 14, 2026; review finding bb F-01).**
+  `mkt_spread` in the feeds is the market's home margin (+ = home favoured), so `reports/matchup_pdf.py`
+  prints a market spread as the home team's line (`fmt_market_spread`: a home favourite by 8.5 reads
+  "MEM -8.5"). The NBA PDF's total is the market total, or "-" with none (`fmt_total`); it never falls
+  back to the model's `total`. College PDFs still show the model total. `tests/test_matchup_pdf.py`
+  renders both PDFs and checks the text.
 - **Prop picks are labelled as a blend with a claimed edge**, never "true probability" or "EV",
   while the blend has not beaten the market's own number.
 - **NBA prop picks are shown as "Tracked props", not picks (decision H-D4, Dec 13, 2026; fix H-D4a).**
