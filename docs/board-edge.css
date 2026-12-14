@@ -110,6 +110,10 @@
   .eb-pk .nums b { font: 700 16px var(--wgb-narrow, var(--display)); }
   .eb-pk .nums b.pos { color: #81f393; }
   .eb-pk .src { font-size: 12px; color: var(--ink-3); }
+  /* tracked props (decision H-D4): muted, dashed, no claimed edge */
+  .eb-pk.tracked { border-style: dashed; background: color-mix(in srgb, var(--surface) 70%, transparent); }
+  .eb-pk.tracked .bet { font-size: 18px; color: var(--ink-2); }
+  .eb-pk.tracked .nums b { color: var(--ink-2); font-weight: 600; }
   .eb-btn { justify-self: start; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--raised); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 
   /* More on the board */

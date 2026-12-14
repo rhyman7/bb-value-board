@@ -156,3 +156,49 @@ def test_a_push_makes_the_edge_smaller_on_a_whole_number_line():
     half = proppicks.picks(date(2026, 11, 19), {"1": {"home": [row(5.5)], "away": []}})
     for p in half:
         assert abs(p["edge"] - (p["chance"] * _dec(p["price"]) - 1)) < 2e-3   # no push on a half line (rounding only)
+
+
+# Decision H-D4 (Dec 13, 2026; fix H-D4a): tracked until CLV at Ryan's price beats Pinnacle by 1 SE on 100+
+def _closes(vals, games):
+    import pandas as pd
+    return pd.DataFrame({"game_id": [str(g) for g in games], "clv_pin_my": vals})
+
+
+def test_release_stat_stays_tracked_below_the_bar():
+    r = proppicks.release_stat(_closes([-0.02, -0.03, 0.01] * 40, [i // 3 for i in range(120)]))
+    assert r["n"] == 120 and r["mean_pts"] < 0 and not r["released"]
+
+
+def test_release_stat_releases_above_zero_by_one_se_on_100_plus():
+    vals = [0.03, 0.01, -0.005] * 40
+    r = proppicks.release_stat(_closes(vals, [i // 3 for i in range(120)]))
+    assert r["mean_pts"] - r["se_pts"] > 0 and r["released"]
+
+
+def test_release_stat_needs_100_picks():
+    r = proppicks.release_stat(_closes([0.03, 0.02, 0.025] * 20, [i // 3 for i in range(60)]))
+    assert r["n"] == 60 and r["mean_pts"] > 0 and not r["released"]
+
+
+def test_release_stat_clusters_by_game():
+    """Picks in one game move together: one game's 100 picks can't release on their own."""
+    import numpy as np
+    one = proppicks.release_stat(_closes([0.02] * 100, [1] * 100))
+    assert one["se_pts"] is None and not one["released"]
+    rng = np.random.default_rng(1)
+    g = np.repeat(np.arange(10), 12)
+    v = np.repeat(rng.normal(0.005, 0.03, 10), 12) + rng.normal(0, 0.005, 120)
+    clustered = proppicks.release_stat(_closes(list(v), list(g)))
+    naive_se = 100 * float(np.std(v, ddof=1) / np.sqrt(len(v)))
+    assert clustered["se_pts"] > 2 * naive_se
+
+
+def test_release_stat_ignores_picks_without_a_close_at_his_price():
+    r = proppicks.release_stat(_closes([0.03, None, None], [1, 2, 3]))
+    assert r["n"] == 1
+
+
+def test_matchup_pdf_tracked_section_has_no_edge_column():
+    src = open(__import__("pathlib").Path(__file__).resolve().parent.parent / "reports" / "matchup_pdf.py").read()
+    assert '"Tracked props (not picks)" if tracked else "Prop picks"' in src
+    assert '"Market" if tracked else "Edge"' in src
