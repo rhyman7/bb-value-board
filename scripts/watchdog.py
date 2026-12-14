@@ -7,8 +7,8 @@ evening and no prop lines were read (the pull needs a run shortly before tip). F
 
 What it does: for each slot, from when it opens until it closes, if no "Update NBA and college
 boards" run has been created since an hour before the slot and none is queued or running, it starts
-one (workflow_dispatch, no inputs: the plain daily build). It never edits files or commits, and
-starts nothing else.
+one (workflow_dispatch, no inputs: the plain daily build). It never edits files or commits; besides
+the build it starts only the pre-tip loop (below).
 
 Slots (fix C5, Dec 4, 2026: the schedule follows tip times). The Dec 3 review found games tipping
 before their first build of the day: Nov 23, 5 of 10 (the first build ran at 7:47 PM ET); Nov 29,
@@ -29,6 +29,15 @@ started by hand, by the Watchdog or by the props backstop always runs.
 Prop coverage (fix C3, Dec 4, 2026): it reads docs/nba/props_coverage.json (scripts/props_coverage.py)
 and raises, once, each NBA game that tipped since the previous Watchdog run with no prop lines: written
 to ALERT_FILE, and the Action's last step fails so GitHub emails. It starts nothing for this.
+
+The pre-tip loop (fix H20, Dec 14, 2026): pretip.yml starts when a board build finishes
+(workflow_run), but GitHub sends no such event for a build the Watchdog itself started (the Actions
+token), so from Dec 5 to Dec 14 the 38 Watchdog builds started no loop, and with GitHub's crons hours
+late most NBA nights had no loop: 304 of 432 prop picks got no closing price. So the Watchdog also
+starts pretip.yml itself (`loop_decide`): whenever an NBA or college game tips within LOOP_HOURS and
+no loop is queued or running, and, LOOP_HANDOFF before a running loop reaches its time cap, one more
+(it waits in the concurrency group and starts the moment the first ends) when games still tip after
+that. While a game tips within LOOP_HOURS it checks at least every 30 minutes.
 
 Needs GH_TOKEN (the Action's own token, with actions: write) and GITHUB_REPOSITORY. Prints what it
 did, then a last line `sleep=<seconds>` for the workflow's chaining job (.github/workflows/watchdog.yml).
@@ -63,6 +72,12 @@ SCOREBOARDS = {
     "cbb": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates={d}&groups=50&limit=400",
 }
 SEASON_MONTHS = (10, 11, 12, 1, 2, 3, 4, 5, 6)   # the months in the update's own cron
+# the pre-tip loop (fix H20, Dec 14, 2026)
+LOOP_WORKFLOW = "pretip.yml"
+LOOP_HOURS = timedelta(hours=3.5)     # the loop works on games tipping within this (watchdog.loop_due)
+LOOP_CAP = timedelta(minutes=340)     # pretip.yml runs at most this long from its start (GitHub stops jobs at 6 h)
+LOOP_HANDOFF = timedelta(minutes=60)  # queue the next loop this long before a running one reaches its cap
+QUEUED = ("queued", "waiting", "pending", "requested")
 MIN_SLEEP, MAX_SLEEP = 10 * 60, 5 * 3600
 BUSY = ("queued", "in_progress", "waiting", "pending", "requested")
 
@@ -170,12 +185,39 @@ def decide(runs: list[dict], slot: datetime, since: datetime | None = None) -> t
     return True, f"no run since {since:%H:%M} UTC"
 
 
+def loop_end(run: dict) -> datetime:
+    """When a running pre-tip loop stops: its cap from the time it started, or 04:30 UTC (11:30 PM ET),
+    whichever is first (pretip.yml's own rule)."""
+    start = _t(run.get("run_started_at") or run["created_at"])
+    day = start.date() + (timedelta(days=1) if start.hour >= 12 else timedelta(0))
+    return min(start + LOOP_CAP, datetime(day.year, day.month, day.day, 4, 30, tzinfo=UTC))
+
+
+def loop_decide(runs: list[dict], tips, now: datetime) -> tuple[bool, str]:
+    """(start a pre-tip loop?, why). runs: pretip.yml's recent runs; tips: today's and tomorrow's tip times."""
+    if any(r.get("status") in QUEUED for r in runs):
+        return False, "a loop is already queued"
+    running = [r for r in runs if r.get("status") == "in_progress"]
+    if running:
+        end = max(loop_end(r) for r in running)
+        later = [t for t in tips if end < t <= end + LOOP_HOURS]
+        if end - now <= LOOP_HANDOFF and later:
+            return True, (f"the running loop stops at {end:%H:%M} UTC and a game tips at {min(later):%H:%M} UTC: "
+                          "queued the next")
+        return False, f"a loop is running until {end:%H:%M} UTC"
+    near = [t for t in tips if now < t <= now + LOOP_HOURS]
+    if not near:
+        return False, f"no game tips within {LOOP_HOURS.total_seconds() / 3600:g} h"
+    return True, f"a game tips at {min(near):%H:%M} UTC and no loop is running"
+
+
 def next_sleep(now: datetime, tips=()) -> int:
     """Seconds until the next check: when the next slot opens (20 minutes into an anchor, the time
     of a tip slot), or sooner while one is open."""
     slots = all_slots(now, tips)
     nxt = [s.opens for s in slots if s.opens > now]
-    if open_slot(now, tips) is not None:
+    nxt += [t - LOOP_HOURS for t in tips if t - LOOP_HOURS > now]       # when a game enters the loop's window
+    if open_slot(now, tips) is not None or any(now < t <= now + LOOP_HOURS for t in tips):
         secs = 30 * 60                                     # look again while the slot is open
         if nxt:
             secs = min(secs, int((min(nxt) - now).total_seconds()) + 60)
@@ -281,6 +323,18 @@ def main() -> int:
         else:
             _api(f"actions/workflows/{WORKFLOW}/dispatches", "POST", {"ref": "main"})
             print(f"{name}: started {WORKFLOW} ({why}).")
+    try:                                          # the pre-tip loop (fix H20)
+        lruns = _api(f"actions/workflows/{LOOP_WORKFLOW}/runs?per_page=10")["workflow_runs"]
+        start, why = loop_decide(lruns, tips, now)
+        if not start:
+            print(f"Pre-tip loop: nothing to do ({why}).")
+        elif dry:
+            print(f"Pre-tip loop: would start {LOOP_WORKFLOW} ({why}). Dry run, not started.")
+        else:
+            _api(f"actions/workflows/{LOOP_WORKFLOW}/dispatches", "POST", {"ref": "main"})
+            print(f"Pre-tip loop: started {LOOP_WORKFLOW} ({why}).")
+    except Exception as e:                        # never stops the Watchdog
+        print(f"Pre-tip loop: could not be checked ({str(e)[:120]}).")
     try:
         cov = json.loads(COVERAGE.read_text()) if COVERAGE.exists() else None
         alerts = coverage_alerts(cov, previous_check(now), now)

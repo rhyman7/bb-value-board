@@ -421,7 +421,11 @@ def run(do_backtest: bool = False):
                 # may predate tonight's news, so no pick is logged on them (Dec 9, 2026; Ryan's option C)
                 print(f"prop picks NOT logged: the injury list was {'carried from ' + str(INJURY_AS_OF) if INJURY_SOURCE == 'carried' else 'not read'}")
             elif has_props:
-                print(f"prop picks logged: {proppicks.log(today, proppicks.picks(today, todays), set(todays))}")
+                from . import prop_close
+                frozen = prop_close.frozen_games(today.isoformat(), {k: tip.get(k) for k in todays}, now_et)
+                print(f"prop picks logged: {proppicks.log(today, proppicks.picks(today, todays), set(todays), frozen)}"
+                      + (f" ({len(frozen & set(todays))} games kept as picked: inside the close window or closed)"
+                         if frozen & set(todays) else ""))
             tonight = []
             if proppicks.LOG.exists():
                 lp = pd.read_csv(proppicks.LOG, dtype={"game_id": str})

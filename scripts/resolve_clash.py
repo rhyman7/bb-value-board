@@ -24,7 +24,12 @@ A file that matches no rule takes the build's copy and is named in the output: g
 and in CONVENTIONS.md ("A build and the pre-tip loop can clash"). A file the build deleted stays
 deleted.
 
-    python scripts/resolve_clash.py
+    python scripts/resolve_clash.py           # a board build's rebase (update-nba.yml)
+    python scripts/resolve_clash.py --loop    # the pre-tip loop's rebase (pretip.yml; fix H20)
+
+--loop: the loop's commit is the one being replayed, so the sides swap: stage 2 is the build's
+(already on main) and stage 3 the loop's. The rules are the same, "the build's copy" included: the
+loop's rebuilt files are read again on its next pass, and its log rows are kept.
 """
 from __future__ import annotations
 
@@ -184,18 +189,20 @@ def settle(path: str, base, loop, build) -> tuple[str | None, str]:
     return None, "the build's copy"
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    in_loop = "--loop" in (sys.argv[1:] if argv is None else argv)
+    s_loop, s_build, side = (3, 2, "--ours") if in_loop else (2, 3, "--theirs")
     clashes = [p for p in git("diff", "--name-only", "--diff-filter=U").splitlines() if p]
     if not clashes:
         print("resolve_clash: nothing to settle")
         return 0
     for p in clashes:
-        base, loop, build = stage(p, 1), stage(p, 2), stage(p, 3)
+        base, loop, build = stage(p, 1), stage(p, s_loop), stage(p, s_build)
         text, what = settle(p, base, loop, build)
         if build is None:
             git("rm", "-q", "--", p, check=False)
         elif text is None:
-            git("checkout", "--theirs", "--", p)
+            git("checkout", side, "--", p)
             git("add", p)
         else:
             (ROOT / p).write_bytes(text.encode("utf-8"))

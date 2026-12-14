@@ -141,8 +141,10 @@ def run(now: datetime, soon: pd.DataFrame, feed_path: Path, inj, season: int) ->
     allowed = {g: sub[g] for g in got if not held.get(g)}
     if allowed:
         try:
-            rows = proppicks.picks(today, allowed)
-            proppicks.log(today, rows, set(allowed))
+            from . import prop_close
+            frozen = prop_close.frozen_games(day, {g: sched[g].et for g in allowed}, now)
+            rows = [r for r in proppicks.picks(today, allowed) if str(r["game_id"]) not in frozen]
+            proppicks.log(today, rows, set(allowed), frozen)
             for r in rows:
                 n_picks[r["game_id"]] = n_picks.get(r["game_id"], 0) + 1
             lp = pd.read_csv(proppicks.LOG, dtype={"game_id": str})
