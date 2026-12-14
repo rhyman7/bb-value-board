@@ -245,20 +245,38 @@ def fmt_spread(team, m):
     return f"{team} -{abs(m):.1f}" if abs(m) >= 0.05 else "Pick'em"
 
 
-def projection_strip(g, width):
+def fmt_market_spread(home, ms):
+    """ms = the market's home margin (+ = home favoured), as the feed stores mkt_spread.
+    Printed as the home team's line, so a home favourite reads "MEM -8.5" (fix H18, Dec 14, 2026)."""
+    if ms is None:
+        return "-"
+    return f"{home} {-ms:+.1f}" if abs(ms) >= 0.05 else f"{home} Pick'em"
+
+
+def fmt_total(g, lg):
+    """The total the report shows. NBA: the market total only, "-" without one, because the NBA
+    model's own total is not shown (decision 0.4; fix H18). College still shows its model total."""
+    if lg == "nba":
+        mt = g.get("mkt_total")
+        return f"{mt:.1f}" if mt is not None else "-"
+    t = g.get("projection_total", g.get("total"))
+    return f"{t:.1f}" if t is not None else "-"
+
+
+def projection_strip(g, width, lg):
     m = g.get("projection", g.get("margin"))
     fav = g["home"] if (m or 0) >= 0 else g["away"]
     wp = g.get("win_prob")
     wp_fav = wp if (m or 0) >= 0 else (1 - wp if wp is not None else None)
     cells = [("Projected spread", fmt_spread(fav, m)),
-             ("Projected total", f"{g.get('projection_total', g.get('total')):.1f}" if g.get("total") is not None else "-"),
+             ("Projected total", fmt_total(g, lg)),
              ("Win chance", f"{fav} {wp_fav * 100:.0f}%" if wp_fav is not None else "-"),
              ("Pace", f"{g['pace']:.1f} poss." if g.get("pace") else "-")]
     ms, mt = g.get("mkt_spread"), g.get("mkt_total")
     if ms is not None or mt is not None:
         mk = []
         if ms is not None:
-            mk.append(f"{g['home']} {ms:+.1f}")
+            mk.append(fmt_market_spread(g["home"], ms))
         if mt is not None:
             mk.append(f"o/u {mt:.1f}")
         cells.append(("Market (ESPN)", "  ".join(mk)))
@@ -419,8 +437,8 @@ def build(lg: str, day: str | None = None, dash_src: str | None = None, out_dir:
         wpf = wp if (m or 0) >= 0 else (1 - wp if wp is not None else None)
         at = "vs" if g.get("neutral") else "@"
         slate_rows.append([tip_et(g, dg), f"{g['away']} {at} {g['home']}", fmt_spread(fav, m),
-                           f"{g.get('projection_total', g.get('total')):.1f}", f"{wpf * 100:.0f}%" if wpf is not None else "-",
-                           (f"{g['home']} {g['mkt_spread']:+.1f}" if g.get("mkt_spread") is not None else "-")])
+                           fmt_total(g, lg), f"{wpf * 100:.0f}%" if wpf is not None else "-",
+                           fmt_market_spread(g["home"], g.get("mkt_spread"))])
         sections.append((g, dg, plist, spots))
     story.append(ranked_table(slate_rows, ["Tip", "Game", "Proj. spread", "Proj. total", "Fav. win %", "Market spread"],
                               [W * 0.14, W * 0.24, W * 0.18, W * 0.14, W * 0.12, W * 0.18]))
@@ -488,7 +506,7 @@ def build(lg: str, day: str | None = None, dash_src: str | None = None, out_dir:
     # per-game sections
     story.append(PageBreak())
     for i, (g, dg, plist, spots) in enumerate(sections):
-        blk = [game_header(g, dash, dg, lg, W), Spacer(1, 5), projection_strip(g, W), Spacer(1, 4)]
+        blk = [game_header(g, dash, dg, lg, W), Spacer(1, 5), projection_strip(g, W, lg), Spacer(1, 4)]
         sp, _ = spots_block(spots, cfg["spots_per_game"], W)
         if (g.get("spots")):
             sp.insert(0, Paragraph("<b>Schedule notes:</b> " + "; ".join(g["spots"]), S["small"]))
