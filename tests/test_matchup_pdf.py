@@ -9,9 +9,12 @@ from pathlib import Path
 
 import pytest
 
-from reports import matchup_pdf as m
-
+# The board build (update-nba.yml) doesn't install reportlab; only matchup-report.yml does. Skip
+# there instead of failing the build (Dec 15, 2026: both basketball builds failed on this import).
+pytest.importorskip("reportlab")
 pdfplumber = pytest.importorskip("pdfplumber")
+
+from reports import matchup_pdf as m  # noqa: E402
 
 
 def test_fmt_market_spread_is_the_home_line():
