@@ -57,7 +57,13 @@ from zoneinfo import ZoneInfo
 UTC = timezone.utc
 ET = ZoneInfo("America/New_York")
 WORKFLOW = "update-nba.yml"
-SLOTS = ((16, 7), (22, 7))            # UTC, the two crons in update-nba.yml (the anchors)
+# The anchors are 11:07 AM and 5:07 PM New York time (fix H25, Dec 14, 2026). They were UTC (16:07 and
+# 22:07), which is the same in winter, but from Mar 14, 2027 (daylight time) 22:07 UTC is 6:07 PM EDT:
+# too late to cover a 7 PM tip, so every such night added a tip slot and a second evening build (Odds
+# API credits). update-nba.yml's UTC crons stay; in daylight time they fire an hour after the anchor and
+# act as backups (the gate finds the Watchdog's build).
+SLOTS_ET = (time(11, 7), time(17, 7))
+LOOP_STOP_ET = time(23, 30)           # pretip.yml runs to 11:30 PM New York time (fix H25)
 GRACE = timedelta(minutes=20)         # give GitHub's own start this long before stepping in (anchors only)
 OPEN_FOR = timedelta(hours=4)         # past this the slot is left alone (the next one is near, or the night is over)
 EARLY = timedelta(hours=1)            # a run created up to an hour before the slot counts for it
@@ -75,7 +81,7 @@ SEASON_MONTHS = (10, 11, 12, 1, 2, 3, 4, 5, 6)   # the months in the update's ow
 # the pre-tip loop (fix H20, Dec 14, 2026)
 LOOP_WORKFLOW = "pretip.yml"
 LOOP_HOURS = timedelta(hours=3.5)     # the loop works on games tipping within this (watchdog.loop_due)
-LOOP_CAP = timedelta(minutes=340)     # pretip.yml runs at most this long from its start (GitHub stops jobs at 6 h)
+LOOP_CAP = timedelta(minutes=330)     # pretip.yml runs at most this long from its start (GitHub stops jobs at 6 h)
 LOOP_HANDOFF = timedelta(minutes=60)  # queue the next loop this long before a running one reaches its cap
 QUEUED = ("queued", "waiting", "pending", "requested")
 MIN_SLEEP, MAX_SLEEP = 10 * 60, 5 * 3600
@@ -100,12 +106,20 @@ class Slot(NamedTuple):
 
 
 def slots_near(now: datetime) -> list[datetime]:
-    """The anchor times (UTC) of yesterday, today and tomorrow, in order."""
+    """The anchor times (UTC) of yesterday, today and tomorrow (New York dates), in order."""
     out = []
     for d in (-1, 0, 1):
-        day = (now + timedelta(days=d)).date()
-        out += [datetime(day.year, day.month, day.day, h, m, tzinfo=UTC) for h, m in SLOTS]
+        day = now.astimezone(ET).date() + timedelta(days=d)
+        out += [datetime.combine(day, t, tzinfo=ET).astimezone(UTC) for t in SLOTS_ET]
     return sorted(out)
+
+
+def loop_stop(start: datetime) -> datetime:
+    """The 11:30 PM New York time a pre-tip loop started at `start` runs to: that evening's, or, for a
+    start after midnight but before 4 AM, the one just gone (so it does nothing). pretip.yml's rule."""
+    local = start.astimezone(ET)
+    day = local.date() - (timedelta(days=1) if local.hour < 4 else timedelta(0))
+    return datetime.combine(day, LOOP_STOP_ET, tzinfo=ET).astimezone(UTC)
 
 
 def _covers(at: datetime, tip: datetime) -> bool:
@@ -186,11 +200,10 @@ def decide(runs: list[dict], slot: datetime, since: datetime | None = None) -> t
 
 
 def loop_end(run: dict) -> datetime:
-    """When a running pre-tip loop stops: its cap from the time it started, or 04:30 UTC (11:30 PM ET),
-    whichever is first (pretip.yml's own rule)."""
+    """When a running pre-tip loop stops: its cap from the time it started, or 11:30 PM ET, whichever
+    is first (pretip.yml's own rule)."""
     start = _t(run.get("run_started_at") or run["created_at"])
-    day = start.date() + (timedelta(days=1) if start.hour >= 12 else timedelta(0))
-    return min(start + LOOP_CAP, datetime(day.year, day.month, day.day, 4, 30, tzinfo=UTC))
+    return min(start + LOOP_CAP, loop_stop(start))
 
 
 def loop_decide(runs: list[dict], tips, now: datetime) -> tuple[bool, str]:
@@ -373,6 +386,11 @@ def loop_due(now: datetime | None = None, until: datetime | None = None, hours: 
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--loop-stop"]:
+        # pretip.yml (fix H25): the epoch second this loop stops, 11:30 PM ET or its cap, whichever is first
+        now = datetime.now(UTC)
+        print(int(min(now + LOOP_CAP, loop_stop(now)).timestamp()))
+        sys.exit(0)
     if sys.argv[1:2] == ["--loop-due"]:
         # pretip.yml: `--loop-due [UNTIL_EPOCH]`, exit 0 if a game tips within 3.5 h of now (or of UNTIL)
         u = datetime.fromtimestamp(int(sys.argv[2]), UTC) if len(sys.argv) > 2 else None

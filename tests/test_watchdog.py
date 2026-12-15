@@ -219,10 +219,10 @@ def test_watchdog_starts_the_loop_when_a_game_is_near_and_none_runs():
 
 
 def test_watchdog_queues_the_next_loop_before_the_running_one_hits_its_cap():
-    # Dec 10: a loop that started 14:53 UTC stops at its cap, 20:33; games at 0:00-3:00 UTC still to come
+    # Dec 10: a loop that started 14:53 UTC stops at its cap, 20:23 (330 min since fix H25); games at 0:00-3:00 UTC still to come
     running = lrun("in_progress", u(14, 53, d=10))
-    assert W.loop_end(running) == u(20, 33, d=10)
-    tips = [u(19, 0, d=10), u(0, 0, d=11), u(3, 0, d=11)]
+    assert W.loop_end(running) == u(20, 23, d=10)
+    tips = [u(19, 0, d=10), u(23, 45, d=10), u(3, 0, d=11)]   # 23:45 (was 0:00): inside the new 20:23 end + 3.5 h
     assert W.loop_decide([running], tips, u(18, 0, d=10))[0] is False          # 2.5 h left: nothing yet
     start, why = W.loop_decide([running], tips, u(19, 40, d=10))
     assert start and "queued the next" in why
@@ -235,3 +235,45 @@ def test_watchdog_queues_the_next_loop_before_the_running_one_hits_its_cap():
 def test_watchdog_wakes_every_half_hour_while_games_are_near():
     assert W.next_sleep(u(20, 10, d=14), [u(0, 0, d=15)]) == (20 + 1) * 60    # the game enters the window at 20:30
     assert W.next_sleep(u(20, 30, d=14), [u(23, 30, d=14)]) == 30 * 60        # within 3.5 h, no slot open
+
+
+# fix H25 (review finding bb F-13): daylight saving starts Mar 14, 2027
+def ny(y, mo, d, h, m=0):
+    return datetime(y, mo, d, h, m, tzinfo=ET).astimezone(UTC)
+
+
+def test_anchors_are_new_york_times_in_winter_and_summer():
+    est = W.slots_near(ny(2026, 12, 14, 12))
+    edt = W.slots_near(ny(2027, 3, 16, 12))
+    assert ny(2026, 12, 14, 11, 7) in est and ny(2026, 12, 14, 17, 7) in est
+    assert ny(2026, 12, 14, 17, 7) == u(22, 7, d=14)                              # unchanged in winter
+    assert ny(2027, 3, 16, 11, 7) in edt and ny(2027, 3, 16, 17, 7) in edt
+    assert datetime(2027, 3, 16, 22, 7, tzinfo=UTC) not in edt                    # no longer 6:07 PM EDT
+
+
+def test_seven_pm_tip_adds_no_extra_evening_build_in_daylight_time():
+    for day in ((2026, 12, 14), (2027, 3, 16)):
+        tip = ny(*day, 19, 0)
+        assert W.tip_slots([tip], ny(*day, 12)) == []
+
+
+def test_loop_stop_is_eleven_thirty_new_york_time():
+    assert W.loop_stop(ny(2026, 12, 14, 17)) == ny(2026, 12, 14, 23, 30) == u(4, 30, d=15)
+    assert W.loop_stop(ny(2027, 3, 16, 17)) == ny(2027, 3, 16, 23, 30)            # 03:30 UTC in EDT
+    # a build finishing 7:30 AM EDT: the loop runs (to its cap), not skipped as before
+    start = ny(2027, 3, 16, 7, 30)
+    end = W.loop_end({"run_started_at": start.isoformat()})
+    assert end == start + W.LOOP_CAP and end > start
+    # after midnight ET: the night just ended, nothing to do
+    assert W.loop_stop(ny(2027, 3, 17, 1, 0)) < ny(2027, 3, 17, 1, 0)
+
+
+def test_backstop_ignores_gated_no_op_runs(monkeypatch):
+    now = u(22, 0)
+    noop = {"id": 1, "event": "schedule", "status": "completed", "created_at": u(21, 0).isoformat()}
+    built = {"id": 2, "event": "workflow_dispatch", "status": "completed", "created_at": u(21, 0).isoformat()}
+    jobs = {1: [{"name": "gate", "conclusion": "success"}, {"name": "update", "conclusion": "skipped"}]}
+    monkeypatch.setattr(W, "_api", lambda path, *a, **k: {"jobs": jobs[int(path.split("/")[2])]})
+    assert B.gated_noop(noop) is True and B.gated_noop(built) is False
+    assert B.decide([noop], now, B.gated_noop)[0] is True
+    assert B.decide([built], now, B.gated_noop)[0] is False

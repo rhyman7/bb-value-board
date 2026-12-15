@@ -72,10 +72,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          h=$(date -u +%-H)
-          # run to 04:30 UTC (11:30 PM ET), at most 5 h 40 min (GitHub stops jobs at 6 h)
-          if [ "$h" -ge 12 ]; then stop=$(date -u -d "tomorrow 04:30" +%s); else stop=$(date -u -d "today 04:30" +%s); fi
-          cap=$(( $(date -u +%s) + 340 * 60 )); [ "$stop" -gt "$cap" ] && stop=$cap
+          # run to 11:30 PM New York time, at most 5 h 30 min (GitHub stops jobs at 6 h). Fix H25 (Dec 14, 2026):
+          # this was 04:30 UTC with the day picked by the UTC hour, which skipped the loop for a build finishing
+          # 7-7:59 AM EDT (after Mar 14); the rule now lives in scripts/watchdog.py (loop_stop, LOOP_CAP)
+          stop=$(python scripts/watchdog.py --loop-stop)
+          if [ "$stop" -le "$(date -u +%s)" ]; then echo "past 11:30 PM ET: nothing to do"; exit 0; fi
           # fix C5: tip times decide, not the clock. Nothing to do unless a game tips before the end + 3.5 h
           if ! python scripts/watchdog.py --loop-due "$stop"; then echo "no game tips while this loop would run"; exit 0; fi
           # the files a run writes (fix C4 added Past nights, prop lines, picks and the props-read log)
@@ -120,5 +121,7 @@ jobs:
             else echo "$(date -u +%H:%M) UTC: no game tips within 3.5 hours"; fi
             m=$(date -u +%-M); s=$(date -u +%-S)
             if [ "$m" -lt 7 ]; then wait=$(( (7 - m) * 60 - s )); elif [ "$m" -lt 37 ]; then wait=$(( (37 - m) * 60 - s )); else wait=$(( (67 - m) * 60 - s )); fi
-            sleep "$wait"
+            # fix H25: never sleep past the stop time (the last sleep ran past the 355-minute timeout: red runs)
+            left=$(( stop - $(date -u +%s) )); [ "$wait" -gt "$left" ] && wait=$left
+            [ "$wait" -gt 0 ] && sleep "$wait"
           done

@@ -215,8 +215,10 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 
 ## Builds
 
-- **When:** the NBA and college boards are built by the Update NBA board Action at 16:07 and
-  22:07 UTC, October to June. GitHub's scheduler runs late, so the **Watchdog** Action starts a
+- **When:** the NBA and college boards are built by the Update NBA board Action at 11:07 AM and
+  5:07 PM New York time (the Watchdog's anchors, `watchdog.SLOTS_ET`), October to June. The crons are
+  16:07 and 22:07 UTC, the same times in winter; in daylight time (from Mar 14, 2027) they fire an hour
+  after the anchor and only back the Watchdog up. GitHub's scheduler runs late, so the **Watchdog** Action starts a
   build that is overdue and restarts itself (`scripts/watchdog.py`; set the repo variable
   `WATCHDOG_CHAIN=off` to stop it). The **Pre-tip updates** Action runs every 30 minutes before
   tips.
@@ -238,9 +240,17 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
     the next one (it starts the moment the first ends);
   - while a game tips within 3.5 hours it checks at least every 30 minutes.
   A loop does its work only when a game tips within 3.5 hours (`watchdog.py --loop-due`). It ends by
-  11:30 PM ET or after 5 h 40 min, and since H20 as soon as no game tips before its end time plus
+  11:30 PM ET or after 5 h 30 min, and since H20 as soon as no game tips before its end time plus
   3.5 hours, so a late cron loop doesn't hold the concurrency group. The `workflow_run` trigger and the
   00:50 UTC cron stay as backups.
+- **Clock times are New York times, not UTC hours (fix H25, Dec 14, 2026; review finding bb F-13).**
+  Anything that means a time of day in the US is worked out in `America/New_York` (`zoneinfo` in Python,
+  `watchdog.py` for the workflows), never by adding a fixed offset to a UTC hour, which breaks when
+  daylight saving starts or ends. The pre-tip loop's end comes from `watchdog.py --loop-stop`
+  (11:30 PM ET, `loop_stop`, or `LOOP_CAP` = 330 min, whichever is first), and its last sleep never runs
+  past that end, so the job stays inside its 355-minute timeout. The props backstop ignores timed runs
+  whose gate built nothing (`props_backstop.gated_noop`). `tests/test_watchdog.py` checks a winter and
+  a daylight-time day.
 - **Prop lines are read within six hours of tip** (`oddsapi.props.WINDOW_HOURS`); the pre-tip loop
   starts a build when a game is within three hours of tip with no line logged
   (`scripts/props_backstop.py`), after its own props read (below) has failed.
