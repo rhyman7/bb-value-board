@@ -200,7 +200,10 @@ quotes the backtest at the bars either side of the 3% a pick needs (`BACKTEST_NO
 still shown. A pick at a book other than DraftKings or FanDuel is marked "Not your book" with the
 best price at those two for the same bet (`my_price`, `my_book`, `my_edge`, from `oddsapi.props._best`'s
 `mine_*` fields), and a **My books only** switch keeps the picks that clear the bar there, at that
-price. The record is split the same way (`record.by_books`). The blend and the 3% bar are unchanged;
+price. The record is **not** split the same way: `record.by_books` splits picks by the book they
+were logged at (the best price: DraftKings, FanDuel or Kalshi against any other), not by whether
+they clear the bar at Ryan's own price, so it doesn't match the switch's list (fix G10 adds a record
+at his own price). The blend and the 3% bar are unchanged;
 
 **NBA prop picks: closing prices (fix B6, Dec 5, 2026; `nbamodel/prop_close.py`; records only).** The picks
 stored no closing price, so closing line value couldn't be measured. Each pre-tip run now reads, for
