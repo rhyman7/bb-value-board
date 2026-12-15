@@ -136,7 +136,10 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 - **Kalshi prices are always after its fee** (`oddsapi.props.kalshi_net`). Kalshi's NBA player props
   exist only as alternate lines, so it is compared only where a player's line is one of its rungs.
   It is a place to bet and is never part of the consensus line or the market's no-vig chance.
-- **Vig is removed by the power method** on the prop picks (`proppicks.no_vig_power`).
+- **Vig is removed by the power method** on the prop picks (`proppicks.no_vig_power`) and on the
+  opening-line test's moneylines (`openers._moneyline`, fix H24, Dec 14, 2026; it divided by the sum
+  before, overstating +300-and-longer dogs by about 2 points). The opening-line record leaves out exact
+  ties (model == opener), which have no side.
 - **The NBA board gives the model no weight against the spread** (`pipeline.LIVE_SIDE_WEIGHT = 0`):
   where a line is posted the projection is the line. The backtest's weight comes from a backtest
   that knows who played. Don't raise it without a backtest that only knows the injury report.

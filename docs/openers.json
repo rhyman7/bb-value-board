@@ -14,14 +14,14 @@
     "0+": {
      "record_at_open": {
       "w": 84,
-      "l": 76,
+      "l": 75,
       "p": 0,
-      "pct": 52.5,
-      "roi": 0.2,
+      "pct": 52.8,
+      "roi": 0.9,
       "se": 4.0
      },
      "line_moved_toward_model_pct": 56.1,
-     "avg_move_toward_model": 0.17
+     "avg_move_toward_model": 0.18
     },
     "2+": {
      "record_at_open": {
@@ -136,27 +136,27 @@
    "by_edge": {
     "0%+": {
      "bets": 160,
-     "won": 79,
-     "roi_pct": -17.6,
-     "roi_se": 7.6
+     "won": 75,
+     "roi_pct": -16.4,
+     "roi_se": 8.2
     },
     "2%+": {
-     "bets": 127,
-     "won": 64,
-     "roi_pct": -16.0,
-     "roi_se": 8.5
+     "bets": 125,
+     "won": 58,
+     "roi_pct": -19.0,
+     "roi_se": 9.0
     },
     "4%+": {
-     "bets": 102,
-     "won": 52,
-     "roi_pct": -13.3,
-     "roi_se": 9.8
+     "bets": 91,
+     "won": 43,
+     "roi_pct": -13.9,
+     "roi_se": 11.0
     },
     "6%+": {
-     "bets": 72,
-     "won": 33,
-     "roi_pct": -27.0,
-     "roi_se": 9.9
+     "bets": 64,
+     "won": 28,
+     "roi_pct": -18.5,
+     "roi_se": 13.5
     }
    }
   },
@@ -174,11 +174,11 @@
    "by_gap": {
     "0+": {
      "record_at_open": {
-      "w": 547,
-      "l": 564,
+      "w": 535,
+      "l": 559,
       "p": 0,
-      "pct": 49.2,
-      "roi": -6.0,
+      "pct": 48.9,
+      "roi": -6.6,
       "se": 1.5
      },
      "line_moved_toward_model_pct": 57.1,
@@ -244,8 +244,8 @@
    "by_gap": {
     "0+": {
      "record_at_open": {
-      "w": 528,
-      "l": 584,
+      "w": 523,
+      "l": 579,
       "p": 0,
       "pct": 47.5,
       "roi": -9.4,
@@ -297,27 +297,27 @@
    "by_edge": {
     "0%+": {
      "bets": 974,
-     "won": 534,
-     "roi_pct": -9.9,
-     "roi_se": 3.4
+     "won": 441,
+     "roi_pct": -12.0,
+     "roi_se": 4.2
     },
     "2%+": {
-     "bets": 741,
-     "won": 401,
-     "roi_pct": -9.0,
-     "roi_se": 3.7
+     "bets": 716,
+     "won": 331,
+     "roi_pct": -11.1,
+     "roi_se": 4.6
     },
     "4%+": {
-     "bets": 526,
-     "won": 280,
-     "roi_pct": -8.5,
-     "roi_se": 4.3
+     "bets": 535,
+     "won": 248,
+     "roi_pct": -9.4,
+     "roi_se": 5.4
     },
     "6%+": {
-     "bets": 394,
-     "won": 203,
-     "roi_pct": -10.4,
-     "roi_se": 4.8
+     "bets": 371,
+     "won": 177,
+     "roi_pct": -7.9,
+     "roi_se": 5.8
     }
    }
   }
