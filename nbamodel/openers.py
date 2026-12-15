@@ -65,7 +65,9 @@ def _side(df, model_col, open_col, close_col, actual_col, gaps):
                   "close": round(float((d[actual_col] - d[close_col]).abs().mean()), 2)}
     out["by_gap"] = {}
     for k in gaps:
-        sel = edge.abs() >= k
+        # an exact tie (model == opener) has no side; until Dec 14, 2026 it was graded as away/under
+        # (fix H24, review finding bb F-04)
+        sel = (edge.abs() >= k) & (edge != 0)
         sub, mv = d[sel], move[sel]
         out["by_gap"][f"{k}+"] = {
             "record_at_open": _record(sub[actual_col].to_numpy(), sub[open_col].to_numpy(), (sub[model_col] > sub[open_col]).to_numpy()),
@@ -91,8 +93,10 @@ def _moneyline(d, edges=(0.0, 0.02, 0.04, 0.06)):
     out = {"games": int(len(d))}
     if d.empty:
         return out
-    ih, ia = implied(d.home_ml), implied(d.away_ml)
-    fair_h = ih / (ih + ia)
+    # power devig, as proppicks.no_vig_power: dividing by the sum (used here until Dec 14, 2026)
+    # overstated +300-and-longer dogs by about 2 points (fix H24, review finding bb F-04)
+    from .proppicks import no_vig_power
+    fair_h = pd.Series([no_vig_power(h, a) for h, a in zip(d.home_ml, d.away_ml)], index=d.index)
     out["by_edge"] = {}
     for e in edges:
         profit = []

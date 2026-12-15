@@ -58,3 +58,25 @@ def test_matchup_factor_only_for_todays_games():
     assert matchup.apply(proj, feed, ["today"]) == 1
     assert proj["today"]["home"][0] == {"id": 7, "points": 21.0, "rebounds": 4.5}
     assert proj["in_two_days"]["home"][0] == {"id": 7, "points": 20.0, "rebounds": 5.0}
+
+
+def test_openers_ties_have_no_side():
+    """Fix H24 (review finding bb F-04): model == opener is left out of the record."""
+    import pandas as pd
+    from nbamodel import openers
+    d = pd.DataFrame({"m": [-3.0, 5.0], "o": [-3.0, 3.0], "c": [-3.5, 4.0], "a": [-10.0, 8.0]})
+    out = openers._side(d, "m", "o", "c", "a", [0])
+    r = out["by_gap"]["0+"]["record_at_open"]
+    assert (r["w"], r["l"], r["p"]) == (1, 0, 0)
+
+
+def test_openers_moneyline_uses_power_devig():
+    """Fix H24: a +300 dog's fair chance comes from the power method, not each side over the sum."""
+    import pandas as pd
+    from nbamodel import openers
+    from nbamodel.proppicks import no_vig_power
+    # model gives the dog 24%: above the power fair (about 21.8%), and only 0.2 pts above the proportional one (about 23.8%)
+    d = pd.DataFrame({"home_ml": [-400], "away_ml": [300], "model_win_prob": [0.76], "margin": [-5]})
+    assert no_vig_power(300, -400) < 0.24
+    out = openers._moneyline(d, edges=(0.0,))
+    assert out["by_edge"]["0%+"]["bets"] == 1 and out["by_edge"]["0%+"]["won"] == 1   # the dog side, which won
