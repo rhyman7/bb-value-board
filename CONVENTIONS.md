@@ -180,6 +180,9 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 - **Matchup grades are labelled "Descriptive only"** on the Best / Toughest list (`docs/nba/matchups.html`),
   never as a prediction or a pick, while live cards show no measurable link to results (Dec 3 review:
   correlation about 0 ± 0.07 on 820 cards; fix A7, Dec 4, 2026).
+- **The matchup grade scales only the games it was built for** (today's): `matchup.apply(proj, feed,
+  game_ids)` touches only those games' projections. The factors are keyed by player, so until Dec 14,
+  2026 a player's later-day projections took today's opponent's grade too (fix H23, finding bb F-02).
 
 ## Injuries
 

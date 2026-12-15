@@ -377,7 +377,7 @@ def run(do_backtest: bool = False):
                   if x["date"] == today.isoformat()]
             if tg:
                 mfeed = matchup.write(season, tg, set(inj or {}), pid, today.isoformat())
-                print(f"matchup grades: {len(mfeed['cards'])} cards; projections adjusted for {matchup.apply(proj, mfeed)} players")
+                print(f"matchup grades: {len(mfeed['cards'])} cards; projections adjusted for {matchup.apply(proj, mfeed, [g for g, _, _ in tg])} players")
         except Exception as e:  # projections stay as they were
             print("matchup grades failed:", repr(e))
         todays = {k: v for k, v in proj.items() if any(x["id"] == k and x["date"] == today.isoformat() for x in games)}

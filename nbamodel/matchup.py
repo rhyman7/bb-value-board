@@ -292,10 +292,16 @@ def write(season, games, out_ids, abbr, today):
     return feed
 
 
-def apply(proj, feed):
-    """Multiply today's points and rebounds projections by the grade factor, in place."""
-    n = 0
-    for entry in proj.values():
+def apply(proj, feed, game_ids):
+    """Multiply today's points and rebounds projections by the grade factor, in place.
+
+    game_ids: the games the grades were built for (today's). The factors are keyed by player, so
+    without this a player's later-day projections took today's opponent's grade too (24 rows on
+    Dec 13, 2026; fix H23, review finding bb F-02). Only these games' entries are touched."""
+    n, keep = 0, {str(g) for g in game_ids}
+    for gid, entry in proj.items():
+        if str(gid) not in keep:
+            continue
         for side in ("home", "away"):
             for r in entry.get(side, []) or []:
                 f = feed["factors"].get(str(r["id"]))
