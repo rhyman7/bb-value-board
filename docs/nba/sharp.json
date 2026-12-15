@@ -1,7 +1,26 @@
 {
  "generated": "2026-12-15",
- "read_at": "2026-12-15T23:07:01+00:00",
- "tonight": [],
+ "read_at": "2026-12-15T23:37:00+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-15T23:37:00+00:00",
+   "game_id": "401910115",
+   "home": "Cleveland Cavaliers",
+   "away": "San Antonio Spurs",
+   "minutes_to_tip": 82,
+   "side": "away",
+   "team": "San Antonio Spurs",
+   "spread": -4.5,
+   "price": -115,
+   "book": "FanDuel",
+   "pin_spread": 5.5,
+   "pin_home_price": 101,
+   "pin_away_price": -114,
+   "fair": 0.549,
+   "ev": 0.026,
+   "mine": true
+  }
+ ],
  "record": {
   "bets": 9,
   "w": 3,
