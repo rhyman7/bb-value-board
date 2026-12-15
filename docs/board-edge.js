@@ -29,7 +29,11 @@
   const outOf = (g, k) => (g.missing && (Array.isArray(g.missing[k]) ? g.missing[k] : g.missing[k + "_names"])) || [];
 
   // Games: the market spread and the model's on one track, the model's win chance for each team.
-  function gameCard(g) {
+  // Where each card's win chances come from (CONVENTIONS "The win chance on the NBA cards"; fix H21)
+  const winFrom = (g) => g.win_prob_from === "market" ? "Win chances: from the market spread"
+    : g.win_prob_from === "blend" ? "Win chances: from the projection, a blend of the model and the market spread"
+    : "Win chances: the model's (no market line yet)";
+  function gameCard(g, mixed) {
     const ph = g.win_prob, pa = 1 - ph;
     const team = (k, p, rest, fav) => `<div class="eb-tr">${chip(k)}<div><b>${esc(k)}</b><small>${rest == null ? "" : rest === 0 ? "Back-to-back" : rest + (rest === 1 ? " day" : " days") + " rest"}</small></div><span class="eb-pc${fav ? " fav" : ""}">${Math.round(100 * p)}%</span></div>`;
     const big = Math.max(Math.abs(g.margin), g.mkt_spread == null ? 0 : Math.abs(g.mkt_spread));
@@ -42,20 +46,26 @@
       ? `No market line yet. Model ${lineTxt(g.margin, g)}${HIDE_MODEL_TOTAL ? "" : `, total ${f1(g.total)}`}.`
       : `Market <b>${lineTxt(g.mkt_spread, g)}</b>, model <b>${lineTxt(g.margin, g)}</b>: ${Math.abs(d) < 0.05 ? "the same." : `${f1(Math.abs(d))} pts toward ${esc(d > 0 ? g.home : g.away)}.`}${HIDE_MODEL_TOTAL ? (g.mkt_total != null ? ` Total ${f1(g.mkt_total)}.` : "") : g.mkt_total != null ? ` Total ${f1(g.mkt_total)}, model ${f1(g.total)}.` : ` Model total ${f1(g.total)}.`}`;
     const out = [...outOf(g, "away"), ...outOf(g, "home")];
+    // the same injury notes as the printed card (board.js card); fix H21, review finding bb F-08
+    const ms = g.missing || {}, started = ms.started || [];
     // the fair price is the raw model's (model_win_prob); the win chances above follow the card's projection
     const mh = g.model_win_prob != null ? g.model_win_prob : ph, favH = mh >= 0.5;
     return `<a class="eb-card" href="game.html?id=${encodeURIComponent(g.id)}">
       <div class="eb-top"><span>${esc(tipTxt(g))}${g.neutral ? " · Neutral site" : ""}</span><span>Model's fair price ${esc(favH ? g.home : g.away)} ${fair(Math.min(0.995, Math.max(mh, 1 - mh)))}</span></div>
       ${team(g.away, pa, g.rest && g.rest.away, pa > ph)}${team(g.home, ph, g.rest && g.rest.home, ph >= pa)}
+      ${mixed || g.win_prob_from && g.win_prob_from !== "model" ? `<div class="eb-src">${winFrom(g)}</div>` : ""}
       ${track}<div class="eb-gap">${gap}</div>
       ${out.length ? `<div class="eb-out"><b>Out:</b> ${out.map(esc).join(", ")}</div>` : ""}
+      ${started.length ? `<div class="eb-out">Listed out but in the starting lineup, counted as playing: ${started.map(esc).join(", ")}</div>` : ""}
+      ${ms.later_day ? `<div class="eb-out">Injuries as of today's report. Players expected back by this game are counted as playing.</div>` : ""}
       ${g.spots && g.spots.length ? `<div class="eb-spots">${g.spots.map((t) => `<span class="eb-tag">${esc(t)}</span>`).join("")}</div>` : ""}
       <span class="eb-go">Game page →</span></a>`;
   }
+  const mixedFrom = (list) => new Set(list.map((g) => g.win_prob_from || "model")).size > 1;
   function games(list) {
     if (!EDGE) return "";
-    return `<div class="eb-screen"><div class="eb-key"><span><i class="mk"></i>Market spread</span><span><i class="md"></i>Model</span><span>${list.some((g) => g.win_prob_from === "market") ? "Win chances come from the projection (currently the market spread)" : list.some((g) => g.win_prob_from === "blend") ? "Win chances come from the projection" : "Win chances are the model's"}</span></div>
-      <div class="eb-games">${list.map(gameCard).join("")}</div></div>`;
+    return `<div class="eb-screen"><div class="eb-key"><span><i class="mk"></i>Market spread</span><span><i class="md"></i>Model</span><span>${mixedFrom(list) ? "Each card says where its win chances come from" : list.some((g) => g.win_prob_from === "market") ? "Win chances come from the market spread" : list.some((g) => g.win_prob_from === "blend") ? "Win chances come from the projection" : "Win chances are the model's"}</span></div>
+      <div class="eb-games">${list.map((g) => gameCard(g, mixedFrom(list))).join("")}</div></div>`;
   }
 
   // King of the Court: each player's chance as a bar.
