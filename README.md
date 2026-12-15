@@ -463,6 +463,9 @@ plain. **Screen only, and print is unchanged**: both boards were printed and com
   Dec 3, 2026 the cards said True prob, Fair odds and EV per $1; see "NBA prop picks: labels and books".)
 - Sharp-price spreads, team ratings, model record, the opening-line test and softer markets fold under
   "More on the board" on screen (`.eb-shut`); a section link in the bar opens its fold.
+  Sharp-price spreads quote the past-lines row for the 2% bar in use (39 bets, +2.5% ± 15.4%), mark a
+  flag at a book other than DraftKings or FanDuel "Not your book", and split the record by where Ryan
+  bets (fix H22, Dec 14, 2026).
 - Nothing new is worked out: the cards read the same feeds `board.js` already reads.
 
 ### The rest of the basketball pages (Nov 30, 2026)

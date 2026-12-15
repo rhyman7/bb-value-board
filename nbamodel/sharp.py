@@ -5,9 +5,14 @@ line, which sets the market's expected margin m (normal, sd SD points). That pri
 P(home covers at spread s) = Phi((m + s) / SD). A flag is a regulated book whose line and price beat
 that by MIN_EV or more.
 
-On past lines (experiments/sharp_price.py, 2024-26, 11 AM reads): 145 of 2,195 games had a
-positive-value bet; they won 55.9%, +9.4% +/- 7.9%, and beat the closing line 54% of the time
-(59% at 2%+). Small, so tracked here before anything is trusted.
+On past lines (experiments/sharp_price.py, 2024-26, 11 AM reads; docs/sharp_price_test.json), at the
+2% bar used here: 39 of 2,195 games, won 53.8%, +2.5% +/- 15.4%, beat the closing line 59% of the
+time. The page quotes the row for MIN_EV from that file (backtest_text), never a hard-coded figure:
+until Dec 14, 2026 it quoted the 0%+ row (145 bets, +9.4%) for the 2% filter (fix H22, finding bb F-07).
+
+Ryan bets at DraftKings, FanDuel and Kalshi (MY_BOOKS, as proppicks; Kalshi has no NBA spreads here).
+Every book is still flagged and shown; a flag elsewhere is marked "Not your book", and the record is
+split by where he bets (grade).
 
 The pre-tip loop (pretip.py) reads one call per run with Pinnacle and nine US books named (the
 same 1 credit as a whole region), logs flags to docs/lines/nba_sharp.csv, and grade() writes
@@ -26,6 +31,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "docs" / "lines" / "nba_sharp.csv"
 OUT = ROOT / "docs" / "nba" / "sharp.json"
+TEST = ROOT / "docs" / "sharp_price_test.json"
+MY_BOOKS = ("DraftKings", "FanDuel", "Kalshi")   # same as proppicks.MY_BOOKS (fix H22)
 BOOKS = ["pinnacle", "draftkings", "fanduel", "betmgm", "williamhill_us", "betrivers", "fanatics", "espnbet",
          "hardrockbet", "ballybet"]
 NAMES = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "williamhill_us": "Caesars",
@@ -115,15 +122,37 @@ def log(rows):
 
 
 def best(rows):
-    """The best quote for each game and side, highest EV first."""
+    """The best quote for each game and side, highest EV first. `mine` says whether it is at one of
+    Ryan's books; when it isn't, the best of his books' quotes that also clears the bar rides along
+    as my_book / my_spread / my_price / my_ev (none when no book of his clears it)."""
     rows = sorted(rows, key=lambda r: -r["ev"])
-    seen, out = set(), []
+    seen, out, mine = set(), [], {}
     for r in rows:
         k = (r["game_id"], r["side"])
+        if r["book"] in MY_BOOKS and k not in mine:
+            mine[k] = r
         if k not in seen:
             seen.add(k)
-            out.append(r)
+            out.append(dict(r, mine=r["book"] in MY_BOOKS))
+    for r in out:
+        m = mine.get((r["game_id"], r["side"]))
+        if not r["mine"] and m:
+            r.update(my_book=m["book"], my_spread=m["spread"], my_price=m["price"], my_ev=m["ev"])
     return out
+
+
+def backtest_text(test_path=None, min_ev=None):
+    """The past-lines result for the bar in use, read from docs/sharp_price_test.json."""
+    t = json.loads(Path(test_path or TEST).read_text()) if Path(test_path or TEST).exists() else {}
+    bar = round(100 * (MIN_EV if min_ev is None else min_ev))
+    r = t.get(f"ev {bar}%+")
+    if not r:
+        return f"Past lines: no backtest row for the {bar}% bar."
+    roi = 100 * r["roi"]
+    return (f"Past lines, 2024-26, at the {bar}% bar used here: {r['n']} bets, {100 * r['win']:.1f}%, "
+            f"{'+' if roi >= 0 else '−'}{abs(roi):.1f}% ± {100 * r['roi_se']:.1f}%; beat the closing line "
+            f"{r['beat_close_pct']:.0f}% of the time, at any US book"
+            + ("; too few bets to tell from zero." if abs(r["roi"]) < r["roi_se"] else "."))
 
 
 def update_tonight(rows, now_iso):
@@ -141,14 +170,29 @@ def grade(season, pretip_log):
     prev = json.loads(OUT.read_text()) if OUT.exists() else {}
     out = {"generated": datetime.now().date().isoformat(), "read_at": prev.get("read_at"),
            "tonight": prev.get("tonight", []), "record": None,
-           "backtest": "Past lines, 2024-26: 145 bets, 55.9%, +9.4% ± 7.9%; beat the closing line 54% of the time."}
+           "backtest": backtest_text(), "my_books": list(MY_BOOKS)}
     if not LOG.exists():
         OUT.write_text(json.dumps(out, indent=1))
         return out
     lg = pd.read_csv(LOG, dtype={"game_id": str}).sort_values(["fetched_at", "ev"], ascending=[True, False])
-    first = lg.drop_duplicates("game_id", keep="first").copy()
     res = data.games(season)[["game_id", "margin"]].assign(game_id=lambda d: d.game_id.astype(str))
+    first = lg.drop_duplicates("game_id", keep="first")
+    rec = _record(first, res, pretip_log)
+    if rec:
+        # where Ryan bets (fix H22): the first flag at DraftKings/FanDuel/Kalshi in each game, and the
+        # games flagged only at other books; together they cover every graded game once
+        at_mine = lg[lg.book.isin(MY_BOOKS)].drop_duplicates("game_id", keep="first")
+        other = first[~first.game_id.isin(at_mine.game_id)]
+        rec["by_books"] = {"mine": _record(at_mine, res, pretip_log), "other": _record(other, res, pretip_log)}
+    out["record"] = rec
+    OUT.write_text(json.dumps(out, indent=1, default=float))
+    return out
+
+
+def _record(first, res, pretip_log):
+    """W-L-P, units, return and closing-line value for one flag per game (first: the flags to grade)."""
     x = first.merge(res, on="game_id")
+    rec = None
     if len(x):
         cover = x.margin + np.where(x.side == "home", x.spread, -x.spread)       # home margin + home handicap
         r = np.where(x.side == "home", np.sign(cover), -np.sign(cover))
@@ -165,6 +209,4 @@ def grade(season, pretip_log):
                 clv = np.where(c.side == "home", c.spread + c.close, c.spread - c.close)
                 rec["avg_clv_pts"] = round(float(np.mean(clv)), 2)
                 rec["beat_close_pct"] = round(100 * float(np.mean(clv > 0)), 1)
-        out["record"] = rec
-    OUT.write_text(json.dumps(out, indent=1, default=float))
-    return out
+    return rec
