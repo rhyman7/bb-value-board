@@ -1005,9 +1005,10 @@ date,game_id,athlete_id,name,team,opp,stat,side,line,price,book,chance,model_cha
 2026-12-14,401910107,3078576,Derrick White,BOS,WSH,rebounds,over,3.5,-116,Kalshi,0.554,0.601,0.534,0.031,4.3,-116.0,Kalshi,0.031
 2026-12-14,401910110,4594326,Kris Murray,MEM,GS,rebounds,under,3.5,105,Kalshi,0.503,0.565,0.476,0.031,3.4,105.0,Kalshi,0.031
 2026-12-14,401910106,4351851,Anfernee Simons,PHI,ORL,points,over,8.5,-122,FanDuel,0.566,0.67,0.522,0.03,10.9,-122.0,FanDuel,0.03
-2026-12-15,401910115,5037871,Dylan Harper,SA,CLE,points,under,18.5,-114,BetRivers,0.575,0.693,0.524,0.079,15.9,-128.0,FanDuel,0.023
-2026-12-15,401910115,4395630,Devin Vassell,SA,CLE,points,over,12.5,-103,BetRivers,0.535,0.614,0.501,0.054,14.7,-108.0,FanDuel,0.03
-2026-12-15,401910115,5104157,Victor Wembanyama,SA,CLE,assists,over,3.5,120,BetRivers,0.478,0.535,0.454,0.052,3.9,110.0,FanDuel,0.005
-2026-12-15,401910115,6440,Tobias Harris,SA,CLE,rebounds,under,3.5,-112,Kalshi,0.55,0.648,0.508,0.041,3.0,-112.0,Kalshi,0.041
-2026-12-15,401910115,3908809,Donovan Mitchell,CLE,SA,assists,over,4.5,100,BetRivers,0.518,0.576,0.493,0.036,5.2,-112.0,FanDuel,-0.019
-2026-12-15,401910115,4592479,Julian Champagnie,SA,CLE,threes,over,2.5,125,BetMGM,0.46,0.493,0.445,0.034,2.7,108.0,FanDuel,-0.044
+2026-12-15,401910115,5037871,Dylan Harper,SA,CLE,points,under,18.5,-114,BetRivers,0.574,0.693,0.522,0.077,15.9,-121.0,DraftKings,0.048
+2026-12-15,401910115,4395630,Devin Vassell,SA,CLE,points,over,12.5,-103,BetRivers,0.539,0.614,0.507,0.062,14.7,-118.0,FanDuel,-0.005
+2026-12-15,401910115,4845367,Stephon Castle,SA,CLE,points,over,17.5,-110,BetMGM,0.553,0.635,0.518,0.056,20.8,-124.0,DraftKings,-0.001
+2026-12-15,401910115,5104157,Victor Wembanyama,SA,CLE,assists,over,3.5,120,BetRivers,0.478,0.535,0.454,0.052,3.9,106.0,FanDuel,-0.014
+2026-12-15,401910115,3908809,Donovan Mitchell,CLE,SA,assists,over,4.5,100,BetRivers,0.52,0.576,0.497,0.041,5.2,-118.0,FanDuel,-0.038
+2026-12-15,401910115,3992,James Harden,CLE,SA,rebounds,under,4.5,108,BetRivers,0.497,0.542,0.478,0.033,4.5,-104.0,DraftKings,-0.026
+2026-12-15,401910115,5041951,Meleek Thomas,CLE,SA,threes,over,1.5,117,DraftKings,0.476,0.552,0.443,0.032,1.9,117.0,DraftKings,0.032
