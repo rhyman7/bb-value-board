@@ -343,6 +343,10 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   not the built JSON.
 - **Research scripts live in `experiments/`** and never change a board. A look-back over the stored
   odds reads each game on its last snapshot day (`oddsapi/snapshots.last_day_per_event`).
+  A pre-set test's script is committed before its final read with the rule in its docstring, copied
+  from the plan and not changed after its window opens; it is not run on the judging window until
+  the scheduled read. Example: `experiments/nba_assists_unders_test.py` (assists unders on tough
+  matchups, committed Dec 15, 2026, read at the Apr 19, 2027 basketball rechecks).
 - **Referee log (from Dec 3, 2026; moved here from rhyman7/prop-ladder):** `scripts/refs_log.py`, Action
   **Referee log** (daily 15:50 UTC; a by-hand `backfill` mode fills past NBA seasons). ESPN's free API, no
   Odds API credits, touches no board. Appends to `data/refs/`: `nba_games.csv` and `ncaab_games.csv`
