@@ -47,3 +47,14 @@ def test_a_relisted_game_is_counted_on_its_last_snapshot_day_only():
     for f in ("backfill_5m_tests.py", "cbb_segment_test.py", "backfill_ml_test.py"):
         from pathlib import Path
         assert "pin = last_day_per_event(pin)" in (Path(__file__).resolve().parents[1] / "experiments" / f).read_text()
+
+
+def test_matchup_factor_only_for_todays_games():
+    """Fix H23 (review finding bb F-02): today's grade must not scale the same player's later games."""
+    from nbamodel import matchup
+    proj = {"today": {"home": [{"id": 7, "points": 20.0, "rebounds": 5.0}], "away": []},
+            "in_two_days": {"home": [{"id": 7, "points": 20.0, "rebounds": 5.0}], "away": []}}
+    feed = {"factors": {"7": {"points": 1.05, "rebounds": 0.9}}}
+    assert matchup.apply(proj, feed, ["today"]) == 1
+    assert proj["today"]["home"][0] == {"id": 7, "points": 21.0, "rebounds": 4.5}
+    assert proj["in_two_days"]["home"][0] == {"id": 7, "points": 20.0, "rebounds": 5.0}
