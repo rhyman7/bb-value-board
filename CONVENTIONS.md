@@ -78,6 +78,13 @@ is applied:
 - **Mark provisional code with its row (Dec 3, 2026, fix A4):** a comment or docstring that says
   "provisional" carries `[whats_live: <row id>]` on the same line or the next two, so a second
   provisional change in a file another row already names is caught too.
+- **Model inputs count too (fix H26, Dec 14, 2026; review findings bb F-10, F-16).** An input added to
+  a game model's feature list (`cbbmodel/backtest.FEATURES`, `blend.BASE`) after the season's model was
+  last reviewed is provisional and needs a row, kept under the rule or not. The college long road trip
+  (Ryan's call, Nov 17), missing regulars (kept Nov 17) and lineup strength (kept Nov 18) had none until
+  Dec 14, so they had no shadow column and no April recheck. Their flips feed the input as 0 for
+  tonight's games. The page tolerates a row with no `why` (it falls back to `basis`), and the reach check
+  records each board's inputs before any row's `flip.fresh` baseline.
 - **Every row has a `flip`, and the reach check proves it changes the board (Dec 3, 2026, fix A4).**
   Finding a setting in the code doesn't prove it reaches the board (the football college stacked
   margin was listed and found for two weeks while it never did). `scripts/whats_live_reach.py`

@@ -136,6 +136,100 @@
         "docs/cbb/formula_test.json",
         "claude/fix-decisions.md"
       ]
+    },
+    {
+      "id": "cbb-far-road-trip",
+      "status": "live",
+      "flip": {"boards": ["cbb"], "note": "No switch: the flip feeds 0 for tonight's games, so the fitted coefficient adds nothing (the blend reads the same input).", "edits": [{"file": "cbbmodel/pipeline.py", "find": "            \"far_road_diff\": far.get(str(x.game_id), 0.0),", "to": "            \"far_road_diff\": 0.0,"}], "quiet": "it acts only on games where the road team is 2+ time zones from home; a slate with none moves nothing."},
+      "league": "College",
+      "area": "Game model",
+      "since": "2026-11-17",
+      "title": "Long road trip (2+ time zones from home)",
+      "basis": "Ryan's call (Nov 17, 2026); not kept under the rule: about half a point the same way on 2016-18 and 2019-23, within one standard error",
+      "what": "A road team 2+ time zones from home takes a fitted adjustment (about \u22121.4 points in the 2027 fit) in the college ratings model and the blend's other two formulas. Listed Dec 14, 2026 (fix H26, review findings bb F-10 and F-16): it had no row, so it had no shadow column and would never have been rechecked.",
+      "settings": [
+        {
+          "label": "backtest.FEATURES has far_road_diff",
+          "file": "cbbmodel/backtest.py",
+          "regex": "^FEATURES = \\[[^\\]]*(\"far_road_diff\")"
+        }
+      ],
+      "off": "Drop far_road_diff from backtest.FEATURES and blend.BASE (or feed 0.0 for tonight's games in cbbmodel/pipeline.py).",
+      "unseen": "The full 2026-27 college season (ESPN spreads exist for 2026-27; the 2016-23 seasons were used to decide it).",
+      "rule": "One bar (Ryan, Dec 7, 2026): stays on only if it passes the keep rule on the window it is judged on (better on every measure, the main one by at least 1 paired SE), the same bar as a waiting row; anything less, or under about 100 scored games, moves it to waiting (switched off, shadow column) for 2027-28. Its measures: average margin miss and the record against ESPN's spread on the full 2026-27 season, with and without it.",
+      "code": [
+        "cbbmodel/backtest.py",
+        "cbbmodel/pipeline.py",
+        "cbbmodel/spots.py",
+        "cbbmodel/blend.py"
+      ],
+      "docs": [
+        "README.md: Situational spots (college)",
+        "cbbmodel/backtest.py (comment above FEATURES)"
+      ]
+    },
+    {
+      "id": "cbb-missing-players",
+      "status": "live",
+      "flip": {"boards": ["cbb"], "note": "No switch: the flip feeds 0 missing-player value for tonight's games.", "edits": [{"file": "cbbmodel/pipeline.py", "find": "            \"miss_h\": miss.get(hid, 0.0), \"miss_a\": miss.get(aid, 0.0),", "to": "            \"miss_h\": 0.0, \"miss_a\": 0.0,"}], "quiet": "it acts only on teams with a regular out (sat his last 2 games, or listed Out by ESPN); a slate with none moves nothing."},
+      "league": "College",
+      "area": "Game model",
+      "since": "2026-11-17",
+      "title": "Missing regulars (miss_diff)",
+      "basis": "Kept under the rule: holdout 2019-23 margin miss 8.974 \u2192 8.969 (0.0052 \u00b1 0.0024), tuning 8.902 \u2192 8.890",
+      "what": "Home minus away value of regulars expected out (sat their team's last 2 games in a row, or listed Out or Doubtful by ESPN), in the college ratings model and the blend. Listed Dec 14, 2026 (fix H26, review findings bb F-10 and F-16): it had no row, so it had no shadow column and would never have been rechecked.",
+      "settings": [
+        {
+          "label": "backtest.FEATURES has miss_diff",
+          "file": "cbbmodel/backtest.py",
+          "regex": "^FEATURES = \\[[^\\]]*(\"miss_diff\")"
+        }
+      ],
+      "off": "Drop miss_diff from backtest.FEATURES and blend.BASE (or feed 0 for miss_h and miss_a in cbbmodel/pipeline.py).",
+      "unseen": "The full 2026-27 college season (ESPN spreads exist for 2026-27; the 2016-23 seasons were used to decide it).",
+      "rule": "One bar (Ryan, Dec 7, 2026): stays on only if it passes the keep rule on the window it is judged on (better on every measure, the main one by at least 1 paired SE), the same bar as a waiting row; anything less, or under about 100 scored games, moves it to waiting (switched off, shadow column) for 2027-28. Its measures: average margin miss and the record against ESPN's spread on the full 2026-27 season, with and without it.",
+      "code": [
+        "cbbmodel/availability.py",
+        "cbbmodel/backtest.py",
+        "cbbmodel/pipeline.py",
+        "cbbmodel/blend.py"
+      ],
+      "docs": [
+        "experiments/cbb_missing.py",
+        "docs/cbb/missing_test.json",
+        "cbbmodel/backtest.py (comment above FEATURES)"
+      ]
+    },
+    {
+      "id": "cbb-lineup-strength",
+      "status": "live",
+      "flip": {"boards": ["cbb"], "note": "No switch: the flip leaves tonight's lineup strength unknown (0 after add_features).", "edits": [{"file": "cbbmodel/pipeline.py", "find": "            \"lineup_diff\": lin[hid] - lin[aid] if hid in lin and aid in lin else np.nan,", "to": "            \"lineup_diff\": np.nan,"}]},
+      "league": "College",
+      "area": "Game model",
+      "since": "2026-11-18",
+      "title": "Lineup strength (lineup_diff)",
+      "basis": "Kept under the rule: holdout 2019-23 home games margin miss \u22120.008 \u00b1 0.003, tuning 2016-18 \u22120.007 \u00b1 0.006 (experiments/cbb_lineup.py)",
+      "what": "Home minus away strength of the players expected tonight (Game Score per 40 minutes, weighted by usual minutes), in the college ratings model and the blend. Listed Dec 14, 2026 (fix H26, review findings bb F-10 and F-16): it had no row, so it had no shadow column and would never have been rechecked.",
+      "settings": [
+        {
+          "label": "backtest.FEATURES has lineup_diff",
+          "file": "cbbmodel/backtest.py",
+          "regex": "^FEATURES = \\[[^\\]]*(\"lineup_diff\")"
+        }
+      ],
+      "off": "Drop lineup_diff from backtest.FEATURES and blend.BASE (or feed NaN in cbbmodel/pipeline.py).",
+      "unseen": "The full 2026-27 college season (ESPN spreads exist for 2026-27; the 2016-23 seasons were used to decide it).",
+      "rule": "One bar (Ryan, Dec 7, 2026): stays on only if it passes the keep rule on the window it is judged on (better on every measure, the main one by at least 1 paired SE), the same bar as a waiting row; anything less, or under about 100 scored games, moves it to waiting (switched off, shadow column) for 2027-28. Its measures: average margin miss and the record against ESPN's spread on the full 2026-27 season, with and without it.",
+      "code": [
+        "cbbmodel/lineup.py",
+        "cbbmodel/backtest.py",
+        "cbbmodel/pipeline.py",
+        "cbbmodel/blend.py"
+      ],
+      "docs": [
+        "experiments/cbb_lineup.py",
+        "cbbmodel/lineup.py (docstring)"
+      ]
     }
   ],
   "waiting": []

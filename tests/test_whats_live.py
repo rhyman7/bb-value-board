@@ -81,3 +81,21 @@ def test_the_page_renders_every_row_and_the_check_leaves_it_out_of_the_board_bui
     assert m.page_problems(data) and m.check() == []
     (tmp_path / "index.html").write_text(page)
     assert m.page_problems(data) == []
+
+
+def test_a_waiting_row_without_why_renders():
+    """Fix H26 (review finding bb F-16): the page read e['why'], which waiting rows don't carry."""
+    import json
+    m = _mod()
+    data = json.loads((ROOT / "data" / "whats_live.json").read_text())
+    data["waiting"] = [{"id": "w", "status": "waiting", "league": "NBA", "area": "a", "title": "T", "since": "2026-12-14",
+                        "basis": "A trade-off", "what": "w", "off": "o", "unseen": "u", "rule": "r", "settings": [],
+                        "flip": {"boards": ["nba"], "edits": []}}]
+    assert "A trade-off" in m.render(data)
+
+
+def test_college_model_inputs_have_rows():
+    """Fix H26 (review finding bb F-10): every live input of the college game model is listed."""
+    import json
+    ids = {e["id"] for e in json.loads((ROOT / "data" / "whats_live.json").read_text())["applied"]}
+    assert {"cbb-far-road-trip", "cbb-missing-players", "cbb-lineup-strength"} <= ids

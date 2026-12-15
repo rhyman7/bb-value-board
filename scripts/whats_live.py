@@ -194,7 +194,7 @@ def render(data: dict) -> str:
 </article>""")
     held_rows = "".join(f"""<tr id="{esc(e['id'])}"><td class="l"><span class="chip {esc(e['league'].lower())}">{esc(e['league'])}</span></td>
 <td class="l t"><strong>{esc(e['title'])}</strong><br><small>Waiting since {day(e['since'])}</small></td><td class="l">{settings_html(e)}</td>
-<td class="w">{esc(e['why'])}</td><td class="w">{esc(e['rule'])}</td></tr>""" for e in waiting)
+<td class="w">{esc(e.get('why') or e.get('basis', ''))}</td><td class="w">{esc(e['rule'])}</td></tr>""" for e in waiting)
     by = {k: sum(1 for e in applied if e["league"] == k) for k in order}
     held = (f'<div class="scroll"><table class="m-cards"><thead><tr><th></th><th>Change</th><th>Value now</th><th>Why it waits</th><th>What decides it</th></tr></thead><tbody>{held_rows}</tbody></table></div>'
             if waiting else '<p class="note"><strong>None right now.</strong></p>')

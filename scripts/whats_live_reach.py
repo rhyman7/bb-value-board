@@ -215,19 +215,9 @@ def main() -> int:
         boards = fl["boards"]
         fresh = fl.get("fresh", [])
 
-        def clear():
-            for p in fresh:
-                (ROOT / p).unlink(missing_ok=True)
-        if fresh:                                       # this row's own baseline, its caches rebuilt
-            t = time.time()
-            clear()
-            ref, err = build(boards)
-            restore()
-            if err:
-                results.append((e["id"], "FAILED", f"the baseline with {', '.join(fresh)} rebuilt broke: {err}"))
-                continue
-            print(f"  baseline {e['id']} (caches rebuilt): {time.time() - t:.0f} s", flush=True)
-        for b in [] if fresh else boards:               # the unflipped build, once per board per run
+        # the unflipped build, once per board per run. Fix H26 (review finding bb F-16): rows with flip.fresh
+        # skipped this, so a fresh row that came first replayed inputs that had never been recorded
+        for b in boards:
             if b not in base:
                 t = time.time()
                 shutil.rmtree(NET / b, ignore_errors=True)
@@ -241,6 +231,19 @@ def main() -> int:
                     return 1
                 base[b] = fp
                 print(f"  baseline {b}: {len(fp)} files, {time.time() - t:.0f} s", flush=True)
+
+        def clear():
+            for p in fresh:
+                (ROOT / p).unlink(missing_ok=True)
+        if fresh:                                       # this row's own baseline, its caches rebuilt
+            t = time.time()
+            clear()
+            ref, err = build(boards)
+            restore()
+            if err:
+                results.append((e["id"], "FAILED", f"the baseline with {', '.join(fresh)} rebuilt broke: {err}"))
+                continue
+            print(f"  baseline {e['id']} (caches rebuilt): {time.time() - t:.0f} s", flush=True)
         t = time.time()
         apply_flip(fl)
         clear()
