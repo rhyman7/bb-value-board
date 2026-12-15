@@ -14,7 +14,8 @@ count less: last season half, the season before a quarter.
 Walk-forward: ratings for a game use only games before it, refitted every REFIT_DAYS days, so a game
 can miss up to 13 days of games, live and in the backtest alike. REFIT_EVERY_DAY = True refits before
 every game day (and live at today); plan T5 (Dec 14, 2026) found it better on 2021-26 but worse on
-2017-20, so it is off pending Ryan's call (experiments/t5_impact_refit/).
+2017-20, a trade-off, so it waits switched off with a shadow column (experiments/t5_impact_refit/;
+[whats_live: nba-impact-refit-daily]).
 
     python -m nbamodel.impact            # tune the penalty, print the top players, test in the game model
 """
@@ -31,7 +32,8 @@ from .data import CACHE, _get
 
 ROOT = Path(__file__).resolve().parent.parent
 REFIT_DAYS = 14         # the old fixed schedule, used only when REFIT_EVERY_DAY is False
-REFIT_EVERY_DAY = False # True: fit before every game day with all games before it (plan T5, Dec 14, 2026; off)
+REFIT_EVERY_DAY = False # True: fit before every game day with all games before it (plan T5, Dec 14, 2026)
+# waiting (a trade-off, switched off; shadow column until the 2026-27 recheck) [whats_live: nba-impact-refit-daily]
 SEASON_WEIGHT = {0: 1.0, 1: 0.5, 2: 0.25}
 LAMBDA = 0.3        # ridge penalty, chosen on the tuning seasons (2017-20) from 0.3, 1 and 3
 
