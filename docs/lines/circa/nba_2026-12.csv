@@ -5443,3 +5443,7 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-15 22:34,nba,bade1318616ed803656414ff90a37fb5,2026-12-16T04:10:00Z,Portland Trail Blazers,Denver Nuggets,pinnacle,h2h,home,,113,2026-12-15T22:34:33Z
 2026-12-15 22:34,nba,bade1318616ed803656414ff90a37fb5,2026-12-16T04:10:00Z,Portland Trail Blazers,Denver Nuggets,pinnacle,spreads,away,-1.5,-114,2026-12-15T22:34:33Z
 2026-12-15 22:34,nba,bade1318616ed803656414ff90a37fb5,2026-12-16T04:10:00Z,Portland Trail Blazers,Denver Nuggets,pinnacle,spreads,home,1.5,103,2026-12-15T22:34:33Z
+2026-12-15 23:07,nba,e57194a2289b9f9bbc6466242a468a0b,2026-12-16T01:11:00Z,Cleveland Cavaliers,San Antonio Spurs,pinnacle,h2h,home,,192,2026-12-15T23:06:52Z
+2026-12-15 23:07,nba,e57194a2289b9f9bbc6466242a468a0b,2026-12-16T01:11:00Z,Cleveland Cavaliers,San Antonio Spurs,pinnacle,h2h,away,,-223,2026-12-15T23:06:52Z
+2026-12-15 23:07,nba,e57194a2289b9f9bbc6466242a468a0b,2026-12-16T01:11:00Z,Cleveland Cavaliers,San Antonio Spurs,pinnacle,totals,over,223.5,-108,2026-12-15T23:06:52Z
+2026-12-15 23:07,nba,e57194a2289b9f9bbc6466242a468a0b,2026-12-16T01:11:00Z,Cleveland Cavaliers,San Antonio Spurs,pinnacle,totals,under,223.5,-106,2026-12-15T23:06:52Z
