@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-15",
+ "games": {
+  "401920968": {
+   "id": "401920968",
+   "date": "2026-12-15",
+   "tip": "2026-12-15T17:00:00-05:00",
+   "away": "UNA",
+   "home": "MORE",
+   "neutral": false,
+   "margin": 0.9,
+   "total": 155.0,
+   "win_prob": 0.535,
+   "model_win_prob": null,
+   "win_prob_from": null,
+   "projection": 0.9,
+   "mkt_spread": 1.5,
+   "mkt_total": 150.5,
+   "mkt_ml_home": -116.0,
+   "mkt_ml_away": -104.0,
+   "frozenAt": "2026-12-15T14:01-05:00",
+   "frozenBy": "pretip",
+   "builtAt": "2026-12-14T22:40:25+00:00"
+  },
+  "401924885": {
+   "id": "401924885",
+   "date": "2026-12-15",
+   "tip": "2026-12-15T17:00:00-05:00",
+   "away": "SIE",
+   "home": "MONM",
+   "neutral": false,
+   "margin": -6.1,
+   "total": 164.1,
+   "win_prob": 0.281,
+   "model_win_prob": null,
+   "win_prob_from": null,
+   "projection": -6.1,
+   "mkt_spread": -7.5,
+   "mkt_total": 170.5,
+   "mkt_ml_home": 247.0,
+   "mkt_ml_away": -307.0,
+   "frozenAt": "2026-12-15T14:01-05:00",
+   "frozenBy": "pretip",
+   "builtAt": "2026-12-14T22:40:25+00:00"
+  }
+ }
+}
