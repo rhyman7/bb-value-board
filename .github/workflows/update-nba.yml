@@ -40,7 +40,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "started by hand, the Watchdog or the backstop: build"; echo "due=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          python3 scripts/watchdog.py --gate | tee out.txt || echo "due=true" > out.txt   # the check failing never stops a build
+          # the check failing never stops a build (fix H25 tidy: the old `| tee ... || echo` fallback could never run;
+          # a build still ran then, because a missing due= reads as not 'false')
+          python3 scripts/watchdog.py --gate > out.txt || echo "due=true" >> out.txt
+          cat out.txt
           grep '^due=' out.txt | tail -1 >> "$GITHUB_OUTPUT"
 
   update:

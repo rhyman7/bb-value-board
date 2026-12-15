@@ -51,7 +51,22 @@ def logged_games(path: Path, day: str) -> set[str]:
     return out
 
 
-def decide(runs: list[dict], now: datetime) -> tuple[bool, str]:
+def gated_noop(run: dict) -> bool:
+    """A finished timed (cron) run whose gate said no build was due: its update job was skipped, so it
+    built nothing. Until Dec 14, 2026 such runs counted as builds and held the backstop off for 2.5
+    hours (fix H25, review finding bb F-13). Reads the run's jobs; if they can't be read, it counts."""
+    if run.get("event") != "schedule" or run.get("status") != "completed":
+        return False
+    try:
+        jobs = W._api(f"actions/runs/{run['id']}/jobs")["jobs"]
+    except Exception:
+        return False
+    upd = [j for j in jobs if j.get("name") == "update"]
+    return bool(upd) and all(j.get("conclusion") == "skipped" for j in upd)
+
+
+def decide(runs: list[dict], now: datetime, noop=lambda r: False) -> tuple[bool, str]:
+    runs = [r for r in runs if not noop(r)]
     if any(r.get("status") in W.BUSY for r in runs):
         return False, "a build is already queued or running"
     recent = [W._t(r["created_at"]) for r in runs if now - W._t(r["created_at"]) < COOLDOWN]
@@ -73,7 +88,7 @@ def main() -> int:
     if not need:
         print("Props backstop: nothing to do (every game tipping in the next 3 hours has prop lines, or none tips).")
         return 0
-    start, why = decide(W._api(f"actions/workflows/{W.WORKFLOW}/runs?per_page=15")["workflow_runs"], now)
+    start, why = decide(W._api(f"actions/workflows/{W.WORKFLOW}/runs?per_page=15")["workflow_runs"], now, gated_noop)
     if not start:
         print(f"Props backstop: {len(need)} game(s) without prop lines; not starting a build ({why}).")
     elif dry:
