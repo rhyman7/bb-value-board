@@ -14,8 +14,8 @@ Rules (`judge`; the status page at rhyman7.github.io/status/ repeats them, chang
 lines "ok" when any player has a line; "missing" once the game is 90 minutes from tip or later
 without any (the props backstop should have started a build by then); else "pending". Close (fix
 B6): "no_picks" for a game with no prop picks; "ok" when every pick has a close row; "partial" when
-some do; before tip "pending"; after tip with none, "missed". The status page still shows its
-pre-B6 row until its own update.
+some do; before tip "pending"; after tip with none, "missed". The status page's "NBA props: closing
+snapshot" row reads these fields (from rhyman7.github.io #53, open item A3, Dec 15, 2026).
 """
 from __future__ import annotations
 
