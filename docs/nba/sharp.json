@@ -1,7 +1,30 @@
 {
  "generated": "2026-12-14",
- "read_at": "2026-12-13T19:07:00+00:00",
- "tonight": [],
+ "read_at": "2026-12-15T00:30:40+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-15T00:30:40+00:00",
+   "game_id": "401910110",
+   "home": "Memphis Grizzlies",
+   "away": "Golden State Warriors",
+   "minutes_to_tip": 29,
+   "side": "home",
+   "team": "Memphis Grizzlies",
+   "spread": 1.5,
+   "price": -110,
+   "book": "Caesars",
+   "pin_spread": -1.0,
+   "pin_home_price": 101,
+   "pin_away_price": -112,
+   "fair": 0.564,
+   "ev": 0.078,
+   "mine": false,
+   "my_book": "FanDuel",
+   "my_spread": 1.5,
+   "my_price": -118,
+   "my_ev": 0.043
+  }
+ ],
  "record": {
   "bets": 8,
   "w": 2,
