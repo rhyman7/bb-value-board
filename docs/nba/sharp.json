@@ -1,16 +1,43 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "read_at": "2026-12-15T02:37:01+00:00",
  "tonight": [],
  "record": {
-  "bets": 8,
-  "w": 2,
+  "bets": 9,
+  "w": 3,
   "l": 6,
   "p": 0,
-  "units": -4.18,
-  "roi": -52.2,
-  "avg_clv_pts": 0.94,
-  "beat_close_pct": 50.0
+  "units": -3.27,
+  "roi": -36.3,
+  "avg_clv_pts": 0.83,
+  "beat_close_pct": 44.4,
+  "by_books": {
+   "mine": {
+    "bets": 5,
+    "w": 3,
+    "l": 2,
+    "p": 0,
+    "units": 0.67,
+    "roi": 13.4,
+    "avg_clv_pts": 0.0,
+    "beat_close_pct": 0.0
+   },
+   "other": {
+    "bets": 4,
+    "w": 0,
+    "l": 4,
+    "p": 0,
+    "units": -4.0,
+    "roi": -100.0,
+    "avg_clv_pts": 1.88,
+    "beat_close_pct": 100.0
+   }
+  }
  },
- "backtest": "Past lines, 2024-26: 145 bets, 55.9%, +9.4% \u00b1 7.9%; beat the closing line 54% of the time."
+ "backtest": "Past lines, 2024-26, at the 2% bar used here: 39 bets, 53.8%, +2.5% \u00b1 15.4%; beat the closing line 59% of the time, at any US book; too few bets to tell from zero.",
+ "my_books": [
+  "DraftKings",
+  "FanDuel",
+  "Kalshi"
+ ]
 }
