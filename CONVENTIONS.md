@@ -168,6 +168,15 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   Pinnacle, `clv_pin_my`, clustered by game) above 0 by at least 1 SE on `RELEASE_N` = 100+ picks with a
   close sets `status` to "picks" at the morning grade, and today's pick layout returns with no code
   change; if it falls back, they are tracked again. Don't change the rule after seeing the numbers.
+- **Sharp-price spreads follow the same books rule (fix H22, Dec 14, 2026; review finding bb F-07).**
+  Every regulated book is still read and flagged; `sharp.best` marks a flag at a book other than
+  DraftKings or FanDuel (`sharp.MY_BOOKS`, as `proppicks.MY_BOOKS`; Kalshi has no NBA spreads here)
+  `mine: false`, with the best of his books' quotes that also clears the bar (`my_book`, `my_spread`,
+  `my_price`, `my_ev`) or none, and the page shows "Not your book". `sharp.json` `record.by_books`
+  splits the record: `mine` grades the first DraftKings/FanDuel flag of each game, `other` the games
+  never flagged there; together every game once. The backtest line is read from
+  `docs/sharp_price_test.json` for the bar in use (`sharp.backtest_text`, row `ev {MIN_EV}%+`), never
+  hard-coded: until Dec 14 it quoted the 0%+ row (145 bets, +9.4%) for the 2% filter (39 bets, +2.5% ± 15.4%).
 - **Matchup grades are labelled "Descriptive only"** on the Best / Toughest list (`docs/nba/matchups.html`),
   never as a prediction or a pick, while live cards show no measurable link to results (Dec 3 review:
   correlation about 0 ± 0.07 on 820 cards; fix A7, Dec 4, 2026).
