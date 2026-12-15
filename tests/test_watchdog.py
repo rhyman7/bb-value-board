@@ -277,3 +277,14 @@ def test_backstop_ignores_gated_no_op_runs(monkeypatch):
     assert B.gated_noop(noop) is True and B.gated_noop(built) is False
     assert B.decide([noop], now, B.gated_noop)[0] is True
     assert B.decide([built], now, B.gated_noop)[0] is False
+
+
+def test_watchdog_slot_ignores_gated_no_op_runs(monkeypatch):
+    """Fix H25b: a late cron whose gate built nothing doesn't stand in for a slot's build."""
+    noop = {"id": 1, "event": "schedule", "status": "completed", "created_at": u(21, 40).isoformat()}
+    real = {"id": 2, "event": "schedule", "status": "completed", "created_at": u(21, 40).isoformat()}
+    jobs = {1: [{"name": "update", "conclusion": "skipped"}], 2: [{"name": "update", "conclusion": "success"}]}
+    monkeypatch.setattr(W, "_api", lambda path, *a, **k: {"jobs": jobs[int(path.split("/")[2])]})
+    assert W.decide([noop], u(22, 7), noop=W.gated_noop)[0] is True
+    assert W.decide([real], u(22, 7), noop=W.gated_noop)[0] is False
+    assert W.decide([noop], u(22, 7))[0] is False                     # without the filter it counted

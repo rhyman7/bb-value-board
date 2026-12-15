@@ -186,10 +186,26 @@ def counts_from(slot: datetime, now: datetime, tips=()) -> datetime:
     return start
 
 
-def decide(runs: list[dict], slot: datetime, since: datetime | None = None) -> tuple[bool, str]:
+def gated_noop(run: dict) -> bool:
+    """A finished timed (cron) run whose gate said no build was due: its update job was skipped, so it
+    built nothing. Until Dec 14, 2026 such runs counted as builds and held the props backstop off for
+    2.5 hours (fix H25, review finding bb F-13) and could stand in for a Watchdog slot's build (fix
+    H25b). Reads the run's jobs; if they can't be read, it counts."""
+    if run.get("event") != "schedule" or run.get("status") != "completed":
+        return False
+    try:
+        jobs = _api(f"actions/runs/{run['id']}/jobs")["jobs"]
+    except Exception:
+        return False
+    upd = [j for j in jobs if j.get("name") == "update"]
+    return bool(upd) and all(j.get("conclusion") == "skipped" for j in upd)
+
+
+def decide(runs: list[dict], slot: datetime, since: datetime | None = None, noop=lambda r: False) -> tuple[bool, str]:
     """(start a run?, why) from the workflow's recent runs. `since`: runs created from then count
-    (default an hour before the slot)."""
+    (default an hour before the slot). `noop`: runs to leave out (gated_noop: timed runs that built nothing)."""
     since = since or slot - EARLY
+    runs = [r for r in runs if not noop(r)]
     if any(r.get("status") in BUSY for r in runs):
         return False, "a run is already queued or running"
     done = [r for r in runs if _t(r["created_at"]) >= since]
@@ -278,7 +294,7 @@ def gate(now: datetime) -> int:
         return 0
     # a run already queued or running counts only if it was created for this slot
     since = counts_from(slot, now, tips)
-    start, why = decide([r for r in runs if _t(r["created_at"]) >= since], slot, since)
+    start, why = decide([r for r in runs if _t(r["created_at"]) >= since], slot, since, gated_noop)
     print(f"Slot {slot:%H:%M} UTC: {'build' if start else 'nothing to do'} ({why}).")
     print(f"due={'true' if start else 'false'}")
     return 0
@@ -327,7 +343,7 @@ def main() -> int:
         print("Board update: no slot open.")
     else:
         runs = _api(f"actions/workflows/{WORKFLOW}/runs?per_page=15")["workflow_runs"]
-        start, why = decide(runs, slot, counts_from(slot, now, tips))
+        start, why = decide(runs, slot, counts_from(slot, now, tips), gated_noop)
         name = f"Board update, {slot:%H:%M} UTC slot"
         if not start:
             print(f"{name}: nothing to do ({why}).")

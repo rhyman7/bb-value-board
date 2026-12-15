@@ -51,18 +51,7 @@ def logged_games(path: Path, day: str) -> set[str]:
     return out
 
 
-def gated_noop(run: dict) -> bool:
-    """A finished timed (cron) run whose gate said no build was due: its update job was skipped, so it
-    built nothing. Until Dec 14, 2026 such runs counted as builds and held the backstop off for 2.5
-    hours (fix H25, review finding bb F-13). Reads the run's jobs; if they can't be read, it counts."""
-    if run.get("event") != "schedule" or run.get("status") != "completed":
-        return False
-    try:
-        jobs = W._api(f"actions/runs/{run['id']}/jobs")["jobs"]
-    except Exception:
-        return False
-    upd = [j for j in jobs if j.get("name") == "update"]
-    return bool(upd) and all(j.get("conclusion") == "skipped" for j in upd)
+gated_noop = W.gated_noop   # moved to scripts/watchdog.py (fix H25b): the Watchdog's slots use it too
 
 
 def decide(runs: list[dict], now: datetime, noop=lambda r: False) -> tuple[bool, str]:
