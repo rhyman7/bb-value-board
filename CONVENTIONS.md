@@ -146,7 +146,9 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   totals-bias test (fix E7); no page shows it (`HIDE_MODEL_TOTAL` in `board.js`, `board-edge.js`,
   `game.js`), and Past nights stops grading NBA O/U after `archive.OU_GRADED_THROUGH` (Dec 3), with
   the record before that kept as history. It comes back only if E7 passes the keep rule. College
-  still shows its total.
+  still shows its total. The test sections that grade it (Opening-line test totals, live First-half
+  totals) stay, headed "diagnostic only" with a note that the board does not show the number (fix H21,
+  Dec 14, 2026); they are a record, not a lean.
 - **The matchup report PDFs follow the same rules (fix H18, Dec 14, 2026; review finding bb F-01).**
   `mkt_spread` in the feeds is the market's home margin (+ = home favoured), so `reports/matchup_pdf.py`
   prints a market spread as the home team's line (`fmt_market_spread`: a home favourite by 8.5 reads
@@ -328,6 +330,14 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 - Anything labelled as the model's (a Model column, "Model's fair price", the line log's `model_win_prob`, the
   opener record) reads `model_win_prob`, never `win_prob`.
 - A page that shows `win_prob` says where it comes from when `win_prob_from` is not `model`.
+- On the NBA board (fix H21, Dec 14, 2026; review finding bb F-08) each game card says where its win chances
+  come from ("Win chances: from the market spread" / "…a blend…" / "the model's (no market line yet)"),
+  on screen (`board-edge.js` `winFrom`) and in print (`board.js` `WIN_FROM`), whenever the card is not the
+  model's or the day mixes sources; the legend then reads "Each card says where its win chances come from".
+  No page text says the win probabilities are all the model's. A slate that is all `model` (college today)
+  shows no per-card label.
+- The screen cards carry the same injury notes as the printed cards: "Listed out but in the starting
+  lineup…" (`missing.started`) and "Injuries as of today's report…" (`missing.later_day`).
 
 ## Retired workflows (fix D5, Dec 4, 2026)
 

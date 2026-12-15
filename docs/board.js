@@ -20,6 +20,8 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
   const f1 = (x) => (x == null || isNaN(x) ? "–" : Number(x).toFixed(1));
   const minus = (s) => String(s).replace(/-/g, "−");
   const HIDE_MODEL_TOTAL = L === "nba";   // decision 0.4 (Dec 3, 2026); college still shows its total
+  // fix H21 (review finding bb F-08): the NBA test sections still grade the model's own total; label those rows
+  const DIAG_TOTAL = "<b>Totals rows are diagnostic only.</b> They grade the model's own total, which the board does not show (it has run about 6 points above the line, so the board uses the line for totals). They are kept as a record, not as a lean.";
   const NO_TOTAL = '<span title="The NBA model\'s own total is not shown: it has run about 6 points above the line, and the board uses the line for totals.">–</span>';
 
   async function get(url) {
@@ -82,17 +84,21 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     return g.mkt_spread == null ? -1 : Math.abs(g.margin - g.mkt_spread);
   }
 
-  function card(g) {
-    const ph = g.win_prob, pa = 1 - ph;
+  // where the win chances come from (CONVENTIONS "The win chance on the NBA cards"; fix H21)
+  const WIN_FROM = { market: "Win chances: from the market spread", blend: "Win chances: from the projection, a blend of the model and the market spread", model: "Win chances: the model's (no market line yet)" };
+  function card(g, mixed) {
+    const ph = g.win_prob, pa = 1 - ph, from = g.win_prob_from || "model";
+    const winTitle = from === "model" ? "Model win probability" : WIN_FROM[from] || "Win probability";
     const tags = [];
     if (g.neutral) tags.push('<span class="tag">Neutral site</span>');
     const team = (code, p, rest, fav) => `
       <div class="bug-team${fav ? " fav" : ""}">
         <span class="code">${esc(code)}</span>
         <span class="rec">${rest != null ? (rest === 0 ? "Back-to-back" : rest + (rest === 1 ? " day" : " days") + " rest") : ""}</span>
-        <span class="win" title="Model win probability">${Math.round(100 * p)}%</span>
+        <span class="win" title="${winTitle}">${Math.round(100 * p)}%</span>
       </div>`;
     const foot = [`<span>${gapText(g)}</span>`];
+    if (mixed || from !== "model") foot.push(`<span>${WIN_FROM[from] || ""}</span>`);
     if (g.missing) {
       const out = [];
       if (g.missing.away_names && g.missing.away_names.length) out.push(`${esc(g.away)}: ${g.missing.away_names.map(esc).join(", ")}`);
@@ -169,7 +175,8 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
       if (state.sort === "gap") list = [...list].sort((a, b) => gapSize(b) - gapSize(a));
       // the +EDGE look (board-edge.js): cards with a market/model track on screen, these for print
       const EB = window.BBEDGE && window.BBEDGE.on;
-      box.innerHTML = list.length ? `${EB ? window.BBEDGE.games(list) : ""}<div class="cards${EB ? " eb-print-only" : ""}">${list.map(card).join("")}</div>` : '<p class="empty">No games match.</p>';
+      const mixed = new Set(list.map((g) => g.win_prob_from || "model")).size > 1;
+      box.innerHTML = list.length ? `${EB ? window.BBEDGE.games(list) : ""}<div class="cards${EB ? " eb-print-only" : ""}">${list.map((g) => card(g, mixed)).join("")}</div>` : '<p class="empty">No games match.</p>';
     }
     daySeg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.day = b.dataset.day || null; render(); } });
     sortSeg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.sort = b.dataset.sort; render(); } });
@@ -300,7 +307,8 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
         <thead><tr><th>Model's win % above the no-vig price by</th><th>Bets</th><th>Won</th><th>Return</th></tr></thead>
         <tbody>${Object.entries(m.by_edge).map(([k, v]) => `<tr><td>${k === "0%+" ? "Any" : esc(k)}</td><td>${v.bets}</td><td>${v.won}</td><td>${v.roi_pct == null ? "–" : minus(v.roi_pct.toFixed(1)) + "%"} <span class="muted">${v.roi_se == null ? "" : "±" + v.roi_se.toFixed(1)}</span></td></tr>`).join("")}</tbody></table></div></div>` : "";
     box.innerHTML = `${x.note ? `<p class="note"><strong>${esc(x.note)}.</strong></p>` : ""}
-      <div class="two">${part("Spreads", x.side, "pts")}${part("Totals", x.total, "pts")}</div>
+      <div class="two">${part("Spreads", x.side, "pts")}${part(HIDE_MODEL_TOTAL ? "Totals: diagnostic only" : "Totals", x.total, "pts")}</div>
+      ${HIDE_MODEL_TOTAL && x.total && x.total.games ? `<p class="note">${DIAG_TOTAL}</p>` : ""}
       ${mlLive}
       <p class="note">If the line keeps moving toward the model more than half the time, the model is seeing something before the market does. That is the first sign of an edge, and it shows up long before a win-loss record means anything.</p>`;
   }
@@ -338,7 +346,8 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
       return `<div><h3>${title}</h3><div class="tbl-wrap"><table><thead><tr><th>Model off the line by</th><th>W-L-P</th><th>Win %</th><th>Return</th></tr></thead><tbody>${rows}</tbody></table></div>
         <p class="note">Average miss: model ${f1(s.mae.model)}, line ${f1(s.mae.line)}.</p></div>`;
     };
-    const liveHtml = sm && sm.games ? `<div class="two">${live("First-half spreads", sm.h1_spread, "pts")}${live("First-half totals", sm.h1_total, "pts")}</div>
+    const liveHtml = sm && sm.games ? `<div class="two">${live("First-half spreads", sm.h1_spread, "pts")}${live(HIDE_MODEL_TOTAL ? "First-half totals: diagnostic only" : "First-half totals", sm.h1_total, "pts")}</div>
+      ${HIDE_MODEL_TOTAL && sm.h1_total && sm.h1_total.games ? `<p class="note">${DIAG_TOTAL}</p>` : ""}
       <p class="note">${sm.games} games through ${esc(sm.last_night)}. Taking the model's side of the consensus first-half line at its median price, read on the late-afternoon update. Too early to read before a few hundred games.</p>`
       : `<p class="empty">First-half lines are read on the late-afternoon update from November 18, 2026 and graded the next morning. The record shows here once games finish.</p>`;
     box.innerHTML = `${pastRows ? `<h3>Tested on past lines: no edge</h3><div class="tbl-wrap"><table><thead><tr><th>Taking the model's side</th><th>W-L-P</th><th>Win %</th></tr></thead><tbody>${pastRows}</tbody></table></div>
