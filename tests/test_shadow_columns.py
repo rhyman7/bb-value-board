@@ -18,7 +18,9 @@ def test_columns_from_the_list():
     for board in ("nba", "cbb"):
         cols, _ = S.columns(data, board, pff=False)
         want = [e["id"] for e in data["applied"] if board in e["flip"].get("boards", [])]
-        assert [c["col"] for c in cols] == want + ["all_off"]
+        wait = [e["id"] for e in data.get("waiting", []) if board in e["flip"].get("boards", [])]
+        # live rows (switched off), then waiting rows (switched on), then all_off: the live rows only
+        assert [c["col"] for c in cols] == want + wait + ["all_off"]
         assert len(cols[-1]["flips"]) == len(want)
 
 

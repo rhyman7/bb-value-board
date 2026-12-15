@@ -8,7 +8,8 @@
     "reads": [
       "claude/nba-matchup-grades-test-results-2026-11-30.md",
       "claude/nba-threes-attempts-opponent-test-results-2026-11-30.md",
-      "claude/basketball-win-chance-scale-results-2026-12-03.md"
+      "claude/basketball-win-chance-scale-results-2026-12-03.md",
+      "claude/t5-nba-impact-today-results-2026-12-14.md"
     ]
   },
   "applied": [
@@ -232,5 +233,34 @@
       ]
     }
   ],
-  "waiting": []
+  "waiting": [
+    {
+      "id": "nba-impact-refit-daily",
+      "status": "waiting",
+      "flip": {"boards": ["nba"], "edits": [{"file": "nbamodel/impact.py", "find": "REFIT_EVERY_DAY = False", "to": "REFIT_EVERY_DAY = True"}], "note": "Turns it on. The history cache name carries the schedule (_daily), so the build refits the history instead of reusing the 14-day file."},
+      "league": "NBA",
+      "area": "Game model",
+      "since": "2026-12-14",
+      "title": "Impact ratings refitted every game day",
+      "basis": "Trade-off (plan T5, Dec 14, 2026): holdout 2021-26 better on every measure (margin MAE \u22120.020 \u00b1 0.010, Brier \u22120.00047 \u00b1 0.00029, RMSE \u22120.010 \u00b1 0.010), tuning 2017-20 worse (Brier +0.00043 \u00b1 0.00033, RMSE +0.009 \u00b1 0.012, MAE +0.006 \u00b1 0.011). experiments/t5_impact_refit/",
+      "what": "Player impact ratings (lineup strength in the NBA game model) refitted before every game day, and live at today, instead of every 14 days from opening night, which leaves out up to 13 days of games. Moves the model's own margin, the win chance on games with no line and the pre-tip updates; not the line shown, the picks or player props. Review finding bb F-09.",
+      "settings": [
+        {
+          "label": "impact.REFIT_EVERY_DAY",
+          "file": "nbamodel/impact.py",
+          "regex": "^REFIT_EVERY_DAY = (True|False)"
+        }
+      ],
+      "off": "impact.REFIT_EVERY_DAY = False (as now); True turns it on.",
+      "unseen": "The full 2026-27 NBA season (games from Dec 15, 2026; 2017-26 were used to decide it).",
+      "rule": "Goes live only if it passes the keep rule on the full 2026-27 season, judged on the shadow column against live: better on margin RMSE, margin MAE and the model's own win-chance Brier, MAE by at least 1 paired SE (clustered by game day); under about 100 scored games it waits another season.",
+      "code": [
+        "nbamodel/impact.py"
+      ],
+      "docs": [
+        "experiments/t5_impact_refit/run.py",
+        "claude/t5-nba-impact-today-results-2026-12-14.md"
+      ]
+    }
+  ]
 }

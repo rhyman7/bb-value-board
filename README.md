@@ -648,6 +648,21 @@ What it changes once the backfill has run: the model margin shown beside the lin
 and the player projections and prop picks don't change. It barely moves the hidden model total (about −0.5 pts),
 so it is not the fix for the totals bias (see E7). The build log and the feed's `marketRatingsGames` show the count.
 
+### NBA impact ratings refitted every game day (Dec 14, 2026, plan T5): trade-off, waiting (`experiments/t5_impact_refit/run.py`)
+
+Impact ratings (lineup strength) are refitted every 14 days from opening night, live and in the backtest, so a
+game can miss up to 13 days of games (on Dec 14 the board used ratings through Nov 30). Refitting before every
+game day (`impact.REFIT_EVERY_DAY`), paired by game, SE clustered by day (negative = better):
+
+| | Games | Margin RMSE | Margin MAE | Win-chance Brier |
+|---|---|---|---|---|
+| Tuning 2017-20 | 4,747 | +0.009 ± 0.012 | +0.006 ± 0.011 | +0.00043 ± 0.00033 |
+| Holdout 2021-26 | 7,221 | −0.010 ± 0.010 | −0.020 ± 0.010 | −0.00047 ± 0.00029 |
+
+Mixed, so it waits switched off (`whats_live.json` row `nba-impact-refit-daily`); its shadow column logs the
+board with it on, and the 2026-27 recheck decides it. It would move the model's own margin and the win chance on
+games with no line, not the line shown, the picks or player props.
+
 ### NBA prop picks priced from the market's no-vig, or a capped blend (Dec 5, 2026, fix E8): trade-off, 5 of 6 (`experiments/e8_books_price_nba.py`)
 
 Plan: Project doc `claude/plan-e8-books-price-props-2026-12-05.md` (football pieces in rhyman7/fb-value-board);
