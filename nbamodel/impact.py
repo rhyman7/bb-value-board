@@ -11,7 +11,10 @@ with the player's own rating counted in full. Ratings are shrunk toward zero (an
 ridge penalty, which is what keeps a bench player's lucky +40 from becoming a rating. Older games
 count less: last season half, the season before a quarter.
 
-Walk-forward: ratings for a game use only games before it (refitted every REFIT_DAYS days).
+Walk-forward: ratings for a game use only games before it, refitted every REFIT_DAYS days, so a game
+can miss up to 13 days of games, live and in the backtest alike. REFIT_EVERY_DAY = True refits before
+every game day (and live at today); plan T5 (Dec 14, 2026) found it better on 2021-26 but worse on
+2017-20, so it is off pending Ryan's call (experiments/t5_impact_refit/).
 
     python -m nbamodel.impact            # tune the penalty, print the top players, test in the game model
 """
@@ -27,7 +30,8 @@ import pandas as pd
 from .data import CACHE, _get
 
 ROOT = Path(__file__).resolve().parent.parent
-REFIT_DAYS = 14
+REFIT_DAYS = 14         # the old fixed schedule, used only when REFIT_EVERY_DAY is False
+REFIT_EVERY_DAY = False # True: fit before every game day with all games before it (plan T5, Dec 14, 2026; off)
 SEASON_WEIGHT = {0: 1.0, 1: 0.5, 2: 0.25}
 LAMBDA = 0.3        # ridge penalty, chosen on the tuning seasons (2017-20) from 0.3, 1 and 3
 
@@ -172,7 +176,12 @@ def walk(seasons, lam=LAMBDA, current=None, box_prior=False):
             continue
         dates = pd.to_datetime([r[2] for r in cur])
         start = dates.min().normalize()
-        cuts = list(pd.date_range(start, dates.max() + pd.Timedelta(days=1), freq=f"{REFIT_DAYS}D"))
+        if REFIT_EVERY_DAY:
+            # a fit on each game day (games before it) and one the day after the last game, so the
+            # live board's latest fit holds every game played so far
+            cuts = sorted(set(dates.normalize()) | {dates.max().normalize() + pd.Timedelta(days=1)})
+        else:
+            cuts = list(pd.date_range(start, dates.max() + pd.Timedelta(days=1), freq=f"{REFIT_DAYS}D"))
         Ac, bc = np.zeros((n, n)), np.zeros(n)
         k = 0
         for c in cuts:
@@ -237,7 +246,8 @@ def game_strength(seasons, fits, index, current=None):
 
 def history(seasons, lam=LAMBDA):
     """imp_diff for every game of finished seasons, cached by the last season and the penalty."""
-    p = CACHE / "exp" / f"impact_hist_{min(seasons)}_{max(seasons)}_{lam:g}.parquet"
+    sched = "daily" if REFIT_EVERY_DAY else f"{REFIT_DAYS}d"
+    p = CACHE / "exp" / f"impact_hist_{min(seasons)}_{max(seasons)}_{lam:g}_{sched}.parquet"
     if p.exists():
         return pd.read_parquet(p)
     fits, index = walk(list(seasons), lam)
