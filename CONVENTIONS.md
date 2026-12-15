@@ -105,7 +105,6 @@ is applied:
     the models or the list, and on Mondays in season. It is not in pytest and not in the board
     builds: a red run never stops a board, but a FAILED row means the setting does nothing on the
     board, so fix the code or the row before merging.
-- There is no What's live page for basketball yet. It needs a mockup first.
 
 ## Shadow columns (`shadow-log` branch, Dec 4, 2026; fix D1)
 
