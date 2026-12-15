@@ -245,6 +245,11 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   - up to 60 minutes before a running loop reaches its cap, when games still tip after that, it queues
     the next one (it starts the moment the first ends);
   - while a game tips within 3.5 hours it checks at least every 30 minutes.
+  - "a game" in these two rules means a game in the board feeds (`docs/feed/nba.json`, `cbb.json`;
+    `watchdog.feed_tips`), the same list the loop reads, not every Division I game on ESPN (fix H25,
+    Dec 15, 2026). On Dec 15 an 11 AM ET college game that was on ESPN but not on the board started
+    loops at 7:31 and 8:01 AM ET, and the second sat idle until 1:32 PM. ESPN's full list still sets
+    the build slots.
   A loop does its work only when a game tips within 3.5 hours (`watchdog.py --loop-due`). It ends by
   11:30 PM ET or after 5 h 30 min, and since H20 as soon as no game tips before its end time plus
   3.5 hours, so a late cron loop doesn't hold the concurrency group. The `workflow_run` trigger and the

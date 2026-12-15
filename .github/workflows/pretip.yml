@@ -19,7 +19,7 @@ name: NBA pre-tip updates
 # Fix H20 (Dec 14, 2026): GitHub sends no workflow_run event for a build the Watchdog started (the
 # Actions token), so C5's "after the tip-slot builds" never happened, and with the crons hours late most
 # NBA nights from Dec 7 had no loop (304 of 432 prop picks without a close). The Watchdog now starts this
-# loop itself whenever a game tips within 3.5 hours and none is running, and queues the next one before a
+# loop itself whenever a board game (since H25: in the feeds, as below) tips within 3.5 hours and none is running, and queues the next one before a
 # running loop reaches its cap (scripts/watchdog.py, loop_decide). A loop ends once no game tips before
 # its end time plus 3.5 hours, so a late one doesn't hold the concurrency group. The trigger and the
 # cron below stay as backups.
