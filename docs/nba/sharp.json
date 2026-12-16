@@ -1,28 +1,42 @@
 {
  "generated": "2026-12-16",
- "read_at": "2026-12-16T22:37:01+00:00",
+ "read_at": "2026-12-16T23:07:01+00:00",
  "tonight": [
   {
-   "fetched_at": "2026-12-16T22:37:01+00:00",
+   "fetched_at": "2026-12-16T23:07:01+00:00",
+   "game_id": "401910123",
+   "home": "Toronto Raptors",
+   "away": "San Antonio Spurs",
+   "minutes_to_tip": 82,
+   "side": "away",
+   "team": "San Antonio Spurs",
+   "spread": 4.5,
+   "price": -118,
+   "book": "BetMGM",
+   "pin_spread": -1.5,
+   "pin_home_price": -106,
+   "pin_away_price": -108,
+   "fair": 0.597,
+   "ev": 0.103,
+   "mine": false
+  },
+  {
+   "fetched_at": "2026-12-16T23:07:01+00:00",
    "game_id": "401910124",
    "home": "Chicago Bulls",
    "away": "Utah Jazz",
-   "minutes_to_tip": 142,
+   "minutes_to_tip": 112,
    "side": "away",
    "team": "Utah Jazz",
    "spread": 1.5,
-   "price": -115,
-   "book": "Caesars",
+   "price": -120,
+   "book": "FanDuel",
    "pin_spread": 1.0,
    "pin_home_price": -109,
    "pin_away_price": -101,
    "fair": 0.57,
-   "ev": 0.066,
-   "mine": false,
-   "my_book": "FanDuel",
-   "my_spread": 1.5,
-   "my_price": -120,
-   "my_ev": 0.045
+   "ev": 0.045,
+   "mine": true
   }
  ],
  "record": {
