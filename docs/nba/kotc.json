@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated": "2026-12-16T16:30:18+00:00",
+ "generated": "2026-12-16T21:03:28+00:00",
  "first_tip": "2026-12-16T19:00:00-05:00",
  "games": [
   {
@@ -51,7 +51,9 @@
    "tip": "2026-12-16T19:00:00-05:00",
    "out": {
     "away": [],
-    "home": []
+    "home": [
+     "Derrick White"
+    ]
    }
   },
   {
@@ -74,6 +76,7 @@
    "out": {
     "away": [
      "Keldon Johnson",
+     "Luke Kornet",
      "De'Aaron Fox"
     ],
     "home": [
@@ -87,7 +90,9 @@
    "home": "BKN",
    "tip": "2026-12-16T19:30:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "P.J. Washington"
+    ],
     "home": [
      "Moritz Wagner"
     ]
@@ -152,6 +157,7 @@
     "away": [
      "Myles Turner",
      "Jaime Jaquez Jr.",
+     "Nate Ament",
      "Kasparas Jakucionis"
     ],
     "home": []
@@ -164,7 +170,10 @@
    "tip": "2026-12-16T21:30:00-05:00",
    "out": {
     "away": [],
-    "home": []
+    "home": [
+     "Joan Beringer",
+     "Terrence Shannon Jr."
+    ]
    }
   }
  ],
@@ -178,16 +187,17 @@
    "team": "SA",
    "opp": "TOR",
    "tip": "2026-12-16T19:30:00-05:00",
-   "proj": 47.6,
-   "pts": 32.0,
-   "reb": 12.3,
+   "proj": 48.2,
+   "pts": 32.5,
+   "reb": 12.4,
    "ast": 3.3,
    "avg": 47.8,
    "out_team": [
     "Keldon Johnson",
+    "Luke Kornet",
     "De'Aaron Fox"
    ],
-   "chance": 0.1886
+   "chance": 0.1909
   },
   {
    "game_id": "401910129",
@@ -202,7 +212,7 @@
    "ast": 6.9,
    "avg": 50.6,
    "out_team": [],
-   "chance": 0.1048
+   "chance": 0.1
   },
   {
    "game_id": "401910125",
@@ -217,7 +227,7 @@
    "ast": 5.3,
    "avg": 46.0,
    "out_team": [],
-   "chance": 0.1025
+   "chance": 0.0931
   },
   {
    "game_id": "401910127",
@@ -232,7 +242,41 @@
    "ast": 5.8,
    "avg": 40.7,
    "out_team": [],
-   "chance": 0.0966
+   "chance": 0.0905
+  },
+  {
+   "game_id": "401910122",
+   "athlete_id": 5041939,
+   "name": "Cooper Flagg",
+   "team": "DAL",
+   "opp": "BKN",
+   "tip": "2026-12-16T19:30:00-05:00",
+   "proj": 41.0,
+   "pts": 27.3,
+   "reb": 6.6,
+   "ast": 7.1,
+   "avg": 39.5,
+   "out_team": [
+    "P.J. Washington"
+   ],
+   "chance": 0.0677
+  },
+  {
+   "game_id": "401910117",
+   "athlete_id": 4065648,
+   "name": "Jayson Tatum",
+   "team": "BOS",
+   "opp": "WSH",
+   "tip": "2026-12-16T19:00:00-05:00",
+   "proj": 40.9,
+   "pts": 25.7,
+   "reb": 8.3,
+   "ast": 6.9,
+   "avg": 40.7,
+   "out_team": [
+    "Derrick White"
+   ],
+   "chance": 0.0659
   },
   {
    "game_id": "401910126",
@@ -250,37 +294,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.0492
-  },
-  {
-   "game_id": "401910122",
-   "athlete_id": 5041939,
-   "name": "Cooper Flagg",
-   "team": "DAL",
-   "opp": "BKN",
-   "tip": "2026-12-16T19:30:00-05:00",
-   "proj": 38.7,
-   "pts": 25.8,
-   "reb": 6.2,
-   "ast": 6.7,
-   "avg": 39.5,
-   "out_team": [],
-   "chance": 0.0464
-  },
-  {
-   "game_id": "401910117",
-   "athlete_id": 4065648,
-   "name": "Jayson Tatum",
-   "team": "BOS",
-   "opp": "WSH",
-   "tip": "2026-12-16T19:00:00-05:00",
-   "proj": 38.6,
-   "pts": 24.2,
-   "reb": 7.8,
-   "ast": 6.6,
-   "avg": 40.7,
-   "out_team": [],
-   "chance": 0.0455
+   "chance": 0.0468
   },
   {
    "game_id": "401910126",
@@ -298,7 +312,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.0405
+   "chance": 0.0364
   },
   {
    "game_id": "401910123",
@@ -315,7 +329,7 @@
    "out_team": [
     "Trayce Jackson-Davis"
    ],
-   "chance": 0.0288
+   "chance": 0.0268
   },
   {
    "game_id": "401910124",
@@ -333,7 +347,7 @@
     "Darryn Peterson",
     "Josh Green"
    ],
-   "chance": 0.0257
+   "chance": 0.0231
   }
  ],
  "record": {
