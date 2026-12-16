@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated": "2026-12-16T21:03:28+00:00",
+ "generated": "2026-12-16T22:30:49+00:00",
  "first_tip": "2026-12-16T19:00:00-05:00",
  "games": [
   {
@@ -62,7 +62,9 @@
    "home": "IND",
    "tip": "2026-12-16T19:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Stephen Curry"
+    ],
     "home": [
      "Quenton Jackson"
     ]
@@ -197,7 +199,7 @@
     "Luke Kornet",
     "De'Aaron Fox"
    ],
-   "chance": 0.1909
+   "chance": 0.1945
   },
   {
    "game_id": "401910129",
@@ -212,7 +214,7 @@
    "ast": 6.9,
    "avg": 50.6,
    "out_team": [],
-   "chance": 0.1
+   "chance": 0.1004
   },
   {
    "game_id": "401910125",
@@ -227,7 +229,7 @@
    "ast": 5.3,
    "avg": 46.0,
    "out_team": [],
-   "chance": 0.0931
+   "chance": 0.0946
   },
   {
    "game_id": "401910127",
@@ -242,7 +244,7 @@
    "ast": 5.8,
    "avg": 40.7,
    "out_team": [],
-   "chance": 0.0905
+   "chance": 0.0908
   },
   {
    "game_id": "401910122",
@@ -259,7 +261,7 @@
    "out_team": [
     "P.J. Washington"
    ],
-   "chance": 0.0677
+   "chance": 0.0666
   },
   {
    "game_id": "401910117",
@@ -276,7 +278,7 @@
    "out_team": [
     "Derrick White"
    ],
-   "chance": 0.0659
+   "chance": 0.0656
   },
   {
    "game_id": "401910126",
@@ -294,7 +296,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.0468
+   "chance": 0.0466
   },
   {
    "game_id": "401910126",
@@ -312,7 +314,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.0364
+   "chance": 0.0371
   },
   {
    "game_id": "401910123",
@@ -329,7 +331,7 @@
    "out_team": [
     "Trayce Jackson-Davis"
    ],
-   "chance": 0.0268
+   "chance": 0.0272
   },
   {
    "game_id": "401910124",
@@ -347,7 +349,7 @@
     "Darryn Peterson",
     "Josh Green"
    ],
-   "chance": 0.0231
+   "chance": 0.0242
   }
  ],
  "record": {
