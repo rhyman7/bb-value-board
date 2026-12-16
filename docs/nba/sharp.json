@@ -1,24 +1,28 @@
 {
  "generated": "2026-12-16",
- "read_at": "2026-12-16T22:07:00+00:00",
+ "read_at": "2026-12-16T22:37:01+00:00",
  "tonight": [
   {
-   "fetched_at": "2026-12-16T22:07:00+00:00",
+   "fetched_at": "2026-12-16T22:37:01+00:00",
    "game_id": "401910124",
    "home": "Chicago Bulls",
    "away": "Utah Jazz",
-   "minutes_to_tip": 172,
+   "minutes_to_tip": 142,
    "side": "away",
    "team": "Utah Jazz",
    "spread": 1.5,
-   "price": -120,
-   "book": "FanDuel",
+   "price": -115,
+   "book": "Caesars",
    "pin_spread": 1.0,
    "pin_home_price": -109,
    "pin_away_price": -101,
    "fair": 0.57,
-   "ev": 0.045,
-   "mine": true
+   "ev": 0.066,
+   "mine": false,
+   "my_book": "FanDuel",
+   "my_spread": 1.5,
+   "my_price": -120,
+   "my_ev": 0.045
   }
  ],
  "record": {
