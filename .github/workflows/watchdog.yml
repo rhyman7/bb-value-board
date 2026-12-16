@@ -16,6 +16,8 @@ name: Watchdog
 # Fix H20 (Dec 14, 2026): it also starts the pre-tip loop (pretip.yml) when a game tips within 3.5 h
 # and none is queued or running, since a build it starts can't start the loop (no workflow_run event
 # for runs started with the Actions token). See scripts/watchdog.py, loop_decide.
+# Fix H25 (Dec 15, 2026): "a game" means a game in the board feeds (docs/feed/nba.json, cbb.json), the
+# games the loop works on, not every Division I game on ESPN (scripts/watchdog.py, feed_tips).
 #
 # It never edits files or commits. Besides the pre-tip loop it starts only update-nba.yml with no inputs (the plain daily
 # build; prop lines cost about 6 Odds API credits a game, the same as a build GitHub starts itself).

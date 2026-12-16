@@ -288,3 +288,51 @@ def test_watchdog_slot_ignores_gated_no_op_runs(monkeypatch):
     assert W.decide([noop], u(22, 7), noop=W.gated_noop)[0] is True
     assert W.decide([real], u(22, 7), noop=W.gated_noop)[0] is False
     assert W.decide([noop], u(22, 7))[0] is False                     # without the filter it counted
+
+
+def _feeds(tmp_path, monkeypatch, nba=(), cbb=()):
+    import json
+    d = tmp_path / "docs" / "feed"; d.mkdir(parents=True)
+    (tmp_path / "scripts").mkdir()
+    (d / "nba.json").write_text(json.dumps({"games": [{"tip": t} for t in nba]}))
+    (d / "cbb.json").write_text(json.dumps({"games": [{"tip": t} for t in cbb] + [{"tip": None}]}))
+    monkeypatch.setattr(W.os.path, "abspath", lambda p: str(tmp_path / "scripts" / "watchdog.py"))
+
+
+def test_feed_tips_reads_both_board_feeds_in_utc(tmp_path, monkeypatch):
+    _feeds(tmp_path, monkeypatch, nba=["2026-12-15T20:00:00-05:00"], cbb=["2026-12-15T17:00:00-05:00"])
+    assert W.feed_tips() == [u(22, 0, d=15), u(1, 0, d=16)]
+
+
+def test_watchdog_starts_no_loop_for_a_game_that_is_not_on_a_board(tmp_path, monkeypatch):
+    """Fix H25, Dec 15, 2026: an 11 AM ET college game on ESPN but not on the board started loops at
+    7:31 and 8:01 AM ET; the second idled until 1:32 PM. The loop decision now reads the board feeds."""
+    _feeds(tmp_path, monkeypatch, nba=["2026-12-15T20:00:00-05:00"], cbb=["2026-12-15T17:00:00-05:00"])
+    espn = [u(16, 0, d=15), u(22, 0, d=15), u(1, 0, d=16)]
+    now = u(13, 1, d=15)                                                       # 8:01 AM ET
+    assert W.loop_decide([], espn, now)[0] is True                             # what happened
+    assert W.loop_decide([], W.feed_tips(), now)[0] is False                   # what happens now
+    start, why = W.loop_decide([], W.feed_tips(), u(18, 45, d=15))             # 1:45 PM ET: 5 PM game within 3.5 h
+    assert start and "22:00 UTC" in why
+    # hand-off: an off-board game after a running loop's end doesn't queue the next one
+    running = lrun("in_progress", u(13, 1, d=15))
+    end = W.loop_end(running)
+    assert W.loop_decide([running], [end + timedelta(hours=1)], end - timedelta(minutes=30))[0] is True
+    assert W.loop_decide([running], [], end - timedelta(minutes=30))[0] is False
+
+
+def test_watchdog_main_passes_the_board_games_to_the_loop_decision(monkeypatch):
+    now = datetime.now(UTC)
+    seen = {}
+    monkeypatch.setattr(W, "_tips", lambda n: [now + timedelta(hours=1)])          # ESPN: an off-board game soon
+    monkeypatch.setattr(W, "feed_tips", lambda: [now + timedelta(hours=8)])         # board: nothing near
+    monkeypatch.setattr(W, "open_slot", lambda *a, **k: None)
+    monkeypatch.setattr(W, "previous_check", lambda n: n)
+    def api(path, method="GET", body=None):
+        if method == "POST":
+            seen["dispatch"] = path
+        return {"workflow_runs": []}
+    monkeypatch.setattr(W, "_api", api)
+    monkeypatch.setattr(sys, "argv", ["watchdog.py"])
+    assert W.main() == 0
+    assert "dispatch" not in seen

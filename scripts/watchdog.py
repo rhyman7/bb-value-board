@@ -34,10 +34,12 @@ The pre-tip loop (fix H20, Dec 14, 2026): pretip.yml starts when a board build f
 (workflow_run), but GitHub sends no such event for a build the Watchdog itself started (the Actions
 token), so from Dec 5 to Dec 14 the 38 Watchdog builds started no loop, and with GitHub's crons hours
 late most NBA nights had no loop: 304 of 432 prop picks got no closing price. So the Watchdog also
-starts pretip.yml itself (`loop_decide`): whenever an NBA or college game tips within LOOP_HOURS and
+starts pretip.yml itself (`loop_decide`): whenever a game in the board feeds tips within LOOP_HOURS and
 no loop is queued or running, and, LOOP_HANDOFF before a running loop reaches its time cap, one more
 (it waits in the concurrency group and starts the moment the first ends) when games still tip after
-that. While a game tips within LOOP_HOURS it checks at least every 30 minutes.
+that. While a game tips within LOOP_HOURS it checks at least every 30 minutes. The loop decisions use
+the board feeds' games (`feed_tips`, the same list `loop_due` reads), not ESPN's full scoreboards: the
+loop has nothing to do for a game that isn't on a board (fix H25, Dec 15, 2026).
 
 Needs GH_TOKEN (the Action's own token, with actions: write) and GITHUB_REPOSITORY. Prints what it
 did, then a last line `sleep=<seconds>` for the workflow's chaining job (.github/workflows/watchdog.yml).
@@ -354,7 +356,9 @@ def main() -> int:
             print(f"{name}: started {WORKFLOW} ({why}).")
     try:                                          # the pre-tip loop (fix H20)
         lruns = _api(f"actions/workflows/{LOOP_WORKFLOW}/runs?per_page=10")["workflow_runs"]
-        start, why = loop_decide(lruns, tips, now)
+        # the board's own games, as the loop reads them (feed_tips), not every D-I game on ESPN: an
+        # off-board 11 AM college game started an idle loop at 8 AM ET on Dec 15 (fix H25)
+        start, why = loop_decide(lruns, feed_tips(), now)
         if not start:
             print(f"Pre-tip loop: nothing to do ({why}).")
         elif dry:
@@ -379,27 +383,31 @@ def main() -> int:
     return 0
 
 
+def feed_tips() -> list[datetime]:
+    """Tip times (UTC) of every game in the built board feeds (docs/feed/nba.json and cbb.json): the
+    games the pre-tip loop works on. No network. A feed that can't be read adds nothing."""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "feed")
+    out = []
+    for name in ("nba.json", "cbb.json"):
+        try:
+            with open(os.path.join(root, name)) as f:
+                games = json.load(f).get("games", [])
+        except (OSError, ValueError, AttributeError):
+            continue
+        for g in games:
+            try:
+                out.append(datetime.fromisoformat(g["tip"]).astimezone(UTC))
+            except (KeyError, TypeError, ValueError):
+                continue
+    return sorted(set(out))
+
+
 def loop_due(now: datetime | None = None, until: datetime | None = None, hours: float = 3.5) -> bool:
     """For the pre-tip loop (pretip.yml): is any NBA or college game in the built feeds tipping
     after `now` and within `hours` of `until` (default `now`)? No network."""
     now = now or datetime.now(UTC)
     until = until or now
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "feed")
-    for name in ("nba.json", "cbb.json"):
-        try:
-            with open(os.path.join(root, name)) as f:
-                games = json.load(f).get("games", [])
-        except (OSError, ValueError):
-            continue
-        for g in games:
-            try:
-                tip = datetime.fromisoformat(g["tip"])
-            except (KeyError, TypeError, ValueError):
-                continue
-            if now < tip <= until + timedelta(hours=hours):
-                return True
-    return False
-
+    return any(now < tip <= until + timedelta(hours=hours) for tip in feed_tips())
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--loop-stop"]:
