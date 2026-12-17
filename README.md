@@ -677,7 +677,7 @@ Mixed, so it waits switched off (`whats_live.json` row `nba-impact-refit-daily`)
 board with it on, and the 2026-27 recheck decides it. It would move the model's own margin and the win chance on
 games with no line, not the line shown, the picks or player props.
 
-### NBA projected minutes when teammates are out (Dec 17, 2026, Master tracker M1): trade-off, 4 of 12 (`experiments/nba_minutes_allocation_test.py`)
+### NBA projected minutes when teammates are out (Dec 17, 2026, Master tracker M1): trade-off, 4 of 12, closed (`experiments/nba_minutes_allocation_test.py`)
 
 Plan: Project doc `claude/plan-nba-minutes-allocation-test-2026-12-16.md`; results
 `claude/nba-minutes-allocation-test-results-2026-12-17.md`, `docs/nba/minutes_allocation_test.json` (run twice,
@@ -696,7 +696,8 @@ holdout. Candidate minus board, absence player-games (negative = better):
 4 of 12: a trade-off. C halves the big-absence team gap (0.35+: 22 → 10 minutes, 17 → 12 points) and helps
 points, rebounds and assists in that band, but adds minutes in the far more common small absences, so the stat
 misses get slightly worse overall. The Brier gain is all calibration (reliability); the books stay well ahead
-(points 0.2495 against 0.2615). Nothing changed on the board.
+(points 0.2495 against 0.2615). Nothing changed on the board. **Closed by Ryan (Dec 17, 2026): not waiting, no switch
+or shadow column; don't re-test unless he asks.**
 
 ### NBA prop picks priced from the market's no-vig, or a capped blend (Dec 5, 2026, fix E8): trade-off, 5 of 6 (`experiments/e8_books_price_nba.py`)
 
