@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "generated": "2026-12-17T16:30:11+00:00",
+ "generated": "2026-12-17T20:30:52+00:00",
  "first_tip": "2026-12-17T19:00:00-05:00",
  "games": [
   {
@@ -10,7 +10,8 @@
    "tip": "2026-12-17T19:00:00-05:00",
    "out": {
     "away": [
-     "P.J. Washington"
+     "P.J. Washington",
+     "Kyrie Irving"
     ],
     "home": [
      "Dean Wade",
@@ -48,8 +49,8 @@
    }
   }
  ],
- "median_winning_pra": 54.0,
- "tie_rate": 0.059,
+ "median_winning_pra": 55.0,
+ "tie_rate": 0.055,
  "players": [
   {
    "game_id": "401910132",
@@ -66,7 +67,7 @@
    "out_team": [
     "Spencer Jones"
    ],
-   "chance": 0.2841
+   "chance": 0.274
   },
   {
    "game_id": "401910131",
@@ -75,15 +76,16 @@
    "team": "DAL",
    "opp": "PHI",
    "tip": "2026-12-17T19:00:00-05:00",
-   "proj": 41.2,
-   "pts": 26.7,
-   "reb": 7.2,
-   "ast": 7.3,
+   "proj": 43.4,
+   "pts": 28.2,
+   "reb": 7.6,
+   "ast": 7.6,
    "avg": 40.1,
    "out_team": [
-    "P.J. Washington"
+    "P.J. Washington",
+    "Kyrie Irving"
    ],
-   "chance": 0.2187
+   "chance": 0.2737
   },
   {
    "game_id": "401910130",
@@ -101,7 +103,7 @@
     "Damian Lillard",
     "Jrue Holiday"
    ],
-   "chance": 0.1485
+   "chance": 0.1419
   },
   {
    "game_id": "401910132",
@@ -118,7 +120,7 @@
    "out_team": [
     "Spencer Jones"
    ],
-   "chance": 0.0656
+   "chance": 0.0615
   },
   {
    "game_id": "401910131",
@@ -136,7 +138,7 @@
     "Dean Wade",
     "Jaylen Brown"
    ],
-   "chance": 0.0646
+   "chance": 0.0614
   },
   {
    "game_id": "401910131",
@@ -154,7 +156,7 @@
     "Dean Wade",
     "Jaylen Brown"
    ],
-   "chance": 0.0479
+   "chance": 0.0448
   },
   {
    "game_id": "401910131",
@@ -172,7 +174,7 @@
     "Dean Wade",
     "Jaylen Brown"
    ],
-   "chance": 0.0319
+   "chance": 0.0299
   },
   {
    "game_id": "401910130",
@@ -190,7 +192,7 @@
     "Damian Lillard",
     "Jrue Holiday"
    ],
-   "chance": 0.0302
+   "chance": 0.0281
   },
   {
    "game_id": "401910130",
@@ -199,15 +201,15 @@
    "team": "IND",
    "opp": "POR",
    "tip": "2026-12-17T19:00:00-05:00",
-   "proj": 27.7,
-   "pts": 19.7,
+   "proj": 27.8,
+   "pts": 19.8,
    "reb": 5.0,
    "ast": 3.0,
    "avg": 31.1,
    "out_team": [
     "Quenton Jackson"
    ],
-   "chance": 0.018
+   "chance": 0.0185
   },
   {
    "game_id": "401910132",
@@ -224,7 +226,7 @@
    "out_team": [
     "Jalen Johnson"
    ],
-   "chance": 0.0174
+   "chance": 0.0159
   }
  ],
  "record": {
