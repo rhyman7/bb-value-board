@@ -15,6 +15,13 @@ outside review found basketball had no rules file, keep rule or list of provisio
 - This is one **Sports Prediction Model** with the football boards (`rhyman7/fb-value-board`). A
   change that applies to both sports is made in both, or the pull request says why not.
 
+## Page titles (two-part redesign, Dec 16, 2026)
+
+- Each page's eyebrow says which half of the site it is in, as the site bar files it: the boards
+  (Games, Players) "Value Boards · NBA" / "Value Boards · CBB"; Past nights "Results · NBA" /
+  "Results · CBB"; Matchup grades "Stats · NBA" (Ryan, Dec 12, 2026). No "New here?" link to another
+  page (the bar's Learn tab holds them); a jump to the page's own help reads "How to read this page ↓".
+
 ## The keep rule
 
 A model change (anything that moves a projection, a chance, a pick or a stake) is tested before it

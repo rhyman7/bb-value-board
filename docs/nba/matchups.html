@@ -169,10 +169,10 @@ function listView() {
   cards.sort((a,b) => view.tab === "best" ? b.sd - a.sd : a.sd - b.sd);
   cards = cards.slice(0, 12);
   const seg = (key, opts) => `<div class="seg" role="group">${opts.map(([v,t]) => `<button data-k="${key}" data-v="${v}" aria-pressed="${view[key]===v}">${t}</button>`).join("")}</div>`;
-  return `<div class="title"><div><div class="eyebrow">Basketball · NBA</div><h1>NBA matchup grades, tonight</h1>
+  return `<div class="title"><div><div class="eyebrow">Stats · NBA</div><h1>NBA matchup grades, tonight</h1>
     <p class="lede">How tonight's defence treats each player in one stat, against his own normal. Descriptive only: not a prediction and not a pick.</p>
     <span class="mock">${D.games} games tonight · updated ${esc(D.updated)}</span></div>
-    <a class="how" href="#how">New here? How to read this page</a></div>
+    <a class="how" href="#how">How to read this page ↓</a></div>
     <div class="controls">${seg("tab", [["best","Best"],["toughest","Toughest"]])}
     ${seg("stat", [["all","All"],["points","Points"],["rebounds","Rebounds"],["assists","Assists"],["threes","Threes"]])}
     <span class="sp"></span>${seg("ev", [["all","Any evidence"],["good","Good only"]])}</div>
