@@ -1,23 +1,23 @@
 {
  "generated": "2026-12-16",
- "read_at": "2026-12-17T01:07:00+00:00",
+ "read_at": "2026-12-17T01:37:01+00:00",
  "tonight": [
   {
-   "fetched_at": "2026-12-17T01:07:00+00:00",
+   "fetched_at": "2026-12-17T01:37:01+00:00",
    "game_id": "401910129",
    "home": "Minnesota Timberwolves",
    "away": "Los Angeles Lakers",
-   "minutes_to_tip": 82,
+   "minutes_to_tip": 52,
    "side": "away",
    "team": "Los Angeles Lakers",
-   "spread": 1.5,
-   "price": -120,
-   "book": "Hard Rock",
+   "spread": 0.5,
+   "price": -110,
+   "book": "BetRivers",
    "pin_spread": 1.0,
-   "pin_home_price": -106,
-   "pin_away_price": -104,
-   "fair": 0.577,
-   "ev": 0.058,
+   "pin_home_price": -105,
+   "pin_away_price": -105,
+   "fair": 0.548,
+   "ev": 0.046,
    "mine": false
   }
  ],
