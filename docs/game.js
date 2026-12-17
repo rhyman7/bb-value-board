@@ -85,12 +85,22 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     document.title = `${g.away} at ${g.home} · ${L === "nba" ? "NBA" : "College"} value board · Nightly Hardwood Slate`;
     const T = feed.teams || {};
     const nTeams = feed.nTeams || Object.keys(T).length || 30;
-    const ph = g.win_prob, pa = 1 - ph;
+    // College (fix G9, Dec 16, 2026): the header leads with the market's chance (mkt_win_prob), the
+    // model's own chance gets its own row, and the model's chance is never turned into a fair price.
+    const CBB = L === "cbb", cbbMkt = CBB && g.mkt_win_prob != null;
+    const ph = cbbMkt ? g.mkt_win_prob : g.win_prob, pa = 1 - ph;
     // the Model column of the moneyline row is the raw model's chance, not the headline win chance
-    const mh = g.model_win_prob != null ? g.model_win_prob : ph, ma = 1 - mh;
+    const mh = CBB ? g.win_prob : g.model_win_prob != null ? g.model_win_prob : ph, ma = 1 - mh;
+    const fairCell = CBB ? "–" : `${esc(g.away)} ${amText(american(Math.min(0.995, Math.max(0.005, ma))))} · ${esc(g.home)} ${amText(american(Math.min(0.995, Math.max(0.005, mh))))}`;
+    const pc = (p) => Math.round(100 * p) + "%";
+    const winRow = CBB ? `<tr><td>Win chance (model's own)</td><td>${cbbMkt ? `${esc(g.away)} ${pc(pa)} · ${esc(g.home)} ${pc(ph)}` : "–"}</td><td>${esc(g.away)} ${pc(ma)} · ${esc(g.home)} ${pc(mh)}</td></tr>` : "";
+    const cbbFrom = { moneyline: "the moneyline with the vig taken out", spread: "the spread (no moneyline yet)" }[g.mkt_win_from];
+    const cbbNote = !CBB ? "" : cbbMkt
+      ? ` The win chances above are the market's, from ${cbbFrom || "the market line"}. The model's own chance is in the table below; on past games it is worse than the market's, so it isn't turned into a fair price.`
+      : " There's no market line yet, so the win chances above are the model's own, which on past games are worse than the market's.";
     const mlRow = g.mkt_ml_home != null && g.mkt_ml_away != null
-      ? `<tr><td>Moneyline</td><td>${esc(g.away)} ${amText(g.mkt_ml_away)} · ${esc(g.home)} ${amText(g.mkt_ml_home)}</td><td>${esc(g.away)} ${amText(american(Math.min(0.995, Math.max(0.005, ma))))} · ${esc(g.home)} ${amText(american(Math.min(0.995, Math.max(0.005, mh))))}</td></tr>`
-      : `<tr><td>Moneyline (fair)</td><td>–</td><td>${esc(g.away)} ${amText(american(Math.min(0.995, Math.max(0.005, ma))))} · ${esc(g.home)} ${amText(american(Math.min(0.995, Math.max(0.005, mh))))}</td></tr>`;
+      ? `<tr><td>Moneyline</td><td>${esc(g.away)} ${amText(g.mkt_ml_away)} · ${esc(g.home)} ${amText(g.mkt_ml_home)}</td><td>${fairCell}</td></tr>`
+      : `<tr><td>Moneyline${CBB ? "" : " (fair)"}</td><td>–</td><td>${fairCell}</td></tr>`;
     const team = (code, p, rest, fav) => `<div class="gh-team${fav ? " fav" : ""}"><span class="code">${esc(code)}</span>
       <span class="rec">${T[code] && T[code].net != null ? `Net ${sgn(T[code].net)} per 100` : ""}${rest != null ? ` · ${rest === 0 ? "back-to-back" : rest + (rest === 1 ? " day" : " days") + " rest"}` : ""}</span>
       <span class="win">${Math.round(100 * p)}%</span></div>`;
@@ -101,13 +111,13 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     }
     $("#page").innerHTML = `
       <p class="crumbs"><a href="./">&larr; All games</a><span>${dayLabel(g.date)}${g.neutral ? " · neutral site" : ""}</span><a href="/${L === "cbb" ? "cbb" : "nba"}/matchup.html?game=${encodeURIComponent(g.id)}">Full matchup breakdown: luck, form, schedule, Four Factors &rarr;</a></p>
-      <div class="gh" data-win-from="${esc(g.win_prob_from || "model")}">${team(g.away, pa, g.rest && g.rest.away, pa > ph)}${team(g.home, ph, g.rest && g.rest.home, ph >= pa)}</div>
-      <aside class="caveat slim"><p>The model trails the closing line (see the <a href="./#model">model record</a>). Its number is shown next to the market's for context, not as a bet.${g.win_prob_from === "market" ? " The win chances above come from the projection, which is currently the market spread." : ""}</p></aside>
+      <div class="gh" data-win-from="${esc(cbbMkt ? "cbb-" + g.mkt_win_from : g.win_prob_from || "model")}">${team(g.away, pa, g.rest && g.rest.away, pa > ph)}${team(g.home, ph, g.rest && g.rest.home, ph >= pa)}</div>
+      <aside class="caveat slim"><p>The model trails the closing line (see the <a href="./#model">model record</a>). Its number is shown next to the market's for context, not as a bet.${g.win_prob_from === "market" ? " The win chances above come from the projection, which is currently the market spread." : ""}${cbbNote}</p></aside>
       <section><div class="section-head"><h2>The numbers</h2></div><div class="tbl-wrap"><table>
         <thead><tr><th>Line</th><th>Market</th><th>Model</th></tr></thead><tbody>
         <tr><td>Spread</td><td>${spreadText(g.mkt_spread, g)}</td><td>${spreadText(g.margin, g)}</td></tr>
         <tr><td>Total</td><td>${g.mkt_total == null ? "–" : f1(g.mkt_total)}</td><td>${HIDE_MODEL_TOTAL ? "–" : f1(g.total)}</td></tr>
-        ${mlRow}</tbody></table></div>${HIDE_MODEL_TOTAL ? `<p class="note">The model's own total is not shown: this season it has run about 6 points above the line and missed the final total by more than the line does, so the board uses the line for totals.</p>` : ""}</section>
+        ${mlRow}${winRow}</tbody></table></div>${HIDE_MODEL_TOTAL ? `<p class="note">The model's own total is not shown: this season it has run about 6 points above the line and missed the final total by more than the line does, so the board uses the line for totals.</p>` : ""}</section>
       ${b.margin.length ? `<section><div class="section-head"><h2>How the spread is built</h2>
         <p class="note">Every input of the game model in points, toward ${esc(g.home)} (+) or ${esc(g.away)} (−). They add up to the model's margin.</p></div>
         ${contrib(b.margin, g.margin, `+ favors ${esc(g.home)}`, true)}</section>` : ""}

@@ -6,6 +6,9 @@ with the model's number for each game (docs/lines/cbb_lines.csv, see nbamodel/li
 
 The board shows the model's margin next to the market's spread. The backtest has not earned the
 model a weight against the line (see README), so `projection` is the model's own number.
+
+`win_prob` is the model's own chance. The cards lead with the market's chance instead
+(`mkt_win_prob`, from `market_win`), with the model's beside it and no fair price (fix G9, Dec 16, 2026).
 """
 from __future__ import annotations
 
@@ -27,6 +30,19 @@ ROOT = Path(__file__).resolve().parent.parent
 FEED = ROOT / "docs" / "feed" / "cbb.json"
 PFEED = ROOT / "docs" / "feed" / "cbb_players.json"
 DAYS_AHEAD = 3
+WIN_SCALE = 6.5     # points per logit of the win chance (P7, Dec 3, 2026: the fitted scale lands here)
+
+
+def market_win(spread, ml_home, ml_away):
+    """The market's chance the home team wins, and where it comes from (fix G9, Dec 16, 2026): ESPN's
+    moneyline with the margin removed by the power method when both sides are posted, otherwise the
+    spread on the same curve as the model's win chance, otherwise none. Display only: nothing grades it."""
+    if ml_home is not None and ml_away is not None and ml_home != 0 and ml_away != 0:
+        from nbamodel.proppicks import no_vig_power
+        return round(float(no_vig_power(ml_home, ml_away)), 3), "moneyline"
+    if spread is not None:
+        return round(float(1 / (1 + np.exp(-spread / WIN_SCALE))), 3), "spread"
+    return None, "none"
 
 
 SPOT_TEXT = {"letdown": "{t} off an emotional win (letdown spot)", "lookahead": "{t} has a key game next (lookahead spot)",
@@ -155,10 +171,12 @@ def run():
             build["margin"].append(gamepage._piece("Averaged with two other formulas (four factors, Elo, recent form)",
                                                    m - float(row.m_ratings), "blend"))
         sp, tot, ml_h, ml_a = lines.get(str(x.game_id), (None, None, None, None))
+        mkt_p, mkt_from = market_win(sp, ml_h, ml_a)
         games.append({
             "id": str(x.game_id), "date": x.day.isoformat(), "tip": x.et.isoformat(), "away": x.away_abbreviation, "home": x.home_abbreviation,
             "neutral": bool(x.neutral_site), "margin": round(m, 1), "total": round(float(row.r_total), 1),
-            "pace": round(float(row.r_pace), 1), "win_prob": round(float(1 / (1 + np.exp(-m / 6.5))), 3),
+            "pace": round(float(row.r_pace), 1), "win_prob": round(float(1 / (1 + np.exp(-m / WIN_SCALE))), 3),
+            "mkt_win_prob": mkt_p, "mkt_win_from": mkt_from,
             "projection": round(m, 1), "mkt_spread": sp, "mkt_total": tot, "mkt_ml_home": ml_h, "mkt_ml_away": ml_a,
             "spots": tags.get(str(x.game_id), []),
             "missing": {"home": [n for n, _ in miss_detail.get(hid, [])], "away": [n for n, _ in miss_detail.get(aid, [])]},

@@ -377,7 +377,7 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   the Dec 3 look found nothing worth a test). Enable it there to restart; the `backfill` mode can fill the gap.
 - **Downloads** are written to `<name>.part` and renamed when whole (`data._get`).
 
-## The win chance on the NBA cards
+## The win chance on the basketball cards
 
 - `win_prob` is what a card shows and follows the card's projection (`pipeline.win_fields`). `model_win_prob` is
   the raw model's chance. `win_prob_from` says which one `win_prob` is (`market`, `blend`, `model`).
@@ -388,8 +388,19 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   come from ("Win chances: from the market spread" / "…a blend…" / "the model's (no market line yet)"),
   on screen (`board-edge.js` `winFrom`) and in print (`board.js` `WIN_FROM`), whenever the card is not the
   model's or the day mixes sources; the legend then reads "Each card says where its win chances come from".
-  No page text says the win probabilities are all the model's. A slate that is all `model` (college today)
-  shows no per-card label.
+  No page text says the win probabilities are all the model's. An NBA slate that is all `model` shows no
+  per-card label.
+- **College (fix G9, Dec 16, 2026; Ryan chose option C).** The college feed's `win_prob` is the model's own
+  chance (no market weight) and stays so; the archive, line log and grading read it unchanged. Each game also
+  carries `mkt_win_prob` and `mkt_win_from` (`cbbmodel/pipeline.market_win`): ESPN's moneyline with the
+  margin removed by the power method when both sides are posted, else the spread on the same 6.5 curve
+  (`moneyline` / `spread`), else `none`. The college cards (screen `board-edge.js`, print `board.js`, game
+  page `game.js`) lead with `mkt_win_prob`, show the model's chance small beside it ("model 40%"), say on
+  every card where the big % comes from, and **never turn the model's chance into a fair price** (no
+  "Model's fair price", Model-column moneyline "–"). With no market line the card shows the model's chance,
+  labelled as the model's own. Reason: the model's chance is worse than the market's (Brier +0.0116 ±
+  0.0036, Dec 7 check) and its fair price invited moneyline bets. Display only; a model test would only
+  reproduce the market. Tests: `tests/test_cbb_market_win.py`.
 - The screen cards carry the same injury notes as the printed cards: "Listed out but in the starting
   lineup…" (`missing.started`) and "Injuries as of today's report…" (`missing.later_day`).
 
