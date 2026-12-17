@@ -47,9 +47,8 @@ def test_mixed_day_labels_every_card():
     assert "Win chances: the model's (no market line yet)" in html
 
 
-def test_all_model_slate_is_unchanged():
-    # college today: every win chance is the model's, so no per-card label
-    html = _cards("cbb", [_game(1, None), _game(2, None)])
+def test_all_model_nba_slate_has_no_per_card_label():
+    html = _cards("nba", [_game(1, "model", line=False), _game(2, "model", line=False)])
     assert "Win chances are the model's" in html
     assert "Win chances:" not in html
 
