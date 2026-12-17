@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "generated": "2026-12-17T20:30:52+00:00",
+ "generated": "2026-12-17T22:30:40+00:00",
  "first_tip": "2026-12-17T19:00:00-05:00",
  "games": [
   {
@@ -44,13 +44,14 @@
      "Jalen Johnson"
     ],
     "home": [
+     "Aaron Gordon",
      "Spencer Jones"
     ]
    }
   }
  ],
  "median_winning_pra": 55.0,
- "tie_rate": 0.055,
+ "tie_rate": 0.053,
  "players": [
   {
    "game_id": "401910132",
@@ -59,15 +60,16 @@
    "team": "DEN",
    "opp": "ATL",
    "tip": "2026-12-17T21:00:00-05:00",
-   "proj": 43.4,
-   "pts": 23.8,
-   "reb": 10.5,
-   "ast": 9.1,
+   "proj": 45.4,
+   "pts": 24.9,
+   "reb": 11.0,
+   "ast": 9.5,
    "avg": 43.3,
    "out_team": [
+    "Aaron Gordon",
     "Spencer Jones"
    ],
-   "chance": 0.274
+   "chance": 0.3147
   },
   {
    "game_id": "401910131",
@@ -85,7 +87,7 @@
     "P.J. Washington",
     "Kyrie Irving"
    ],
-   "chance": 0.2737
+   "chance": 0.2573
   },
   {
    "game_id": "401910130",
@@ -103,7 +105,7 @@
     "Damian Lillard",
     "Jrue Holiday"
    ],
-   "chance": 0.1419
+   "chance": 0.1316
   },
   {
    "game_id": "401910132",
@@ -112,15 +114,16 @@
    "team": "DEN",
    "opp": "ATL",
    "tip": "2026-12-17T21:00:00-05:00",
-   "proj": 33.4,
-   "pts": 23.8,
-   "reb": 4.0,
-   "ast": 5.6,
+   "proj": 34.9,
+   "pts": 24.9,
+   "reb": 4.2,
+   "ast": 5.8,
    "avg": 35.0,
    "out_team": [
+    "Aaron Gordon",
     "Spencer Jones"
    ],
-   "chance": 0.0615
+   "chance": 0.0743
   },
   {
    "game_id": "401910131",
@@ -138,7 +141,7 @@
     "Dean Wade",
     "Jaylen Brown"
    ],
-   "chance": 0.0614
+   "chance": 0.0563
   },
   {
    "game_id": "401910131",
@@ -156,7 +159,7 @@
     "Dean Wade",
     "Jaylen Brown"
    ],
-   "chance": 0.0448
+   "chance": 0.0402
   },
   {
    "game_id": "401910131",
@@ -174,7 +177,7 @@
     "Dean Wade",
     "Jaylen Brown"
    ],
-   "chance": 0.0299
+   "chance": 0.0265
   },
   {
    "game_id": "401910130",
@@ -192,7 +195,7 @@
     "Damian Lillard",
     "Jrue Holiday"
    ],
-   "chance": 0.0281
+   "chance": 0.0244
   },
   {
    "game_id": "401910130",
@@ -209,7 +212,7 @@
    "out_team": [
     "Quenton Jackson"
    ],
-   "chance": 0.0185
+   "chance": 0.0169
   },
   {
    "game_id": "401910132",
@@ -226,7 +229,7 @@
    "out_team": [
     "Jalen Johnson"
    ],
-   "chance": 0.0159
+   "chance": 0.0142
   }
  ],
  "record": {
