@@ -1,7 +1,26 @@
 {
  "generated": "2026-12-17",
- "read_at": "2026-12-17T23:07:00+00:00",
- "tonight": [],
+ "read_at": "2026-12-17T23:37:01+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-17T23:37:01+00:00",
+   "game_id": "401910130",
+   "home": "Indiana Pacers",
+   "away": "Portland Trail Blazers",
+   "minutes_to_tip": 22,
+   "side": "home",
+   "team": "Indiana Pacers",
+   "spread": 1.5,
+   "price": 107,
+   "book": "Caesars",
+   "pin_spread": 2.0,
+   "pin_home_price": -110,
+   "pin_away_price": 100,
+   "fair": 0.496,
+   "ev": 0.026,
+   "mine": false
+  }
+ ],
  "record": {
   "bets": 15,
   "w": 5,
