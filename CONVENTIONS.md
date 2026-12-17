@@ -184,6 +184,13 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   Pinnacle, `clv_pin_my`, clustered by game) above 0 by at least 1 SE on `RELEASE_N` = 100+ picks with a
   close sets `status` to "picks" at the morning grade, and today's pick layout returns with no code
   change; if it falls back, they are tracked again. Don't change the rule after seeing the numbers.
+- **The prop-picks record at Ryan's own price (fix G10, Dec 16, 2026).** `record.by_my_price` grades
+  every logged pick his books quote (`my_price`: DraftKings, FanDuel or Kalshi's price for the same bet)
+  at that price, with `roi_se` clustered by game; `record.by_my_price_bar` is the same for picks whose
+  `my_edge` still clears `min_edge`. The board shows them as "At your books' price" and "…still 3%+ at
+  your price". `record.by_books` grades at the best price anywhere and only says where it was ("Best
+  price was at your books / other books"); don't read it as his result. Records only: which sides are
+  listed, the status and the release rule are unchanged.
 - **Sharp-price spreads follow the same books rule (fix H22, Dec 14, 2026; review finding bb F-07).**
   Every regulated book is still read and flagged; `sharp.best` marks a flag at a book other than
   DraftKings or FanDuel (`sharp.MY_BOOKS`, as `proppicks.MY_BOOKS`; Kalshi has no NBA spreads here)

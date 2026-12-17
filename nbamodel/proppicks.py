@@ -165,6 +165,31 @@ def _record(x):
             "won": round(w / (w + l), 3) if w + l else None}
 
 
+def _clustered(x: pd.DataFrame, col: str) -> float | None:
+    """Return per unit and its standard error clustered by game (fix G10)."""
+    n = len(x)
+    g = x.groupby(x["game_id"].astype(str))[col].agg(["sum", "count"])
+    G = len(g)
+    if n == 0 or G < 2:
+        return None
+    mu = g["sum"].sum() / n
+    return float(np.sqrt(G / (G - 1) * ((g["sum"] - mu * g["count"]) ** 2).sum()) / n)
+
+
+def _record_my_price(x: pd.DataFrame) -> dict:
+    """Fix G10 (Dec 16, 2026): the record graded at Ryan's own price (my_price: DraftKings, FanDuel or
+    Kalshi's price for the same bet), for the picks his books quote. The by_books rows grade at the
+    best price and only say where that best price was."""
+    x = x[x["my_price"].notna()].copy()
+    if not len(x):
+        return {"picks": 0}
+    x["profit"] = np.where(x.res > 0, x.my_price.astype(float).map(_dec) - 1, np.where(x.res < 0, -1.0, 0.0))
+    r = _record(x)
+    se = _clustered(x, "profit")
+    r.update(roi_se=round(100 * se, 1) if se is not None else None, games=int(x["game_id"].astype(str).nunique()))
+    return r
+
+
 def grade(season, day, tonight):
     """Grade logged picks against the box scores; write tonight's list and the record."""
     # tonight's rows come back from the CSV, where a pick with no DraftKings or FanDuel price has
@@ -186,6 +211,8 @@ def grade(season, day, tonight):
             mine = m.book.isin(MY_BOOKS)
             out["record"] = {"season": _record(m), "last_night": _record(m[m.date == last]), "last_night_date": last,
                              "by_books": {"mine": _record(m[mine]), "other": _record(m[~mine])},
+                             "by_my_price": _record_my_price(m),
+                             "by_my_price_bar": _record_my_price(m[m["my_edge"].astype(float) >= out["min_edge"]]),
                              "by_stat": {s: _record(g) for s, g in m.groupby("stat")},
                              "last_night_picks": m[m.date == last][["name", "team", "stat", "side", "line", "price", "book",
                                                                    "edge", "actual", "res"]].to_dict("records")}

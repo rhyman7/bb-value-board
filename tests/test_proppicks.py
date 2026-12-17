@@ -202,3 +202,20 @@ def test_matchup_pdf_tracked_section_has_no_edge_column():
     src = open(__import__("pathlib").Path(__file__).resolve().parent.parent / "reports" / "matchup_pdf.py").read()
     assert '"Tracked props (not picks)" if tracked else "Prop picks"' in src
     assert '"Market" if tracked else "Edge"' in src
+
+
+def test_record_at_my_price_grades_at_ryans_own_price():
+    """Fix G10: graded at my_price (not the best price), only picks his books quote; ± clustered by game."""
+    import numpy as np
+    import pandas as pd
+    from nbamodel import proppicks as PP
+    m = pd.DataFrame({"game_id": ["1", "1", "2", "3"], "res": [1, -1, 1, 0], "price": [150, 120, 110, 100],
+                      "my_price": [120, np.nan, -110, 100], "my_edge": [0.04, np.nan, 0.01, 0.05],
+                      "chance": [0.5] * 4, "market_chance": [0.5] * 4, "profit": [1.5, -1.0, 1.1, 0.0]})
+    r = PP._record_my_price(m)
+    assert r["picks"] == 3 and (r["w"], r["l"], r["p"]) == (2, 0, 1)
+    assert r["units"] == round(1.2 + 100 / 110, 2)          # at 120 and -110, not 150 and 110
+    assert r["games"] == 3 and r["roi_se"] is not None
+    bar = PP._record_my_price(m[m["my_edge"].astype(float) >= 0.03])
+    assert bar["picks"] == 2 and bar["units"] == 1.2
+    assert PP._record_my_price(m.iloc[1:2])["picks"] == 0     # none quoted at his books
