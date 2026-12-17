@@ -677,6 +677,28 @@ Mixed, so it waits switched off (`whats_live.json` row `nba-impact-refit-daily`)
 board with it on, and the 2026-27 recheck decides it. It would move the model's own margin and the win chance on
 games with no line, not the line shown, the picks or player props.
 
+### NBA projected minutes when teammates are out (Dec 17, 2026, Master tracker M1): trade-off, 4 of 12, closed (`experiments/nba_minutes_allocation_test.py`)
+
+Plan: Project doc `claude/plan-nba-minutes-allocation-test-2026-12-16.md`; results
+`claude/nba-minutes-allocation-test-results-2026-12-17.md`, `docs/nba/minutes_allocation_test.json` (run twice,
+identical). Lead: with 35%+ of a team's usual minutes out, the players left were projected about 22 minutes and 17
+points short as a team. Three versions added one term to the minutes fit (zero when nobody is out): A e x
+miss_ratio², B e x max(0, miss_ratio − 0.20), C miss_ratio alone (a flat share). On tuning (2021-23, 61,834
+absence player-games) only C moved minutes much: MAE −0.024 ± 0.002 (A −0.0005, B −0.0002); C was taken to the
+holdout. Candidate minus board, absence player-games (negative = better):
+
+| | Points | Rebounds | Assists | Threes |
+|---|---|---|---|---|
+| MAE, tuning | +0.0013 ± 0.0010 | +0.0013 ± 0.0004 | +0.0022 ± 0.0002 | +0.0023 ± 0.0001 |
+| MAE, holdout 2024-26 | +0.0028 ± 0.0010 | +0.0009 ± 0.0004 | +0.0024 ± 0.0002 | +0.0022 ± 0.0001 |
+| Brier at DK/FD main line, holdout | −0.00072 ± 0.00009 | −0.00039 ± 0.00007 | −0.00027 ± 0.00007 | −0.00014 ± 0.00005 |
+
+4 of 12: a trade-off. C halves the big-absence team gap (0.35+: 22 → 10 minutes, 17 → 12 points) and helps
+points, rebounds and assists in that band, but adds minutes in the far more common small absences, so the stat
+misses get slightly worse overall. The Brier gain is all calibration (reliability); the books stay well ahead
+(points 0.2495 against 0.2615). Nothing changed on the board. **Closed by Ryan (Dec 17, 2026): not waiting, no switch
+or shadow column; don't re-test unless he asks.**
+
 ### NBA prop picks priced from the market's no-vig, or a capped blend (Dec 5, 2026, fix E8): trade-off, 5 of 6 (`experiments/e8_books_price_nba.py`)
 
 Plan: Project doc `claude/plan-e8-books-price-props-2026-12-05.md` (football pieces in rhyman7/fb-value-board);
