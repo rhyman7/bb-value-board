@@ -1,0 +1,2827 @@
+{
+ "rule": "claude/plan-nba-minutes-allocation-test-2026-12-16.md",
+ "league": "nba",
+ "versions": {
+  "A": {
+   "coef": 0.00607,
+   "tuning_minutes_mae": 4.88761,
+   "board_tuning_minutes_mae": 4.88809,
+   "minus_board": -0.00048,
+   "se": 9e-05,
+   "n": 61834
+  },
+  "B": {
+   "coef": 0.00571,
+   "tuning_minutes_mae": 4.88785,
+   "board_tuning_minutes_mae": 4.88809,
+   "minus_board": -0.00024,
+   "se": 5e-05,
+   "n": 61834
+  },
+  "C": {
+   "coef": 2.51416,
+   "tuning_minutes_mae": 4.86365,
+   "board_tuning_minutes_mae": 4.88809,
+   "minus_board": -0.02444,
+   "se": 0.00237,
+   "n": 61834
+  }
+ },
+ "sample_accounting": {
+  "2021": {
+   "walk_rows": 22241,
+   "played_rows": 22241,
+   "absence_played_rows": 18759,
+   "games": 1066
+  },
+  "2022": {
+   "walk_rows": 25135,
+   "played_rows": 25135,
+   "absence_played_rows": 21802,
+   "games": 1216
+  },
+  "2023": {
+   "walk_rows": 25068,
+   "played_rows": 25068,
+   "absence_played_rows": 21273,
+   "games": 1216
+  },
+  "2024": {
+   "walk_rows": 25507,
+   "played_rows": 25507,
+   "absence_played_rows": 20401,
+   "games": 1216
+  },
+  "2025": {
+   "walk_rows": 25445,
+   "played_rows": 25445,
+   "absence_played_rows": 20909,
+   "games": 1217
+  },
+  "2026": {
+   "walk_rows": 25775,
+   "played_rows": 25775,
+   "absence_played_rows": 21882,
+   "games": 1217
+  },
+  "2027": {
+   "walk_rows": 8211,
+   "played_rows": 8211,
+   "absence_played_rows": 6287,
+   "games": 382
+  }
+ },
+ "chosen": "C",
+ "mae": {
+  "points": {
+   "tuning": {
+    "with_minus_without": 0.00128,
+    "se": 0.001,
+    "n": 61834,
+    "mae_board": 4.5683
+   },
+   "holdout": {
+    "with_minus_without": 0.00276,
+    "se": 0.00099,
+    "n": 63192,
+    "mae_board": 4.5659
+   }
+  },
+  "rebounds": {
+   "tuning": {
+    "with_minus_without": 0.00127,
+    "se": 0.00041,
+    "n": 61834,
+    "mae_board": 1.8874
+   },
+   "holdout": {
+    "with_minus_without": 0.00093,
+    "se": 0.00037,
+    "n": 63192,
+    "mae_board": 1.8825
+   }
+  },
+  "assists": {
+   "tuning": {
+    "with_minus_without": 0.00217,
+    "se": 0.00021,
+    "n": 61834,
+    "mae_board": 1.2932
+   },
+   "holdout": {
+    "with_minus_without": 0.00238,
+    "se": 0.00022,
+    "n": 63192,
+    "mae_board": 1.3449
+   }
+  },
+  "threes": {
+   "tuning": {
+    "with_minus_without": 0.00226,
+    "se": 0.0001,
+    "n": 61834,
+    "mae_board": 0.867
+   },
+   "holdout": {
+    "with_minus_without": 0.00218,
+    "se": 0.00011,
+    "n": 63192,
+    "mae_board": 0.891
+   }
+  }
+ },
+ "brier": {
+  "points": {
+   "with_minus_without": -0.000717,
+   "se": 8.6e-05,
+   "n": 24350,
+   "brier_board": 0.262189,
+   "brier_candidate": 0.261472,
+   "brier_books": 0.249537,
+   "murphy": {
+    "current": {
+     "n": 24350,
+     "brier": 0.26219,
+     "reliability": 0.01171,
+     "resolution": 0.00014,
+     "uncertainty": 0.24997,
+     "within": 0.00064,
+     "bins": [
+      [
+       0.0,
+       0.1,
+       80,
+       0.0649,
+       0.4375
+      ],
+      [
+       0.1,
+       0.2,
+       389,
+       0.1629,
+       0.4781
+      ],
+      [
+       0.2,
+       0.3,
+       1328,
+       0.26,
+       0.4895
+      ],
+      [
+       0.3,
+       0.4,
+       4092,
+       0.3593,
+       0.4944
+      ],
+      [
+       0.4,
+       0.5,
+       8274,
+       0.4534,
+       0.489
+      ],
+      [
+       0.5,
+       0.6,
+       7008,
+       0.5442,
+       0.4926
+      ],
+      [
+       0.6,
+       0.7,
+       2648,
+       0.6384,
+       0.5219
+      ],
+      [
+       0.7,
+       0.8,
+       478,
+       0.7311,
+       0.5251
+      ],
+      [
+       0.8,
+       0.9,
+       52,
+       0.8344,
+       0.5385
+      ],
+      [
+       0.9,
+       1.0,
+       1,
+       0.9306,
+       0.0
+      ]
+     ]
+    },
+    "candidate": {
+     "n": 24350,
+     "brier": 0.26147,
+     "reliability": 0.01089,
+     "resolution": 0.00013,
+     "uncertainty": 0.24997,
+     "within": 0.00073,
+     "bins": [
+      [
+       0.0,
+       0.1,
+       58,
+       0.0654,
+       0.4483
+      ],
+      [
+       0.1,
+       0.2,
+       316,
+       0.164,
+       0.4589
+      ],
+      [
+       0.2,
+       0.3,
+       1168,
+       0.2609,
+       0.4889
+      ],
+      [
+       0.3,
+       0.4,
+       3668,
+       0.359,
+       0.4891
+      ],
+      [
+       0.4,
+       0.5,
+       8070,
+       0.4535,
+       0.491
+      ],
+      [
+       0.5,
+       0.6,
+       7458,
+       0.5449,
+       0.4941
+      ],
+      [
+       0.6,
+       0.7,
+       2995,
+       0.6397,
+       0.5159
+      ],
+      [
+       0.7,
+       0.8,
+       556,
+       0.7329,
+       0.527
+      ],
+      [
+       0.8,
+       0.9,
+       60,
+       0.8354,
+       0.5333
+      ],
+      [
+       0.9,
+       1.0,
+       1,
+       0.931,
+       0.0
+      ]
+     ]
+    },
+    "change": {
+     "brier": -0.00072,
+     "reliability": -0.00082,
+     "resolution": -1e-05,
+     "within": 9e-05
+    }
+   }
+  },
+  "rebounds": {
+   "with_minus_without": -0.000389,
+   "se": 6.6e-05,
+   "n": 25033,
+   "brier_board": 0.253279,
+   "brier_candidate": 0.25289,
+   "brier_books": 0.247802,
+   "murphy": {
+    "current": {
+     "n": 25033,
+     "brier": 0.25328,
+     "reliability": 0.0044,
+     "resolution": 0.00106,
+     "uncertainty": 0.24974,
+     "within": 0.00019,
+     "bins": [
+      [
+       0.0,
+       0.1,
+       43,
+       0.0644,
+       0.3953
+      ],
+      [
+       0.1,
+       0.2,
+       207,
+       0.159,
+       0.4348
+      ],
+      [
+       0.2,
+       0.3,
+       1039,
+       0.2635,
+       0.4167
+      ],
+      [
+       0.3,
+       0.4,
+       5028,
+       0.3615,
+       0.4513
+      ],
+      [
+       0.4,
+       0.5,
+       10343,
+       0.4516,
+       0.4765
+      ],
+      [
+       0.5,
+       0.6,
+       6827,
+       0.5422,
+       0.5152
+      ],
+      [
+       0.6,
+       0.7,
+       1428,
+       0.6332,
+       0.5595
+      ],
+      [
+       0.7,
+       0.8,
+       115,
+       0.7299,
+       0.5217
+      ],
+      [
+       0.8,
+       0.9,
+       3,
+       0.8249,
+       0.3333
+      ]
+     ]
+    },
+    "candidate": {
+     "n": 25033,
+     "brier": 0.25289,
+     "reliability": 0.00405,
+     "resolution": 0.00109,
+     "uncertainty": 0.24974,
+     "within": 0.00019,
+     "bins": [
+      [
+       0.0,
+       0.1,
+       30,
+       0.0611,
+       0.4
+      ],
+      [
+       0.1,
+       0.2,
+       189,
+       0.1607,
+       0.4392
+      ],
+      [
+       0.2,
+       0.3,
+       886,
+       0.2645,
+       0.4018
+      ],
+      [
+       0.3,
+       0.4,
+       4618,
+       0.3617,
+       0.4508
+      ],
+      [
+       0.4,
+       0.5,
+       10149,
+       0.4523,
+       0.4763
+      ],
+      [
+       0.5,
+       0.6,
+       7290,
+       0.5427,
+       0.5075
+      ],
+      [
+       0.6,
+       0.7,
+       1717,
+       0.6336,
+       0.5609
+      ],
+      [
+       0.7,
+       0.8,
+       150,
+       0.7301,
+       0.5533
+      ],
+      [
+       0.8,
+       0.9,
+       4,
+       0.8237,
+       0.25
+      ]
+     ]
+    },
+    "change": {
+     "brier": -0.00039,
+     "reliability": -0.00035,
+     "resolution": 3e-05,
+     "within": 0.0
+    }
+   }
+  },
+  "assists": {
+   "with_minus_without": -0.000268,
+   "se": 6.7e-05,
+   "n": 15206,
+   "brier_board": 0.255525,
+   "brier_candidate": 0.255258,
+   "brier_books": 0.247319,
+   "murphy": {
+    "current": {
+     "n": 15206,
+     "brier": 0.25553,
+     "reliability": 0.0063,
+     "resolution": 0.00101,
+     "uncertainty": 0.24999,
+     "within": 0.00024,
+     "bins": [
+      [
+       0.0,
+       0.1,
+       22,
+       0.0742,
+       0.4545
+      ],
+      [
+       0.1,
+       0.2,
+       193,
+       0.1629,
+       0.4197
+      ],
+      [
+       0.2,
+       0.3,
+       744,
+       0.2617,
+       0.4543
+      ],
+      [
+       0.3,
+       0.4,
+       2527,
+       0.3598,
+       0.4586
+      ],
+      [
+       0.4,
+       0.5,
+       5198,
+       0.4527,
+       0.4871
+      ],
+      [
+       0.5,
+       0.6,
+       4602,
+       0.5452,
+       0.5156
+      ],
+      [
+       0.6,
+       0.7,
+       1693,
+       0.6378,
+       0.5529
+      ],
+      [
+       0.7,
+       0.8,
+       220,
+       0.7315,
+       0.5773
+      ],
+      [
+       0.8,
+       0.9,
+       7,
+       0.8164,
+       0.7143
+      ]
+     ]
+    },
+    "candidate": {
+     "n": 15206,
+     "brier": 0.25526,
+     "reliability": 0.00592,
+     "resolution": 0.00106,
+     "uncertainty": 0.24999,
+     "within": 0.00041,
+     "bins": [
+      [
+       0.0,
+       0.1,
+       15,
+       0.0731,
+       0.3333
+      ],
+      [
+       0.1,
+       0.2,
+       175,
+       0.1634,
+       0.44
+      ],
+      [
+       0.2,
+       0.3,
+       668,
+       0.2618,
+       0.4386
+      ],
+      [
+       0.3,
+       0.4,
+       2366,
+       0.3596,
+       0.462
+      ],
+      [
+       0.4,
+       0.5,
+       5119,
+       0.4532,
+       0.4841
+      ],
+      [
+       0.5,
+       0.6,
+       4715,
+       0.5455,
+       0.5143
+      ],
+      [
+       0.6,
+       0.7,
+       1872,
+       0.6379,
+       0.5475
+      ],
+      [
+       0.7,
+       0.8,
+       269,
+       0.7318,
+       0.5948
+      ],
+      [
+       0.8,
+       0.9,
+       7,
+       0.82,
+       0.7143
+      ]
+     ]
+    },
+    "change": {
+     "brier": -0.00027,
+     "reliability": -0.00038,
+     "resolution": 5e-05,
+     "within": 0.00017
+    }
+   }
+  },
+  "threes": {
+   "with_minus_without": -0.00014,
+   "se": 4.5e-05,
+   "n": 21376,
+   "brier_board": 0.243584,
+   "brier_candidate": 0.243443,
+   "brier_books": 0.242953,
+   "murphy": {
+    "current": {
+     "n": 21376,
+     "brier": 0.24358,
+     "reliability": 0.00062,
+     "resolution": 0.00551,
+     "uncertainty": 0.24887,
+     "within": -0.00039,
+     "bins": [
+      [
+       0.0,
+       0.1,
+       4,
+       0.0561,
+       0.25
+      ],
+      [
+       0.1,
+       0.2,
+       60,
+       0.1707,
+       0.25
+      ],
+      [
+       0.2,
+       0.3,
+       1103,
+       0.269,
+       0.3273
+      ],
+      [
+       0.3,
+       0.4,
+       5462,
+       0.3581,
+       0.3892
+      ],
+      [
+       0.4,
+       0.5,
+       7806,
+       0.4499,
+       0.4617
+      ],
+      [
+       0.5,
+       0.6,
+       5513,
+       0.5438,
+       0.5436
+      ],
+      [
+       0.6,
+       0.7,
+       1377,
+       0.6309,
+       0.6064
+      ],
+      [
+       0.7,
+       0.8,
+       50,
+       0.7214,
+       0.58
+      ],
+      [
+       0.8,
+       0.9,
+       1,
+       0.8166,
+       0.0
+      ]
+     ]
+    },
+    "candidate": {
+     "n": 21376,
+     "brier": 0.24344,
+     "reliability": 0.0005,
+     "resolution": 0.00546,
+     "uncertainty": 0.24887,
+     "within": -0.00047,
+     "bins": [
+      [
+       0.0,
+       0.1,
+       3,
+       0.063,
+       0.0
+      ],
+      [
+       0.1,
+       0.2,
+       53,
+       0.1722,
+       0.2642
+      ],
+      [
+       0.2,
+       0.3,
+       971,
+       0.2695,
+       0.3244
+      ],
+      [
+       0.3,
+       0.4,
+       5191,
+       0.3582,
+       0.3859
+      ],
+      [
+       0.4,
+       0.5,
+       7834,
+       0.4499,
+       0.4577
+      ],
+      [
+       0.5,
+       0.6,
+       5733,
+       0.5443,
+       0.5397
+      ],
+      [
+       0.6,
+       0.7,
+       1525,
+       0.6319,
+       0.6
+      ],
+      [
+       0.7,
+       0.8,
+       65,
+       0.7205,
+       0.6308
+      ],
+      [
+       0.8,
+       0.9,
+       1,
+       0.8214,
+       0.0
+      ]
+     ]
+    },
+    "change": {
+     "brier": -0.00014,
+     "reliability": -0.00012,
+     "resolution": -5e-05,
+     "within": -8e-05
+    }
+   }
+  }
+ },
+ "checks": {
+  "points_mae_tuning_better": false,
+  "rebounds_mae_tuning_better": false,
+  "assists_mae_tuning_better": false,
+  "threes_mae_tuning_better": false,
+  "points_mae_holdout_1se": false,
+  "rebounds_mae_holdout_1se": false,
+  "assists_mae_holdout_1se": false,
+  "threes_mae_holdout_1se": false,
+  "points_brier_holdout_1se": true,
+  "rebounds_brier_holdout_1se": true,
+  "assists_brier_holdout_1se": true,
+  "threes_brier_holdout_1se": true
+ },
+ "measures_passed": "4 of 12",
+ "kept": false,
+ "verdict": "trade-off (waiting, never live)",
+ "reported": {
+  "minutes_by_band": {
+   "tuning": {
+    "none": {
+     "n": 10610,
+     "mae_board": 4.312,
+     "mae_candidate": 4.312,
+     "bias_board": 0.65,
+     "bias_candidate": 0.65
+    },
+    "up to 0.10": {
+     "n": 28009,
+     "mae_board": 4.579,
+     "mae_candidate": 4.58,
+     "bias_board": 0.231,
+     "bias_candidate": 0.36
+    },
+    "0.10-0.20": {
+     "n": 20508,
+     "mae_board": 4.739,
+     "mae_candidate": 4.733,
+     "bias_board": -0.215,
+     "bias_candidate": 0.123
+    },
+    "0.20-0.35": {
+     "n": 9292,
+     "mae_board": 5.183,
+     "mae_candidate": 5.154,
+     "bias_board": -0.917,
+     "bias_candidate": -0.304
+    },
+    "0.35+": {
+     "n": 4025,
+     "mae_board": 7.121,
+     "mae_candidate": 6.839,
+     "bias_board": -2.428,
+     "bias_candidate": -1.145
+    }
+   },
+   "holdout": {
+    "none": {
+     "n": 13535,
+     "mae_board": 4.282,
+     "mae_candidate": 4.282,
+     "bias_board": 0.491,
+     "bias_candidate": 0.491
+    },
+    "up to 0.10": {
+     "n": 28082,
+     "mae_board": 4.501,
+     "mae_candidate": 4.502,
+     "bias_board": 0.176,
+     "bias_candidate": 0.304
+    },
+    "0.10-0.20": {
+     "n": 21183,
+     "mae_board": 4.747,
+     "mae_candidate": 4.739,
+     "bias_board": -0.27,
+     "bias_candidate": 0.073
+    },
+    "0.20-0.35": {
+     "n": 10191,
+     "mae_board": 5.245,
+     "mae_candidate": 5.209,
+     "bias_board": -1.043,
+     "bias_candidate": -0.435
+    },
+    "0.35+": {
+     "n": 3736,
+     "mae_board": 6.927,
+     "mae_candidate": 6.669,
+     "bias_board": -2.387,
+     "bias_candidate": -1.106
+    }
+   },
+   "2026_27_to_date": {
+    "none": {
+     "n": 1924,
+     "mae_board": 4.345,
+     "mae_candidate": 4.345,
+     "bias_board": 0.185,
+     "bias_candidate": 0.185
+    },
+    "up to 0.10": {
+     "n": 3064,
+     "mae_board": 4.272,
+     "mae_candidate": 4.266,
+     "bias_board": 0.091,
+     "bias_candidate": 0.226
+    },
+    "0.10-0.20": {
+     "n": 2048,
+     "mae_board": 4.446,
+     "mae_candidate": 4.424,
+     "bias_board": -0.424,
+     "bias_candidate": -0.091
+    },
+    "0.20-0.35": {
+     "n": 877,
+     "mae_board": 4.852,
+     "mae_candidate": 4.778,
+     "bias_board": -1.34,
+     "bias_candidate": -0.74
+    },
+    "0.35+": {
+     "n": 298,
+     "mae_board": 6.658,
+     "mae_candidate": 6.379,
+     "bias_board": -2.636,
+     "bias_candidate": -1.493
+    }
+   }
+  },
+  "team_sums": {
+   "tuning": {
+    "none": {
+     "team_games": 930,
+     "proj_min_board": 246.6,
+     "proj_min_candidate": 246.6,
+     "actual_min": 239.2,
+     "gap_min_board": -7.4,
+     "gap_min_candidate": -7.4,
+     "proj_pts_board": 116.8,
+     "proj_pts_candidate": 116.8,
+     "actual_pts": 112.6,
+     "gap_pts_board": -4.3,
+     "gap_pts_candidate": -4.3
+    },
+    "up to 0.10": {
+     "team_games": 2654,
+     "proj_min_board": 242.7,
+     "proj_min_candidate": 244.1,
+     "actual_min": 240.3,
+     "gap_min_board": -2.4,
+     "gap_min_candidate": -3.8,
+     "proj_pts_board": 115.1,
+     "proj_pts_candidate": 115.7,
+     "actual_pts": 112.3,
+     "gap_pts_board": -2.8,
+     "gap_pts_candidate": -3.4
+    },
+    "0.10-0.20": {
+     "team_games": 2010,
+     "proj_min_board": 237.1,
+     "proj_min_candidate": 240.6,
+     "actual_min": 239.3,
+     "gap_min_board": 2.2,
+     "gap_min_candidate": -1.3,
+     "proj_pts_board": 109.8,
+     "proj_pts_candidate": 111.4,
+     "actual_pts": 111.2,
+     "gap_pts_board": 1.3,
+     "gap_pts_candidate": -0.2
+    },
+    "0.20-0.35": {
+     "team_games": 954,
+     "proj_min_board": 229.4,
+     "proj_min_candidate": 235.3,
+     "actual_min": 238.3,
+     "gap_min_board": 8.9,
+     "gap_min_candidate": 3.0,
+     "proj_pts_board": 103.2,
+     "proj_pts_candidate": 105.8,
+     "actual_pts": 110.4,
+     "gap_pts_board": 7.2,
+     "gap_pts_candidate": 4.6
+    },
+    "0.35+": {
+     "team_games": 442,
+     "proj_min_board": 212.0,
+     "proj_min_candidate": 223.7,
+     "actual_min": 234.1,
+     "gap_min_board": 22.1,
+     "gap_min_candidate": 10.4,
+     "proj_pts_board": 90.3,
+     "proj_pts_candidate": 95.1,
+     "actual_pts": 107.0,
+     "gap_pts_board": 16.7,
+     "gap_pts_candidate": 11.9
+    }
+   },
+   "holdout": {
+    "none": {
+     "team_games": 1180,
+     "proj_min_board": 244.8,
+     "proj_min_candidate": 244.8,
+     "actual_min": 239.1,
+     "gap_min_board": -5.6,
+     "gap_min_candidate": -5.6,
+     "proj_pts_board": 119.1,
+     "proj_pts_candidate": 119.1,
+     "actual_pts": 114.7,
+     "gap_pts_board": -4.4,
+     "gap_pts_candidate": -4.4
+    },
+    "up to 0.10": {
+     "team_games": 2625,
+     "proj_min_board": 241.7,
+     "proj_min_candidate": 243.0,
+     "actual_min": 239.8,
+     "gap_min_board": -1.9,
+     "gap_min_candidate": -3.2,
+     "proj_pts_board": 117.6,
+     "proj_pts_candidate": 118.3,
+     "actual_pts": 114.6,
+     "gap_pts_board": -3.0,
+     "gap_pts_candidate": -3.6
+    },
+    "0.10-0.20": {
+     "team_games": 2053,
+     "proj_min_board": 236.5,
+     "proj_min_candidate": 240.1,
+     "actual_min": 239.3,
+     "gap_min_board": 2.8,
+     "gap_min_candidate": -0.8,
+     "proj_pts_board": 112.4,
+     "proj_pts_candidate": 114.0,
+     "actual_pts": 113.0,
+     "gap_pts_board": 0.6,
+     "gap_pts_candidate": -1.0
+    },
+    "0.20-0.35": {
+     "team_games": 1037,
+     "proj_min_board": 228.0,
+     "proj_min_candidate": 234.0,
+     "actual_min": 238.2,
+     "gap_min_board": 10.2,
+     "gap_min_candidate": 4.3,
+     "proj_pts_board": 104.8,
+     "proj_pts_candidate": 107.5,
+     "actual_pts": 111.8,
+     "gap_pts_board": 7.0,
+     "gap_pts_candidate": 4.4
+    },
+    "0.35+": {
+     "team_games": 401,
+     "proj_min_board": 212.3,
+     "proj_min_candidate": 224.2,
+     "actual_min": 234.5,
+     "gap_min_board": 22.2,
+     "gap_min_candidate": 10.3,
+     "proj_pts_board": 91.6,
+     "proj_pts_candidate": 96.5,
+     "actual_pts": 108.7,
+     "gap_pts_board": 17.1,
+     "gap_pts_candidate": 12.2
+    }
+   },
+   "dec2_window_2022_2026": {
+    "none": {
+     "team_games": 1809,
+     "proj_min_board": 245.6,
+     "proj_min_candidate": 245.6,
+     "actual_min": 239.2,
+     "gap_min_board": -6.3,
+     "gap_min_candidate": -6.3,
+     "proj_pts_board": 118.5,
+     "proj_pts_candidate": 118.5,
+     "actual_pts": 114.0,
+     "gap_pts_board": -4.5,
+     "gap_pts_candidate": -4.5
+    },
+    "up to 0.10": {
+     "team_games": 4443,
+     "proj_min_board": 242.3,
+     "proj_min_candidate": 243.6,
+     "actual_min": 240.0,
+     "gap_min_board": -2.3,
+     "gap_min_candidate": -3.7,
+     "proj_pts_board": 116.6,
+     "proj_pts_candidate": 117.2,
+     "actual_pts": 113.6,
+     "gap_pts_board": -3.0,
+     "gap_pts_candidate": -3.6
+    },
+    "0.10-0.20": {
+     "team_games": 3489,
+     "proj_min_board": 237.0,
+     "proj_min_candidate": 240.5,
+     "actual_min": 239.4,
+     "gap_min_board": 2.4,
+     "gap_min_candidate": -1.1,
+     "proj_pts_board": 111.5,
+     "proj_pts_candidate": 113.1,
+     "actual_pts": 112.4,
+     "gap_pts_board": 0.9,
+     "gap_pts_candidate": -0.7
+    },
+    "0.20-0.35": {
+     "team_games": 1703,
+     "proj_min_board": 228.6,
+     "proj_min_candidate": 234.5,
+     "actual_min": 238.3,
+     "gap_min_board": 9.7,
+     "gap_min_candidate": 3.8,
+     "proj_pts_board": 104.4,
+     "proj_pts_candidate": 107.0,
+     "actual_pts": 111.6,
+     "gap_pts_board": 7.2,
+     "gap_pts_candidate": 4.6
+    },
+    "0.35+": {
+     "team_games": 712,
+     "proj_min_board": 212.3,
+     "proj_min_candidate": 224.2,
+     "actual_min": 234.3,
+     "gap_min_board": 22.0,
+     "gap_min_candidate": 10.1,
+     "proj_pts_board": 91.1,
+     "proj_pts_candidate": 96.0,
+     "actual_pts": 108.3,
+     "gap_pts_board": 17.2,
+     "gap_pts_candidate": 12.3
+    }
+   },
+   "2026_27_to_date": {
+    "none": {
+     "team_games": 169,
+     "proj_min_board": 242.2,
+     "proj_min_candidate": 242.2,
+     "actual_min": 240.1,
+     "gap_min_board": -2.1,
+     "gap_min_candidate": -2.1,
+     "proj_pts_board": 118.9,
+     "proj_pts_candidate": 118.9,
+     "actual_pts": 112.5,
+     "gap_pts_board": -6.4,
+     "gap_pts_candidate": -6.4
+    },
+    "up to 0.10": {
+     "team_games": 283,
+     "proj_min_board": 240.4,
+     "proj_min_candidate": 241.9,
+     "actual_min": 239.4,
+     "gap_min_board": -1.0,
+     "gap_min_candidate": -2.5,
+     "proj_pts_board": 118.3,
+     "proj_pts_candidate": 119.0,
+     "actual_pts": 111.3,
+     "gap_pts_board": -7.0,
+     "gap_pts_candidate": -7.7
+    },
+    "0.10-0.20": {
+     "team_games": 192,
+     "proj_min_board": 234.3,
+     "proj_min_candidate": 237.8,
+     "actual_min": 238.8,
+     "gap_min_board": 4.5,
+     "gap_min_candidate": 1.0,
+     "proj_pts_board": 113.6,
+     "proj_pts_candidate": 115.2,
+     "actual_pts": 111.9,
+     "gap_pts_board": -1.7,
+     "gap_pts_candidate": -3.3
+    },
+    "0.20-0.35": {
+     "team_games": 88,
+     "proj_min_board": 224.1,
+     "proj_min_candidate": 230.1,
+     "actual_min": 237.4,
+     "gap_min_board": 13.4,
+     "gap_min_candidate": 7.4,
+     "proj_pts_board": 108.0,
+     "proj_pts_candidate": 110.8,
+     "actual_pts": 111.0,
+     "gap_pts_board": 3.0,
+     "gap_pts_candidate": 0.2
+    },
+    "0.35+": {
+     "team_games": 30,
+     "proj_min_board": 209.9,
+     "proj_min_candidate": 221.3,
+     "actual_min": 236.1,
+     "gap_min_board": 26.2,
+     "gap_min_candidate": 14.8,
+     "proj_pts_board": 94.9,
+     "proj_pts_candidate": 99.8,
+     "actual_pts": 111.7,
+     "gap_pts_board": 16.8,
+     "gap_pts_candidate": 11.9
+    }
+   }
+  },
+  "subset_0_35_plus": {
+   "points": {
+    "tuning": {
+     "with_minus_without": -0.08665,
+     "se": 0.01185,
+     "n": 4025,
+     "mae_board": 5.2339
+    },
+    "holdout": {
+     "with_minus_without": -0.09266,
+     "se": 0.01236,
+     "n": 3736,
+     "mae_board": 5.2754
+    },
+    "brier_holdout": {
+     "with_minus_without": -0.006276,
+     "se": 0.001354,
+     "n": 923,
+     "brier_board": 0.286935,
+     "brier_candidate": 0.28066,
+     "brier_books": 0.249658,
+     "murphy": {
+      "current": {
+       "n": 923,
+       "brier": 0.28694,
+       "reliability": 0.03909,
+       "resolution": 0.00213,
+       "uncertainty": 0.24964,
+       "within": 0.00033,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         23,
+         0.0593,
+         0.5217
+        ],
+        [
+         0.1,
+         0.2,
+         64,
+         0.1553,
+         0.5781
+        ],
+        [
+         0.2,
+         0.3,
+         117,
+         0.2514,
+         0.5897
+        ],
+        [
+         0.3,
+         0.4,
+         184,
+         0.3561,
+         0.5109
+        ],
+        [
+         0.4,
+         0.5,
+         232,
+         0.453,
+         0.4612
+        ],
+        [
+         0.5,
+         0.6,
+         200,
+         0.5461,
+         0.52
+        ],
+        [
+         0.6,
+         0.7,
+         87,
+         0.639,
+         0.5517
+        ],
+        [
+         0.7,
+         0.8,
+         15,
+         0.7346,
+         0.4667
+        ],
+        [
+         0.8,
+         0.9,
+         1,
+         0.8241,
+         1.0
+        ]
+       ]
+      },
+      "candidate": {
+       "n": 923,
+       "brier": 0.28066,
+       "reliability": 0.03178,
+       "resolution": 0.0007,
+       "uncertainty": 0.24964,
+       "within": -6e-05,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         12,
+         0.0503,
+         0.5833
+        ],
+        [
+         0.1,
+         0.2,
+         44,
+         0.1567,
+         0.5455
+        ],
+        [
+         0.2,
+         0.3,
+         98,
+         0.2522,
+         0.551
+        ],
+        [
+         0.3,
+         0.4,
+         151,
+         0.3533,
+         0.5563
+        ],
+        [
+         0.4,
+         0.5,
+         235,
+         0.4517,
+         0.4894
+        ],
+        [
+         0.5,
+         0.6,
+         237,
+         0.5486,
+         0.5063
+        ],
+        [
+         0.6,
+         0.7,
+         118,
+         0.6424,
+         0.5169
+        ],
+        [
+         0.7,
+         0.8,
+         26,
+         0.7377,
+         0.5
+        ],
+        [
+         0.8,
+         0.9,
+         2,
+         0.8249,
+         0.5
+        ]
+       ]
+      },
+      "change": {
+       "brier": -0.00628,
+       "reliability": -0.00731,
+       "resolution": -0.00143,
+       "within": -0.00039
+      }
+     }
+    }
+   },
+   "rebounds": {
+    "tuning": {
+     "with_minus_without": -0.0293,
+     "se": 0.00487,
+     "n": 4025,
+     "mae_board": 2.1612
+    },
+    "holdout": {
+     "with_minus_without": -0.02591,
+     "se": 0.00442,
+     "n": 3736,
+     "mae_board": 2.1593
+    },
+    "brier_holdout": {
+     "with_minus_without": -0.001734,
+     "se": 0.000953,
+     "n": 942,
+     "brier_board": 0.261946,
+     "brier_candidate": 0.260212,
+     "brier_books": 0.24743,
+     "murphy": {
+      "current": {
+       "n": 942,
+       "brier": 0.26195,
+       "reliability": 0.01432,
+       "resolution": 0.00152,
+       "uncertainty": 0.24978,
+       "within": -0.00063,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         11,
+         0.0632,
+         0.6364
+        ],
+        [
+         0.1,
+         0.2,
+         31,
+         0.1443,
+         0.4516
+        ],
+        [
+         0.2,
+         0.3,
+         76,
+         0.2599,
+         0.4737
+        ],
+        [
+         0.3,
+         0.4,
+         146,
+         0.3552,
+         0.4315
+        ],
+        [
+         0.4,
+         0.5,
+         280,
+         0.4529,
+         0.4786
+        ],
+        [
+         0.5,
+         0.6,
+         274,
+         0.5493,
+         0.4891
+        ],
+        [
+         0.6,
+         0.7,
+         106,
+         0.6364,
+         0.566
+        ],
+        [
+         0.7,
+         0.8,
+         18,
+         0.7258,
+         0.5
+        ]
+       ]
+      },
+      "candidate": {
+       "n": 942,
+       "brier": 0.26021,
+       "reliability": 0.01271,
+       "resolution": 0.00264,
+       "uncertainty": 0.24978,
+       "within": 0.00036,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         6,
+         0.0602,
+         0.6667
+        ],
+        [
+         0.1,
+         0.2,
+         30,
+         0.1548,
+         0.4667
+        ],
+        [
+         0.2,
+         0.3,
+         47,
+         0.2675,
+         0.3617
+        ],
+        [
+         0.3,
+         0.4,
+         127,
+         0.3528,
+         0.4724
+        ],
+        [
+         0.4,
+         0.5,
+         249,
+         0.4542,
+         0.4859
+        ],
+        [
+         0.5,
+         0.6,
+         304,
+         0.5502,
+         0.4638
+        ],
+        [
+         0.6,
+         0.7,
+         149,
+         0.637,
+         0.5503
+        ],
+        [
+         0.7,
+         0.8,
+         29,
+         0.728,
+         0.6207
+        ],
+        [
+         0.8,
+         0.9,
+         1,
+         0.8024,
+         0.0
+        ]
+       ]
+      },
+      "change": {
+       "brier": -0.00174,
+       "reliability": -0.00161,
+       "resolution": 0.00112,
+       "within": 0.00099
+      }
+     }
+    }
+   },
+   "assists": {
+    "tuning": {
+     "with_minus_without": -0.00962,
+     "se": 0.0024,
+     "n": 4025,
+     "mae_board": 1.4365
+    },
+    "holdout": {
+     "with_minus_without": -0.0097,
+     "se": 0.0028,
+     "n": 3736,
+     "mae_board": 1.5039
+    },
+    "brier_holdout": {
+     "with_minus_without": -0.001182,
+     "se": 0.000945,
+     "n": 563,
+     "brier_board": 0.262739,
+     "brier_candidate": 0.261557,
+     "brier_books": 0.24296,
+     "murphy": {
+      "current": {
+       "n": 563,
+       "brier": 0.26274,
+       "reliability": 0.0208,
+       "resolution": 0.00656,
+       "uncertainty": 0.24982,
+       "within": -0.00133,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         8,
+         0.0675,
+         0.625
+        ],
+        [
+         0.1,
+         0.2,
+         27,
+         0.159,
+         0.5185
+        ],
+        [
+         0.2,
+         0.3,
+         62,
+         0.2523,
+         0.4839
+        ],
+        [
+         0.3,
+         0.4,
+         94,
+         0.3582,
+         0.3936
+        ],
+        [
+         0.4,
+         0.5,
+         143,
+         0.4538,
+         0.4685
+        ],
+        [
+         0.5,
+         0.6,
+         131,
+         0.5485,
+         0.4504
+        ],
+        [
+         0.6,
+         0.7,
+         80,
+         0.6377,
+         0.6625
+        ],
+        [
+         0.7,
+         0.8,
+         18,
+         0.7294,
+         0.5
+        ]
+       ]
+      },
+      "candidate": {
+       "n": 563,
+       "brier": 0.26156,
+       "reliability": 0.01736,
+       "resolution": 0.00551,
+       "uncertainty": 0.24982,
+       "within": -0.00012,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         5,
+         0.0701,
+         0.6
+        ],
+        [
+         0.1,
+         0.2,
+         25,
+         0.1633,
+         0.56
+        ],
+        [
+         0.2,
+         0.3,
+         47,
+         0.2543,
+         0.4043
+        ],
+        [
+         0.3,
+         0.4,
+         85,
+         0.3532,
+         0.4235
+        ],
+        [
+         0.4,
+         0.5,
+         140,
+         0.4542,
+         0.4786
+        ],
+        [
+         0.5,
+         0.6,
+         140,
+         0.5472,
+         0.4429
+        ],
+        [
+         0.6,
+         0.7,
+         97,
+         0.6414,
+         0.6289
+        ],
+        [
+         0.7,
+         0.8,
+         24,
+         0.7358,
+         0.5
+        ]
+       ]
+      },
+      "change": {
+       "brier": -0.00118,
+       "reliability": -0.00344,
+       "resolution": -0.00105,
+       "within": 0.00121
+      }
+     }
+    }
+   },
+   "threes": {
+    "tuning": {
+     "with_minus_without": 0.00322,
+     "se": 0.00114,
+     "n": 4025,
+     "mae_board": 0.9385
+    },
+    "holdout": {
+     "with_minus_without": 0.00027,
+     "se": 0.00129,
+     "n": 3736,
+     "mae_board": 0.9686
+    },
+    "brier_holdout": {
+     "with_minus_without": 0.000131,
+     "se": 0.000668,
+     "n": 829,
+     "brier_board": 0.245553,
+     "brier_candidate": 0.245684,
+     "brier_books": 0.243509,
+     "murphy": {
+      "current": {
+       "n": 829,
+       "brier": 0.24555,
+       "reliability": 0.00419,
+       "resolution": 0.00364,
+       "uncertainty": 0.24658,
+       "within": -0.00157,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         3,
+         0.0566,
+         0.3333
+        ],
+        [
+         0.1,
+         0.2,
+         11,
+         0.1658,
+         0.1818
+        ],
+        [
+         0.2,
+         0.3,
+         61,
+         0.2635,
+         0.4098
+        ],
+        [
+         0.3,
+         0.4,
+         199,
+         0.3578,
+         0.3869
+        ],
+        [
+         0.4,
+         0.5,
+         278,
+         0.4516,
+         0.4388
+        ],
+        [
+         0.5,
+         0.6,
+         195,
+         0.5436,
+         0.4872
+        ],
+        [
+         0.6,
+         0.7,
+         80,
+         0.6345,
+         0.525
+        ],
+        [
+         0.7,
+         0.8,
+         2,
+         0.7338,
+         1.0
+        ]
+       ]
+      },
+      "candidate": {
+       "n": 829,
+       "brier": 0.24568,
+       "reliability": 0.00475,
+       "resolution": 0.00524,
+       "uncertainty": 0.24658,
+       "within": -0.0004,
+       "bins": [
+        [
+         0.0,
+         0.1,
+         2,
+         0.0646,
+         0.0
+        ],
+        [
+         0.1,
+         0.2,
+         9,
+         0.1674,
+         0.2222
+        ],
+        [
+         0.2,
+         0.3,
+         45,
+         0.2653,
+         0.4
+        ],
+        [
+         0.3,
+         0.4,
+         166,
+         0.358,
+         0.3795
+        ],
+        [
+         0.4,
+         0.5,
+         282,
+         0.451,
+         0.4255
+        ],
+        [
+         0.5,
+         0.6,
+         225,
+         0.545,
+         0.4844
+        ],
+        [
+         0.6,
+         0.7,
+         94,
+         0.6384,
+         0.5106
+        ],
+        [
+         0.7,
+         0.8,
+         6,
+         0.7205,
+         1.0
+        ]
+       ]
+      },
+      "change": {
+       "brier": 0.00013,
+       "reliability": 0.00056,
+       "resolution": 0.0016,
+       "within": 0.00117
+      }
+     }
+    }
+   }
+  },
+  "floor_rungs_holdout": {
+   "points": {
+    "n": 133160,
+    "share_book_with_vig": 0.447,
+    "hit_rate": 0.7679,
+    "book_mean": 0.7995,
+    "board_mean": 0.763,
+    "candidate_mean": 0.7701,
+    "brier_board": 0.179912,
+    "brier_candidate": 0.179317,
+    "brier_books": 0.173845,
+    "candidate_minus_board": -0.000595,
+    "se": 5.6e-05,
+    "murphy": {
+     "current": {
+      "n": 133160,
+      "brier": 0.17991,
+      "reliability": 0.00483,
+      "resolution": 0.00317,
+      "uncertainty": 0.17822,
+      "within": 4e-05,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        39,
+        0.0586,
+        0.5897
+       ],
+       [
+        0.1,
+        0.2,
+        82,
+        0.1579,
+        0.6829
+       ],
+       [
+        0.2,
+        0.3,
+        269,
+        0.2544,
+        0.5762
+       ],
+       [
+        0.3,
+        0.4,
+        906,
+        0.3605,
+        0.6402
+       ],
+       [
+        0.4,
+        0.5,
+        2904,
+        0.4604,
+        0.6667
+       ],
+       [
+        0.5,
+        0.6,
+        9711,
+        0.559,
+        0.6885
+       ],
+       [
+        0.6,
+        0.7,
+        23862,
+        0.6558,
+        0.709
+       ],
+       [
+        0.7,
+        0.8,
+        37611,
+        0.7524,
+        0.753
+       ],
+       [
+        0.8,
+        0.9,
+        40393,
+        0.8485,
+        0.8075
+       ],
+       [
+        0.9,
+        1.0,
+        17383,
+        0.9323,
+        0.8609
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 133160,
+      "brier": 0.17932,
+      "reliability": 0.0043,
+      "resolution": 0.00319,
+      "uncertainty": 0.17822,
+      "within": -1e-05,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        21,
+        0.075,
+        0.5238
+       ],
+       [
+        0.1,
+        0.2,
+        55,
+        0.1609,
+        0.6182
+       ],
+       [
+        0.2,
+        0.3,
+        210,
+        0.2571,
+        0.5524
+       ],
+       [
+        0.3,
+        0.4,
+        712,
+        0.3596,
+        0.6306
+       ],
+       [
+        0.4,
+        0.5,
+        2514,
+        0.4594,
+        0.6659
+       ],
+       [
+        0.5,
+        0.6,
+        8896,
+        0.5594,
+        0.6837
+       ],
+       [
+        0.6,
+        0.7,
+        22671,
+        0.6563,
+        0.7067
+       ],
+       [
+        0.7,
+        0.8,
+        37538,
+        0.7525,
+        0.7493
+       ],
+       [
+        0.8,
+        0.9,
+        41760,
+        0.8489,
+        0.8049
+       ],
+       [
+        0.9,
+        1.0,
+        18783,
+        0.9327,
+        0.8587
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00059,
+      "reliability": -0.00053,
+      "resolution": 2e-05,
+      "within": -5e-05
+     }
+    }
+   },
+   "rebounds": {
+    "n": 64663,
+    "share_book_with_vig": 0.492,
+    "hit_rate": 0.7688,
+    "book_mean": 0.808,
+    "board_mean": 0.745,
+    "candidate_mean": 0.7512,
+    "brier_board": 0.175167,
+    "brier_candidate": 0.174626,
+    "brier_books": 0.171882,
+    "candidate_minus_board": -0.000541,
+    "se": 5.2e-05,
+    "murphy": {
+     "current": {
+      "n": 64663,
+      "brier": 0.17517,
+      "reliability": 0.00305,
+      "resolution": 0.00536,
+      "uncertainty": 0.17775,
+      "within": -0.00027,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        11,
+        0.0639,
+        0.6364
+       ],
+       [
+        0.1,
+        0.2,
+        51,
+        0.162,
+        0.7255
+       ],
+       [
+        0.2,
+        0.3,
+        125,
+        0.2563,
+        0.648
+       ],
+       [
+        0.3,
+        0.4,
+        427,
+        0.358,
+        0.6393
+       ],
+       [
+        0.4,
+        0.5,
+        1358,
+        0.4614,
+        0.6178
+       ],
+       [
+        0.5,
+        0.6,
+        5488,
+        0.5605,
+        0.6691
+       ],
+       [
+        0.6,
+        0.7,
+        13787,
+        0.655,
+        0.6913
+       ],
+       [
+        0.7,
+        0.8,
+        19411,
+        0.7512,
+        0.765
+       ],
+       [
+        0.8,
+        0.9,
+        19911,
+        0.8486,
+        0.8428
+       ],
+       [
+        0.9,
+        1.0,
+        4094,
+        0.9203,
+        0.8896
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 64663,
+      "brier": 0.17463,
+      "reliability": 0.00254,
+      "resolution": 0.0053,
+      "uncertainty": 0.17775,
+      "within": -0.00036,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        8,
+        0.0669,
+        0.625
+       ],
+       [
+        0.1,
+        0.2,
+        35,
+        0.1629,
+        0.7429
+       ],
+       [
+        0.2,
+        0.3,
+        102,
+        0.2553,
+        0.6275
+       ],
+       [
+        0.3,
+        0.4,
+        350,
+        0.3594,
+        0.6286
+       ],
+       [
+        0.4,
+        0.5,
+        1212,
+        0.4613,
+        0.6213
+       ],
+       [
+        0.5,
+        0.6,
+        4977,
+        0.5607,
+        0.6673
+       ],
+       [
+        0.6,
+        0.7,
+        13417,
+        0.6555,
+        0.6888
+       ],
+       [
+        0.7,
+        0.8,
+        19391,
+        0.7515,
+        0.7592
+       ],
+       [
+        0.8,
+        0.9,
+        20508,
+        0.8488,
+        0.8399
+       ],
+       [
+        0.9,
+        1.0,
+        4663,
+        0.9208,
+        0.8868
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00054,
+      "reliability": -0.00051,
+      "resolution": -6e-05,
+      "within": -9e-05
+     }
+    }
+   },
+   "assists": {
+    "n": 36934,
+    "share_book_with_vig": 0.509,
+    "hit_rate": 0.7701,
+    "book_mean": 0.8023,
+    "board_mean": 0.75,
+    "candidate_mean": 0.755,
+    "brier_board": 0.175143,
+    "brier_candidate": 0.174722,
+    "brier_books": 0.171195,
+    "candidate_minus_board": -0.000421,
+    "se": 4.9e-05,
+    "murphy": {
+     "current": {
+      "n": 36934,
+      "brier": 0.17514,
+      "reliability": 0.00338,
+      "resolution": 0.00503,
+      "uncertainty": 0.17706,
+      "within": -0.00026,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        9,
+        0.0677,
+        0.5556
+       ],
+       [
+        0.1,
+        0.2,
+        25,
+        0.1664,
+        0.56
+       ],
+       [
+        0.2,
+        0.3,
+        73,
+        0.2558,
+        0.6164
+       ],
+       [
+        0.3,
+        0.4,
+        268,
+        0.3593,
+        0.653
+       ],
+       [
+        0.4,
+        0.5,
+        827,
+        0.4589,
+        0.6336
+       ],
+       [
+        0.5,
+        0.6,
+        2850,
+        0.5586,
+        0.6772
+       ],
+       [
+        0.6,
+        0.7,
+        7471,
+        0.6559,
+        0.7041
+       ],
+       [
+        0.7,
+        0.8,
+        11041,
+        0.7513,
+        0.7478
+       ],
+       [
+        0.8,
+        0.9,
+        11414,
+        0.8487,
+        0.8405
+       ],
+       [
+        0.9,
+        1.0,
+        2956,
+        0.9228,
+        0.8924
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 36934,
+      "brier": 0.17472,
+      "reliability": 0.00295,
+      "resolution": 0.00501,
+      "uncertainty": 0.17706,
+      "within": -0.00028,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        5,
+        0.0644,
+        0.4
+       ],
+       [
+        0.1,
+        0.2,
+        15,
+        0.1557,
+        0.4
+       ],
+       [
+        0.2,
+        0.3,
+        67,
+        0.2547,
+        0.6567
+       ],
+       [
+        0.3,
+        0.4,
+        243,
+        0.3611,
+        0.6584
+       ],
+       [
+        0.4,
+        0.5,
+        743,
+        0.4593,
+        0.6285
+       ],
+       [
+        0.5,
+        0.6,
+        2671,
+        0.5591,
+        0.6683
+       ],
+       [
+        0.6,
+        0.7,
+        7233,
+        0.6563,
+        0.704
+       ],
+       [
+        0.7,
+        0.8,
+        11032,
+        0.7513,
+        0.746
+       ],
+       [
+        0.8,
+        0.9,
+        11724,
+        0.8489,
+        0.8364
+       ],
+       [
+        0.9,
+        1.0,
+        3201,
+        0.9234,
+        0.8903
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00042,
+      "reliability": -0.00043,
+      "resolution": -2e-05,
+      "within": -2e-05
+     }
+    }
+   },
+   "threes": {
+    "n": 31478,
+    "share_book_with_vig": 0.623,
+    "hit_rate": 0.7545,
+    "book_mean": 0.8055,
+    "board_mean": 0.7467,
+    "candidate_mean": 0.7506,
+    "brier_board": 0.179052,
+    "brier_candidate": 0.178925,
+    "brier_books": 0.180619,
+    "candidate_minus_board": -0.000127,
+    "se": 3.5e-05,
+    "murphy": {
+     "current": {
+      "n": 31478,
+      "brier": 0.17905,
+      "reliability": 0.00061,
+      "resolution": 0.00632,
+      "uncertainty": 0.18522,
+      "within": -0.00046,
+      "bins": [
+       [
+        0.0,
+        0.1,
+        1,
+        0.0969,
+        1.0
+       ],
+       [
+        0.1,
+        0.2,
+        1,
+        0.1286,
+        0.0
+       ],
+       [
+        0.2,
+        0.3,
+        6,
+        0.237,
+        0.8333
+       ],
+       [
+        0.3,
+        0.4,
+        35,
+        0.368,
+        0.6571
+       ],
+       [
+        0.4,
+        0.5,
+        330,
+        0.4684,
+        0.5667
+       ],
+       [
+        0.5,
+        0.6,
+        2270,
+        0.5643,
+        0.6225
+       ],
+       [
+        0.6,
+        0.7,
+        7457,
+        0.6556,
+        0.6724
+       ],
+       [
+        0.7,
+        0.8,
+        10421,
+        0.7517,
+        0.7518
+       ],
+       [
+        0.8,
+        0.9,
+        9891,
+        0.845,
+        0.8404
+       ],
+       [
+        0.9,
+        1.0,
+        1066,
+        0.9148,
+        0.9024
+       ]
+      ]
+     },
+     "candidate": {
+      "n": 31478,
+      "brier": 0.17893,
+      "reliability": 0.0005,
+      "resolution": 0.00622,
+      "uncertainty": 0.18522,
+      "within": -0.00057,
+      "bins": [
+       [
+        0.1,
+        0.2,
+        2,
+        0.1709,
+        0.5
+       ],
+       [
+        0.2,
+        0.3,
+        5,
+        0.2782,
+        0.8
+       ],
+       [
+        0.3,
+        0.4,
+        26,
+        0.3735,
+        0.6154
+       ],
+       [
+        0.4,
+        0.5,
+        271,
+        0.4682,
+        0.5646
+       ],
+       [
+        0.5,
+        0.6,
+        2082,
+        0.564,
+        0.6268
+       ],
+       [
+        0.6,
+        0.7,
+        7296,
+        0.6559,
+        0.6668
+       ],
+       [
+        0.7,
+        0.8,
+        10465,
+        0.7518,
+        0.7494
+       ],
+       [
+        0.8,
+        0.9,
+        10151,
+        0.8456,
+        0.8378
+       ],
+       [
+        0.9,
+        1.0,
+        1180,
+        0.9153,
+        0.8983
+       ]
+      ]
+     },
+     "change": {
+      "brier": -0.00012,
+      "reliability": -0.00011,
+      "resolution": -0.0001,
+      "within": -0.00011
+     }
+    }
+   }
+  },
+  "main_line_over_by_band_holdout": {
+   "points": {
+    "0.10-0.20": {
+     "n": 8171,
+     "over_rate": 0.5017,
+     "book_novig": 0.4984,
+     "over_minus_book": 0.0033,
+     "se": 0.0052
+    },
+    "0.20-0.35": {
+     "n": 3490,
+     "over_rate": 0.5135,
+     "book_novig": 0.4983,
+     "over_minus_book": 0.0152,
+     "se": 0.0076
+    },
+    "0.35+": {
+     "n": 923,
+     "over_rate": 0.519,
+     "book_novig": 0.4968,
+     "over_minus_book": 0.0221,
+     "se": 0.0174
+    },
+    "none": {
+     "n": 5478,
+     "over_rate": 0.464,
+     "book_novig": 0.4988,
+     "over_minus_book": -0.0348,
+     "se": 0.0061
+    },
+    "up to 0.10": {
+     "n": 11766,
+     "over_rate": 0.483,
+     "book_novig": 0.4987,
+     "over_minus_book": -0.0157,
+     "se": 0.0043
+    }
+   },
+   "rebounds": {
+    "0.10-0.20": {
+     "n": 8466,
+     "over_rate": 0.4829,
+     "book_novig": 0.494,
+     "over_minus_book": -0.0111,
+     "se": 0.0054
+    },
+    "0.20-0.35": {
+     "n": 3644,
+     "over_rate": 0.4945,
+     "book_novig": 0.4932,
+     "over_minus_book": 0.0013,
+     "se": 0.0082
+    },
+    "0.35+": {
+     "n": 942,
+     "over_rate": 0.4851,
+     "book_novig": 0.4908,
+     "over_minus_book": -0.0057,
+     "se": 0.0163
+    },
+    "none": {
+     "n": 5553,
+     "over_rate": 0.4567,
+     "book_novig": 0.4964,
+     "over_minus_book": -0.0397,
+     "se": 0.0063
+    },
+    "up to 0.10": {
+     "n": 11981,
+     "over_rate": 0.4813,
+     "book_novig": 0.4948,
+     "over_minus_book": -0.0134,
+     "se": 0.0044
+    }
+   },
+   "assists": {
+    "0.10-0.20": {
+     "n": 5170,
+     "over_rate": 0.4985,
+     "book_novig": 0.4949,
+     "over_minus_book": 0.0035,
+     "se": 0.0067
+    },
+    "0.20-0.35": {
+     "n": 2240,
+     "over_rate": 0.5022,
+     "book_novig": 0.4943,
+     "over_minus_book": 0.0079,
+     "se": 0.0102
+    },
+    "0.35+": {
+     "n": 563,
+     "over_rate": 0.4867,
+     "book_novig": 0.4888,
+     "over_minus_book": -0.0021,
+     "se": 0.0192
+    },
+    "none": {
+     "n": 3375,
+     "over_rate": 0.4687,
+     "book_novig": 0.4964,
+     "over_minus_book": -0.0277,
+     "se": 0.0085
+    },
+    "up to 0.10": {
+     "n": 7233,
+     "over_rate": 0.4956,
+     "book_novig": 0.4963,
+     "over_minus_book": -0.0006,
+     "se": 0.0055
+    }
+   },
+   "threes": {
+    "0.10-0.20": {
+     "n": 7241,
+     "over_rate": 0.4784,
+     "book_novig": 0.4813,
+     "over_minus_book": -0.0029,
+     "se": 0.0058
+    },
+    "0.20-0.35": {
+     "n": 3074,
+     "over_rate": 0.4675,
+     "book_novig": 0.4826,
+     "over_minus_book": -0.0151,
+     "se": 0.0089
+    },
+    "0.35+": {
+     "n": 829,
+     "over_rate": 0.4415,
+     "book_novig": 0.4854,
+     "over_minus_book": -0.0439,
+     "se": 0.0174
+    },
+    "none": {
+     "n": 4736,
+     "over_rate": 0.4658,
+     "book_novig": 0.4839,
+     "over_minus_book": -0.0181,
+     "se": 0.0072
+    },
+    "up to 0.10": {
+     "n": 10232,
+     "over_rate": 0.4594,
+     "book_novig": 0.4822,
+     "over_minus_book": -0.0227,
+     "se": 0.0048
+    }
+   }
+  },
+  "mae_2026_27_to_date": {
+   "points": {
+    "with_minus_without": 0.00893,
+    "se": 0.00269,
+    "n": 6287,
+    "mae_board": 4.5073
+   },
+   "rebounds": {
+    "with_minus_without": 0.00152,
+    "se": 0.00101,
+    "n": 6287,
+    "mae_board": 1.8386
+   },
+   "assists": {
+    "with_minus_without": 0.00309,
+    "se": 0.00056,
+    "n": 6287,
+    "mae_board": 1.3195
+   },
+   "threes": {
+    "with_minus_without": 0.00248,
+    "se": 0.00028,
+    "n": 6287,
+    "mae_board": 0.9013
+   }
+  }
+ },
+ "prop_accounting": {
+  "2024": {
+   "absence_played_rows": 20401,
+   "matched_to_history": 11884,
+   "share_matched": 0.583,
+   "mean_proj_min_matched": 28.3,
+   "mean_proj_min_unmatched": 15.2,
+   "main_line_points": 6623,
+   "share_main_line_points": 0.325,
+   "any_alt_rung_points": 8836,
+   "main_line_rebounds": 7176,
+   "share_main_line_rebounds": 0.352,
+   "any_alt_rung_rebounds": 8662,
+   "main_line_assists": 4767,
+   "share_main_line_assists": 0.234,
+   "any_alt_rung_assists": 7671,
+   "main_line_threes": 6390,
+   "share_main_line_threes": 0.313,
+   "any_alt_rung_threes": 7635,
+   "flag_under_95pct_matched": true
+  },
+  "2025": {
+   "absence_played_rows": 20909,
+   "matched_to_history": 13503,
+   "share_matched": 0.646,
+   "mean_proj_min_matched": 27.6,
+   "mean_proj_min_unmatched": 14.4,
+   "main_line_points": 7765,
+   "share_main_line_points": 0.371,
+   "any_alt_rung_points": 13277,
+   "main_line_rebounds": 8049,
+   "share_main_line_rebounds": 0.385,
+   "any_alt_rung_rebounds": 13066,
+   "main_line_assists": 4607,
+   "share_main_line_assists": 0.22,
+   "any_alt_rung_assists": 12756,
+   "main_line_threes": 6728,
+   "share_main_line_threes": 0.322,
+   "any_alt_rung_threes": 12212,
+   "flag_under_95pct_matched": true
+  },
+  "2026": {
+   "absence_played_rows": 21882,
+   "matched_to_history": 15000,
+   "share_matched": 0.685,
+   "mean_proj_min_matched": 26.5,
+   "mean_proj_min_unmatched": 14.5,
+   "main_line_points": 9962,
+   "share_main_line_points": 0.455,
+   "any_alt_rung_points": 14755,
+   "main_line_rebounds": 9808,
+   "share_main_line_rebounds": 0.448,
+   "any_alt_rung_rebounds": 14242,
+   "main_line_assists": 5832,
+   "share_main_line_assists": 0.267,
+   "any_alt_rung_assists": 13173,
+   "main_line_threes": 8258,
+   "share_main_line_threes": 0.377,
+   "any_alt_rung_threes": 12515,
+   "flag_under_95pct_matched": true
+  }
+ }
+}
