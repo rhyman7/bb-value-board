@@ -439,14 +439,19 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
       : all.length ? `<p class="empty">No ${tracked ? "side" : "pick"} clears the bar at DraftKings, FanDuel or Kalshi.</p>`
       : `<p class="empty">None for ${esc(dayLabel(pp.generated, true))} yet. They post once prop lines are read, within six hours of tip.</p>`;
     const rc = pp.record, line = (x) => x && x.picks ? `${x.w}-${x.l}${x.p ? "-" + x.p : ""}, ${x.units >= 0 ? "+" : "−"}${Math.abs(x.units).toFixed(2)} units (${minus(x.roi.toFixed(1))}%)` : "none yet";
+    // fix G10: the record at his own price carries a game-clustered ± on the return
+    const lineSe = (x) => x && x.picks ? `${x.w}-${x.l}${x.p ? "-" + x.p : ""}, ${x.units >= 0 ? "+" : "−"}${Math.abs(x.units).toFixed(2)} units (${minus(x.roi.toFixed(1))}%${x.roi_se != null ? " ± " + x.roi_se.toFixed(1) : ""})` : "none yet";
     const cv = pp.clv || {}, rl = pp.release || {}, vp = cv.vs_pinnacle;
     const closeRows = (vp && vp.n ? `<tr><td>Against Pinnacle's close</td><td>${ptsTxt(vp.mean_pts)} pts on average, beat it ${Math.round(vp.beat_pct)}% of the time (${vp.n})</td></tr>` : "")
       + (rl.n ? `<tr><td>Against Pinnacle's close, at your books' price</td><td>${ptsTxt(rl.mean_pts)}${rl.se_pts != null ? " ± " + rl.se_pts.toFixed(1) : ""} pts, beat it ${Math.round(rl.beat_pct)}% (${rl.n}). ${tracked ? `Shows as picks again above 0 by 1 SE on ${rl.need}+` : "Above 0 by 1 SE: shown as picks"}</td></tr>` : "");
     const record = rc ? `<div class="tbl-wrap"><table><thead><tr><th>Record (1 unit a ${tracked ? "side" : "pick"})</th><th>W-L-P, units, return</th></tr></thead><tbody>
-        <tr><td>Season</td><td>${line(rc.season)}</td></tr>${closeRows}
-        ${rc.by_books ? `<tr><td>At DraftKings, FanDuel or Kalshi</td><td>${line(rc.by_books.mine)}</td></tr><tr><td>At other books</td><td>${line(rc.by_books.other)}</td></tr>` : ""}
+        <tr><td>Season (best price anywhere)</td><td>${line(rc.season)}</td></tr>${closeRows}
+        ${rc.by_my_price && rc.by_my_price.picks ? `<tr><td>At your books' price</td><td>${lineSe(rc.by_my_price)} (${rc.by_my_price.picks} ${tracked ? "sides" : "picks"} DraftKings, FanDuel or Kalshi quote, each at your price)</td></tr>` : ""}
+        ${rc.by_my_price_bar && rc.by_my_price_bar.picks ? `<tr><td>…still ${Math.round(100 * (pp.min_edge || 0.03))}%+ at your price</td><td>${lineSe(rc.by_my_price_bar)} (${rc.by_my_price_bar.picks})</td></tr>` : ""}
+        ${rc.by_books ? `<tr><td>Best price was at your books</td><td>${line(rc.by_books.mine)}</td></tr><tr><td>Best price was at other books</td><td>${line(rc.by_books.other)}</td></tr>` : ""}
         <tr><td>Last night (${esc(rc.last_night_date)})</td><td>${line(rc.last_night)}</td></tr>
-        ${Object.entries(rc.by_stat || {}).map(([s, x]) => `<tr><td>${esc((STAT[s] || s).replace(/^./, (c) => c.toUpperCase()))}</td><td>${line(x)}</td></tr>`).join("")}</tbody></table></div>`
+        ${Object.entries(rc.by_stat || {}).map(([s, x]) => `<tr><td>${esc((STAT[s] || s).replace(/^./, (c) => c.toUpperCase()))}</td><td>${line(x)}</td></tr>`).join("")}</tbody></table></div>
+      ${rc.by_my_price && rc.by_my_price.picks ? `<p class="note">"At your books' price" grades each ${tracked ? "side" : "pick"} DraftKings, FanDuel or Kalshi quotes at that price, the one you would actually bet (± is one standard error, by game). "Best price was at…" rows grade at the best price anywhere and only say where it was.</p>` : ""}`
       : `<p class="note">No graded picks yet.</p>`;
     box.innerHTML = `<p class="note"><strong>Not proven.</strong> ${esc(pp.backtest)}</p>${sw}${tonight}<h3 style="margin-top:20px">Record</h3>${record}`;
     const mineBox = $("#picks-mine");
