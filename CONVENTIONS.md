@@ -420,3 +420,7 @@ NBA.com probe (`experiments/nbacom_probe.py`, never run), Odds API 5M backfill (
 `python -m oddsapi.sharp_history`). The by-hand **Odds API history pull** (`odds-history.yml`) stays as
 the backfill tool. The **Referee log** is paused (see above).
 
+
+## Branch cleanup (Dec 17, 2026)
+
+Merged branches are not deleted automatically. To clear them, run the **Delete merged branches** Action (`delete-merged-branches.yml`) by hand from the Actions tab: leave "dry_run" ticked first to see the list, then run it again unticked. It deletes a branch only when every commit on it is already in main, or its head is the exact commit a merged pull request came from. It never touches main, gh-pages, a branch with an open pull request, or a branch in its "keep" input (default `shadow-log history-pull`: branches a workflow writes to or is started by). A deleted branch whose pull request merged can be restored from the PR page. Same workflow as rhyman7/fb-value-board, nfl, cfb and the hub, plus the "keep" input (audit item U31).
