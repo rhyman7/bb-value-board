@@ -513,6 +513,17 @@ use them. Assists and threes are unchanged and their grades are display only. Re
 **Descriptive only** (fix A7, Dec 4, 2026: live cards show no measurable link to results, correlation
 about 0 ± 0.07 on 820 cards); the per-player page still carries a **Not proven** tag.
 
+### College matchup grades (Dec 16, 2026)
+
+`cbbmodel/matchup.py` runs the same grades on Division I box scores for today's college games, built by
+`cbbmodel.pipeline` after the player projections: feed `docs/cbb/matchups.json`, page
+`docs/cbb/matchups.html` (Stats · CBB). What differs is set in an `nbamodel.matchup.Kit`: 200 team
+minutes, regular season and postseason, guards against forwards/centers (college box scores list few
+centers), defence ranks among Division I teams, no shot zones or play types, and **display only**:
+nothing feeds the college projections (no college test). The chance at each rung uses the NBA's prop
+spread (`propprob`), since college has no fitted one; college has no player prop lines to compare. About
+90 seconds a build. Ryan asked for it Dec 10 and approved the mockup Dec 16 (Unfinished audit tracker U9).
+
 ### Shot zones (Nov 30, 2026)
 
 `nbamodel/shotzones.py` reads hoopR's ESPN play-by-play: every field-goal attempt this season, put in

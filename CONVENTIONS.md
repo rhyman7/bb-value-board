@@ -19,7 +19,7 @@ outside review found basketball had no rules file, keep rule or list of provisio
 
 - Each page's eyebrow says which half of the site it is in, as the site bar files it: the boards
   (Games, Players) "Value Boards · NBA" / "Value Boards · CBB"; Past nights "Results · NBA" /
-  "Results · CBB"; Matchup grades "Stats · NBA" (Ryan, Dec 12, 2026). No "New here?" link to another
+  "Results · CBB"; Matchup grades "Stats · NBA" (Ryan, Dec 12, 2026) and "Stats · CBB" (Dec 16, 2026). No "New here?" link to another
   page (the bar's Learn tab holds them); a jump to the page's own help reads "How to read this page ↓".
 
 ## The keep rule
@@ -206,6 +206,12 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 - **The matchup grade scales only the games it was built for** (today's): `matchup.apply(proj, feed,
   game_ids)` touches only those games' projections. The factors are keyed by player, so until Dec 14,
   2026 a player's later-day projections took today's opponent's grade too (fix H23, finding bb F-02).
+- **College matchup grades are display only** (`cbbmodel/matchup.py`, `docs/cbb/matchups.html`; Ryan
+  approved the mockup Dec 16, 2026). Same method and code as the NBA's (`nbamodel/matchup.Kit` holds what
+  differs): two position groups (guards; forwards and centers), Division I games only, no shot zones or
+  play types. `apply` stays empty: the grade never enters the college projections unless a pre-set
+  test for college says so. The page says "Never tested for college". A change to the NBA grade
+  method changes college too; check both pages.
 
 ## Injuries
 

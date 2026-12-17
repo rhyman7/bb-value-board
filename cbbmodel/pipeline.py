@@ -230,6 +230,15 @@ def run():
                                      "games": proj, "playerGrades": players.grade_log(season, lg=L)}, allow_nan=False))
     except Exception as e:
         print("college player projections failed:", repr(e))
+    # matchup grades for today's games: display only, never in the projections (cbbmodel/matchup.py;
+    # Ryan approved the mockup Dec 16, 2026, Unfinished audit tracker U9)
+    try:
+        from . import matchup as cbb_matchup
+        tg = [(x["id"], int(r.home_id), int(r.away_id)) for x, r in zip(games, sx.itertuples()) if x["date"] == today.isoformat()]
+        mfeed = cbb_matchup.write(season, tg, out_ids, abbr_of, today.isoformat(), sched, d1, st=pst, proj=todays)
+        print(f"college matchup grades: {len(mfeed['players'])} players, {len(mfeed['cards'])} cards")
+    except Exception as e:
+        print("college matchup grades failed:", repr(e))
     n_lines = line_log.log("cbb", [x for x in games if x["id"] in fresh])
     archive.freeze("cbb", games, datetime.now(ET), built_at=feed["generatedAt"])
     archive.grade("cbb", g[(g.season == season) & (g.date < pd.Timestamp(today))], f"{season - 1}-10-01")
