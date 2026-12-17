@@ -19,8 +19,10 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
+from typing import Callable
 
 import numpy as np
 import pandas as pd
@@ -43,23 +45,44 @@ SUPPORT = {"pos": "players at his position vs this defence", "role": "players of
            "hist": "his history vs them", "pace": "the pace of this game"}
 
 
+@dataclass
+class Kit:
+    """What differs between the NBA and college grades (college: cbbmodel/matchup.py). The method is
+    the same; only the box scores, game length, which games count, the position groups, and whether
+    the grade feeds the projections differ."""
+    box: Callable                     # season -> one row per player who played (players.clean_box)
+    team_min: float                   # 240 NBA, 200 college
+    cache: Path                       # where the raw hoopR player and team box files are kept
+    team_box: Callable                # season -> hoopR team box (for pace)
+    state_today: Callable             # season -> players.State as of today
+    tonight: Callable                 # (st, games, out_ids, abbr) -> players.tonight(...)
+    season_types: tuple = (2,)        # regular season only (NBA); college adds 3 (postseason)
+    pos_group: Callable = lambda x: x if x in ("G", "F", "C") else "F"
+    apply: dict = field(default_factory=dict)   # stats whose projection takes grade ** gamma
+    out: Path = None
+    nba_extras: bool = True           # shot zones and play types (NBA play-by-play only)
+    teams: set = None                 # defence tables: only games between these teams (college: Division I)
+
+
 def label(sd):
     return next(l for t, l in LABELS if sd >= t)
 
 
-def positions(season):
-    raw = pd.read_parquet(CACHE / f"player_box_{season}.parquet", columns=["athlete_id", "athlete_position_abbreviation"])
+def positions(season, kit=None):
+    kit = kit or NBA_KIT
+    raw = pd.read_parquet(kit.cache / f"player_box_{season}.parquet", columns=["athlete_id", "athlete_position_abbreviation"])
     raw = raw.dropna()
     raw["athlete_id"] = raw.athlete_id.astype(int)
     pos = raw.groupby("athlete_id").athlete_position_abbreviation.agg(lambda s: s.mode().iat[0])
-    return pos.where(pos.isin(["G", "F", "C"]), "F").to_dict()
+    return pos.map(kit.pos_group).to_dict()
 
 
-def player_games(season, prev=None):
+def player_games(season, prev=None, kit=None):
     """Every player-game this season with what he did and his normal going in (rate x minutes),
     walking forward so each normal uses only earlier games. Returns (frame, State after the last game)."""
-    b = P.box(season)
-    st = P.State(prev)
+    kit = kit or NBA_KIT
+    b = kit.box(season)
+    st = P.State(prev, kit.team_min)
     rows = []
     for (day, gid), gp in b.groupby(["date", "game_id"]):
         for r in gp.itertuples():
@@ -84,9 +107,10 @@ def tiers(rates: pd.Series):
     return lambda x: int(np.searchsorted(q, x))
 
 
-def pace_table(season):
-    tb = team_box(season)
-    tb = tb[tb.season_type == 2].copy()
+def pace_table(season, kit=None):
+    kit = kit or NBA_KIT
+    tb = kit.team_box(season)
+    tb = tb[tb.season_type.isin(kit.season_types)].copy()
     for c in ["field_goals_attempted", "offensive_rebounds", "free_throws_attempted", "total_turnovers", "turnovers"]:
         tb[c] = pd.to_numeric(tb[c], errors="coerce").fillna(0)
     tov = tb.total_turnovers.where(tb.total_turnovers > 0, tb.turnovers)
@@ -151,28 +175,30 @@ def season_spread(pg, hist_pg, s, tier_of, team_pace, lg_pace):
     return float(np.std(vals)) or 0.05
 
 
-def build(season, games, out_ids, abbr, today):
-    """games: [(game_id, home_id, away_id)]. Returns the matchups feed."""
-    prev_pg, prev_st = player_games(season - 1)
-    pg, _ = player_games(season, prev_st.carry())
-    pos = {**positions(season - 1), **positions(season)}
+def build(season, games, out_ids, abbr, today, kit=None, st=None, proj=None):
+    """games: [(game_id, home_id, away_id)]. Returns the matchups feed. st and proj: today's player
+    state and projections when the caller already has them (college's pipeline)."""
+    kit = kit or NBA_KIT
+    prev_pg, prev_st = player_games(season - 1, kit=kit)
+    pg, _ = player_games(season, prev_st.carry(), kit=kit)
+    pos = {**positions(season - 1, kit), **positions(season, kit)}
     for d in (pg, prev_pg):
         d["pos"] = d.athlete_id.map(pos).fillna("F")
     hist_pg = pd.concat([prev_pg, pg], ignore_index=True)
     regs = pg[pg.minutes >= 10].groupby("athlete_id").last()
     tier_of = {s: tiers(regs[f"r_{s}"]) for s in STATS}
-    team_pace, lg_pace = pace_table(season)
+    team_pace, lg_pace = pace_table(season, kit)
     spread = {s: season_spread(pg, hist_pg, s, tier_of, team_pace, lg_pace) for s in STATS}
-    st = P.state_today(season, refresh=False)
-    proj = P.tonight(st, games, out_ids, abbr)
+    st = kit.state_today(season) if st is None else st
+    proj = kit.tonight(st, games, out_ids, abbr) if proj is None else proj
     k = propprob.load()
-    box = P.box(season)
+    box = kit.box(season)
     out_players, cards, factors = [], [], {}
     for gid, hid, aid_ in games:
         for side, tid, opp in (("home", hid, aid_), ("away", aid_, hid)):
             game_pace = (team_pace.get(tid, lg_pace) + team_pace.get(opp, lg_pace)) / 2
             pace = game_pace / team_pace.get(tid, lg_pace)
-            for p in proj[gid].get(side, []):
+            for p in proj.get(gid, {}).get(side, []):
                 a = p["id"]
                 show = p["minutes"] >= 18          # the pages list regulars; every player gets factors
                 mypos = pos.get(a, "F")
@@ -187,8 +213,8 @@ def build(season, games, out_ids, abbr, today):
                     ev = "Good" if g["n_role"] >= GOOD else ("Fair" if g["n_role"] >= FAIR else "Thin")
                     sup = [key for key in ("role", "hist", "pace") if abs(g[key] - 1) >= 0.01 and (g[key] - 1) * pct > 0]
                     base = p[s]
-                    if s in APPLY:
-                        f_ = g["grade"] ** APPLY[s]
+                    if s in kit.apply:
+                        f_ = g["grade"] ** kit.apply[s]
                         factors.setdefault(str(a), {})[s] = round(f_, 4)
                         mu = round(base * f_, 1)
                     else:
@@ -210,32 +236,34 @@ def build(season, games, out_ids, abbr, today):
                         "hits": sum(v >= rung for v in season_vals), "games": len(season_vals),
                         "last10": last10, "dist": dist,
                     }
-                    cards.append({**({} if s not in APPLY else {"applied": True}),"id": a, "name": p["name"], "team": p["team"], "opp": p["opp"], "stat": s,
+                    cards.append({**({} if s not in kit.apply else {"applied": True}),"id": a, "name": p["name"], "team": p["team"], "opp": p["opp"], "stat": s,
                                   "proj": mu, "proj_before_grade": base, "avg": p["avg"][s], "pct": round(pct * 100, 1), "sd": round(sd, 2),
                                   "evidence": ev, "supports": rec["stats"][s]["supports"]})
                 if show:
                     rec["recent_vs"] = recent_vs(pg, st.names, abbr, opp, mypos)
                     out_players.append(rec)
     # what each defence allows, per position, per game, with ranks (1 = allows the most)
-    allow = defence_tables(season)
+    allow = defence_tables(season, kit)
     zones = None
-    try:    # shot zones (display only; plan: claude/plan-nba-shot-zones-2026-11-30.md)
+    plays = None
+    if kit.nba_extras:
+      try:    # shot zones (display only; plan: claude/plan-nba-shot-zones-2026-11-30.md)
         from . import shotzones
         zones = shotzones.feed(shotzones.shots(season, refresh=True), out_players, abbr)
         for rec in out_players:
             z = zones["players"].get(str(rec["id"]))
             if z:
                 rec["stats"]["points"]["parts"]["zones"] = z["fit"]
-    except Exception as e:
+      except Exception as e:
         print("shot zones failed:", repr(e))
-    plays = None
-    try:    # play types and shot types from the play-by-play (display only; plan: claude/plan-nba-play-types-2026-12-10.md)
+      try:    # play types and shot types from the play-by-play (display only; plan: claude/plan-nba-play-types-2026-12-10.md)
         from . import playtypes
         plays = playtypes.feed(playtypes.classify(playtypes.events(season)), out_players, abbr)
-    except Exception as e:
+      except Exception as e:
         print("play types failed:", repr(e))
     return {"generatedAt": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"), "date": today,
-            "spread": spread, "zones": zones, "plays": plays, "applied": APPLY, "factors": factors, "players": out_players, "cards": cards, "defence": allow,
+            "spread": spread, "zones": zones, "plays": plays, "applied": kit.apply, "factors": factors, "players": out_players, "cards": cards, "defence": allow,
+            "n_teams": len(allow),
             "note": "Display only: not in the model's projections. Not proven until the pre-set test passes."}
 
 
@@ -244,15 +272,19 @@ STAT_COLS = {"pts": "points", "fgm": "field_goals_made", "fga": "field_goals_att
              "oreb": "offensive_rebounds", "dreb": "defensive_rebounds", "reb": "rebounds", "ast": "assists", "tov": "turnovers"}
 
 
-def defence_tables(season):
-    """Per game, what each defence allows to guards, forwards and centers (all players combined),
-    with ranks among the 30 teams (1 = allows the most)."""
-    raw = pd.read_parquet(CACHE / f"player_box_{season}.parquet")
-    raw = raw[(raw.season_type == 2)].copy()
+def defence_tables(season, kit=None):
+    """Per game, what each defence allows to each position group (all players combined), with ranks
+    among the teams (1 = allows the most): 30 in the NBA, Division I in college."""
+    kit = kit or NBA_KIT
+    raw = pd.read_parquet(kit.cache / f"player_box_{season}.parquet")
+    raw = raw[raw.season_type.isin(kit.season_types)].copy()
     raw = raw[pd.to_numeric(raw.minutes, errors="coerce").fillna(0) > 0]
+    if kit.teams is not None:
+        raw = raw[pd.to_numeric(raw.team_id, errors="coerce").isin(kit.teams)
+                  & pd.to_numeric(raw.opponent_team_id, errors="coerce").isin(kit.teams)]
     for c in STAT_COLS.values():
         raw[c] = pd.to_numeric(raw[c], errors="coerce").fillna(0)
-    raw["pos"] = raw.athlete_position_abbreviation.where(raw.athlete_position_abbreviation.isin(["G", "F", "C"]), "F")
+    raw["pos"] = raw.athlete_position_abbreviation.map(kit.pos_group)
     raw["opp"] = raw.opponent_team_abbreviation
     per = raw.groupby(["opp", "pos", "game_id"])[list(STAT_COLS.values())].sum().reset_index()
     out = {}
@@ -282,6 +314,12 @@ def recent_vs(pg, names, abbr, opp, mypos, n=24):
              "min": int(round(r.minutes)), "starter": bool(r.minutes >= 24),
              **{s: [int(np.floor(getattr(r, f"avg_{s}"))) if not np.isnan(getattr(r, f"avg_{s}")) else None,
                     int(getattr(r, f"a_{s}"))] for s in STATS}} for r in d.itertuples()]
+
+
+NBA_KIT = Kit(box=P.box, team_min=240.0, cache=CACHE, team_box=team_box,
+              state_today=lambda season: P.state_today(season, refresh=False),
+              tonight=lambda st, games, out_ids, abbr: P.tonight(st, games, out_ids, abbr),
+              apply=APPLY, out=OUT)
 
 
 def write(season, games, out_ids, abbr, today):
