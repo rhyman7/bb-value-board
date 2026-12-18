@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "generated": "2026-12-18T20:28:56+00:00",
+ "generated": "2026-12-18T22:30:50+00:00",
  "first_tip": "2026-12-18T19:00:00-05:00",
  "games": [
   {
@@ -10,7 +10,8 @@
    "tip": "2026-12-18T19:00:00-05:00",
    "out": {
     "away": [
-     "Draymond Green"
+     "Draymond Green",
+     "De'Anthony Melton"
     ],
     "home": [
      "Collin Murray-Boyles",
@@ -170,7 +171,7 @@
   }
  ],
  "median_winning_pra": 63.0,
- "tie_rate": 0.066,
+ "tie_rate": 0.067,
  "players": [
   {
    "game_id": "401910144",
@@ -188,7 +189,7 @@
     "De'Aaron Fox",
     "Keldon Johnson"
    ],
-   "chance": 0.1814
+   "chance": 0.1811
   },
   {
    "game_id": "401910142",
@@ -203,7 +204,7 @@
    "ast": 7.3,
    "avg": 50.4,
    "out_team": [],
-   "chance": 0.1681
+   "chance": 0.1678
   },
   {
    "game_id": "401910134",
@@ -220,7 +221,7 @@
    "out_team": [
     "Andrew Wiggins"
    ],
-   "chance": 0.1655
+   "chance": 0.1652
   },
   {
    "game_id": "401910136",
@@ -237,7 +238,7 @@
    "out_team": [
     "Payton Pritchard"
    ],
-   "chance": 0.0837
+   "chance": 0.0834
   },
   {
    "game_id": "401910135",
@@ -255,7 +256,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.0541
+   "chance": 0.0539
   },
   {
    "game_id": "401910133",
@@ -272,7 +273,7 @@
    "out_team": [
     "Alex Caruso"
    ],
-   "chance": 0.0503
+   "chance": 0.0502
   },
   {
    "game_id": "401910143",
@@ -289,7 +290,7 @@
    "out_team": [
     "Keegan Murray"
    ],
-   "chance": 0.0303
+   "chance": 0.0301
   },
   {
    "game_id": "401910135",
@@ -307,7 +308,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.0297
+   "chance": 0.0295
   },
   {
    "game_id": "401910141",
@@ -325,7 +326,7 @@
     "Luke Kennard",
     "Collin Gillespie"
    ],
-   "chance": 0.0294
+   "chance": 0.0293
   },
   {
    "game_id": "401910135",
@@ -340,7 +341,7 @@
    "ast": 2.6,
    "avg": 38.5,
    "out_team": [],
-   "chance": 0.025
+   "chance": 0.0249
   }
  ],
  "record": {
