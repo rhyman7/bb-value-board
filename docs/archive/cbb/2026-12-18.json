@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-18",
+ "games": {
+  "401925825": {
+   "id": "401925825",
+   "date": "2026-12-18",
+   "tip": "2026-12-18T12:00:00-05:00",
+   "away": "CLT",
+   "home": "UIC",
+   "neutral": false,
+   "margin": 1.4,
+   "total": 139.1,
+   "win_prob": 0.553,
+   "model_win_prob": null,
+   "win_prob_from": null,
+   "projection": 1.4,
+   "mkt_spread": 1.5,
+   "mkt_total": 141.5,
+   "mkt_ml_home": -131.0,
+   "mkt_ml_away": 108.0,
+   "frozenAt": "2026-12-18T08:32-05:00",
+   "frozenBy": "pretip",
+   "builtAt": "2026-12-17T22:33:14+00:00"
+  }
+ }
+}
