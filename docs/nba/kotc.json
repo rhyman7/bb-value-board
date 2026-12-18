@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "generated": "2026-12-18T16:31:06+00:00",
+ "generated": "2026-12-18T20:28:56+00:00",
  "first_tip": "2026-12-18T19:00:00-05:00",
  "games": [
   {
@@ -9,7 +9,9 @@
    "home": "TOR",
    "tip": "2026-12-18T19:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Draymond Green"
+    ],
     "home": [
      "Collin Murray-Boyles",
      "Scottie Barnes",
@@ -107,7 +109,8 @@
      "Keegan Murray"
     ],
     "home": [
-     "Karlo Matkovic"
+     "Karlo Matkovic",
+     "Bryce McGowens"
     ]
    }
   },
@@ -135,9 +138,9 @@
      "Collin Gillespie"
     ],
     "home": [
-     "Kyle Kuzma",
      "Myles Turner",
-     "Jaime Jaquez Jr."
+     "Jaime Jaquez Jr.",
+     "Nate Ament"
     ]
    }
   },
@@ -160,12 +163,14 @@
    "tip": "2026-12-18T20:00:00-05:00",
    "out": {
     "away": [],
-    "home": []
+    "home": [
+     "Andrew Wiggins"
+    ]
    }
   }
  ],
  "median_winning_pra": 63.0,
- "tie_rate": 0.064,
+ "tie_rate": 0.066,
  "players": [
   {
    "game_id": "401910144",
@@ -183,7 +188,7 @@
     "De'Aaron Fox",
     "Keldon Johnson"
    ],
-   "chance": 0.1878
+   "chance": 0.1814
   },
   {
    "game_id": "401910142",
@@ -198,7 +203,7 @@
    "ast": 7.3,
    "avg": 50.4,
    "out_team": [],
-   "chance": 0.1711
+   "chance": 0.1681
   },
   {
    "game_id": "401910134",
@@ -207,13 +212,15 @@
    "team": "MIA",
    "opp": "LAC",
    "tip": "2026-12-18T20:00:00-05:00",
-   "proj": 45.9,
-   "pts": 28.3,
-   "reb": 12.0,
-   "ast": 5.6,
+   "proj": 47.5,
+   "pts": 29.3,
+   "reb": 12.4,
+   "ast": 5.8,
    "avg": 45.5,
-   "out_team": [],
-   "chance": 0.1403
+   "out_team": [
+    "Andrew Wiggins"
+   ],
+   "chance": 0.1655
   },
   {
    "game_id": "401910136",
@@ -230,7 +237,7 @@
    "out_team": [
     "Payton Pritchard"
    ],
-   "chance": 0.0882
+   "chance": 0.0837
   },
   {
    "game_id": "401910135",
@@ -248,7 +255,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.055
+   "chance": 0.0541
   },
   {
    "game_id": "401910133",
@@ -265,7 +272,24 @@
    "out_team": [
     "Alex Caruso"
    ],
-   "chance": 0.0524
+   "chance": 0.0503
+  },
+  {
+   "game_id": "401910143",
+   "athlete_id": 5142620,
+   "name": "Darius Acuff Jr.",
+   "team": "SAC",
+   "opp": "NO",
+   "tip": "2026-12-18T20:00:00-05:00",
+   "proj": 37.2,
+   "pts": 26.5,
+   "reb": 3.7,
+   "ast": 7.0,
+   "avg": 35.4,
+   "out_team": [
+    "Keegan Murray"
+   ],
+   "chance": 0.0303
   },
   {
    "game_id": "401910135",
@@ -283,24 +307,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.0327
-  },
-  {
-   "game_id": "401910143",
-   "athlete_id": 5142620,
-   "name": "Darius Acuff Jr.",
-   "team": "SAC",
-   "opp": "NO",
-   "tip": "2026-12-18T20:00:00-05:00",
-   "proj": 37.2,
-   "pts": 26.5,
-   "reb": 3.7,
-   "ast": 7.0,
-   "avg": 35.4,
-   "out_team": [
-    "Keegan Murray"
-   ],
-   "chance": 0.0316
+   "chance": 0.0297
   },
   {
    "game_id": "401910141",
@@ -318,7 +325,7 @@
     "Luke Kennard",
     "Collin Gillespie"
    ],
-   "chance": 0.0315
+   "chance": 0.0294
   },
   {
    "game_id": "401910135",
@@ -333,7 +340,7 @@
    "ast": 2.6,
    "avg": 38.5,
    "out_team": [],
-   "chance": 0.0258
+   "chance": 0.025
   }
  ],
  "record": {
