@@ -1,23 +1,23 @@
 {
  "generated": "2026-12-18",
- "read_at": "2026-12-18T21:07:01+00:00",
+ "read_at": "2026-12-18T21:37:00+00:00",
  "tonight": [
   {
-   "fetched_at": "2026-12-18T21:07:01+00:00",
+   "fetched_at": "2026-12-18T21:37:00+00:00",
    "game_id": "401910138",
    "home": "Detroit Pistons",
    "away": "Cleveland Cavaliers",
-   "minutes_to_tip": 202,
+   "minutes_to_tip": 172,
    "side": "home",
    "team": "Detroit Pistons",
    "spread": 1.5,
    "price": -120,
    "book": "ESPN BET",
    "pin_spread": -1.0,
-   "pin_home_price": 101,
-   "pin_away_price": -111,
-   "fair": 0.566,
-   "ev": 0.037,
+   "pin_home_price": -101,
+   "pin_away_price": -109,
+   "fair": 0.57,
+   "ev": 0.045,
    "mine": false
   }
  ],
