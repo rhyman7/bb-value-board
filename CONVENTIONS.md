@@ -144,6 +144,12 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 
 ## Betting rules the boards follow
 
+- **Staking and pick rules, and the records (Dec 18, 2026, Ryan).** A rule that decides which bets are
+  flagged, staked or shown as picks is not changed from results. It changes only by Ryan's dated decision in
+  `claude/fix-decisions.md`, with the condition that would reverse it set at the same time, and it is judged
+  on closing line value at his books against Pinnacle's close first, return second (H-D4's release rule
+  below is the pattern). Ledgers, pick logs, results and archives are append-only:
+  a correction is a one-time, dated change Ryan approves first, with a before-and-after.
 - **Ryan's books are DraftKings, FanDuel and Kalshi**, $10 units. Every book is still shown on the
   prop picks; a pick at another book is marked "Not your book" (`proppicks.MY_BOOKS`).
 - **Kalshi prices are always after its fee** (`oddsapi.props.kalshi_net`). Kalshi's NBA player props
