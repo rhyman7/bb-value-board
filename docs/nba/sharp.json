@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "read_at": "2026-12-18T01:37:01+00:00",
  "tonight": [],
  "record": {
-  "bets": 15,
+  "bets": 16,
   "w": 5,
-  "l": 10,
+  "l": 11,
   "p": 0,
-  "units": -5.5,
-  "roi": -36.6,
-  "avg_clv_pts": 1.13,
-  "beat_close_pct": 46.7,
+  "units": -6.5,
+  "roi": -40.6,
+  "avg_clv_pts": 1.06,
+  "beat_close_pct": 43.8,
   "by_books": {
    "mine": {
     "bets": 9,
@@ -23,14 +23,14 @@
     "beat_close_pct": 22.2
    },
    "other": {
-    "bets": 6,
+    "bets": 7,
     "w": 1,
-    "l": 5,
+    "l": 6,
     "p": 0,
-    "units": -4.15,
-    "roi": -69.2,
-    "avg_clv_pts": 2.42,
-    "beat_close_pct": 83.3
+    "units": -5.15,
+    "roi": -73.6,
+    "avg_clv_pts": 2.07,
+    "beat_close_pct": 71.4
    }
   }
  },
