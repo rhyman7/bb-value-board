@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-18T14:04:04+00:00",
+ "generatedAt": "2026-12-18T16:31:06+00:00",
  "season": 2027,
  "injuryReport": true,
  "injurySource": "espn",
- "injuryAsOf": "2026-12-18T09:02:38-05:00",
+ "injuryAsOf": "2026-12-18T11:30:09-05:00",
  "outIds": [
   "2490149",
   "2528426",
@@ -14,7 +14,6 @@
   "3102531",
   "3133628",
   "3134907",
-  "3150844",
   "3907387",
   "3913174",
   "3934673",
@@ -83,6 +82,7 @@
   "5279129",
   "5279130",
   "5279133",
+  "5289900",
   "6430",
   "6450",
   "6580",
@@ -1117,11 +1117,11 @@
    "pace": 98.3,
    "market_ratings_margin": -5.5,
    "mkt_spread": -4.5,
-   "mkt_total": 211.5,
+   "mkt_total": 212.5,
    "mkt_ml_home": 145.0,
    "mkt_ml_away": -172.0,
    "projection": -4.5,
-   "projection_total": 211.5,
+   "projection_total": 212.5,
    "win_prob": 0.345,
    "model_win_prob": 0.264,
    "win_prob_from": "market",
@@ -1682,19 +1682,19 @@
    "tip": "2026-12-18T19:00:00-05:00",
    "away": "NY",
    "home": "WSH",
-   "margin": -8.9,
+   "margin": -8.7,
    "total": 224.6,
    "ratings_margin": -7.1,
    "pace": 99.9,
    "market_ratings_margin": -6.8,
-   "mkt_spread": -7.5,
-   "mkt_total": 219.5,
-   "mkt_ml_home": 216.0,
-   "mkt_ml_away": -263.0,
-   "projection": -7.5,
-   "projection_total": 219.5,
-   "win_prob": 0.255,
-   "model_win_prob": 0.219,
+   "mkt_spread": -6.5,
+   "mkt_total": 220.5,
+   "mkt_ml_home": 204.0,
+   "mkt_ml_away": -248.0,
+   "projection": -6.5,
+   "projection_total": 220.5,
+   "win_prob": 0.283,
+   "model_win_prob": 0.225,
    "win_prob_from": "market",
    "rest": {
     "away": 1,
@@ -1728,8 +1728,8 @@
       "kind": "missing"
      },
      {
-      "label": "Lineup strength from player impact ratings (WSH +0.1, NY +10.1 per 48)",
-      "pts": -3.14,
+      "label": "Lineup strength from player impact ratings (WSH +0.1, NY +9.4 per 48)",
+      "pts": -2.91,
       "kind": "players"
      }
     ],
@@ -1758,7 +1758,7 @@
    },
    "imp": {
     "home": 0.075,
-    "away": 10.067
+    "away": 9.358
    },
    "missing": {
     "away": 0.4,
@@ -1772,7 +1772,8 @@
     "out": {
      "home": [],
      "away": [
-      "Miles McBride"
+      "Miles McBride",
+      "Mohamed Diawara"
      ]
     },
     "home": [
@@ -1981,10 +1982,10 @@
       "name": "Jalen Brunson",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 35.2,
-      "points": 26.5,
+      "minutes": 35.8,
+      "points": 27.0,
       "rebounds": 3.3,
-      "assists": 7.0,
+      "assists": 7.1,
       "threes": 2.6,
       "avg": {
        "minutes": 35.1,
@@ -1999,10 +2000,10 @@
       "name": "Karl-Anthony Towns",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 32.1,
-      "points": 22.0,
-      "rebounds": 13.5,
-      "assists": 4.1,
+      "minutes": 32.7,
+      "points": 22.3,
+      "rebounds": 13.7,
+      "assists": 4.2,
       "threes": 1.8,
       "avg": {
        "minutes": 32.7,
@@ -2017,9 +2018,9 @@
       "name": "OG Anunoby",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 32.1,
-      "points": 17.0,
-      "rebounds": 5.7,
+      "minutes": 32.7,
+      "points": 17.3,
+      "rebounds": 5.8,
       "assists": 2.4,
       "threes": 2.3,
       "avg": {
@@ -2035,11 +2036,11 @@
       "name": "Mikal Bridges",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 31.5,
-      "points": 12.9,
-      "rebounds": 3.9,
-      "assists": 3.5,
-      "threes": 1.7,
+      "minutes": 32.1,
+      "points": 13.1,
+      "rebounds": 4.0,
+      "assists": 3.6,
+      "threes": 1.8,
       "avg": {
        "minutes": 29.5,
        "points": 10.9,
@@ -2053,9 +2054,9 @@
       "name": "Josh Hart",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 30.9,
-      "points": 10.2,
-      "rebounds": 7.1,
+      "minutes": 31.4,
+      "points": 10.4,
+      "rebounds": 7.2,
       "assists": 5.1,
       "threes": 1.6,
       "avg": {
@@ -2071,9 +2072,9 @@
       "name": "Landry Shamet",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 28.8,
-      "points": 12.2,
-      "rebounds": 2.5,
+      "minutes": 29.3,
+      "points": 12.4,
+      "rebounds": 2.6,
       "assists": 2.1,
       "threes": 2.6,
       "avg": {
@@ -2089,10 +2090,10 @@
       "name": "Andre Drummond",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 11.9,
-      "points": 3.4,
-      "rebounds": 5.9,
-      "assists": 0.8,
+      "minutes": 12.1,
+      "points": 3.5,
+      "rebounds": 6.0,
+      "assists": 0.9,
       "threes": 0.2,
       "avg": {
        "minutes": 13.4,
@@ -2107,9 +2108,9 @@
       "name": "James Wiseman",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 11.7,
+      "minutes": 11.9,
       "points": 4.1,
-      "rebounds": 3.7,
+      "rebounds": 3.8,
       "assists": 0.6,
       "threes": 0.2,
       "avg": {
@@ -2125,10 +2126,10 @@
       "name": "Tyler Kolek",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 11.7,
-      "points": 3.9,
-      "rebounds": 1.6,
-      "assists": 3.3,
+      "minutes": 11.8,
+      "points": 4.0,
+      "rebounds": 1.7,
+      "assists": 3.4,
       "threes": 0.6,
       "avg": {
        "minutes": 12.3,
@@ -2139,30 +2140,12 @@
       }
      },
      {
-      "id": 5289900,
-      "name": "Mohamed Diawara",
-      "team": "NY",
-      "opp": "WSH",
-      "minutes": 10.7,
-      "points": 3.5,
-      "rebounds": 1.7,
-      "assists": 1.1,
-      "threes": 0.7,
-      "avg": {
-       "minutes": 11.1,
-       "points": 3.1,
-       "rebounds": 1.9,
-       "assists": 1.1,
-       "threes": 0.7
-      }
-     },
-     {
       "id": 4277869,
       "name": "Jose Alvarado",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 8.7,
-      "points": 3.0,
+      "minutes": 8.8,
+      "points": 3.1,
       "rebounds": 1.0,
       "assists": 1.6,
       "threes": 0.7,
@@ -2179,7 +2162,7 @@
       "name": "Pacome Dadiet",
       "team": "NY",
       "opp": "WSH",
-      "minutes": 8.5,
+      "minutes": 8.7,
       "points": 3.1,
       "rebounds": 1.2,
       "assists": 0.8,
@@ -2190,6 +2173,24 @@
        "rebounds": 0.9,
        "assists": 0.7,
        "threes": 0.5
+      }
+     },
+     {
+      "id": 4897943,
+      "name": "Dalton Knecht",
+      "team": "NY",
+      "opp": "WSH",
+      "minutes": 8.1,
+      "points": 3.1,
+      "rebounds": 1.1,
+      "assists": 0.4,
+      "threes": 0.6,
+      "avg": {
+       "minutes": 7.3,
+       "points": 2.9,
+       "rebounds": 1.1,
+       "assists": 0.3,
+       "threes": 0.6
       }
      }
     ]
@@ -2782,19 +2783,19 @@
    "tip": "2026-12-18T19:30:00-05:00",
    "away": "ORL",
    "home": "BKN",
-   "margin": -3.1,
-   "total": 223.1,
+   "margin": -2.7,
+   "total": 223.4,
    "ratings_margin": -3.5,
    "pace": 99.0,
    "market_ratings_margin": -3.8,
    "mkt_spread": -4.5,
    "mkt_total": 214.5,
-   "mkt_ml_home": 149.0,
-   "mkt_ml_away": -178.0,
+   "mkt_ml_home": 154.0,
+   "mkt_ml_away": -184.0,
    "projection": -4.5,
    "projection_total": 214.5,
    "win_prob": 0.345,
-   "model_win_prob": 0.389,
+   "model_win_prob": 0.406,
    "win_prob_from": "market",
    "rest": {
     "away": 1,
@@ -2821,11 +2822,6 @@
       "label": "Market's view of the teams (earlier closing lines)",
       "pts": -2.76,
       "kind": "market"
-     },
-     {
-      "label": "BKN without Moritz Wagner",
-      "pts": -0.47,
-      "kind": "missing"
      },
      {
       "label": "ORL without Franz Wagner",
@@ -2856,7 +2852,7 @@
      },
      {
       "label": "Players out, both teams",
-      "pts": -1.42,
+      "pts": -1.18,
       "kind": "missing"
      }
     ]
@@ -2867,21 +2863,17 @@
    },
    "missing": {
     "away": 7.1,
-    "home": 1.5,
+    "home": 0.0,
     "away_names": [
      "Franz Wagner"
     ],
-    "home_names": [
-     "Moritz Wagner"
-    ],
+    "home_names": [],
     "later_day": false,
     "started": []
    },
    "players": {
     "out": {
-     "home": [
-      "Moritz Wagner"
-     ],
+     "home": [],
      "away": [
       "Franz Wagner"
      ]
@@ -3065,6 +3057,24 @@
        "rebounds": 1.7,
        "assists": 1.5,
        "threes": 0.8
+      }
+     },
+     {
+      "id": 3150844,
+      "name": "Moritz Wagner",
+      "team": "BKN",
+      "opp": "ORL",
+      "minutes": 13.1,
+      "points": 6.9,
+      "rebounds": 2.6,
+      "assists": 1.1,
+      "threes": 0.8,
+      "avg": {
+       "minutes": 17.1,
+       "points": 9.5,
+       "rebounds": 3.1,
+       "assists": 1.5,
+       "threes": 1.2
       }
      },
      {
@@ -3902,13 +3912,13 @@
    "ratings_margin": 11.4,
    "pace": 103.8,
    "market_ratings_margin": 13.9,
-   "mkt_spread": 13.5,
-   "mkt_total": 224.5,
-   "mkt_ml_home": -599.0,
-   "mkt_ml_away": 444.0,
-   "projection": 13.5,
-   "projection_total": 224.5,
-   "win_prob": 0.873,
+   "mkt_spread": 12.5,
+   "mkt_total": 223.5,
+   "mkt_ml_home": -597.0,
+   "mkt_ml_away": 443.0,
+   "projection": 12.5,
+   "projection_total": 223.5,
+   "win_prob": 0.856,
    "model_win_prob": 0.88,
    "win_prob_from": "market",
    "rest": {
@@ -4503,11 +4513,11 @@
    "pace": 104.0,
    "market_ratings_margin": 6.1,
    "mkt_spread": 8.5,
-   "mkt_total": 232.5,
-   "mkt_ml_home": -333.0,
-   "mkt_ml_away": 268.0,
+   "mkt_total": 231.5,
+   "mkt_ml_home": -323.0,
+   "mkt_ml_away": 261.0,
    "projection": 8.5,
-   "projection_total": 232.5,
+   "projection_total": 231.5,
    "win_prob": 0.771,
    "model_win_prob": 0.737,
    "win_prob_from": "market",
@@ -5047,11 +5057,11 @@
    "pace": 102.3,
    "market_ratings_margin": 1.6,
    "mkt_spread": 2.5,
-   "mkt_total": 225.5,
-   "mkt_ml_home": -135.0,
-   "mkt_ml_away": 114.0,
+   "mkt_total": 224.5,
+   "mkt_ml_home": -146.0,
+   "mkt_ml_away": 123.0,
    "projection": 2.5,
-   "projection_total": 225.5,
+   "projection_total": 224.5,
    "win_prob": 0.588,
    "model_win_prob": 0.518,
    "win_prob_from": "market",
@@ -5563,8 +5573,8 @@
    "market_ratings_margin": -3.5,
    "mkt_spread": -6.5,
    "mkt_total": 227.5,
-   "mkt_ml_home": 190.0,
-   "mkt_ml_away": -229.0,
+   "mkt_ml_home": 196.0,
+   "mkt_ml_away": -238.0,
    "projection": -6.5,
    "projection_total": 227.5,
    "win_prob": 0.283,
@@ -6597,8 +6607,8 @@
    "market_ratings_margin": 7.5,
    "mkt_spread": 11.5,
    "mkt_total": 230.5,
-   "mkt_ml_home": -467.0,
-   "mkt_ml_away": 360.0,
+   "mkt_ml_home": -519.0,
+   "mkt_ml_away": 394.0,
    "projection": 11.5,
    "projection_total": 230.5,
    "win_prob": 0.838,
@@ -9409,9 +9419,7 @@
    },
    "players": {
     "out": {
-     "home": [
-      "Moritz Wagner"
-     ],
+     "home": [],
      "away": []
     },
     "home": [
@@ -9593,6 +9601,24 @@
        "rebounds": 1.7,
        "assists": 1.5,
        "threes": 0.8
+      }
+     },
+     {
+      "id": 3150844,
+      "name": "Moritz Wagner",
+      "team": "BKN",
+      "opp": "WSH",
+      "minutes": 13.1,
+      "points": 7.4,
+      "rebounds": 2.9,
+      "assists": 1.2,
+      "threes": 0.8,
+      "avg": {
+       "minutes": 17.1,
+       "points": 9.5,
+       "rebounds": 3.1,
+       "assists": 1.5,
+       "threes": 1.2
       }
      },
      {
