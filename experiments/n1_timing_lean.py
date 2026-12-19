@@ -18,7 +18,7 @@ claude/plan-n1-timing-from-model-lean-2026-12-19.md (Project doc). The rule:
   HOLDOUT on or after it, read once on Apr 13, 2027 (after the NBA regular season ends Apr 11).
   A piece passes only if it passed the gate and both holdout measures are above zero by at
   least 1 standard error. Under 100 called holdout games: can't be judged.
-- Reported, not judged: lead time (flag more or less than 24 h before the close row), and
+- Reported, not judged: lead time (flag more or less than 48 h before the close row, as the plan says), and
   favourites and underdogs (spreads).
 
 Nothing on any board changes. 0 Odds API credits.
@@ -100,8 +100,8 @@ def score(x: pd.DataFrame) -> dict:
            "points": mean_se(c["move"]), "direction": mean_se(d),
            "toward_pct": round(float((d > 0).mean() * 100), 1) if len(c) else None,
            "away_pct": round(float((d < 0).mean() * 100), 1) if len(c) else None,
-           "reported": {"lead_over_24h": mean_se(c.loc[c["lead_h"] > 24, "move"]),
-                        "lead_24h_or_less": mean_se(c.loc[c["lead_h"] <= 24, "move"])}}
+           "reported": {"lead_over_48h": mean_se(c.loc[c["lead_h"] > 48, "move"]),
+                        "lead_48h_or_less": mean_se(c.loc[c["lead_h"] <= 48, "move"])}}
     if "model_side_fav" in c and c["model_side_fav"].notna().any():
         res["reported"]["model_side_favourite"] = mean_se(c.loc[c["model_side_fav"] == True, "move"])  # noqa: E712
         res["reported"]["model_side_underdog"] = mean_se(c.loc[c["model_side_fav"] == False, "move"])  # noqa: E712

@@ -22,15 +22,15 @@
    "toward_pct": 34.1,
    "away_pct": 20.0,
    "reported": {
-    "lead_over_24h": {
-     "n": 17,
-     "mean": 0.1765,
-     "se": 0.4475
+    "lead_over_48h": {
+     "n": 3,
+     "mean": -1.0,
+     "se": 1.0
     },
-    "lead_24h_or_less": {
-     "n": 68,
-     "mean": 0.2353,
-     "se": 0.1611
+    "lead_48h_or_less": {
+     "n": 82,
+     "mean": 0.2683,
+     "se": 0.1562
     },
     "model_side_favourite": {
      "n": 38,
@@ -61,15 +61,15 @@
    "toward_pct": 26.3,
    "away_pct": 42.9,
    "reported": {
-    "lead_over_24h": {
-     "n": 31,
-     "mean": -0.129,
-     "se": 0.4167
+    "lead_over_48h": {
+     "n": 6,
+     "mean": 0.3333,
+     "se": 1.2293
     },
-    "lead_24h_or_less": {
-     "n": 125,
-     "mean": -0.304,
-     "se": 0.1521
+    "lead_48h_or_less": {
+     "n": 150,
+     "mean": -0.2933,
+     "se": 0.1455
     }
    },
    "verdict": "fails the gate (not read on the holdout)"
@@ -90,15 +90,15 @@
    "toward_pct": 31.4,
    "away_pct": 19.9,
    "reported": {
-    "lead_over_24h": {
-     "n": 57,
-     "mean": 0.5614,
-     "se": 0.4005
+    "lead_over_48h": {
+     "n": 1,
+     "mean": 7.0,
+     "se": null
     },
-    "lead_24h_or_less": {
-     "n": 516,
-     "mean": 0.2694,
-     "se": 0.0544
+    "lead_48h_or_less": {
+     "n": 572,
+     "mean": 0.2867,
+     "se": 0.0621
     },
     "model_side_favourite": {
      "n": 211,
@@ -129,15 +129,15 @@
    "toward_pct": 32.6,
    "away_pct": 24.5,
    "reported": {
-    "lead_over_24h": {
-     "n": 69,
-     "mean": 0.4638,
-     "se": 0.2517
+    "lead_over_48h": {
+     "n": 1,
+     "mean": -1.0,
+     "se": null
     },
-    "lead_24h_or_less": {
-     "n": 579,
-     "mean": 0.1313,
-     "se": 0.0625
+    "lead_48h_or_less": {
+     "n": 647,
+     "mean": 0.1685,
+     "se": 0.0621
     }
    },
    "verdict": "passes the gate"
