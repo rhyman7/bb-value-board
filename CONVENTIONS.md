@@ -5,7 +5,9 @@ each test found; this file is the short list of rules that must hold. Read it be
 anything, and update it in the same pull request when a rule changes. Started Dec 3, 2026 (the
 outside review found basketball had no rules file, keep rule or list of provisional changes).
 
-## How work is done
+## How changes get made
+
+(Heading renamed Dec 18, 2026, review item B4, from "How work is done", to match the other repos and the Project instructions; the rules are unchanged.)
 
 - **Ask Ryan first** before anything that changes what a live board shows, uses up most of the
   Odds API allowance, or can't be undone. A short plan before building anything that touches the
