@@ -8768,3 +8768,25 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-19 14:37,nba,eda6e3b9d9b1bbf5672382761b9196bf,2026-12-20T01:10:00Z,Dallas Mavericks,Chicago Bulls,circasports,spreads,home,-6.0,-110,2026-12-19T14:36:35Z
 2026-12-19 14:37,nba,8da3d43eeaf0f9bfd42607bad6dd5899,2026-12-20T02:10:00Z,Denver Nuggets,Los Angeles Lakers,pinnacle,totals,over,233.5,-110,2026-12-19T14:36:57Z
 2026-12-19 14:37,nba,8da3d43eeaf0f9bfd42607bad6dd5899,2026-12-20T02:10:00Z,Denver Nuggets,Los Angeles Lakers,pinnacle,totals,under,233.5,-102,2026-12-19T14:36:57Z
+2026-12-19 15:07,nba,6fd275fee7cbf5509870e05b57267375,2026-12-19T23:10:00Z,Charlotte Hornets,Portland Trail Blazers,pinnacle,h2h,home,,161,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,6fd275fee7cbf5509870e05b57267375,2026-12-19T23:10:00Z,Charlotte Hornets,Portland Trail Blazers,pinnacle,h2h,away,,-184,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,6fd275fee7cbf5509870e05b57267375,2026-12-19T23:10:00Z,Charlotte Hornets,Portland Trail Blazers,pinnacle,spreads,home,4.5,-102,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,6fd275fee7cbf5509870e05b57267375,2026-12-19T23:10:00Z,Charlotte Hornets,Portland Trail Blazers,pinnacle,spreads,away,-4.5,-110,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,6fd275fee7cbf5509870e05b57267375,2026-12-19T23:10:00Z,Charlotte Hornets,Portland Trail Blazers,pinnacle,totals,over,211.5,-112,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,6fd275fee7cbf5509870e05b57267375,2026-12-19T23:10:00Z,Charlotte Hornets,Portland Trail Blazers,pinnacle,totals,under,211.5,-102,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eb144fd68b70fe42e639abfb73c195cd,2026-12-20T00:10:00Z,Atlanta Hawks,Orlando Magic,pinnacle,h2h,home,,-174,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eb144fd68b70fe42e639abfb73c195cd,2026-12-20T00:10:00Z,Atlanta Hawks,Orlando Magic,pinnacle,h2h,away,,156,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eb144fd68b70fe42e639abfb73c195cd,2026-12-20T00:10:00Z,Atlanta Hawks,Orlando Magic,pinnacle,totals,over,216.5,103,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eb144fd68b70fe42e639abfb73c195cd,2026-12-20T00:10:00Z,Atlanta Hawks,Orlando Magic,pinnacle,totals,under,216.5,-116,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eda6e3b9d9b1bbf5672382761b9196bf,2026-12-20T01:10:00Z,Dallas Mavericks,Chicago Bulls,pinnacle,h2h,away,,189,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eda6e3b9d9b1bbf5672382761b9196bf,2026-12-20T01:10:00Z,Dallas Mavericks,Chicago Bulls,pinnacle,h2h,home,,-214,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eda6e3b9d9b1bbf5672382761b9196bf,2026-12-20T01:10:00Z,Dallas Mavericks,Chicago Bulls,pinnacle,spreads,away,6.0,-102,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eda6e3b9d9b1bbf5672382761b9196bf,2026-12-20T01:10:00Z,Dallas Mavericks,Chicago Bulls,pinnacle,spreads,home,-6.0,-109,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eda6e3b9d9b1bbf5672382761b9196bf,2026-12-20T01:10:00Z,Dallas Mavericks,Chicago Bulls,pinnacle,totals,over,228.0,101,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eda6e3b9d9b1bbf5672382761b9196bf,2026-12-20T01:10:00Z,Dallas Mavericks,Chicago Bulls,pinnacle,totals,under,228.0,-113,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,eda6e3b9d9b1bbf5672382761b9196bf,2026-12-20T01:10:00Z,Dallas Mavericks,Chicago Bulls,circasports,totals,over,227.0,-110,2026-12-19T15:06:02Z
+2026-12-19 15:07,nba,eda6e3b9d9b1bbf5672382761b9196bf,2026-12-20T01:10:00Z,Dallas Mavericks,Chicago Bulls,circasports,totals,under,227.0,-110,2026-12-19T15:06:02Z
+2026-12-19 15:07,nba,8da3d43eeaf0f9bfd42607bad6dd5899,2026-12-20T02:10:00Z,Denver Nuggets,Los Angeles Lakers,pinnacle,h2h,home,,-192,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,8da3d43eeaf0f9bfd42607bad6dd5899,2026-12-20T02:10:00Z,Denver Nuggets,Los Angeles Lakers,pinnacle,h2h,away,,171,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,8da3d43eeaf0f9bfd42607bad6dd5899,2026-12-20T02:10:00Z,Denver Nuggets,Los Angeles Lakers,pinnacle,spreads,home,-5.0,-105,2026-12-19T15:06:52Z
+2026-12-19 15:07,nba,8da3d43eeaf0f9bfd42607bad6dd5899,2026-12-20T02:10:00Z,Denver Nuggets,Los Angeles Lakers,pinnacle,spreads,away,5.0,-105,2026-12-19T15:06:52Z
