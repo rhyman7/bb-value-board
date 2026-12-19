@@ -1,10 +1,10 @@
 {
- "written": "2026-12-19T22:37:07Z",
+ "written": "2026-12-19T22:37:55Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
- "board_built": "2026-12-19T19:45:50Z",
- "newest_price": "2026-12-19T22:37:00Z",
+ "board_built": "2026-12-19T22:31:21Z",
+ "newest_price": "2026-12-19T22:31:21Z",
  "close": "kept",
  "games": [
   {
@@ -12,11 +12,11 @@
    "date": "2026-12-19",
    "label": "POR at CHA",
    "tip": "2026-12-19T23:00:00Z",
-   "players_with_lines": 14,
+   "players_with_lines": 15,
    "pretip_read": "2026-12-19T19:37:01Z",
    "picks": 13,
-   "picks_closed": 13,
-   "close_read": "2026-12-19T22:37:00Z"
+   "picks_closed": 0,
+   "close_read": null
   },
   {
    "id": "401910146",
@@ -25,7 +25,7 @@
    "tip": "2026-12-20T00:00:00Z",
    "players_with_lines": 13,
    "pretip_read": null,
-   "picks": 11,
+   "picks": 7,
    "picks_closed": 0,
    "close_read": null
   },
@@ -36,7 +36,7 @@
    "tip": "2026-12-20T01:00:00Z",
    "players_with_lines": 12,
    "pretip_read": null,
-   "picks": 6,
+   "picks": 8,
    "picks_closed": 0,
    "close_read": null
   },
@@ -46,8 +46,8 @@
    "label": "LAL at DEN",
    "tip": "2026-12-20T02:00:00Z",
    "players_with_lines": 12,
-   "pretip_read": "2026-12-19T22:37:00Z",
-   "picks": 0,
+   "pretip_read": null,
+   "picks": 13,
    "picks_closed": 0,
    "close_read": null
   },

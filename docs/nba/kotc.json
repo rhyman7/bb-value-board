@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "generated": "2026-12-19T19:45:50+00:00",
+ "generated": "2026-12-19T22:31:21+00:00",
  "first_tip": "2026-12-19T18:00:00-05:00",
  "games": [
   {
@@ -10,8 +10,7 @@
    "tip": "2026-12-19T18:00:00-05:00",
    "out": {
     "away": [
-     "Damian Lillard",
-     "Jrue Holiday"
+     "Damian Lillard"
     ],
     "home": []
    }
@@ -50,31 +49,18 @@
    "home": "DEN",
    "tip": "2026-12-19T21:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Luka Doncic"
+    ],
     "home": [
      "Trevon Brazile"
     ]
    }
   }
  ],
- "median_winning_pra": 59.0,
- "tie_rate": 0.049,
+ "median_winning_pra": 56.0,
+ "tie_rate": 0.054,
  "players": [
-  {
-   "game_id": "401910148",
-   "athlete_id": 3945274,
-   "name": "Luka Doncic",
-   "team": "LAL",
-   "opp": "DEN",
-   "tip": "2026-12-19T21:00:00-05:00",
-   "proj": 49.5,
-   "pts": 34.5,
-   "reb": 6.7,
-   "ast": 8.3,
-   "avg": 50.9,
-   "out_team": [],
-   "chance": 0.3423
-  },
   {
    "game_id": "401910148",
    "athlete_id": 3112335,
@@ -90,7 +76,7 @@
    "out_team": [
     "Trevon Brazile"
    ],
-   "chance": 0.2431
+   "chance": 0.3358
   },
   {
    "game_id": "401910147",
@@ -108,7 +94,7 @@
     "P.J. Washington",
     "Kyrie Irving"
    ],
-   "chance": 0.1805
+   "chance": 0.2533
   },
   {
    "game_id": "401910145",
@@ -123,10 +109,26 @@
    "ast": 6.2,
    "avg": 37.4,
    "out_team": [
-    "Damian Lillard",
-    "Jrue Holiday"
+    "Damian Lillard"
    ],
-   "chance": 0.0579
+   "chance": 0.0887
+  },
+  {
+   "game_id": "401910148",
+   "athlete_id": 4066457,
+   "name": "Austin Reaves",
+   "team": "LAL",
+   "opp": "DEN",
+   "tip": "2026-12-19T21:00:00-05:00",
+   "proj": 36.2,
+   "pts": 25.9,
+   "reb": 4.5,
+   "ast": 5.8,
+   "avg": 35.0,
+   "out_team": [
+    "Luka Doncic"
+   ],
+   "chance": 0.0878
   },
   {
    "game_id": "401910148",
@@ -143,22 +145,7 @@
    "out_team": [
     "Trevon Brazile"
    ],
-   "chance": 0.0544
-  },
-  {
-   "game_id": "401910148",
-   "athlete_id": 4066457,
-   "name": "Austin Reaves",
-   "team": "LAL",
-   "opp": "DEN",
-   "tip": "2026-12-19T21:00:00-05:00",
-   "proj": 34.9,
-   "pts": 25.0,
-   "reb": 4.3,
-   "ast": 5.6,
-   "avg": 35.0,
-   "out_team": [],
-   "chance": 0.0438
+   "chance": 0.0846
   },
   {
    "game_id": "401910145",
@@ -173,10 +160,9 @@
    "ast": 6.4,
    "avg": 26.2,
    "out_team": [
-    "Damian Lillard",
-    "Jrue Holiday"
+    "Damian Lillard"
    ],
-   "chance": 0.011
+   "chance": 0.0195
   },
   {
    "game_id": "401910146",
@@ -194,7 +180,7 @@
     "Jalen Johnson",
     "Aaron Wiggins"
    ],
-   "chance": 0.0103
+   "chance": 0.0178
   },
   {
    "game_id": "401910147",
@@ -209,7 +195,7 @@
    "ast": 8.8,
    "avg": 26.2,
    "out_team": [],
-   "chance": 0.008
+   "chance": 0.0136
   },
   {
    "game_id": "401910145",
@@ -224,7 +210,24 @@
    "ast": 2.5,
    "avg": 27.4,
    "out_team": [],
-   "chance": 0.0077
+   "chance": 0.0134
+  },
+  {
+   "game_id": "401910148",
+   "athlete_id": 4433136,
+   "name": "Walker Kessler",
+   "team": "LAL",
+   "opp": "DEN",
+   "tip": "2026-12-19T21:00:00-05:00",
+   "proj": 26.8,
+   "pts": 13.3,
+   "reb": 11.0,
+   "ast": 2.5,
+   "avg": 25.7,
+   "out_team": [
+    "Luka Doncic"
+   ],
+   "chance": 0.0112
   }
  ],
  "record": {
