@@ -22,7 +22,8 @@ def test_every_pretip_file_has_a_rule():
     files = re.search(r'FILES="([^"]+)"', wf).group(1).split()
     examples = {"docs/lines/circa": "docs/lines/circa/nba_2026-12.csv",
                 "docs/archive/nba": "docs/archive/nba/2026-12-14.json",
-                "docs/archive/cbb": "docs/archive/cbb/2026-12-14.json"}
+                "docs/archive/cbb": "docs/archive/cbb/2026-12-14.json",
+                "docs/lines/api_usage": "docs/lines/api_usage/nba-pre-tip-updates_2026-12.csv"}
     for f in files:
         assert rc.rule_for(examples.get(f, f))[0] is not None, f
 
@@ -162,3 +163,25 @@ def test_the_loops_own_clash_keeps_both_sides_rows(tmp_path, monkeypatch):
     assert _git(repo, "rebase", "--continue").returncode == 0
     assert f.read_bytes() == (base + "2,nba,b,pinnacle,-120\r\n3,nba,d,pinnacle,-130\r\n").encode()
     assert feed.read_text() == '{"v": "build"}'
+
+
+def test_credit_log_rows_written_per_run_b7(tmp_path, monkeypatch):
+    """Review item B7 (Dec 18, 2026): a run that called the Odds API leaves one row in its workflow's file."""
+    from oddsapi import client
+    monkeypatch.setattr(client, "USAGE_DIR", str(tmp_path))
+    monkeypatch.setattr(client, "calls_total", 3)
+    monkeypatch.setattr(client, "used_total", 18)
+    monkeypatch.setattr(client, "last_remaining", 4766000)
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_WORKFLOW", "NBA pre-tip updates")
+    monkeypatch.setenv("GITHUB_RUN_ID", "42")
+    client._log_run()
+    client._log_run()
+    (f,) = list(tmp_path.iterdir())
+    assert f.name.startswith("nba-pre-tip-updates_") and rc.rule_for("docs/lines/api_usage/" + f.name)[0] == "union"
+    lines = f.read_text().splitlines()
+    assert lines[0] == "time,workflow,run_id,script,calls,credits,remaining" and len(lines) == 3
+    assert lines[1].split(",")[1:] [:1] == ["nba-pre-tip-updates"] and lines[1].endswith(",3,18,4766000")
+    monkeypatch.delenv("GITHUB_ACTIONS")
+    client._log_run()
+    assert len(f.read_text().splitlines()) == 3      # local runs never log

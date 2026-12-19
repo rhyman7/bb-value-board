@@ -42,6 +42,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/lines/nba_lines_backfill.csv || true
+          git add docs/lines/api_usage 2>/dev/null || true
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "NBA early-season closes from the Odds API (fix C8)"
           # only this Action writes the file, so a rebase over a board update never clashes on it

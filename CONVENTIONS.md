@@ -368,6 +368,14 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   ratings have. Changing the 150 or counting last season's lines is a model change (pre-set test).
 - **Odds API credits:** the main prop read is 6 credits a game and the Kalshi read 4. Ask before
   adding a call that runs on every build.
+- **Credit log (review item B7, Dec 18, 2026):** every script run in Actions that called the Odds API
+  through `oddsapi/client.py` appends one row at exit to `docs/lines/api_usage/<workflow>_<YYYY-MM>.csv`
+  (time UTC, workflow, run id, script, calls, credits, remaining after the run). Each workflow has its
+  own file, so the build and the pre-tip loop never edit the same one; the build commits it with
+  `docs`, the pre-tip loop lists the folder in `FILES` (with a `union` rule in
+  `scripts/resolve_clash.py`, never needed in practice), and the by-hand odds-history and
+  lines-backfill Actions add it. odds-check commits nothing, so its runs aren't logged. The account
+  total for all four repos is `python scripts/credit_use.py` in fb-value-board.
 
 ## Files
 

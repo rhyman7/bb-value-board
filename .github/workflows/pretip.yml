@@ -80,7 +80,7 @@ jobs:
           # fix C5: tip times decide, not the clock. Nothing to do unless a game tips before the end + 3.5 h
           if ! python scripts/watchdog.py --loop-due "$stop"; then echo "no game tips while this loop would run"; exit 0; fi
           # the files a run writes (fix C4 added Past nights, prop lines, picks and the props-read log)
-          FILES="docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa docs/archive/nba docs/archive/cbb docs/players/nba_log.csv docs/lines/nba_prop_picks.csv docs/nba/prop_picks.json docs/lines/nba_props_reads.csv docs/lines/nba_soft.csv docs/feed/nba.json docs/nba/props_coverage.json docs/lines/nba_prop_closes.csv"
+          FILES="docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa docs/archive/nba docs/archive/cbb docs/players/nba_log.csv docs/lines/nba_prop_picks.csv docs/nba/prop_picks.json docs/lines/nba_props_reads.csv docs/lines/nba_soft.csv docs/feed/nba.json docs/nba/props_coverage.json docs/lines/nba_prop_closes.csv docs/lines/api_usage"
           stage() { for f in $FILES; do git add "$f" 2>/dev/null || true; done; }
           while [ "$(date -u +%s)" -lt "$stop" ]; do
             git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }   # the board update may have changed the feed

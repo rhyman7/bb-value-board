@@ -55,6 +55,7 @@ RULES = [
     (r"^docs/lines/nba_props_reads\.csv$", "union", None),             # nbamodel/pretip_props.py, appends
     (r"^docs/lines/nba_soft\.csv$", "union", None),                    # nbamodel/soft.py, appends
     (r"^docs/lines/nba_prop_closes\.csv$", "union", None),             # nbamodel/prop_close.py, appends (loop only)
+    (r"^docs/lines/api_usage/[a-z0-9-]+_\d{4}-\d{2}\.csv$", "union", None),  # oddsapi/client.py credit log, appends (B7)
     (r"^docs/lines/nba_prop_picks\.csv$", "keyed", ("date", "game_id")),   # proppicks.log replaces a game's picks
     (r"^docs/players/[a-z]+_log\.csv$", "keyed", ("game_id",)),            # players.log replaces a game's rows
     (r"^docs/nba/sharp\.json$", "build", None),
