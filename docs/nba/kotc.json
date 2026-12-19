@@ -1,355 +1,248 @@
 {
- "date": "2026-12-18",
- "generated": "2026-12-18T22:30:50+00:00",
- "first_tip": "2026-12-18T19:00:00-05:00",
+ "date": "2026-12-19",
+ "generated": "2026-12-19T15:03:50+00:00",
+ "first_tip": "2026-12-19T18:00:00-05:00",
  "games": [
   {
-   "id": "401910139",
-   "away": "GS",
-   "home": "TOR",
-   "tip": "2026-12-18T19:00:00-05:00",
-   "out": {
-    "away": [
-     "Draymond Green",
-     "De'Anthony Melton"
-    ],
-    "home": [
-     "Collin Murray-Boyles",
-     "Scottie Barnes",
-     "Trayce Jackson-Davis"
-    ]
-   }
-  },
-  {
-   "id": "401910133",
-   "away": "OKC",
+   "id": "401910145",
+   "away": "POR",
    "home": "CHA",
-   "tip": "2026-12-18T19:00:00-05:00",
+   "tip": "2026-12-19T18:00:00-05:00",
    "out": {
     "away": [
-     "Alex Caruso"
-    ],
-    "home": [
-     "Coby White"
-    ]
-   }
-  },
-  {
-   "id": "401910135",
-   "away": "NY",
-   "home": "WSH",
-   "tip": "2026-12-18T19:00:00-05:00",
-   "out": {
-    "away": [
-     "Miles McBride",
-     "Mohamed Diawara"
+     "Damian Lillard",
+     "Jrue Holiday"
     ],
     "home": []
    }
   },
   {
-   "id": "401910138",
-   "away": "CLE",
-   "home": "DET",
-   "tip": "2026-12-18T19:30:00-05:00",
-   "out": {
-    "away": [],
-    "home": [
-     "Paul Reed",
-     "Javonte Green"
-    ]
-   }
-  },
-  {
-   "id": "401910137",
+   "id": "401910146",
    "away": "ORL",
-   "home": "BKN",
-   "tip": "2026-12-18T19:30:00-05:00",
+   "home": "ATL",
+   "tip": "2026-12-19T19:00:00-05:00",
    "out": {
     "away": [
      "Franz Wagner"
     ],
-    "home": []
-   }
-  },
-  {
-   "id": "401910136",
-   "away": "UTAH",
-   "home": "BOS",
-   "tip": "2026-12-18T19:30:00-05:00",
-   "out": {
-    "away": [
-     "Josh Green",
-     "Darryn Peterson"
-    ],
     "home": [
-     "Payton Pritchard"
+     "Jalen Johnson",
+     "Aaron Wiggins"
     ]
    }
   },
   {
-   "id": "401910144",
+   "id": "401910147",
    "away": "CHI",
-   "home": "SA",
-   "tip": "2026-12-18T20:00:00-05:00",
+   "home": "DAL",
+   "tip": "2026-12-19T20:00:00-05:00",
    "out": {
     "away": [],
     "home": [
-     "De'Aaron Fox",
-     "Keldon Johnson"
+     "P.J. Washington",
+     "Kyrie Irving"
     ]
    }
   },
   {
-   "id": "401910143",
-   "away": "SAC",
-   "home": "NO",
-   "tip": "2026-12-18T20:00:00-05:00",
-   "out": {
-    "away": [
-     "Keegan Murray"
-    ],
-    "home": [
-     "Karlo Matkovic",
-     "Bryce McGowens"
-    ]
-   }
-  },
-  {
-   "id": "401910142",
+   "id": "401910148",
    "away": "LAL",
-   "home": "MIN",
-   "tip": "2026-12-18T20:00:00-05:00",
+   "home": "DEN",
+   "tip": "2026-12-19T21:00:00-05:00",
    "out": {
     "away": [],
     "home": [
-     "Joan Beringer",
-     "Terrence Shannon Jr."
-    ]
-   }
-  },
-  {
-   "id": "401910141",
-   "away": "PHX",
-   "home": "MIL",
-   "tip": "2026-12-18T20:00:00-05:00",
-   "out": {
-    "away": [
-     "Luke Kennard",
-     "Collin Gillespie"
-    ],
-    "home": [
-     "Myles Turner",
-     "Jaime Jaquez Jr.",
-     "Nate Ament"
-    ]
-   }
-  },
-  {
-   "id": "401910140",
-   "away": "HOU",
-   "home": "MEM",
-   "tip": "2026-12-18T20:00:00-05:00",
-   "out": {
-    "away": [],
-    "home": [
-     "Ty Jerome"
-    ]
-   }
-  },
-  {
-   "id": "401910134",
-   "away": "LAC",
-   "home": "MIA",
-   "tip": "2026-12-18T20:00:00-05:00",
-   "out": {
-    "away": [],
-    "home": [
-     "Andrew Wiggins"
+     "Trevon Brazile"
     ]
    }
   }
  ],
- "median_winning_pra": 63.0,
- "tie_rate": 0.067,
+ "median_winning_pra": 59.0,
+ "tie_rate": 0.049,
  "players": [
   {
-   "game_id": "401910144",
-   "athlete_id": 5104157,
-   "name": "Victor Wembanyama",
-   "team": "SA",
-   "opp": "CHI",
-   "tip": "2026-12-18T20:00:00-05:00",
-   "proj": 48.2,
-   "pts": 32.6,
-   "reb": 12.3,
-   "ast": 3.3,
-   "avg": 47.8,
-   "out_team": [
-    "De'Aaron Fox",
-    "Keldon Johnson"
-   ],
-   "chance": 0.1811
-  },
-  {
-   "game_id": "401910142",
+   "game_id": "401910148",
    "athlete_id": 3945274,
    "name": "Luka Doncic",
    "team": "LAL",
-   "opp": "MIN",
-   "tip": "2026-12-18T20:00:00-05:00",
-   "proj": 47.5,
-   "pts": 33.7,
-   "reb": 6.5,
-   "ast": 7.3,
-   "avg": 50.4,
+   "opp": "DEN",
+   "tip": "2026-12-19T21:00:00-05:00",
+   "proj": 49.5,
+   "pts": 34.5,
+   "reb": 6.7,
+   "ast": 8.3,
+   "avg": 50.9,
    "out_team": [],
-   "chance": 0.1678
+   "chance": 0.3423
   },
   {
-   "game_id": "401910134",
-   "athlete_id": 3032977,
-   "name": "Giannis Antetokounmpo",
-   "team": "MIA",
-   "opp": "LAC",
-   "tip": "2026-12-18T20:00:00-05:00",
-   "proj": 47.5,
-   "pts": 29.3,
-   "reb": 12.4,
-   "ast": 5.8,
-   "avg": 45.5,
+   "game_id": "401910148",
+   "athlete_id": 3112335,
+   "name": "Nikola Jokic",
+   "team": "DEN",
+   "opp": "LAL",
+   "tip": "2026-12-19T21:00:00-05:00",
+   "proj": 46.3,
+   "pts": 25.6,
+   "reb": 10.9,
+   "ast": 9.8,
+   "avg": 43.5,
    "out_team": [
-    "Andrew Wiggins"
+    "Trevon Brazile"
    ],
-   "chance": 0.1652
+   "chance": 0.2431
   },
   {
-   "game_id": "401910136",
-   "athlete_id": 4065648,
-   "name": "Jayson Tatum",
-   "team": "BOS",
-   "opp": "UTAH",
-   "tip": "2026-12-18T19:30:00-05:00",
-   "proj": 42.8,
-   "pts": 27.7,
-   "reb": 8.3,
-   "ast": 6.8,
-   "avg": 41.0,
+   "game_id": "401910147",
+   "athlete_id": 5041939,
+   "name": "Cooper Flagg",
+   "team": "DAL",
+   "opp": "CHI",
+   "tip": "2026-12-19T20:00:00-05:00",
+   "proj": 43.6,
+   "pts": 28.3,
+   "reb": 7.6,
+   "ast": 7.7,
+   "avg": 40.3,
    "out_team": [
-    "Payton Pritchard"
+    "P.J. Washington",
+    "Kyrie Irving"
    ],
-   "chance": 0.0834
+   "chance": 0.1805
   },
   {
-   "game_id": "401910135",
-   "athlete_id": 3136195,
-   "name": "Karl-Anthony Towns",
-   "team": "NY",
-   "opp": "WSH",
-   "tip": "2026-12-18T19:00:00-05:00",
-   "proj": 40.2,
-   "pts": 22.3,
-   "reb": 13.7,
-   "ast": 4.2,
-   "avg": 38.3,
-   "out_team": [
-    "Miles McBride",
-    "Mohamed Diawara"
-   ],
-   "chance": 0.0539
-  },
-  {
-   "game_id": "401910133",
-   "athlete_id": 4278073,
-   "name": "Shai Gilgeous-Alexander",
-   "team": "OKC",
+   "game_id": "401910145",
+   "athlete_id": 4683021,
+   "name": "Deni Avdija",
+   "team": "POR",
    "opp": "CHA",
-   "tip": "2026-12-18T19:00:00-05:00",
-   "proj": 39.8,
-   "pts": 30.4,
-   "reb": 3.9,
-   "ast": 5.5,
-   "avg": 40.6,
+   "tip": "2026-12-19T18:00:00-05:00",
+   "proj": 36.1,
+   "pts": 23.5,
+   "reb": 6.4,
+   "ast": 6.2,
+   "avg": 37.4,
    "out_team": [
-    "Alex Caruso"
+    "Damian Lillard",
+    "Jrue Holiday"
    ],
-   "chance": 0.0502
+   "chance": 0.0579
   },
   {
-   "game_id": "401910143",
-   "athlete_id": 5142620,
-   "name": "Darius Acuff Jr.",
-   "team": "SAC",
-   "opp": "NO",
-   "tip": "2026-12-18T20:00:00-05:00",
-   "proj": 37.2,
-   "pts": 26.5,
-   "reb": 3.7,
-   "ast": 7.0,
-   "avg": 35.4,
+   "game_id": "401910148",
+   "athlete_id": 3936299,
+   "name": "Jamal Murray",
+   "team": "DEN",
+   "opp": "LAL",
+   "tip": "2026-12-19T21:00:00-05:00",
+   "proj": 36.0,
+   "pts": 25.6,
+   "reb": 4.2,
+   "ast": 6.2,
+   "avg": 35.6,
    "out_team": [
-    "Keegan Murray"
+    "Trevon Brazile"
    ],
-   "chance": 0.0301
+   "chance": 0.0544
   },
   {
-   "game_id": "401910135",
-   "athlete_id": 3934672,
-   "name": "Jalen Brunson",
-   "team": "NY",
-   "opp": "WSH",
-   "tip": "2026-12-18T19:00:00-05:00",
-   "proj": 37.4,
-   "pts": 27.0,
-   "reb": 3.3,
-   "ast": 7.1,
-   "avg": 34.3,
-   "out_team": [
-    "Miles McBride",
-    "Mohamed Diawara"
-   ],
-   "chance": 0.0295
-  },
-  {
-   "game_id": "401910141",
-   "athlete_id": 3136193,
-   "name": "Devin Booker",
-   "team": "PHX",
-   "opp": "MIL",
-   "tip": "2026-12-18T20:00:00-05:00",
-   "proj": 37.2,
-   "pts": 28.0,
-   "reb": 3.3,
-   "ast": 5.9,
-   "avg": 33.1,
-   "out_team": [
-    "Luke Kennard",
-    "Collin Gillespie"
-   ],
-   "chance": 0.0293
-  },
-  {
-   "game_id": "401910135",
-   "athlete_id": 6583,
-   "name": "Anthony Davis",
-   "team": "WSH",
-   "opp": "NY",
-   "tip": "2026-12-18T19:00:00-05:00",
-   "proj": 36.5,
-   "pts": 23.1,
-   "reb": 10.8,
-   "ast": 2.6,
-   "avg": 38.5,
+   "game_id": "401910148",
+   "athlete_id": 4066457,
+   "name": "Austin Reaves",
+   "team": "LAL",
+   "opp": "DEN",
+   "tip": "2026-12-19T21:00:00-05:00",
+   "proj": 34.9,
+   "pts": 25.0,
+   "reb": 4.3,
+   "ast": 5.6,
+   "avg": 35.0,
    "out_team": [],
-   "chance": 0.0249
+   "chance": 0.0438
+  },
+  {
+   "game_id": "401910145",
+   "athlete_id": 4279888,
+   "name": "Ja Morant",
+   "team": "POR",
+   "opp": "CHA",
+   "tip": "2026-12-19T18:00:00-05:00",
+   "proj": 28.7,
+   "pts": 19.0,
+   "reb": 3.3,
+   "ast": 6.4,
+   "avg": 26.2,
+   "out_team": [
+    "Damian Lillard",
+    "Jrue Holiday"
+   ],
+   "chance": 0.011
+  },
+  {
+   "game_id": "401910146",
+   "athlete_id": 4278039,
+   "name": "Nickeil Alexander-Walker",
+   "team": "ATL",
+   "opp": "ORL",
+   "tip": "2026-12-19T19:00:00-05:00",
+   "proj": 28.3,
+   "pts": 21.8,
+   "reb": 3.2,
+   "ast": 3.3,
+   "avg": 26.9,
+   "out_team": [
+    "Jalen Johnson",
+    "Aaron Wiggins"
+   ],
+   "chance": 0.0103
+  },
+  {
+   "game_id": "401910147",
+   "athlete_id": 4871145,
+   "name": "Josh Giddey",
+   "team": "CHI",
+   "opp": "DAL",
+   "tip": "2026-12-19T20:00:00-05:00",
+   "proj": 27.5,
+   "pts": 12.2,
+   "reb": 6.5,
+   "ast": 8.8,
+   "avg": 26.2,
+   "out_team": [],
+   "chance": 0.008
+  },
+  {
+   "game_id": "401910145",
+   "athlete_id": 4396971,
+   "name": "Naz Reid",
+   "team": "CHA",
+   "opp": "POR",
+   "tip": "2026-12-19T18:00:00-05:00",
+   "proj": 27.3,
+   "pts": 16.9,
+   "reb": 7.9,
+   "ast": 2.5,
+   "avg": 27.4,
+   "out_team": [],
+   "chance": 0.0077
   }
  ],
  "record": {
-  "nights": 22,
+  "nights": 23,
   "top_pick_won": 7.33,
-  "expected": 6.43,
-  "leader_in_top10": 19,
+  "expected": 6.62,
+  "leader_in_top10": 20,
   "recent": [
+   {
+    "date": "2026-12-18",
+    "pick": "Victor Wembanyama",
+    "pick_chance": 0.1811,
+    "pick_pra": 44,
+    "leader": "Luka Doncic",
+    "leader_pra": 60,
+    "won": 0.0,
+    "leader_rank": 2
+   },
    {
     "date": "2026-12-17",
     "pick": "Nikola Jokic",
@@ -439,16 +332,6 @@
     "leader_pra": 50,
     "won": 1.0,
     "leader_rank": 1
-   },
-   {
-    "date": "2026-12-07",
-    "pick": "Giannis Antetokounmpo",
-    "pick_chance": 0.3971,
-    "pick_pra": null,
-    "leader": "Scottie Barnes",
-    "leader_pra": 68,
-    "won": 0.0,
-    "leader_rank": 6
    }
   ]
  },
