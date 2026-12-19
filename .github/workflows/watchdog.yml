@@ -22,7 +22,8 @@ name: Watchdog
 # It never edits files or commits. Besides the pre-tip loop it starts only update-nba.yml with no inputs (the plain daily
 # build; prop lines cost about 6 Odds API credits a game, the same as a build GitHub starts itself).
 # Fix C3 (Dec 4, 2026): it also reads docs/nba/props_coverage.json and fails its last step, once per
-# game, when an NBA game has tipped with no prop lines, so GitHub emails; the chain carries on.
+# game, when an NBA game has tipped with no prop lines, and pushes it to the phone through ntfy (review
+# item B6, Dec 18, 2026: GitHub's failure email went to the bot that started the run); the chain carries on.
 on:
   workflow_dispatch:
   schedule:
@@ -56,13 +57,28 @@ jobs:
           set -o pipefail
           python scripts/watchdog.py | tee out.txt | tee -a "$GITHUB_STEP_SUMMARY"
           grep '^sleep=' out.txt | tail -1 >> "$GITHUB_OUTPUT"
+      # Review item B6 (Dec 18, 2026): runs after the first are started by the previous run
+      # (github-actions[bot]), and GitHub emails the person who started a run, so the failure email
+      # never reached Ryan. Each new alert now also goes to the phone through ntfy (secret NTFY_TOPIC,
+      # the football repo's topic; this repo needs the same secret set). The job still fails so the
+      # run is marked red.
       - name: Alert on a prop-coverage problem
         if: always()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           f="${{ runner.temp }}/coverage_alerts.txt"
           [ -s "$f" ] || { echo "No prop-coverage alerts."; exit 0; }
           { echo "### Prop coverage alerts"; sed 's/^/- /' "$f"; } >> "$GITHUB_STEP_SUMMARY"
           while IFS= read -r line; do echo "::error title=Prop coverage::$line"; done < "$f"
+          if [ -n "$NTFY_TOPIC" ]; then
+            head -c 3800 "$f" > /tmp/watchdog_push.txt
+            curl -sS --fail -H "Title: Watchdog alert (basketball boards)" -H "Tags: warning" \
+              -H "Click: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+              --data-binary @/tmp/watchdog_push.txt "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "push failed"
+          else
+            echo "NTFY_TOPIC not set: no push"
+          fi
           exit 1
 
   next:
