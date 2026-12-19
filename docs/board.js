@@ -413,16 +413,35 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
   // closing-price result with the rule for showing them as picks again (pp.release).
   const LEDE_PICKS = "Player props where a blended chance beats the best price at a US-regulated book by 3% or more. The blend is 30% the model's chance and 70% the market's own, because the model alone is overconfident. So far the blend has not beaten the market's number, so read \"claimed edge\" as the blend's claim, not a proven one. Every book is shown; a pick at a book other than DraftKings, FanDuel or Kalshi is marked. Kalshi prices are after its fee, and Kalshi is only compared where a player's line is one of its rungs. Picks post once prop lines are read, within six hours of tip, and are graded the next morning.";
   const ptsTxt = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(1);
+  // Decision I13 (Dec 19, 2026; fix I13a): while pp.status is "stopped" nothing is listed for tonight
+  // (no table, cards or switch); the lede gives the close result that stopped them and what brings
+  // them back, and the record stays.
+  function stoppedLede(pp) {
+    const st = pp.stop || {}, rl = pp.release || {};
+    const when = pp.stopped_since ? ` on ${esc(dayLabel(pp.stopped_since, true))}` : "";
+    const why = st.n ? ` At DraftKings, FanDuel or Kalshi's price they closed ${Math.abs(st.mean_pts).toFixed(1)} ± ${st.se_pts.toFixed(1)} points of chance worse than Pinnacle's closing price on average, beating it ${Math.round(st.beat_pct)}% of the time (${st.n} with a close).` : "";
+    const back = rl.n ? ` Since the stop: ${ptsTxt(rl.mean_pts)}${rl.se_pts != null ? " ± " + rl.se_pts.toFixed(1) : ""} pts on ${rl.n} (${rl.need} needed).` : ` Since the stop: none with a close yet (${rl.need || 100} needed).`;
+    return `<b>Stopped${when}, so none are listed.</b>${esc(why)} Every side is still logged, graded and closed so the record keeps building. They come back as picks only if sides made after the stop beat Pinnacle's close by more than 1 standard error over 100 or more with a close.${esc(back)}`;
+  }
   function picksHead(pp) {
     const tracked = !pp || pp.status !== "picks", rl = pp && pp.release;
+    const stopped = !!pp && pp.status === "stopped";
     const title = $("#picks-title"), link = $("#picks-link"), lede = $("#picks-lede");
-    if (title) title.textContent = tracked ? "Tracked props" : "Prop picks";
+    if (title) title.textContent = stopped ? "Tracked props: stopped" : tracked ? "Tracked props" : "Prop picks";
     if (link) link.textContent = tracked ? "Tracked props" : "Prop picks";
     if (!lede) return tracked;
+    if (stopped) { lede.innerHTML = stoppedLede(pp); return tracked; }
     if (!tracked) { lede.textContent = LEDE_PICKS; return tracked; }
     const close = rl && rl.n ? ` At DraftKings, FanDuel or Kalshi's price they have closed ${Math.abs(rl.mean_pts).toFixed(1)} points of chance ${rl.mean_pts < 0 ? "worse" : "better"} than Pinnacle's closing price on average, beating it ${Math.round(rl.beat_pct)}% of the time (${rl.n} with a close).` : "";
     lede.innerHTML = `Player props where the blend (30% the model's chance, 70% the market's own) sits 3% or more above the best price at a US-regulated book. <b>These are tracked, not picks.</b>${esc(close)} Every side is still logged, graded and closed so the record keeps building. ${esc((rl && rl.rule) || "")} Every book is shown; a side at a book other than DraftKings, FanDuel or Kalshi is marked. Kalshi prices are after its fee, and Kalshi is only compared where a player's line is one of its rungs.`;
     return tracked;
+  }
+  // decision I13: the two close figures while stopped, the one that stopped them and the one since
+  function stopRows(pp, pts) {
+    const st = pp.stop || {}, rl = pp.release || {};
+    const a = st.n ? `<tr><td>Against Pinnacle's close, at your books' price, every side</td><td>${pts(st.mean_pts)} ± ${st.se_pts.toFixed(1)} pts, beat it ${Math.round(st.beat_pct)}% (${st.n}). Stopped below 0 by 2 SE on ${st.need}+</td></tr>` : "";
+    const b = `<tr><td>…sides made after the stop</td><td>${rl.n ? `${pts(rl.mean_pts)}${rl.se_pts != null ? " ± " + rl.se_pts.toFixed(1) : ""} pts, beat it ${Math.round(rl.beat_pct)}% (${rl.n})` : "none with a close yet"}. Shown as picks again above 0 by 1 SE on ${rl.need || 100}+</td></tr>`;
+    return a + b;
   }
   function drawPicks(pp) {
     const box = $("#picks-body");
@@ -436,7 +455,8 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
       <td>${price(r.price)} <span class="muted">${esc(r.book || "")}${r.book === "Kalshi" ? " after fee" : ""}</span>${r.mine ? "" : ` <span class="muted">(not your book${r.my_price != null ? "; " + esc(r.my_book) + " " + price(r.my_price) : ""})</span>`}</td>
       <td>${pct(r.chance)} <span class="muted">model ${pct(r.model_chance)}, market ${pct(r.market_chance)}</span></td>
       <td>${tracked ? pct(r.market_chance) : `<b>+${(100 * r.edge).toFixed(1)}%</b>`}</td><td>${f1(r.projection)}</td></tr>`;
-    const all = pp.tonight || [];
+    const stopped = pp.status === "stopped";
+    const all = stopped ? [] : (pp.tonight || []);
     const t = all.map((p) => pickView(p, pp, PICKS_MINE_ONLY)).filter(Boolean).sort((a, b) => b.edge - a.edge);
     const sw = all.length ? `<p class="note" id="picks-switch"><label><input type="checkbox" id="picks-mine"${PICKS_MINE_ONLY ? " checked" : ""}> My books only (DraftKings, FanDuel and Kalshi)</label>${PICKS_MINE_ONLY ? ` <span class="muted">${t.length} of ${all.length} clear the bar there</span>` : ""}</p>` : "";
     const head = `<thead><tr><th>Player</th><th>Bet</th><th>Best price</th><th>Blend</th><th>${tracked ? "Market" : "Claimed edge"}</th><th>Projection</th></tr></thead>`;
@@ -445,6 +465,7 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     const tonight = t.length ? `<h3>${esc(dayLabel(pp.generated, true))}: ${noun(t.length)}</h3>
       <div class="tbl-wrap"><table>${head}<tbody id="picks-rows">${t.slice(0, SHOW).map(row).join("")}</tbody></table></div>
       ${t.length > SHOW ? `<p><button type="button" id="picks-more">Show all ${t.length}</button></p>` : ""}`
+      : stopped ? ""
       : all.length ? `<p class="empty">No ${tracked ? "side" : "pick"} clears the bar at DraftKings, FanDuel or Kalshi.</p>`
       : `<p class="empty">None for ${esc(dayLabel(pp.generated, true))} yet. They post once prop lines are read, within six hours of tip.</p>`;
     const rc = pp.record, line = (x) => x && x.picks ? `${x.w}-${x.l}${x.p ? "-" + x.p : ""}, ${x.units >= 0 ? "+" : "−"}${Math.abs(x.units).toFixed(2)} units (${minus(x.roi.toFixed(1))}%)` : "none yet";
@@ -452,7 +473,8 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     const lineSe = (x) => x && x.picks ? `${x.w}-${x.l}${x.p ? "-" + x.p : ""}, ${x.units >= 0 ? "+" : "−"}${Math.abs(x.units).toFixed(2)} units (${minus(x.roi.toFixed(1))}%${x.roi_se != null ? " ± " + x.roi_se.toFixed(1) : ""})` : "none yet";
     const cv = pp.clv || {}, rl = pp.release || {}, vp = cv.vs_pinnacle;
     const closeRows = (vp && vp.n ? `<tr><td>Against Pinnacle's close</td><td>${ptsTxt(vp.mean_pts)} pts on average, beat it ${Math.round(vp.beat_pct)}% of the time (${vp.n})</td></tr>` : "")
-      + (rl.n ? `<tr><td>Against Pinnacle's close, at your books' price</td><td>${ptsTxt(rl.mean_pts)}${rl.se_pts != null ? " ± " + rl.se_pts.toFixed(1) : ""} pts, beat it ${Math.round(rl.beat_pct)}% (${rl.n}). ${tracked ? `Shows as picks again above 0 by 1 SE on ${rl.need}+` : "Above 0 by 1 SE: shown as picks"}</td></tr>` : "");
+      + (stopped ? stopRows(pp, ptsTxt)
+      : rl.n ? `<tr><td>Against Pinnacle's close, at your books' price</td><td>${ptsTxt(rl.mean_pts)}${rl.se_pts != null ? " ± " + rl.se_pts.toFixed(1) : ""} pts, beat it ${Math.round(rl.beat_pct)}% (${rl.n}). ${tracked ? `Shows as picks again above 0 by 1 SE on ${rl.need}+` : "Above 0 by 1 SE: shown as picks"}</td></tr>` : "");
     const record = rc ? `<div class="tbl-wrap"><table><thead><tr><th>Record (1 unit a ${tracked ? "side" : "pick"})</th><th>W-L-P, units, return</th></tr></thead><tbody>
         <tr><td>Season (best price anywhere)</td><td>${line(rc.season)}</td></tr>${closeRows}
         ${rc.by_my_price && rc.by_my_price.picks ? `<tr><td>At your books' price</td><td>${lineSe(rc.by_my_price)} (${rc.by_my_price.picks} ${tracked ? "sides" : "picks"} DraftKings, FanDuel or Kalshi quote, each at your price)</td></tr>` : ""}

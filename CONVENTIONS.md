@@ -191,7 +191,31 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   **Release rule, set before more data:** `proppicks.release_stat` (CLV at his books' price against
   Pinnacle, `clv_pin_my`, clustered by game) above 0 by at least 1 SE on `RELEASE_N` = 100+ picks with a
   close sets `status` to "picks" at the morning grade, and today's pick layout returns with no code
-  change; if it falls back, they are tracked again. Don't change the rule after seeing the numbers.
+  change; if it falls back, they are tracked again (once stopped under I13 below, stopped again).
+  Don't change the rule after seeing the numbers.
+- **NBA tracked props stop rule (decision I13, Dec 19, 2026; fix I13a).** At his books' price the tracked
+  props closed 1.84 ± 0.20 points of chance worse than Pinnacle's close (222 picks, beat it 18%), with
+  every stat, side and edge band negative (`claude/i13-nba-tracked-props-results-2026-12-19.md`).
+  **Stop rule, set before the numbers that follow it:** while `release_stat` on every pick with a close has
+  mean + 2 SE < 0 on `STOP_N` = 200+, the morning grade sets `status` "stopped" and writes `stopped_since`
+  (`proppicks.prop_status`). While stopped: the board lists nothing for tonight (no table, cards or "My
+  books only" switch), the section is "Tracked props: stopped" with the close figure and what brings them
+  back, the Record table shows the all-sides figure and the after-the-stop figure (`stop`, `release`), and
+  the matchup PDF section is one line with no table. Logging, closes, grading, the blend, the 3% bar and the
+  books are unchanged (the close reads cost about 750 credits a month). **Once stopped**, only picks dated
+  after `stopped_since` count: `status` is "picks" if H-D4's release rule passes on them, otherwise
+  "stopped" (a release that falls back goes to stopped, not tracked). `stopped_since` lives only in
+  `docs/nba/prop_picks.json` (a grade with no closes keeps it); if that file is ever lost, the next grade
+  re-applies the stop from that day. The release check stays daily (Ryan, Dec 19, 2026). Don't change
+  either bar after seeing the numbers.
+- **First-seen time on each NBA prop pick (decision I13).** `nba_prop_picks.csv` ends with `first_seen`
+  (UTC, `YYYY-MM-DDTHH:MMZ`): when `proppicks.log` rewrites a game's picks for the day, a pick already
+  there (same date, game, player, stat, side and line) keeps its time and a new one gets the run's.
+  Rows logged before Dec 19, 2026 keep a blank. Nothing grades on it yet.
+- **Book names in the pick log (decision I13).** `proppicks.relabel_books` maps any feed key left in
+  `book`/`my_book` to the name the page shows. It was a one-time correction approved Dec 19, 2026: 25 picks,
+  Nov 20-29, read "circasports" and now read "Circa" (book field only; 1,297 rows before and after, no
+  other cell changed). It is idempotent, so later runs change nothing.
 - **The prop-picks record at Ryan's own price (fix G10, Dec 16, 2026).** `record.by_my_price` grades
   every logged pick his books quote (`my_price`: DraftKings, FanDuel or Kalshi's price for the same bet)
   at that price, with `roi_se` clustered by game; `record.by_my_price_bar` is the same for picks whose

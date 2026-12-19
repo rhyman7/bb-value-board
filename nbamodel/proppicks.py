@@ -20,6 +20,7 @@ is above 0 by 1 SE on RELEASE_N+ picks with a close; then "picks", and the pick 
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +33,8 @@ ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "docs" / "lines" / "nba_prop_picks.csv"
 OUT = ROOT / "docs" / "nba" / "prop_picks.json"
 COLS = ["date", "game_id", "athlete_id", "name", "team", "opp", "stat", "side", "line", "price", "book", "chance",
-        "model_chance", "market_chance", "edge", "projection", "my_price", "my_book", "my_edge"]
+        "model_chance", "market_chance", "edge", "projection", "my_price", "my_book", "my_edge",
+        "first_seen"]   # first_seen: UTC time the pick first appeared (decision I13, Dec 19, 2026); blank before
 MY_BOOKS = ("DraftKings", "FanDuel", "Kalshi")   # where Ryan bets props; every book is still shown, marked (Dec 3, 2026).
                                                  # A Kalshi price is after its fee (oddsapi.props.kalshi_net)
 BOOKS = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "williamhill_us": "Caesars",
@@ -107,7 +109,7 @@ def picks(day, todays):
     return sorted(rows, key=lambda x: -x["edge"])
 
 
-def log(day, rows, game_ids, frozen=frozenset()):
+def log(day, rows, game_ids, frozen=frozenset(), now=None):
     """Replace the picks for the games in this run (all still to tip); picks for other games stay.
     `frozen` (fix H20, Dec 14, 2026; prop_close.frozen_games): games inside their close window or
     already closed keep the picks they have, and new rows for them are dropped, so a close row
@@ -116,13 +118,40 @@ def log(day, rows, game_ids, frozen=frozenset()):
     replace = {str(g) for g in game_ids} - frozen
     rows = [r for r in rows if str(r["game_id"]) not in frozen]
     new = pd.DataFrame(rows, columns=COLS)
+    stamp = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%MZ")
     if LOG.exists():
-        old = pd.read_csv(LOG, dtype={"game_id": str})
-        old = old[~((old.date == day.isoformat()) & old.game_id.isin(replace))]
-        new = pd.concat([old, new], ignore_index=True)
+        old = pd.read_csv(LOG, dtype={"game_id": str, "first_seen": str})
+        if "first_seen" not in old:
+            old["first_seen"] = None
+        old = relabel_books(old)
+        gone = (old.date == day.isoformat()) & old.game_id.isin(replace)
+        # decision I13 (Dec 19, 2026): a pick a later run logs again keeps the time it first appeared;
+        # rows logged before the column existed keep a blank rather than a time that isn't theirs
+        seen = {_pick_key(r): r["first_seen"] for _, r in old[gone].iterrows()}
+        new["first_seen"] = [seen.get(_pick_key(r), stamp) for _, r in new.iterrows()]
+        new = pd.concat([old[~gone], new], ignore_index=True)
+    else:
+        new["first_seen"] = stamp
     LOG.parent.mkdir(parents=True, exist_ok=True)
     new.to_csv(LOG, index=False)
     return len(rows)
+
+
+def _pick_key(r) -> tuple:
+    """One pick: the same bet on the same night (a new line is a new pick)."""
+    return (str(r["date"]), str(r["game_id"]), str(int(float(r["athlete_id"]))), str(r["stat"]), str(r["side"]),
+            float(r["line"]))
+
+
+def relabel_books(lg: pd.DataFrame) -> pd.DataFrame:
+    """Book names as the page shows them. Before the feed's keys were mapped (late Nov 2026) 25 picks,
+    Nov 20-29, were logged with Circa's feed key "circasports" (decision I13, Dec 19, 2026: a one-time
+    relabel of the `book` field only; price, result and grade unchanged). Idempotent: once relabelled
+    nothing matches, so later runs change nothing."""
+    for c in ("book", "my_book"):
+        if c in lg:
+            lg[c] = lg[c].map(lambda b: BOOKS.get(b, b) if isinstance(b, str) else b)
+    return lg
 
 
 # Decision H-D4 (Dec 13, 2026, Ryan; fix H-D4a): the picks close about 2 points of chance worse than
@@ -150,6 +179,41 @@ def release_stat(j: pd.DataFrame) -> dict:
                beat_pct=round(100 * float((v["clv_pin_my"] > 0).mean()), 1),
                released=bool(n >= RELEASE_N and se is not None and mu - se > 0))
     return out
+
+
+# Decision I13 (Dec 19, 2026, Ryan; fix I13a): a stop rule set beside the release rule. While the
+# release stat, on every pick with a close, is below 0 by more than 2 SE over STOP_N or more picks,
+# they are "stopped": not shown on the board or the matchup PDF, still logged, closed and graded.
+# Once stopped (`stopped_since` in prop_picks.json), only picks dated after that day count, and they
+# are shown as picks again only if the release rule passes on them; until then, or if it falls back,
+# they stay stopped. The bars were set before the numbers that follow them.
+STOP_N = 200
+STOP_RULE = ("Stopped while, at DraftKings, FanDuel or Kalshi's price, they close worse than Pinnacle's closing "
+             "price by more than 2 standard errors over 200 or more picks with a close. Once stopped, they come "
+             "back only if picks made after the stop beat Pinnacle's close by more than 1 standard error over "
+             "100 or more picks with a close.")
+
+
+def stop_hit(st: dict) -> bool:
+    """The stop rule on a release_stat result (points, rounded as written to the file)."""
+    return bool(st.get("n", 0) >= STOP_N and st.get("se_pts") is not None and st["mean_pts"] + 2 * st["se_pts"] < 0)
+
+
+def prop_status(j: pd.DataFrame, day: str, prev: dict | None) -> dict:
+    """status, release, stop and stopped_since for prop_picks.json. j: picks joined to their close rows;
+    day: the grade date (YYYY-MM-DD); prev: the file the last grade wrote (or None)."""
+    since = (prev or {}).get("stopped_since")
+    allstat = release_stat(j)
+    stop = {"n": allstat["n"], "need": STOP_N, "rule": STOP_RULE, "mean_pts": allstat["mean_pts"],
+            "se_pts": allstat["se_pts"], "beat_pct": allstat["beat_pct"], "hit": stop_hit(allstat)}
+    if not since and stop["hit"]:
+        since = day
+    if since:
+        after = release_stat(j[j["date"].astype(str) > since] if len(j) else j)
+        return {"status": "picks" if after["released"] else "stopped", "release": after, "stop": stop,
+                "stopped_since": since}
+    return {"status": "picks" if allstat["released"] else "tracked", "release": allstat, "stop": stop,
+            "stopped_since": None}
 
 
 def _record(x):
@@ -198,6 +262,14 @@ def grade(season, day, tonight):
     out = {"generated": day.isoformat(), "tonight": tonight, "record": None, "min_edge": params()[2], "my_books": list(MY_BOOKS),
            "method": "Blend = 30% model + 70% market (no vig, power method); a pick needs a 3%+ claimed edge at the best US-regulated price.",
            "backtest": BACKTEST_NOTE, "status": "tracked", "release": release_stat(pd.DataFrame())}
+    prev = None                         # decision I13: the last grade's file carries stopped_since
+    if OUT.exists():
+        try:
+            prev = json.loads(OUT.read_text())
+        except ValueError:
+            prev = None
+    if prev and prev.get("stopped_since"):      # a grade with no closes to read never un-stops them
+        out.update(status="stopped", stopped_since=prev["stopped_since"])
     if LOG.exists():
         lg = pd.read_csv(LOG, dtype={"game_id": str})
         b = NBA.box(season, refresh=False)
@@ -227,8 +299,7 @@ def grade(season, day, tonight):
             if len(j):
                 out["clv"] = {"picks": int(len(lg)), "with_close": int(len(j)), "since": str(c.date.min()),
                               **prop_close.summary(j)}
-                out["release"] = release_stat(j)
-                out["status"] = "picks" if out["release"]["released"] else "tracked"
+                out.update(prop_status(j, day.isoformat(), prev))
     except Exception as e:
         print("prop picks CLV not summarised:", repr(e))
     OUT.write_text(json.dumps(out, indent=1, allow_nan=False, default=float))
