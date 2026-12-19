@@ -1,0 +1,168 @@
+{
+ "stage": "tuning",
+ "cut": "2026-12-20 05:00:00+00:00",
+ "gaps": {
+  "spread": 2.0,
+  "total": 3.0
+ },
+ "pieces": {
+  "nba_spread": {
+   "games_with_flag_and_close": 201,
+   "called": 85,
+   "points": {
+    "n": 85,
+    "mean": 0.2235,
+    "se": 0.1555
+   },
+   "direction": {
+    "n": 85,
+    "mean": 0.1412,
+    "se": 0.0788
+   },
+   "toward_pct": 34.1,
+   "away_pct": 20.0,
+   "reported": {
+    "lead_over_48h": {
+     "n": 3,
+     "mean": -1.0,
+     "se": 1.0
+    },
+    "lead_48h_or_less": {
+     "n": 82,
+     "mean": 0.2683,
+     "se": 0.1562
+    },
+    "model_side_favourite": {
+     "n": 38,
+     "mean": 0.0526,
+     "se": 0.1994
+    },
+    "model_side_underdog": {
+     "n": 47,
+     "mean": 0.3617,
+     "se": 0.2305
+    }
+   },
+   "verdict": "passes the gate"
+  },
+  "nba_total": {
+   "games_with_flag_and_close": 201,
+   "called": 156,
+   "points": {
+    "n": 156,
+    "mean": -0.2692,
+    "se": 0.1467
+   },
+   "direction": {
+    "n": 156,
+    "mean": -0.1667,
+    "se": 0.0655
+   },
+   "toward_pct": 26.3,
+   "away_pct": 42.9,
+   "reported": {
+    "lead_over_48h": {
+     "n": 6,
+     "mean": 0.3333,
+     "se": 1.2293
+    },
+    "lead_48h_or_less": {
+     "n": 150,
+     "mean": -0.2933,
+     "se": 0.1455
+    }
+   },
+   "verdict": "fails the gate (not read on the holdout)"
+  },
+  "cbb_spread": {
+   "games_with_flag_and_close": 1247,
+   "called": 573,
+   "points": {
+    "n": 573,
+    "mean": 0.2984,
+    "se": 0.0631
+   },
+   "direction": {
+    "n": 573,
+    "mean": 0.1152,
+    "se": 0.0296
+   },
+   "toward_pct": 31.4,
+   "away_pct": 19.9,
+   "reported": {
+    "lead_over_48h": {
+     "n": 1,
+     "mean": 7.0,
+     "se": null
+    },
+    "lead_48h_or_less": {
+     "n": 572,
+     "mean": 0.2867,
+     "se": 0.0621
+    },
+    "model_side_favourite": {
+     "n": 211,
+     "mean": -0.1422,
+     "se": 0.0831
+    },
+    "model_side_underdog": {
+     "n": 362,
+     "mean": 0.5552,
+     "se": 0.0845
+    }
+   },
+   "verdict": "passes the gate"
+  },
+  "cbb_total": {
+   "games_with_flag_and_close": 1248,
+   "called": 648,
+   "points": {
+    "n": 648,
+    "mean": 0.1667,
+    "se": 0.062
+   },
+   "direction": {
+    "n": 648,
+    "mean": 0.0802,
+    "se": 0.0295
+   },
+   "toward_pct": 32.6,
+   "away_pct": 24.5,
+   "reported": {
+    "lead_over_48h": {
+     "n": 1,
+     "mean": -1.0,
+     "se": null
+    },
+    "lead_48h_or_less": {
+     "n": 647,
+     "mean": 0.1685,
+     "se": 0.0621
+    }
+   },
+   "verdict": "passes the gate"
+  }
+ },
+ "accounting": {
+  "nba": {
+   "games_in_line_log": 205,
+   "finished_games_with_a_result": 201,
+   "spread_dropped_missing_line_or_model": 0,
+   "total_dropped_missing_line_or_model": 0,
+   "tuning_rows_by_market": {
+    "spread": 201,
+    "total": 201
+   }
+  },
+  "cbb": {
+   "games_in_line_log": 1333,
+   "finished_games_with_a_result": 1249,
+   "spread_dropped_missing_line_or_model": 2,
+   "total_dropped_missing_line_or_model": 1,
+   "tuning_rows_by_market": {
+    "spread": 1247,
+    "total": 1248
+   }
+  }
+ }
+}
