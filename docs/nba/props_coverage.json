@@ -1,10 +1,10 @@
 {
- "written": "2026-12-19T22:07:06Z",
+ "written": "2026-12-19T22:37:07Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
  "board_built": "2026-12-19T19:45:50Z",
- "newest_price": "2026-12-19T19:45:50Z",
+ "newest_price": "2026-12-19T22:37:00Z",
  "close": "kept",
  "games": [
   {
@@ -15,8 +15,8 @@
    "players_with_lines": 14,
    "pretip_read": "2026-12-19T19:37:01Z",
    "picks": 13,
-   "picks_closed": 0,
-   "close_read": null
+   "picks_closed": 13,
+   "close_read": "2026-12-19T22:37:00Z"
   },
   {
    "id": "401910146",
@@ -45,8 +45,8 @@
    "date": "2026-12-19",
    "label": "LAL at DEN",
    "tip": "2026-12-20T02:00:00Z",
-   "players_with_lines": 0,
-   "pretip_read": null,
+   "players_with_lines": 12,
+   "pretip_read": "2026-12-19T22:37:00Z",
    "picks": 0,
    "picks_closed": 0,
    "close_read": null
