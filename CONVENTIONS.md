@@ -301,8 +301,10 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   close `ok`, `partial`, `pending`, `missed` or `no_picks`); the status page (rhyman7.github.io/status/)
   repeats them in JavaScript, so change both together (its close row still says "not recorded until
   fix B6" until that page is updated, mockup first). The Watchdog raises, once, each NBA game that
-  tipped since its previous run with no prop lines: its last step fails so GitHub emails, and the
-  chain carries on.
+  tipped since its previous run with no prop lines: its last step fails, and the alert goes to the
+  phone through ntfy (secret `NTFY_TOPIC`, the football repo's topic, which this repo must have set
+  too; review item B6, Dec 18, 2026: GitHub's failure email went to github-actions[bot], which starts
+  every chained run, so it never reached Ryan). The chain carries on.
 - **Past nights snapshots are also frozen by the pre-tip loop (fix C4, Dec 4, 2026)**: every run
   re-freezes the games tipping in its window, NBA and college (`nbamodel/pretip.py`), so the last
   snapshot before tip is at most about 30 minutes old. A snapshot is only replaced by a newer one
