@@ -82,7 +82,7 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     try { const r = await fetch(`../feed/${L}.json`, { cache: "no-cache" }); feed = r.ok ? await r.json() : null; } catch (e) { feed = null; }
     const g = feed && feed.games.find((x) => x.id === id);
     if (!g) { $("#page").innerHTML = '<p class="empty">This game is not on the board any more. <a href="./">Back to the board</a>.</p>'; return; }
-    document.title = `${g.away} at ${g.home} · ${L === "nba" ? "NBA" : "College"} value board · Nightly Hardwood Slate`;
+    document.title = `${g.away} at ${g.home} · ${L === "nba" ? "NBA" : "College"} value board · +EDGE`;
     const T = feed.teams || {};
     const nTeams = feed.nTeams || Object.keys(T).length || 30;
     // College (fix G9, Dec 16, 2026): the header leads with the market's chance (mkt_win_prob), the
