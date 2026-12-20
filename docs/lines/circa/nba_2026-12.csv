@@ -10103,3 +10103,33 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-20 21:42,nba,0f149fbe9cee55717a879f879613bbc2,2026-12-21T03:10:00Z,Los Angeles Clippers,Indiana Pacers,pinnacle,spreads,home,4.5,-101,2026-12-20T21:41:46Z
 2026-12-20 21:42,nba,0f149fbe9cee55717a879f879613bbc2,2026-12-21T03:10:00Z,Los Angeles Clippers,Indiana Pacers,pinnacle,totals,over,225.0,-104,2026-12-20T21:41:46Z
 2026-12-20 21:42,nba,0f149fbe9cee55717a879f879613bbc2,2026-12-21T03:10:00Z,Los Angeles Clippers,Indiana Pacers,pinnacle,totals,under,225.0,-108,2026-12-20T21:41:46Z
+2026-12-20 22:07,nba,fc1961ecd80ca6764043b43bd20d2888,2026-12-20T20:11:00Z,Brooklyn Nets,Washington Wizards,pinnacle,h2h,home,,-198,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,fc1961ecd80ca6764043b43bd20d2888,2026-12-20T20:11:00Z,Brooklyn Nets,Washington Wizards,pinnacle,h2h,away,,167,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,fc1961ecd80ca6764043b43bd20d2888,2026-12-20T20:11:00Z,Brooklyn Nets,Washington Wizards,pinnacle,spreads,home,-3.5,-107,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,fc1961ecd80ca6764043b43bd20d2888,2026-12-20T20:11:00Z,Brooklyn Nets,Washington Wizards,pinnacle,spreads,away,3.5,-109,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,fc1961ecd80ca6764043b43bd20d2888,2026-12-20T20:11:00Z,Brooklyn Nets,Washington Wizards,pinnacle,totals,over,208.0,-105,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,fc1961ecd80ca6764043b43bd20d2888,2026-12-20T20:11:00Z,Brooklyn Nets,Washington Wizards,pinnacle,totals,under,208.0,-111,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,b6dbc24afd9de9febdc6ca54794f18b1,2026-12-20T20:42:00Z,Toronto Raptors,Houston Rockets,pinnacle,h2h,away,,-604,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,b6dbc24afd9de9febdc6ca54794f18b1,2026-12-20T20:42:00Z,Toronto Raptors,Houston Rockets,pinnacle,h2h,home,,495,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,b6dbc24afd9de9febdc6ca54794f18b1,2026-12-20T20:42:00Z,Toronto Raptors,Houston Rockets,pinnacle,spreads,away,-10.5,-109,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,b6dbc24afd9de9febdc6ca54794f18b1,2026-12-20T20:42:00Z,Toronto Raptors,Houston Rockets,pinnacle,spreads,home,10.5,-103,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,b6dbc24afd9de9febdc6ca54794f18b1,2026-12-20T20:42:00Z,Toronto Raptors,Houston Rockets,pinnacle,totals,over,225.5,-108,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,b6dbc24afd9de9febdc6ca54794f18b1,2026-12-20T20:42:00Z,Toronto Raptors,Houston Rockets,pinnacle,totals,under,225.5,-104,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,63710a92da97008a76f8505525594146,2026-12-20T23:10:00Z,Cleveland Cavaliers,Utah Jazz,pinnacle,h2h,home,,-292,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,63710a92da97008a76f8505525594146,2026-12-20T23:10:00Z,Cleveland Cavaliers,Utah Jazz,pinnacle,h2h,away,,259,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,63710a92da97008a76f8505525594146,2026-12-20T23:10:00Z,Cleveland Cavaliers,Utah Jazz,pinnacle,spreads,home,-8.5,-101,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,63710a92da97008a76f8505525594146,2026-12-20T23:10:00Z,Cleveland Cavaliers,Utah Jazz,pinnacle,totals,over,238.0,-108,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,63710a92da97008a76f8505525594146,2026-12-20T23:10:00Z,Cleveland Cavaliers,Utah Jazz,pinnacle,totals,under,238.0,-104,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,4d243c3c96b31d13fc381239e6cec042,2026-12-20T23:10:00Z,Miami Heat,Sacramento Kings,pinnacle,h2h,home,,-748,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,4d243c3c96b31d13fc381239e6cec042,2026-12-20T23:10:00Z,Miami Heat,Sacramento Kings,pinnacle,h2h,away,,599,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,4d243c3c96b31d13fc381239e6cec042,2026-12-20T23:10:00Z,Miami Heat,Sacramento Kings,pinnacle,spreads,home,-14.5,-112,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,4d243c3c96b31d13fc381239e6cec042,2026-12-20T23:10:00Z,Miami Heat,Sacramento Kings,pinnacle,spreads,away,14.5,102,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,4d243c3c96b31d13fc381239e6cec042,2026-12-20T23:10:00Z,Miami Heat,Sacramento Kings,circasports,h2h,home,,-850,2026-12-20T22:06:36Z
+2026-12-20 22:07,nba,4d243c3c96b31d13fc381239e6cec042,2026-12-20T23:10:00Z,Miami Heat,Sacramento Kings,circasports,h2h,away,,600,2026-12-20T22:06:36Z
+2026-12-20 22:07,nba,4d243c3c96b31d13fc381239e6cec042,2026-12-20T23:10:00Z,Miami Heat,Sacramento Kings,circasports,spreads,home,-14.5,-110,2026-12-20T22:06:36Z
+2026-12-20 22:07,nba,4d243c3c96b31d13fc381239e6cec042,2026-12-20T23:10:00Z,Miami Heat,Sacramento Kings,circasports,spreads,away,14.5,-110,2026-12-20T22:06:36Z
+2026-12-20 22:07,nba,f619028bc3348673fa24593a827e1b4f,2026-12-21T00:10:00Z,Atlanta Hawks,Oklahoma City Thunder,pinnacle,h2h,home,,104,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,f619028bc3348673fa24593a827e1b4f,2026-12-21T00:10:00Z,Atlanta Hawks,Oklahoma City Thunder,pinnacle,spreads,home,1.0,-102,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,f619028bc3348673fa24593a827e1b4f,2026-12-21T00:10:00Z,Atlanta Hawks,Oklahoma City Thunder,pinnacle,spreads,away,-1.0,-108,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,7368856be3f6d4491e4926d982f05ff8,2026-12-21T00:10:00Z,New Orleans Pelicans,San Antonio Spurs,pinnacle,totals,over,225.0,-102,2026-12-20T22:06:55Z
+2026-12-20 22:07,nba,7368856be3f6d4491e4926d982f05ff8,2026-12-21T00:10:00Z,New Orleans Pelicans,San Antonio Spurs,pinnacle,totals,under,225.0,-110,2026-12-20T22:06:55Z
