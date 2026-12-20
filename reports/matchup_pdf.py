@@ -474,8 +474,18 @@ def build(lg: str, day: str | None = None, dash_src: str | None = None, out_dir:
         picks = (pp or {}).get("tonight") if pp and pp.get("generated") == day else None
         # decision H-D4 (Dec 13, 2026; fix H-D4a): "Tracked props (not picks)" until pp["status"] is "picks"
         tracked = not pp or pp.get("status") != "picks"
-        story += [Spacer(1, 10), Paragraph("Tracked props (not picks)" if tracked else "Prop picks", S["h2"])]
-        if picks:
+        # decision I13 (Dec 19, 2026; fix I13a): while "stopped", one line and no table
+        stopped = bool(pp) and pp.get("status") == "stopped"
+        story += [Spacer(1, 10), Paragraph("Tracked props: stopped" if stopped else
+                                           "Tracked props (not picks)" if tracked else "Prop picks", S["h2"])]
+        if stopped:
+            st = pp.get("stop") or {}
+            why = (f" At your books' price they closed {abs(st['mean_pts']):.1f} ± {st['se_pts']:.1f} points worse than "
+                   f"Pinnacle's close ({st['n']} with a close)." if st.get("n") and st.get("se_pts") is not None else "")
+            story.append(Paragraph("Stopped, so none are listed." + why + " Still logged and graded; they come back only "
+                                   "if sides made after the stop beat Pinnacle's close by 1 standard error over 100+. "
+                                   "Record on the NBA board.", S["small"]))
+        elif picks:
             sname = {"threes": "3-pointers"}
             last = (lambda p: f"{100 * p['market_chance']:.0f}%") if tracked else (lambda p: f"+{100 * p['edge']:.1f}%")
             story.append(ranked_table([[i, f"<b>{p['name']}</b> ({p['team']})", f"vs {p['opp']}",
