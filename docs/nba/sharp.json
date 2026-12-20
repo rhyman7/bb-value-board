@@ -1,23 +1,23 @@
 {
  "generated": "2026-12-20",
- "read_at": "2026-12-20T19:03:04+00:00",
+ "read_at": "2026-12-20T19:07:01+00:00",
  "tonight": [
   {
-   "fetched_at": "2026-12-20T19:03:04+00:00",
+   "fetched_at": "2026-12-20T19:07:01+00:00",
    "game_id": "401910149",
    "home": "Brooklyn Nets",
    "away": "Washington Wizards",
-   "minutes_to_tip": 56,
+   "minutes_to_tip": 52,
    "side": "home",
    "team": "Brooklyn Nets",
-   "spread": -1.5,
-   "price": -105,
+   "spread": -1.0,
+   "price": -110,
    "book": "Fanatics",
    "pin_spread": -2.5,
    "pin_home_price": -102,
    "pin_away_price": -110,
-   "fair": 0.523,
-   "ev": 0.021,
+   "fair": 0.539,
+   "ev": 0.028,
    "mine": false
   }
  ],
