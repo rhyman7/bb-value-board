@@ -180,6 +180,19 @@
    "a_threes": 1.0
   },
   {
+   "name": "Michael Zanoni",
+   "team": "PENN",
+   "opp": "MONM",
+   "p_points": 19.6,
+   "a_points": 28.0,
+   "p_rebounds": 2.8,
+   "a_rebounds": 8.0,
+   "p_assists": 1.0,
+   "a_assists": 0.0,
+   "p_threes": 2.3,
+   "a_threes": 6.0
+  },
+  {
    "name": "Caleb Holt",
    "team": "ARIZ",
    "opp": "ARK",
@@ -193,17 +206,17 @@
    "a_threes": 0.0
   },
   {
-   "name": "Michael Zanoni",
-   "team": "PENN",
-   "opp": "MONM",
-   "p_points": 19.6,
-   "a_points": 28.0,
-   "p_rebounds": 2.8,
-   "a_rebounds": 8.0,
-   "p_assists": 1.0,
-   "a_assists": 0.0,
+   "name": "Alfred Worrell Jr.",
+   "team": "MORG",
+   "opp": "LONG",
+   "p_points": 19.4,
+   "a_points": 0.0,
+   "p_rebounds": 4.5,
+   "a_rebounds": 3.0,
+   "p_assists": 1.2,
+   "a_assists": 2.0,
    "p_threes": 2.3,
-   "a_threes": 6.0
+   "a_threes": 0.0
   },
   {
    "name": "Carson Johnson",
@@ -230,19 +243,6 @@
    "a_assists": 0.0,
    "p_threes": 1.6,
    "a_threes": 4.0
-  },
-  {
-   "name": "Alfred Worrell Jr.",
-   "team": "MORG",
-   "opp": "LONG",
-   "p_points": 19.4,
-   "a_points": 0.0,
-   "p_rebounds": 4.5,
-   "a_rebounds": 3.0,
-   "p_assists": 1.2,
-   "a_assists": 2.0,
-   "p_threes": 2.3,
-   "a_threes": 0.0
   }
  ]
 }
