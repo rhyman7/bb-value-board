@@ -199,17 +199,17 @@
    "neutral": null,
    "margin": -0.3,
    "total": 227.1,
-   "win_prob": 0.313,
+   "win_prob": 0.345,
    "model_win_prob": 0.488,
    "win_prob_from": "market",
-   "projection": -5.5,
-   "mkt_spread": -5.5,
+   "projection": -4.5,
+   "mkt_spread": -4.5,
    "mkt_total": 224.5,
-   "mkt_ml_home": 168.0,
-   "mkt_ml_away": -202.0,
-   "frozenAt": "2026-12-20T11:29-05:00",
+   "mkt_ml_home": 155.0,
+   "mkt_ml_away": -185.0,
+   "frozenAt": "2026-12-20T16:35-05:00",
    "frozenBy": "build",
-   "builtAt": "2026-12-20T16:31:04+00:00"
+   "builtAt": "2026-12-20T21:36:38+00:00"
   }
  }
 }
