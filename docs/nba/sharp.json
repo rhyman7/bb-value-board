@@ -1,24 +1,28 @@
 {
  "generated": "2026-12-20",
- "read_at": "2026-12-20T22:37:01+00:00",
+ "read_at": "2026-12-20T23:07:01+00:00",
  "tonight": [
   {
-   "fetched_at": "2026-12-20T22:37:01+00:00",
+   "fetched_at": "2026-12-20T23:07:01+00:00",
    "game_id": "401910154",
    "home": "Atlanta Hawks",
    "away": "Oklahoma City Thunder",
-   "minutes_to_tip": 82,
+   "minutes_to_tip": 52,
    "side": "away",
    "team": "Oklahoma City Thunder",
-   "spread": 0.5,
-   "price": -115,
-   "book": "BetRivers",
+   "spread": 1.5,
+   "price": -105,
+   "book": "BetMGM",
    "pin_spread": 1.0,
-   "pin_home_price": -103,
-   "pin_away_price": -107,
-   "fair": 0.552,
-   "ev": 0.033,
-   "mine": false
+   "pin_home_price": -109,
+   "pin_away_price": -101,
+   "fair": 0.57,
+   "ev": 0.113,
+   "mine": false,
+   "my_book": "DraftKings",
+   "my_spread": 1.5,
+   "my_price": -120,
+   "my_ev": 0.045
   }
  ],
  "record": {
