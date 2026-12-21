@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "generated": "2026-12-21T14:06:07+00:00",
+ "generated": "2026-12-21T16:31:58+00:00",
  "first_tip": "2026-12-21T19:00:00-05:00",
  "games": [
   {
@@ -9,9 +9,7 @@
    "home": "ORL",
    "tip": "2026-12-21T19:00:00-05:00",
    "out": {
-    "away": [
-     "Keegan Murray"
-    ],
+    "away": [],
     "home": [
      "Franz Wagner",
      "Goga Bitadze"
@@ -54,9 +52,7 @@
     "away": [
      "Jalen Smith"
     ],
-    "home": [
-     "Andrew Wiggins"
-    ]
+    "home": []
    }
   },
   {
@@ -79,9 +75,7 @@
    "out": {
     "away": [
      "Nate Ament",
-     "Tyler Herro",
      "Jaime Jaquez Jr.",
-     "Caris LeVert",
      "Myles Turner"
     ],
     "home": [
@@ -100,8 +94,7 @@
      "Ty Jerome"
     ],
     "home": [
-     "Karlo Matkovic",
-     "Trendon Watford"
+     "Karlo Matkovic"
     ]
    }
   },
@@ -112,7 +105,6 @@
    "tip": "2026-12-21T20:00:00-05:00",
    "out": {
     "away": [
-     "Dillon Brooks",
      "Collin Gillespie"
     ],
     "home": [
@@ -128,8 +120,7 @@
    "tip": "2026-12-21T22:00:00-05:00",
    "out": {
     "away": [
-     "Quenton Jackson",
-     "Braden Smith"
+     "Quenton Jackson"
     ],
     "home": []
    }
@@ -151,7 +142,7 @@
   }
  ],
  "median_winning_pra": 64.0,
- "tie_rate": 0.06,
+ "tie_rate": 0.062,
  "players": [
   {
    "game_id": "401910166",
@@ -169,7 +160,7 @@
     "De'Aaron Fox",
     "Keldon Johnson"
    ],
-   "chance": 0.1911
+   "chance": 0.1965
   },
   {
    "game_id": "401910168",
@@ -187,7 +178,7 @@
     "Aaron Gordon",
     "Trevon Brazile"
    ],
-   "chance": 0.1641
+   "chance": 0.1712
   },
   {
    "game_id": "401910163",
@@ -196,15 +187,13 @@
    "team": "MIA",
    "opp": "CHI",
    "tip": "2026-12-21T19:30:00-05:00",
-   "proj": 48.0,
-   "pts": 30.1,
-   "reb": 12.1,
-   "ast": 5.8,
+   "proj": 47.0,
+   "pts": 29.5,
+   "reb": 11.8,
+   "ast": 5.7,
    "avg": 45.8,
-   "out_team": [
-    "Andrew Wiggins"
-   ],
-   "chance": 0.1639
+   "out_team": [],
+   "chance": 0.1487
   },
   {
    "game_id": "401910167",
@@ -219,7 +208,7 @@
    "ast": 7.2,
    "avg": 50.9,
    "out_team": [],
-   "chance": 0.1195
+   "chance": 0.1227
   },
   {
    "game_id": "401910160",
@@ -239,7 +228,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.0956
+   "chance": 0.0963
   },
   {
    "game_id": "401910162",
@@ -256,7 +245,7 @@
    "out_team": [
     "Damian Lillard"
    ],
-   "chance": 0.04
+   "chance": 0.0403
   },
   {
    "game_id": "401910168",
@@ -274,7 +263,7 @@
     "Aaron Gordon",
     "Trevon Brazile"
    ],
-   "chance": 0.0331
+   "chance": 0.0355
   },
   {
    "game_id": "401910164",
@@ -283,31 +272,15 @@
    "team": "PHX",
    "opp": "MIN",
    "tip": "2026-12-21T20:00:00-05:00",
-   "proj": 36.4,
-   "pts": 27.4,
-   "reb": 3.5,
-   "ast": 5.5,
+   "proj": 34.9,
+   "pts": 26.3,
+   "reb": 3.3,
+   "ast": 5.3,
    "avg": 34.0,
    "out_team": [
-    "Dillon Brooks",
     "Collin Gillespie"
    ],
-   "chance": 0.0232
-  },
-  {
-   "game_id": "401910167",
-   "athlete_id": 4066457,
-   "name": "Austin Reaves",
-   "team": "LAL",
-   "opp": "IND",
-   "tip": "2026-12-21T22:00:00-05:00",
-   "proj": 34.8,
-   "pts": 25.3,
-   "reb": 4.2,
-   "ast": 5.3,
-   "avg": 35.2,
-   "out_team": [],
-   "chance": 0.0153
+   "chance": 0.0169
   },
   {
    "game_id": "401910160",
@@ -322,7 +295,22 @@
    "ast": 5.2,
    "avg": 34.8,
    "out_team": [],
-   "chance": 0.0149
+   "chance": 0.0156
+  },
+  {
+   "game_id": "401910167",
+   "athlete_id": 4066457,
+   "name": "Austin Reaves",
+   "team": "LAL",
+   "opp": "IND",
+   "tip": "2026-12-21T22:00:00-05:00",
+   "proj": 34.8,
+   "pts": 25.3,
+   "reb": 4.2,
+   "ast": 5.3,
+   "avg": 35.2,
+   "out_team": [],
+   "chance": 0.0154
   }
  ],
  "record": {
