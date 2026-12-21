@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "generated": "2026-12-21T16:31:58+00:00",
+ "generated": "2026-12-21T20:34:37+00:00",
  "first_tip": "2026-12-21T19:00:00-05:00",
  "games": [
   {
@@ -9,7 +9,9 @@
    "home": "ORL",
    "tip": "2026-12-21T19:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Keegan Murray"
+    ],
     "home": [
      "Franz Wagner",
      "Goga Bitadze"
@@ -64,7 +66,9 @@
     "away": [
      "Damian Lillard"
     ],
-    "home": []
+    "home": [
+     "Mikel Brown Jr."
+    ]
    }
   },
   {
@@ -74,12 +78,16 @@
    "tip": "2026-12-21T20:00:00-05:00",
    "out": {
     "away": [
-     "Nate Ament",
+     "Tyler Herro",
      "Jaime Jaquez Jr.",
+     "Caris LeVert",
+     "Kyle Kuzma",
      "Myles Turner"
     ],
     "home": [
+     "Victor Wembanyama",
      "De'Aaron Fox",
+     "Devin Vassell",
      "Keldon Johnson"
     ]
    }
@@ -105,11 +113,13 @@
    "tip": "2026-12-21T20:00:00-05:00",
    "out": {
     "away": [
+     "Dillon Brooks",
      "Collin Gillespie"
     ],
     "home": [
      "Joan Beringer",
-     "Terrence Shannon Jr."
+     "Terrence Shannon Jr.",
+     "Bones Hyland"
     ]
    }
   },
@@ -141,27 +151,9 @@
    }
   }
  ],
- "median_winning_pra": 64.0,
- "tie_rate": 0.062,
+ "median_winning_pra": 62.0,
+ "tie_rate": 0.064,
  "players": [
-  {
-   "game_id": "401910166",
-   "athlete_id": 5104157,
-   "name": "Victor Wembanyama",
-   "team": "SA",
-   "opp": "MIL",
-   "tip": "2026-12-21T20:00:00-05:00",
-   "proj": 49.2,
-   "pts": 32.8,
-   "reb": 13.0,
-   "ast": 3.4,
-   "avg": 47.4,
-   "out_team": [
-    "De'Aaron Fox",
-    "Keldon Johnson"
-   ],
-   "chance": 0.1965
-  },
   {
    "game_id": "401910168",
    "athlete_id": 3112335,
@@ -178,7 +170,7 @@
     "Aaron Gordon",
     "Trevon Brazile"
    ],
-   "chance": 0.1712
+   "chance": 0.1944
   },
   {
    "game_id": "401910163",
@@ -193,7 +185,7 @@
    "ast": 5.7,
    "avg": 45.8,
    "out_team": [],
-   "chance": 0.1487
+   "chance": 0.1687
   },
   {
    "game_id": "401910167",
@@ -208,7 +200,7 @@
    "ast": 7.2,
    "avg": 50.9,
    "out_team": [],
-   "chance": 0.1227
+   "chance": 0.1392
   },
   {
    "game_id": "401910160",
@@ -228,7 +220,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.0963
+   "chance": 0.1136
   },
   {
    "game_id": "401910162",
@@ -245,7 +237,7 @@
    "out_team": [
     "Damian Lillard"
    ],
-   "chance": 0.0403
+   "chance": 0.0492
   },
   {
    "game_id": "401910168",
@@ -263,7 +255,27 @@
     "Aaron Gordon",
     "Trevon Brazile"
    ],
-   "chance": 0.0355
+   "chance": 0.0426
+  },
+  {
+   "game_id": "401910166",
+   "athlete_id": 4845367,
+   "name": "Stephon Castle",
+   "team": "SA",
+   "opp": "MIL",
+   "tip": "2026-12-21T20:00:00-05:00",
+   "proj": 36.9,
+   "pts": 21.8,
+   "reb": 6.4,
+   "ast": 8.7,
+   "avg": 29.8,
+   "out_team": [
+    "Victor Wembanyama",
+    "De'Aaron Fox",
+    "Devin Vassell",
+    "Keldon Johnson"
+   ],
+   "chance": 0.0318
   },
   {
    "game_id": "401910164",
@@ -272,30 +284,33 @@
    "team": "PHX",
    "opp": "MIN",
    "tip": "2026-12-21T20:00:00-05:00",
-   "proj": 34.9,
-   "pts": 26.3,
-   "reb": 3.3,
-   "ast": 5.3,
+   "proj": 36.4,
+   "pts": 27.4,
+   "reb": 3.5,
+   "ast": 5.5,
    "avg": 34.0,
    "out_team": [
+    "Dillon Brooks",
     "Collin Gillespie"
    ],
-   "chance": 0.0169
+   "chance": 0.0286
   },
   {
-   "game_id": "401910160",
-   "athlete_id": 3908809,
-   "name": "Donovan Mitchell",
-   "team": "CLE",
-   "opp": "NY",
-   "tip": "2026-12-21T19:00:00-05:00",
-   "proj": 34.5,
-   "pts": 25.2,
-   "reb": 4.1,
-   "ast": 5.2,
-   "avg": 34.8,
-   "out_team": [],
-   "chance": 0.0156
+   "game_id": "401910162",
+   "athlete_id": 3064514,
+   "name": "Julius Randle",
+   "team": "BKN",
+   "opp": "POR",
+   "tip": "2026-12-21T19:30:00-05:00",
+   "proj": 35.2,
+   "pts": 23.7,
+   "reb": 6.8,
+   "ast": 4.7,
+   "avg": 33.4,
+   "out_team": [
+    "Mikel Brown Jr."
+   ],
+   "chance": 0.0217
   },
   {
    "game_id": "401910167",
@@ -310,7 +325,7 @@
    "ast": 5.3,
    "avg": 35.2,
    "out_team": [],
-   "chance": 0.0154
+   "chance": 0.0188
   }
  ],
  "record": {
