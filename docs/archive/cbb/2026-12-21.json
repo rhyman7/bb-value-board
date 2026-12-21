@@ -14,11 +14,11 @@
    "model_win_prob": null,
    "win_prob_from": null,
    "projection": 1.0,
-   "mkt_spread": 2.5,
+   "mkt_spread": 1.5,
    "mkt_total": 144.5,
-   "mkt_ml_home": -141.0,
-   "mkt_ml_away": 117.0,
-   "frozenAt": "2026-12-21T10:07-05:00",
+   "mkt_ml_home": -129.0,
+   "mkt_ml_away": 107.0,
+   "frozenAt": "2026-12-21T10:37-05:00",
    "frozenBy": "pretip",
    "builtAt": "2026-12-21T14:19:45+00:00"
   },
@@ -39,7 +39,7 @@
    "mkt_total": 151.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
-   "frozenAt": "2026-12-21T10:07-05:00",
+   "frozenAt": "2026-12-21T10:37-05:00",
    "frozenBy": "pretip",
    "builtAt": "2026-12-21T14:19:45+00:00"
   },
@@ -57,11 +57,11 @@
    "win_prob_from": null,
    "projection": -4.2,
    "mkt_spread": -6.5,
-   "mkt_total": 127.5,
+   "mkt_total": 128.5,
    "mkt_ml_home": 232.0,
    "mkt_ml_away": -287.0,
-   "frozenAt": "2026-12-21T09:21-05:00",
-   "frozenBy": "build",
+   "frozenAt": "2026-12-21T10:37-05:00",
+   "frozenBy": "pretip",
    "builtAt": "2026-12-21T14:19:45+00:00"
   },
   "401928392": {
@@ -81,8 +81,8 @@
    "mkt_total": 137.5,
    "mkt_ml_home": 151.0,
    "mkt_ml_away": -183.0,
-   "frozenAt": "2026-12-21T09:21-05:00",
-   "frozenBy": "build",
+   "frozenAt": "2026-12-21T10:37-05:00",
+   "frozenBy": "pretip",
    "builtAt": "2026-12-21T14:19:45+00:00"
   },
   "401920814": {
@@ -99,11 +99,11 @@
    "win_prob_from": null,
    "projection": 29.7,
    "mkt_spread": 32.5,
-   "mkt_total": 179.5,
+   "mkt_total": 181.5,
    "mkt_ml_home": -9900.0,
    "mkt_ml_away": 3000.0,
-   "frozenAt": "2026-12-21T09:21-05:00",
-   "frozenBy": "build",
+   "frozenAt": "2026-12-21T10:37-05:00",
+   "frozenBy": "pretip",
    "builtAt": "2026-12-21T14:19:45+00:00"
   },
   "401919791": {
@@ -120,11 +120,11 @@
    "win_prob_from": null,
    "projection": 25.4,
    "mkt_spread": 27.5,
-   "mkt_total": 146.5,
+   "mkt_total": 147.5,
    "mkt_ml_home": -10000.0,
-   "mkt_ml_away": 4000.0,
-   "frozenAt": "2026-12-21T09:21-05:00",
-   "frozenBy": "build",
+   "mkt_ml_away": 3200.0,
+   "frozenAt": "2026-12-21T10:37-05:00",
+   "frozenBy": "pretip",
    "builtAt": "2026-12-21T14:19:45+00:00"
   },
   "401911343": {
