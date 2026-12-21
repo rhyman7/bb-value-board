@@ -1,323 +1,323 @@
 {
- "generatedAt": "2026-12-14",
+ "generatedAt": "2026-12-21",
  "season": 2027,
  "nba": {
-  "games": 160,
+  "games": 215,
   "side": {
-   "games": 160,
+   "games": 215,
    "mae": {
-    "model_at_open": 10.58,
-    "open": 10.38,
-    "close": 10.28
+    "model_at_open": 10.35,
+    "open": 10.19,
+    "close": 10.16
    },
    "by_gap": {
     "0+": {
      "record_at_open": {
-      "w": 84,
-      "l": 75,
+      "w": 113,
+      "l": 100,
       "p": 0,
-      "pct": 52.8,
-      "roi": 0.9,
-      "se": 4.0
+      "pct": 53.1,
+      "roi": 1.3,
+      "se": 3.4
      },
-     "line_moved_toward_model_pct": 56.1,
+     "line_moved_toward_model_pct": 58.7,
      "avg_move_toward_model": 0.18
     },
     "2+": {
      "record_at_open": {
-      "w": 35,
-      "l": 36,
+      "w": 46,
+      "l": 44,
       "p": 0,
-      "pct": 49.3,
-      "roi": -5.9,
-      "se": 5.9
+      "pct": 51.1,
+      "roi": -2.4,
+      "se": 5.3
      },
-     "line_moved_toward_model_pct": 61.1,
-     "avg_move_toward_model": 0.24
+     "line_moved_toward_model_pct": 62.0,
+     "avg_move_toward_model": 0.2
     },
     "3+": {
      "record_at_open": {
-      "w": 18,
-      "l": 22,
+      "w": 22,
+      "l": 27,
       "p": 0,
-      "pct": 45.0,
-      "roi": -14.1,
-      "se": 7.9
+      "pct": 44.9,
+      "roi": -14.3,
+      "se": 7.1
      },
-     "line_moved_toward_model_pct": 63.6,
-     "avg_move_toward_model": 0.3
+     "line_moved_toward_model_pct": 65.5,
+     "avg_move_toward_model": 0.29
     },
     "4+": {
      "record_at_open": {
-      "w": 11,
-      "l": 9,
+      "w": 13,
+      "l": 12,
       "p": 0,
-      "pct": 55.0,
-      "roi": 5.0,
-      "se": 11.2
+      "pct": 52.0,
+      "roi": -0.7,
+      "se": 10.0
      },
-     "line_moved_toward_model_pct": 60.0,
-     "avg_move_toward_model": 0.15
+     "line_moved_toward_model_pct": 71.4,
+     "avg_move_toward_model": 0.32
     },
     "6+": {
      "record_at_open": {
-      "w": 2,
+      "w": 3,
       "l": 3,
       "p": 0,
-      "pct": 40.0,
-      "roi": -23.6,
-      "se": 22.4
+      "pct": 50.0,
+      "roi": -4.5,
+      "se": 20.4
      },
      "line_moved_toward_model_pct": 100.0,
-     "avg_move_toward_model": 0.2
+     "avg_move_toward_model": 0.33
     }
    }
   },
   "total": {
-   "games": 160,
+   "games": 215,
    "mae": {
-    "model_at_open": 16.12,
-    "open": 14.61,
-    "close": 14.41
+    "model_at_open": 15.23,
+    "open": 14.19,
+    "close": 13.95
    },
    "by_gap": {
     "0+": {
      "record_at_open": {
-      "w": 75,
-      "l": 85,
+      "w": 107,
+      "l": 108,
       "p": 0,
-      "pct": 46.9,
-      "roi": -10.5,
-      "se": 4.0
+      "pct": 49.8,
+      "roi": -5.0,
+      "se": 3.4
      },
-     "line_moved_toward_model_pct": 38.9,
-     "avg_move_toward_model": -0.26
+     "line_moved_toward_model_pct": 41.3,
+     "avg_move_toward_model": -0.16
     },
     "3+": {
      "record_at_open": {
-      "w": 60,
-      "l": 68,
+      "w": 80,
+      "l": 83,
       "p": 0,
-      "pct": 46.9,
-      "roi": -10.5,
-      "se": 4.4
+      "pct": 49.1,
+      "roi": -6.3,
+      "se": 3.9
      },
-     "line_moved_toward_model_pct": 39.3,
-     "avg_move_toward_model": -0.27
+     "line_moved_toward_model_pct": 37.8,
+     "avg_move_toward_model": -0.26
     },
     "5+": {
      "record_at_open": {
-      "w": 42,
-      "l": 50,
+      "w": 53,
+      "l": 62,
       "p": 0,
-      "pct": 45.7,
-      "roi": -12.8,
-      "se": 5.2
+      "pct": 46.1,
+      "roi": -12.0,
+      "se": 4.7
      },
-     "line_moved_toward_model_pct": 43.5,
-     "avg_move_toward_model": -0.07
+     "line_moved_toward_model_pct": 42.1,
+     "avg_move_toward_model": -0.08
     },
     "7+": {
      "record_at_open": {
-      "w": 23,
-      "l": 31,
+      "w": 29,
+      "l": 36,
       "p": 0,
-      "pct": 42.6,
-      "roi": -18.7,
-      "se": 6.8
+      "pct": 44.6,
+      "roi": -14.8,
+      "se": 6.2
      },
-     "line_moved_toward_model_pct": 44.1,
-     "avg_move_toward_model": -0.02
+     "line_moved_toward_model_pct": 42.5,
+     "avg_move_toward_model": -0.05
     }
    }
   },
   "moneyline": {
-   "games": 160,
+   "games": 215,
    "by_edge": {
     "0%+": {
-     "bets": 160,
-     "won": 75,
-     "roi_pct": -16.4,
-     "roi_se": 8.2
+     "bets": 215,
+     "won": 105,
+     "roi_pct": -12.3,
+     "roi_se": 7.0
     },
     "2%+": {
-     "bets": 125,
-     "won": 58,
-     "roi_pct": -19.0,
-     "roi_se": 9.0
+     "bets": 161,
+     "won": 79,
+     "roi_pct": -14.4,
+     "roi_se": 7.8
     },
     "4%+": {
-     "bets": 91,
-     "won": 43,
-     "roi_pct": -13.9,
-     "roi_se": 11.0
+     "bets": 113,
+     "won": 55,
+     "roi_pct": -12.2,
+     "roi_se": 9.7
     },
     "6%+": {
-     "bets": 64,
-     "won": 28,
-     "roi_pct": -18.5,
-     "roi_se": 13.5
+     "bets": 75,
+     "won": 35,
+     "roi_pct": -13.1,
+     "roi_se": 12.4
     }
    }
   },
-  "note": "only 160 finished games with a logged line; too early to read (wait for 300+)"
+  "note": "only 215 finished games with a logged line; too early to read (wait for 300+)"
  },
  "cbb": {
-  "games": 1113,
+  "games": 1365,
   "side": {
-   "games": 1111,
+   "games": 1363,
    "mae": {
-    "model_at_open": 9.78,
-    "open": 9.44,
-    "close": 9.33
+    "model_at_open": 9.97,
+    "open": 9.65,
+    "close": 9.55
    },
    "by_gap": {
     "0+": {
      "record_at_open": {
-      "w": 535,
-      "l": 559,
+      "w": 666,
+      "l": 677,
       "p": 0,
-      "pct": 48.9,
-      "roi": -6.6,
-      "se": 1.5
+      "pct": 49.6,
+      "roi": -5.3,
+      "se": 1.4
      },
-     "line_moved_toward_model_pct": 57.1,
-     "avg_move_toward_model": 0.17
+     "line_moved_toward_model_pct": 57.0,
+     "avg_move_toward_model": 0.16
     },
     "2+": {
      "record_at_open": {
-      "w": 251,
-      "l": 258,
+      "w": 301,
+      "l": 317,
       "p": 0,
-      "pct": 49.3,
-      "roi": -5.9,
-      "se": 2.2
+      "pct": 48.7,
+      "roi": -7.0,
+      "se": 2.0
      },
-     "line_moved_toward_model_pct": 60.6,
-     "avg_move_toward_model": 0.27
+     "line_moved_toward_model_pct": 61.3,
+     "avg_move_toward_model": 0.29
     },
     "3+": {
      "record_at_open": {
-      "w": 134,
-      "l": 155,
+      "w": 156,
+      "l": 191,
       "p": 0,
-      "pct": 46.4,
-      "roi": -11.5,
-      "se": 2.9
+      "pct": 45.0,
+      "roi": -14.2,
+      "se": 2.7
      },
-     "line_moved_toward_model_pct": 58.3,
-     "avg_move_toward_model": 0.22
+     "line_moved_toward_model_pct": 58.5,
+     "avg_move_toward_model": 0.26
     },
     "4+": {
      "record_at_open": {
-      "w": 91,
-      "l": 94,
+      "w": 100,
+      "l": 107,
       "p": 0,
-      "pct": 49.2,
-      "roi": -6.1,
-      "se": 3.7
+      "pct": 48.3,
+      "roi": -7.8,
+      "se": 3.5
      },
-     "line_moved_toward_model_pct": 61.5,
-     "avg_move_toward_model": 0.3
+     "line_moved_toward_model_pct": 61.7,
+     "avg_move_toward_model": 0.34
     },
     "6+": {
      "record_at_open": {
-      "w": 25,
-      "l": 25,
+      "w": 28,
+      "l": 26,
       "p": 0,
-      "pct": 50.0,
-      "roi": -4.5,
-      "se": 7.1
+      "pct": 51.9,
+      "roi": -1.0,
+      "se": 6.8
      },
-     "line_moved_toward_model_pct": 65.5,
-     "avg_move_toward_model": 0.36
+     "line_moved_toward_model_pct": 63.6,
+     "avg_move_toward_model": 0.41
     }
    }
   },
   "total": {
-   "games": 1112,
+   "games": 1364,
    "mae": {
-    "model_at_open": 13.9,
-    "open": 13.19,
-    "close": 13.13
+    "model_at_open": 13.87,
+    "open": 13.32,
+    "close": 13.23
    },
    "by_gap": {
     "0+": {
      "record_at_open": {
-      "w": 523,
-      "l": 579,
+      "w": 663,
+      "l": 690,
       "p": 0,
-      "pct": 47.5,
-      "roi": -9.4,
-      "se": 1.5
-     },
-     "line_moved_toward_model_pct": 53.6,
-     "avg_move_toward_model": 0.07
-    },
-    "3+": {
-     "record_at_open": {
-      "w": 289,
-      "l": 300,
-      "p": 0,
-      "pct": 49.1,
-      "roi": -6.3,
-      "se": 2.1
-     },
-     "line_moved_toward_model_pct": 55.6,
-     "avg_move_toward_model": 0.13
-    },
-    "5+": {
-     "record_at_open": {
-      "w": 154,
-      "l": 172,
-      "p": 0,
-      "pct": 47.2,
-      "roi": -9.8,
-      "se": 2.8
+      "pct": 49.0,
+      "roi": -6.5,
+      "se": 1.4
      },
      "line_moved_toward_model_pct": 54.0,
      "avg_move_toward_model": 0.1
     },
+    "3+": {
+     "record_at_open": {
+      "w": 350,
+      "l": 349,
+      "p": 0,
+      "pct": 50.1,
+      "roi": -4.4,
+      "se": 1.9
+     },
+     "line_moved_toward_model_pct": 57.0,
+     "avg_move_toward_model": 0.17
+    },
+    "5+": {
+     "record_at_open": {
+      "w": 189,
+      "l": 190,
+      "p": 0,
+      "pct": 49.9,
+      "roi": -4.8,
+      "se": 2.6
+     },
+     "line_moved_toward_model_pct": 58.1,
+     "avg_move_toward_model": 0.19
+    },
     "7+": {
      "record_at_open": {
-      "w": 83,
-      "l": 80,
+      "w": 93,
+      "l": 85,
       "p": 0,
-      "pct": 50.9,
-      "roi": -2.8,
-      "se": 3.9
+      "pct": 52.2,
+      "roi": -0.3,
+      "se": 3.7
      },
-     "line_moved_toward_model_pct": 58.5,
-     "avg_move_toward_model": 0.15
+     "line_moved_toward_model_pct": 60.0,
+     "avg_move_toward_model": 0.21
     }
    }
   },
   "moneyline": {
-   "games": 974,
+   "games": 1200,
    "by_edge": {
     "0%+": {
-     "bets": 974,
-     "won": 441,
-     "roi_pct": -12.0,
+     "bets": 1200,
+     "won": 540,
+     "roi_pct": -11.4,
      "roi_se": 4.2
     },
     "2%+": {
-     "bets": 716,
-     "won": 331,
-     "roi_pct": -11.1,
-     "roi_se": 4.6
+     "bets": 861,
+     "won": 393,
+     "roi_pct": -9.2,
+     "roi_se": 4.8
     },
     "4%+": {
-     "bets": 535,
-     "won": 248,
-     "roi_pct": -9.4,
-     "roi_se": 5.4
+     "bets": 632,
+     "won": 288,
+     "roi_pct": -9.7,
+     "roi_se": 4.9
     },
     "6%+": {
-     "bets": 371,
-     "won": 177,
-     "roi_pct": -7.9,
-     "roi_se": 5.8
+     "bets": 437,
+     "won": 203,
+     "roi_pct": -8.7,
+     "roi_se": 5.5
     }
    }
   }
