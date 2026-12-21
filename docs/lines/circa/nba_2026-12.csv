@@ -10791,3 +10791,36 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-21 15:37,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,pinnacle,h2h,home,,313,2026-12-21T15:37:00Z
 2026-12-21 15:37,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,pinnacle,spreads,away,-9.5,-109,2026-12-21T15:37:00Z
 2026-12-21 15:37,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,pinnacle,spreads,home,9.5,-101,2026-12-21T15:37:00Z
+2026-12-21 16:07,nba,f8ea204f50d5bb3fef7bea4eed6acd37,2026-12-22T00:10:00Z,Cleveland Cavaliers,New York Knicks,pinnacle,h2h,home,,-114,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,f8ea204f50d5bb3fef7bea4eed6acd37,2026-12-22T00:10:00Z,Cleveland Cavaliers,New York Knicks,pinnacle,h2h,away,,103,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,f8ea204f50d5bb3fef7bea4eed6acd37,2026-12-22T00:10:00Z,Cleveland Cavaliers,New York Knicks,pinnacle,spreads,home,-1.5,-105,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,f8ea204f50d5bb3fef7bea4eed6acd37,2026-12-22T00:10:00Z,Cleveland Cavaliers,New York Knicks,pinnacle,spreads,away,1.5,-105,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,f8ea204f50d5bb3fef7bea4eed6acd37,2026-12-22T00:10:00Z,Cleveland Cavaliers,New York Knicks,pinnacle,totals,under,220.0,-113,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,cb8922b3ac0e004b0dbf29e5bf98509e,2026-12-22T00:10:00Z,Orlando Magic,Sacramento Kings,circasports,spreads,home,-12.0,-115,2026-12-21T16:06:00Z
+2026-12-21 16:07,nba,cb8922b3ac0e004b0dbf29e5bf98509e,2026-12-22T00:10:00Z,Orlando Magic,Sacramento Kings,circasports,spreads,away,12.0,-105,2026-12-21T16:06:00Z
+2026-12-21 16:07,nba,cb8922b3ac0e004b0dbf29e5bf98509e,2026-12-22T00:10:00Z,Orlando Magic,Sacramento Kings,pinnacle,h2h,home,,-461,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,cb8922b3ac0e004b0dbf29e5bf98509e,2026-12-22T00:10:00Z,Orlando Magic,Sacramento Kings,pinnacle,h2h,away,,377,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,ed4c5282f50add2243a234ceedcd6f90,2026-12-22T01:10:00Z,San Antonio Spurs,Milwaukee Bucks,circasports,h2h,away,,650,2026-12-21T16:06:00Z
+2026-12-21 16:07,nba,ed4c5282f50add2243a234ceedcd6f90,2026-12-22T01:10:00Z,San Antonio Spurs,Milwaukee Bucks,circasports,h2h,home,,-950,2026-12-21T16:06:00Z
+2026-12-21 16:07,nba,ed4c5282f50add2243a234ceedcd6f90,2026-12-22T01:10:00Z,San Antonio Spurs,Milwaukee Bucks,circasports,spreads,away,15.5,-110,2026-12-21T16:06:00Z
+2026-12-21 16:07,nba,ed4c5282f50add2243a234ceedcd6f90,2026-12-22T01:10:00Z,San Antonio Spurs,Milwaukee Bucks,circasports,spreads,home,-15.5,-110,2026-12-21T16:06:00Z
+2026-12-21 16:07,nba,ed4c5282f50add2243a234ceedcd6f90,2026-12-22T01:10:00Z,San Antonio Spurs,Milwaukee Bucks,pinnacle,h2h,away,,672,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,ed4c5282f50add2243a234ceedcd6f90,2026-12-22T01:10:00Z,San Antonio Spurs,Milwaukee Bucks,pinnacle,h2h,home,,-920,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,ed4c5282f50add2243a234ceedcd6f90,2026-12-22T01:10:00Z,San Antonio Spurs,Milwaukee Bucks,pinnacle,spreads,away,15.5,-102,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,ed4c5282f50add2243a234ceedcd6f90,2026-12-22T01:10:00Z,San Antonio Spurs,Milwaukee Bucks,pinnacle,spreads,home,-15.5,-108,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,f5a5219eab1cc44727004fe2bbc4ea22,2026-12-22T01:10:00Z,Minnesota Timberwolves,Phoenix Suns,pinnacle,h2h,home,,-305,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,f5a5219eab1cc44727004fe2bbc4ea22,2026-12-22T01:10:00Z,Minnesota Timberwolves,Phoenix Suns,pinnacle,h2h,away,,262,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,f5a5219eab1cc44727004fe2bbc4ea22,2026-12-22T01:10:00Z,Minnesota Timberwolves,Phoenix Suns,pinnacle,spreads,home,-8.5,-102,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,f5a5219eab1cc44727004fe2bbc4ea22,2026-12-22T01:10:00Z,Minnesota Timberwolves,Phoenix Suns,pinnacle,spreads,away,8.5,-108,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,f5a5219eab1cc44727004fe2bbc4ea22,2026-12-22T01:10:00Z,Minnesota Timberwolves,Phoenix Suns,pinnacle,totals,over,221.5,-110,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,f5a5219eab1cc44727004fe2bbc4ea22,2026-12-22T01:10:00Z,Minnesota Timberwolves,Phoenix Suns,pinnacle,totals,under,221.5,-102,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,circasports,h2h,away,,-400,2026-12-21T16:06:00Z
+2026-12-21 16:07,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,circasports,h2h,home,,325,2026-12-21T16:06:00Z
+2026-12-21 16:07,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,circasports,spreads,away,-9.5,-115,2026-12-21T16:06:00Z
+2026-12-21 16:07,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,circasports,spreads,home,9.5,-105,2026-12-21T16:06:00Z
+2026-12-21 16:07,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,pinnacle,h2h,away,,-396,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,pinnacle,h2h,home,,330,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,pinnacle,spreads,away,-10.0,-108,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,pinnacle,spreads,home,10.0,-102,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,pinnacle,totals,over,231.0,-102,2026-12-21T16:06:56Z
+2026-12-21 16:07,nba,9536629c7d2edf902f2dd7eac0729c35,2026-12-22T03:40:00Z,Los Angeles Clippers,Denver Nuggets,pinnacle,totals,under,231.0,-110,2026-12-21T16:06:56Z
