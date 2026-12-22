@@ -219,19 +219,6 @@
    "a_threes": 2.0
   },
   {
-   "name": "Kam Sanders",
-   "team": "AF",
-   "opp": "EKU",
-   "p_points": 18.0,
-   "a_points": 29.0,
-   "p_rebounds": 4.0,
-   "a_rebounds": 8.0,
-   "p_assists": 3.9,
-   "a_assists": 1.0,
-   "p_threes": 1.5,
-   "a_threes": 2.0
-  },
-  {
    "name": "Miles Sadler",
    "team": "WVU",
    "opp": "SCST",
@@ -243,6 +230,19 @@
    "a_assists": 7.0,
    "p_threes": 1.6,
    "a_threes": 0.0
+  },
+  {
+   "name": "Kam Sanders",
+   "team": "AF",
+   "opp": "EKU",
+   "p_points": 18.0,
+   "a_points": 29.0,
+   "p_rebounds": 4.0,
+   "a_rebounds": 8.0,
+   "p_assists": 3.9,
+   "a_assists": 1.0,
+   "p_threes": 1.5,
+   "a_threes": 2.0
   }
  ]
 }
