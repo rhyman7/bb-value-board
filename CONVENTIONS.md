@@ -69,6 +69,8 @@ is applied:
   request that switches it on moves the row to `applied` with `"kept": "rule"`; when it fails, the
   row is removed. (The football list also has `fitted`, for fitted values due a check; basketball
   has none.)
+  A change that passed its test but that Ryan holds back also sits in `waiting`, and its `basis` says so
+  (Dec 22, 2026: `cbb-market-ratings`, review item I21, off until after the Apr 2027 reads).
 - **Add a row in the same pull request that applies a provisional change or records a trade-off.**
   Remove or move it when the recheck decides it.
 - **The page (Dec 9, 2026):** `python scripts/whats_live.py` writes `docs/whats-live/index.html`
@@ -255,6 +257,12 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   play types. `apply` stays empty: the grade never enters the college projections unless a pre-set
   test for college says so. The page says "Never tested for college". A change to the NBA grade
   method changes college too; check both pages.
+
+- **College market-implied ratings are switched off (`cbbmodel/market.MARKET_RATINGS`, review item I21, Dec 22, 2026).**
+  They passed the pre-set test, but going live is Ryan's decision after the Apr 19, 2027 rechecks. Until then only
+  the shadow column builds them. `data/cbb_11am_lines.csv.gz` (each game's 11 AM consensus home margin, 2020-21 to
+  2025-26, made from `data/odds/`) is their fallback line; don't rebuild it with different matching. Before switching
+  on: add them to `cbbmodel/backtest.py`, so the weekly backtest grades the model the board runs.
 
 ## Injuries
 

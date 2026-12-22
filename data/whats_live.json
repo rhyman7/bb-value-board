@@ -9,7 +9,8 @@
       "claude/nba-matchup-grades-test-results-2026-11-30.md",
       "claude/nba-threes-attempts-opponent-test-results-2026-11-30.md",
       "claude/basketball-win-chance-scale-results-2026-12-03.md",
-      "claude/t5-nba-impact-today-results-2026-12-14.md"
+      "claude/t5-nba-impact-today-results-2026-12-14.md",
+      "claude/i21-cbb-market-ratings-results-2026-12-22.md"
     ]
   },
   "applied": [
@@ -260,6 +261,50 @@
       "docs": [
         "experiments/t5_impact_refit/run.py",
         "claude/t5-nba-impact-today-results-2026-12-14.md"
+      ]
+    },
+    {
+      "id": "cbb-market-ratings",
+      "status": "waiting",
+      "flip": {
+        "boards": [
+          "cbb"
+        ],
+        "edits": [
+          {
+            "file": "cbbmodel/market.py",
+            "find": "MARKET_RATINGS = False",
+            "to": "MARKET_RATINGS = True"
+          }
+        ],
+        "note": "Turns it on.",
+        "quiet": "it acts only on games where both teams have 5+ lined home-court games this season; a slate with none (November, or a day with no games) moves nothing."
+      },
+      "league": "College",
+      "area": "Game model",
+      "since": "2026-12-22",
+      "title": "Market-implied team ratings (each team's strength from earlier point spreads)",
+      "basis": "Passed its pre-set test, 12 of 12 (review item I21, Dec 22, 2026): average margin miss −0.018 ± 0.005 on tuning 2018-19, −0.027 ± 0.005 on 2020-23 and −0.015 ± 0.005 on 2024-26; squared miss, win-chance Brier and November-December miss better too. Not a trade-off: switched off by Ryan's choice (Dec 22, 2026) because the N1 timing read (Apr 13) and the Apr 19, 2027 rechecks score this season's live college model.",
+      "what": "Each team's strength solved from earlier home-court lines (ESPN's; 120-day half-life, last season's lines at half weight), fed to all three formulas once both teams have 5+ lined home-court games this season. Moves the model's own margin and win chance; not the line shown, the totals or the player projections.",
+      "settings": [
+        {
+          "label": "market.MARKET_RATINGS",
+          "file": "cbbmodel/market.py",
+          "regex": "^MARKET_RATINGS = (True|False)"
+        }
+      ],
+      "off": "market.MARKET_RATINGS = False (as now); True turns it on.",
+      "unseen": "The rest of the 2026-27 college season: games tipping after the first shadow run that logs this column (2018-26 were used to decide it; 2026-27 through Dec 22 was looked at).",
+      "rule": "Judged at the Apr 19, 2027 recheck on the shadow column against live, all games (last build before tip), standard errors paired and clustered by date. It passes only if better on average margin miss, squared margin miss and the model's own win-chance Brier, the average miss by at least 1 paired SE; under about 100 scored games it waits another season. A pass doesn't switch it on by itself: Ryan decides, with a before-and-after of the board.",
+      "code": [
+        "cbbmodel/market.py",
+        "cbbmodel/pipeline.py",
+        "cbbmodel/blend.py"
+      ],
+      "docs": [
+        "README.md: College: market-implied team ratings",
+        "experiments/cbb_market_ratings_test.py",
+        "claude/i21-cbb-market-ratings-results-2026-12-22.md"
       ]
     }
   ]

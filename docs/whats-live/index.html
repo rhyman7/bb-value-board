@@ -172,7 +172,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
 <section aria-label="Summary">
   <div class="tiles">
     <div class="tile"><span class="label">Provisional changes live</span><span class="value">7</span><span class="sub">3 NBA · 4 college</span></div>
-    <div class="tile"><span class="label">Trade-offs waiting</span><span class="value">1</span><span class="sub">switched off; shadow column until the recheck</span></div>
+    <div class="tile"><span class="label">Trade-offs waiting</span><span class="value">2</span><span class="sub">switched off; shadow column until the recheck</span></div>
     <div class="tile"><span class="label">Rechecked</span><span class="value">Apr 19</span><span class="sub">2027, after the NBA regular season</span></div>
   </div>
 </section>
@@ -257,7 +257,9 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   <p class="note">Since Dec 3, 2026 a trade-off (a mixed, flat or under-1-SE result, or a piece split out after the results) is recorded here instead of going live. Its setting stays off; at each board build the shadow log records the board's number with it on. It goes live only if its recheck on games it never saw passes the keep rule.</p>
   <div class="scroll"><table class="m-cards"><thead><tr><th></th><th>Change</th><th>Value now</th><th>Why it waits</th><th>What decides it</th></tr></thead><tbody><tr id="nba-impact-refit-daily"><td class="l"><span class="chip nba">NBA</span></td>
 <td class="l t"><strong>Impact ratings refitted every game day</strong><br><small>Waiting since Dec 14, 2026</small></td><td class="l"><dl class="set"><div><dt>impact.REFIT_EVERY_DAY</dt><dd>False</dd><dd class="where">nbamodel/impact.py</dd></div></dl></td>
-<td class="w">Trade-off (plan T5, Dec 14, 2026): holdout 2021-26 better on every measure (margin MAE −0.020 ± 0.010, Brier −0.00047 ± 0.00029, RMSE −0.010 ± 0.010), tuning 2017-20 worse (Brier +0.00043 ± 0.00033, RMSE +0.009 ± 0.012, MAE +0.006 ± 0.011). experiments/t5_impact_refit/</td><td class="w">Goes live only if it passes the keep rule on the full 2026-27 season, judged on the shadow column against live: better on margin RMSE, margin MAE and the model&#x27;s own win-chance Brier, MAE by at least 1 paired SE (clustered by game day); under about 100 scored games it waits another season.</td></tr></tbody></table></div>
+<td class="w">Trade-off (plan T5, Dec 14, 2026): holdout 2021-26 better on every measure (margin MAE −0.020 ± 0.010, Brier −0.00047 ± 0.00029, RMSE −0.010 ± 0.010), tuning 2017-20 worse (Brier +0.00043 ± 0.00033, RMSE +0.009 ± 0.012, MAE +0.006 ± 0.011). experiments/t5_impact_refit/</td><td class="w">Goes live only if it passes the keep rule on the full 2026-27 season, judged on the shadow column against live: better on margin RMSE, margin MAE and the model&#x27;s own win-chance Brier, MAE by at least 1 paired SE (clustered by game day); under about 100 scored games it waits another season.</td></tr><tr id="cbb-market-ratings"><td class="l"><span class="chip college">College</span></td>
+<td class="l t"><strong>Market-implied team ratings (each team&#x27;s strength from earlier point spreads)</strong><br><small>Waiting since Dec 22, 2026</small></td><td class="l"><dl class="set"><div><dt>market.MARKET_RATINGS</dt><dd>False</dd><dd class="where">cbbmodel/market.py</dd></div></dl></td>
+<td class="w">Passed its pre-set test, 12 of 12 (review item I21, Dec 22, 2026): average margin miss −0.018 ± 0.005 on tuning 2018-19, −0.027 ± 0.005 on 2020-23 and −0.015 ± 0.005 on 2024-26; squared miss, win-chance Brier and November-December miss better too. Not a trade-off: switched off by Ryan&#x27;s choice (Dec 22, 2026) because the N1 timing read (Apr 13) and the Apr 19, 2027 rechecks score this season&#x27;s live college model.</td><td class="w">Judged at the Apr 19, 2027 recheck on the shadow column against live, all games (last build before tip), standard errors paired and clustered by date. It passes only if better on average margin miss, squared margin miss and the model&#x27;s own win-chance Brier, the average miss by at least 1 paired SE; under about 100 scored games it waits another season. A pass doesn&#x27;t switch it on by itself: Ryan decides, with a before-and-after of the board.</td></tr></tbody></table></div>
 </section>
 <script>
   // +EDGE look, screen only: the league filter over the cards.
@@ -272,7 +274,7 @@ footer.page { font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
   })();
 </script>
 <footer class="page">
-  <p>Built by <code>scripts/whats_live.py</code> from <code>data/whats_live.json</code>. Tests that were not kept, leads and forward-only records are not here: they are in the README and the test results (claude/nba-matchup-grades-test-results-2026-11-30.md, claude/nba-threes-attempts-opponent-test-results-2026-11-30.md, claude/basketball-win-chance-scale-results-2026-12-03.md, claude/t5-nba-impact-today-results-2026-12-14.md).</p>
+  <p>Built by <code>scripts/whats_live.py</code> from <code>data/whats_live.json</code>. Tests that were not kept, leads and forward-only records are not here: they are in the README and the test results (claude/nba-matchup-grades-test-results-2026-11-30.md, claude/nba-threes-attempts-opponent-test-results-2026-11-30.md, claude/basketball-win-chance-scale-results-2026-12-03.md, claude/t5-nba-impact-today-results-2026-12-14.md, claude/i21-cbb-market-ratings-results-2026-12-22.md).</p>
   <p>For information only. Nothing on this page is a bet.</p>
 </footer>
 </div>

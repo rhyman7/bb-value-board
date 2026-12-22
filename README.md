@@ -651,8 +651,9 @@ weight, fed to all three formulas). Candidate minus current, all Division I game
 | 2026-27 to date (reported) | 2,149 | −0.006 ± 0.019 | −0.36 ± 0.46 | +0.00005 ± 0.00057 | same games |
 
 The gain is real but small (8.986 to 8.959 on 2020-23), and it is not an edge: the model still misses by more than the
-line, and its record 3+ points off the line stays at 50.6-51.6%. Nothing on the board has changed. Going live needs
-Ryan's go-ahead.
+line, and its record 3+ points off the line stays at 50.6-51.6%. Ryan chose to log it first (Dec 22, 2026): the code is
+`cbbmodel/market.py`, switched off (`MARKET_RATINGS = False`), with the shadow column `cbb-market-ratings`. The decision
+to go live comes after the Apr 19, 2027 rechecks.
 
 ### NBA totals running high (Dec 5, 2026, fix E7): not kept (`experiments/nba_totals_level_test.py`)
 

@@ -23,7 +23,7 @@ import pandas as pd
 from nbamodel import archive, gamepage, guard, lines as line_log, players
 from nbamodel.ratings import rating_projection
 
-from . import availability, backtest, blend, data, lineup, players as cbb_players, ratings, roster, spots
+from . import availability, backtest, blend, data, lineup, market, players as cbb_players, ratings, roster, spots
 
 ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent.parent
@@ -116,6 +116,8 @@ def run():
     # two more formulas averaged with the ratings model (blend.py), fitted on earlier seasons
     hist, bstate = blend.history(rated, backtest.FIRST_RATED, season)
     bmodels = blend.fit(hist[hist.season < season])
+    # market-implied team ratings: built only when switched on (cbbmodel/market.py; whats_live cbb-market-ratings)
+    mkt = market.Live(g_done, rated, hist, season, today, line_log.last_lines("cbb")) if market.MARKET_RATINGS else None
 
     sched = data.schedule(season, refresh=False)
     d1 = data.division_one(sched)
@@ -159,14 +161,17 @@ def run():
             "lineup_diff": lin[hid] - lin[aid] if hid in lin and aid in lin else np.nan,
         }])
         row = backtest.predict(backtest.add_features(rating_projection(row)), coef)
-        row = blend.predict(blend.today(row.assign(home_id=hid, away_id=aid), bstate, season), bmodels).iloc[0]
+        inputs = blend.today(row.assign(home_id=hid, away_id=aid), bstate, season)
+        with_mk = mkt.predict(inputs, hid, aid) if mkt else None
+        used = mkt.coef if with_mk is not None else coef
+        row = (blend.predict(inputs, bmodels) if with_mk is None else with_mk).iloc[0]
         m = float(row.m_margin)
         fade = float(np.clip(1 - n_this / backtest.EARLY_GAMES, 0, 1))
-        cm = {k: v for k, v in coef.items() if k != "r_early"}
-        cm["r_margin"] = coef["r_margin"] + coef.get("r_early", 0.0) * fade
+        cm = {k: v for k, v in used.items() if k != "r_early"}
+        cm["r_margin"] = used["r_margin"] + used.get("r_early", 0.0) * fade
         build = gamepage.build(row, {"margin": cm, "total": {"const": 0.0, "r_total": 1.0}},
                                x.home_abbreviation, x.away_abbreviation,
-                               {"h": miss_detail.get(hid, []), "a": miss_detail.get(aid, [])}, False)
+                               {"h": miss_detail.get(hid, []), "a": miss_detail.get(aid, [])}, with_mk is not None)
         if abs(m - float(row.m_ratings)) >= 0.005:
             build["margin"].append(gamepage._piece("Averaged with two other formulas (four factors, Elo, recent form)",
                                                    m - float(row.m_ratings), "blend"))
