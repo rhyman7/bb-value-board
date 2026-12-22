@@ -41,10 +41,11 @@ def history(rated, first_season, last_season):
     return g, {"form": F.current_form(tg), "elo": ratings, "elo_season": last}
 
 
-def fit(train):
-    """The two extra formulas, fitted on games with every input."""
-    t = train.dropna(subset=COLS + ["margin"])
-    X, y = t[COLS].to_numpy(float), t.margin.to_numpy(float)
+def fit(train, cols=None):
+    """The two extra formulas, fitted on games with every input (`cols`: COLS unless given)."""
+    cols = cols or COLS
+    t = train.dropna(subset=cols + ["margin"])
+    X, y = t[cols].to_numpy(float), t.margin.to_numpy(float)
     lin = F.ridge(X, y, LAM)
     trees = F.gbm().fit(X, y)
     return lin, trees
@@ -67,14 +68,15 @@ def today(rows: pd.DataFrame, state, season):
     return g
 
 
-def predict(g, models):
+def predict(g, models, cols=None):
     """The average of the ratings model (m_margin) and the two extra formulas; m_margin alone where
     an input is missing. Adds m_ratings (the ratings model alone) and m_margin (the blend)."""
     lin, trees = models
+    cols = cols or COLS
     g = g.copy()
     g["m_ratings"] = g.m_margin
-    ok = g[COLS].notna().all(axis=1).to_numpy()
+    ok = g[cols].notna().all(axis=1).to_numpy()
     if ok.any():
-        X = g.loc[ok, COLS].to_numpy(float)
+        X = g.loc[ok, cols].to_numpy(float)
         g.loc[ok, "m_margin"] = (g.loc[ok, "m_ratings"].to_numpy() + lin(X) + trees.predict(X)) / 3
     return g
