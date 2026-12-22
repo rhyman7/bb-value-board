@@ -429,15 +429,19 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 
 - `win_prob` is what a card shows and follows the card's projection (`pipeline.win_fields`). `model_win_prob` is
   the raw model's chance. `win_prob_from` says which one `win_prob` is (`market`, `blend`, `model`).
-- Anything labelled as the model's (a Model column, "Model's fair price", the line log's `model_win_prob`, the
+- Anything labelled as the model's (the small "Model 61%" on a card, a Model column, the line log's `model_win_prob`, the
   opener record) reads `model_win_prob`, never `win_prob`.
 - A page that shows `win_prob` says where it comes from when `win_prob_from` is not `model`.
-- On the NBA board (fix H21, Dec 14, 2026; review finding bb F-08) each game card says where its win chances
-  come from ("Win chances: from the market spread" / "…a blend…" / "the model's (no market line yet)"),
-  on screen (`board-edge.js` `winFrom`) and in print (`board.js` `WIN_FROM`), whenever the card is not the
-  model's or the day mixes sources; the legend then reads "Each card says where its win chances come from".
-  No page text says the win probabilities are all the model's. An NBA slate that is all `model` shows no
-  per-card label.
+- **NBA (fix H21, Dec 14, 2026; review item I16, Dec 22, 2026, Ryan chose option A).** Every NBA game card says
+  where its win chances come from ("the market's, from the spread" / "…a blend…" / "the model's own (no market
+  line yet)"), on screen (`board-edge.js` `winFrom`) and in print (`board.js` `WIN_FROM`). When the big % isn't
+  the model's, the model's own chance (`model_win_prob`) is shown small under each team ("Model 61%"). The
+  model's chance is **never turned into a fair price**: the screen card's top line is the market's moneyline (or
+  "No moneyline yet" / "No market line yet"), the Model column's moneyline is "–", and the game page has a "Win
+  chance (model's own)" row. The big % still follows the card's projection, not the moneyline. No page text says
+  the win probabilities are all the model's. Reason: the model's chance is worse than the market's (Brier 0.2002
+  against 0.1974, 2024-26) and its fair price invited moneyline bets. Display only. Tests:
+  `tests/test_nba_page_wording.py`.
 - **College (fix G9, Dec 16, 2026; Ryan chose option C).** The college feed's `win_prob` is the model's own
   chance (no market weight) and stays so; the archive, line log and grading read it unchanged. Each game also
   carries `mkt_win_prob` and `mkt_win_from` (`cbbmodel/pipeline.market_win`): ESPN's moneyline with the

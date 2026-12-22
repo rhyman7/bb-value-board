@@ -62,9 +62,9 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     return parts.length ? "Model vs market: " + parts.join(", ") : "No market line yet";
   }
 
-  const american = (p) => (p >= 0.5 ? Math.round((-100 * p) / (1 - p)) : Math.round((100 * (1 - p)) / p));
   const amText = (v) => (v > 0 ? "+" + v : minus(String(v)));
-  // the favorite's price: the market's moneyline, and the model's fair price for the same team
+  // the favorite's price on the market's moneyline. The model's chance is never turned into a fair price
+  // (college: fix G9, Dec 16, 2026; NBA: review item I16, Dec 22, 2026)
   function favHome(g) {
     if (g.mkt_ml_home != null && g.mkt_ml_away != null) return g.mkt_ml_home <= g.mkt_ml_away;
     return g.win_prob >= 0.5;
@@ -73,41 +73,33 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     if (g.mkt_ml_home == null || g.mkt_ml_away == null) return "–";
     return favHome(g) ? `${esc(g.home)} ${amText(g.mkt_ml_home)}` : `${esc(g.away)} ${amText(g.mkt_ml_away)}`;
   }
-  function fairText(g) {
-    // college: no fair price from the model's own chance (fix G9, Dec 16, 2026)
-    if (L === "cbb") return "–";
-    // the Model column: the raw model's chance (model_win_prob), not the card's headline win chance
-    const mw = g.model_win_prob != null ? g.model_win_prob : g.win_prob;
-    const h = favHome(g), p = Math.min(0.995, Math.max(0.005, h ? mw : 1 - mw));
-    return `${esc(h ? g.home : g.away)} ${amText(american(p))}`;
-  }
-
   function gapSize(g) {
     return g.mkt_spread == null ? -1 : Math.abs(g.margin - g.mkt_spread);
   }
 
   // where the win chances come from (CONVENTIONS "The win chance on the basketball cards"; fix H21)
-  const WIN_FROM = { market: "Win chances: from the market spread", blend: "Win chances: from the projection, a blend of the model and the market spread", model: "Win chances: the model's (no market line yet)" };
+  const WIN_FROM = { market: "Win chances: the market's, from the spread. The model's own is worse than the market's.", blend: "Win chances: from the projection, a blend of the model and the market spread", model: "Win chances: the model's own (no market line yet). Worse than the market's on past games." };
   // College (fix G9, Dec 16, 2026): the big % is the market's chance (mkt_win_prob), the model's own
   // (win_prob) is shown small beside it, and the model's chance is never turned into a fair price.
   const CBB_FROM = { moneyline: "Win chances: the market's, from the moneyline (no vig). The model's own is worse than the market's.",
     spread: "Win chances: the market's, from the spread. The model's own is worse than the market's.",
     none: "Win chances: the model's own (no market line yet). Worse than the market's on past games." };
-  function card(g, mixed) {
+  function card(g) {
     const cbbMkt = L === "cbb" && g.mkt_win_prob != null;
     const ph = cbbMkt ? g.mkt_win_prob : g.win_prob, pa = 1 - ph, from = g.win_prob_from || "model";
     const winTitle = L === "cbb" ? CBB_FROM[cbbMkt ? g.mkt_win_from : "none"] : from === "model" ? "Model win probability" : WIN_FROM[from] || "Win probability";
+    const ownPc = cbbMkt || (L === "nba" && g.model_win_prob != null && from !== "model"), mh = L === "nba" && g.model_win_prob != null ? g.model_win_prob : g.win_prob;
     const tags = [];
     if (g.neutral) tags.push('<span class="tag">Neutral site</span>');
     const team = (code, p, rest, fav, pm) => `
       <div class="bug-team${fav ? " fav" : ""}">
         <span class="code">${esc(code)}</span>
-        <span class="rec">${[cbbMkt ? `Model ${Math.round(100 * pm)}%` : "", rest != null ? (rest === 0 ? "Back-to-back" : rest + (rest === 1 ? " day" : " days") + " rest") : ""].filter(Boolean).join(" · ")}</span>
+        <span class="rec">${[ownPc ? `Model ${Math.round(100 * pm)}%` : "", rest != null ? (rest === 0 ? "Back-to-back" : rest + (rest === 1 ? " day" : " days") + " rest") : ""].filter(Boolean).join(" · ")}</span>
         <span class="win" title="${winTitle}">${Math.round(100 * p)}%</span>
       </div>`;
     const foot = [`<span>${gapText(g)}</span>`];
     if (L === "cbb") foot.push(`<span>${winTitle}</span>`);
-    else if (mixed || from !== "model") foot.push(`<span>${WIN_FROM[from] || ""}</span>`);
+    else foot.push(`<span>${WIN_FROM[from] || ""}</span>`);
     if (g.missing) {
       const out = [];
       if (g.missing.away_names && g.missing.away_names.length) out.push(`${esc(g.away)}: ${g.missing.away_names.map(esc).join(", ")}`);
@@ -120,13 +112,13 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     return `
     <a class="bug" href="game.html?id=${encodeURIComponent(g.id)}">
       <div class="bug-top"><span>${dayLabel(g.date)}</span><span>${tags.join(" ")}</span></div>
-      ${team(g.away, pa, g.rest && g.rest.away, pa > ph, 1 - g.win_prob)}
-      ${team(g.home, ph, g.rest && g.rest.home, ph >= pa, g.win_prob)}
+      ${team(g.away, pa, g.rest && g.rest.away, pa > ph, 1 - mh)}
+      ${team(g.home, ph, g.rest && g.rest.home, ph >= pa, mh)}
       <div class="bug-lines">
         <span class="h"></span><span class="h r">Market</span><span class="h r">Model</span>
         <span>Spread</span><span class="r b">${spreadText(g.mkt_spread, g)}</span><span class="r">${spreadText(g.margin, g)}</span>
         <span>Total</span><span class="r b">${g.mkt_total == null ? "–" : f1(g.mkt_total)}</span><span class="r">${HIDE_MODEL_TOTAL ? NO_TOTAL : f1(g.total)}</span>
-        <span>Moneyline</span><span class="r b">${mlText(g)}</span><span class="r">${fairText(g)}</span>
+        <span>Moneyline</span><span class="r b">${mlText(g)}</span><span class="r">–</span>
       </div>
       <div class="bug-foot">${foot.join("")}<span class="go">Game page &rarr;</span></div>
     </a>`;
@@ -184,8 +176,7 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
       if (state.sort === "gap") list = [...list].sort((a, b) => gapSize(b) - gapSize(a));
       // the +EDGE look (board-edge.js): cards with a market/model track on screen, these for print
       const EB = window.BBEDGE && window.BBEDGE.on;
-      const mixed = new Set(list.map((g) => g.win_prob_from || "model")).size > 1;
-      box.innerHTML = list.length ? `${EB ? window.BBEDGE.games(list) : ""}<div class="cards${EB ? " eb-print-only" : ""}">${list.map((g) => card(g, mixed)).join("")}</div>` : '<p class="empty">No games match.</p>';
+      box.innerHTML = list.length ? `${EB ? window.BBEDGE.games(list) : ""}<div class="cards${EB ? " eb-print-only" : ""}">${list.map((g) => card(g)).join("")}</div>` : '<p class="empty">No games match.</p>';
     }
     daySeg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.day = b.dataset.day || null; render(); } });
     sortSeg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.sort = b.dataset.sort; render(); } });
