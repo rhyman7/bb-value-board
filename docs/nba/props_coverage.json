@@ -1,122 +1,12 @@
 {
- "written": "2026-12-22T15:07:02Z",
+ "written": "2026-12-22T15:07:11Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
- "board_built": "2026-12-21T22:31:11Z",
- "newest_price": "2026-12-21T22:31:11Z",
+ "board_built": "2026-12-22T15:03:54Z",
+ "newest_price": "2026-12-21T20:37:01Z",
  "close": "kept",
  "games": [
-  {
-   "id": "401910161",
-   "date": "2026-12-21",
-   "label": "SAC at ORL",
-   "tip": "2026-12-22T00:00:00Z",
-   "players_with_lines": 13,
-   "pretip_read": "2026-12-21T20:37:01Z",
-   "picks": 9,
-   "picks_closed": 9,
-   "close_read": "2026-12-21T23:37:01Z"
-  },
-  {
-   "id": "401910159",
-   "date": "2026-12-21",
-   "label": "PHI at CHA",
-   "tip": "2026-12-22T00:00:00Z",
-   "players_with_lines": 16,
-   "pretip_read": "2026-12-21T20:37:01Z",
-   "picks": 11,
-   "picks_closed": 11,
-   "close_read": "2026-12-21T23:37:01Z"
-  },
-  {
-   "id": "401910160",
-   "date": "2026-12-21",
-   "label": "NY at CLE",
-   "tip": "2026-12-22T00:00:00Z",
-   "players_with_lines": 14,
-   "pretip_read": "2026-12-21T20:37:01Z",
-   "picks": 12,
-   "picks_closed": 12,
-   "close_read": "2026-12-21T23:37:01Z"
-  },
-  {
-   "id": "401910163",
-   "date": "2026-12-21",
-   "label": "CHI at MIA",
-   "tip": "2026-12-22T00:30:00Z",
-   "players_with_lines": 14,
-   "pretip_read": null,
-   "picks": 4,
-   "picks_closed": 4,
-   "close_read": "2026-12-22T00:07:01Z"
-  },
-  {
-   "id": "401910162",
-   "date": "2026-12-21",
-   "label": "POR at BKN",
-   "tip": "2026-12-22T00:30:00Z",
-   "players_with_lines": 12,
-   "pretip_read": null,
-   "picks": 15,
-   "picks_closed": 15,
-   "close_read": "2026-12-22T00:07:01Z"
-  },
-  {
-   "id": "401910166",
-   "date": "2026-12-21",
-   "label": "MIL at SA",
-   "tip": "2026-12-22T01:00:00Z",
-   "players_with_lines": 11,
-   "pretip_read": null,
-   "picks": 15,
-   "picks_closed": 15,
-   "close_read": "2026-12-22T00:33:59Z"
-  },
-  {
-   "id": "401910165",
-   "date": "2026-12-21",
-   "label": "MEM at NO",
-   "tip": "2026-12-22T01:00:00Z",
-   "players_with_lines": 13,
-   "pretip_read": null,
-   "picks": 2,
-   "picks_closed": 2,
-   "close_read": "2026-12-22T00:33:59Z"
-  },
-  {
-   "id": "401910164",
-   "date": "2026-12-21",
-   "label": "PHX at MIN",
-   "tip": "2026-12-22T01:00:00Z",
-   "players_with_lines": 11,
-   "pretip_read": null,
-   "picks": 3,
-   "picks_closed": 3,
-   "close_read": "2026-12-22T00:33:59Z"
-  },
-  {
-   "id": "401910167",
-   "date": "2026-12-21",
-   "label": "IND at LAL",
-   "tip": "2026-12-22T03:00:00Z",
-   "players_with_lines": 15,
-   "pretip_read": null,
-   "picks": 12,
-   "picks_closed": 12,
-   "close_read": "2026-12-22T02:37:01Z"
-  },
-  {
-   "id": "401910168",
-   "date": "2026-12-21",
-   "label": "DEN at LAC",
-   "tip": "2026-12-22T03:30:00Z",
-   "players_with_lines": 14,
-   "pretip_read": null,
-   "picks": 8,
-   "picks_closed": 8,
-   "close_read": "2026-12-22T03:07:00Z"
-  },
   {
    "id": "401910169",
    "date": "2026-12-22",
