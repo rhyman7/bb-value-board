@@ -12180,3 +12180,9 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-22 21:33,nba,579feb8412bfc62b1689f8f81b86796d,2026-12-23T03:40:00Z,Golden State Warriors,Dallas Mavericks,pinnacle,h2h,home,,126,2026-12-22T21:33:26Z
 2026-12-22 21:33,nba,579feb8412bfc62b1689f8f81b86796d,2026-12-23T03:40:00Z,Golden State Warriors,Dallas Mavericks,pinnacle,spreads,away,-2.5,-106,2026-12-22T21:33:26Z
 2026-12-22 21:33,nba,579feb8412bfc62b1689f8f81b86796d,2026-12-23T03:40:00Z,Golden State Warriors,Dallas Mavericks,pinnacle,spreads,home,2.5,-104,2026-12-22T21:33:26Z
+2026-12-22 22:07,nba,d21907eacb8c50d2d52ce084bc76c9e6,2026-12-23T00:10:00Z,Washington Wizards,Toronto Raptors,pinnacle,h2h,away,,100,2026-12-22T22:07:01Z
+2026-12-22 22:07,nba,d21907eacb8c50d2d52ce084bc76c9e6,2026-12-23T00:10:00Z,Washington Wizards,Toronto Raptors,pinnacle,h2h,home,,-108,2026-12-22T22:07:01Z
+2026-12-22 22:07,nba,d21907eacb8c50d2d52ce084bc76c9e6,2026-12-23T00:10:00Z,Washington Wizards,Toronto Raptors,pinnacle,spreads,away,1.0,-106,2026-12-22T22:07:01Z
+2026-12-22 22:07,nba,d21907eacb8c50d2d52ce084bc76c9e6,2026-12-23T00:10:00Z,Washington Wizards,Toronto Raptors,pinnacle,spreads,home,-1.0,-104,2026-12-22T22:07:01Z
+2026-12-22 22:07,nba,d21907eacb8c50d2d52ce084bc76c9e6,2026-12-23T00:10:00Z,Washington Wizards,Toronto Raptors,pinnacle,totals,over,221.5,100,2026-12-22T22:07:01Z
+2026-12-22 22:07,nba,d21907eacb8c50d2d52ce084bc76c9e6,2026-12-23T00:10:00Z,Washington Wizards,Toronto Raptors,pinnacle,totals,under,221.5,-112,2026-12-22T22:07:01Z
