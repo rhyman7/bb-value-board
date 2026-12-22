@@ -11,6 +11,12 @@
   "roi": -18.5,
   "avg_clv_pts": 1.14,
   "beat_close_pct": 52.4,
+  "clv_pin": {
+   "n": 19,
+   "mean": 1.61,
+   "se": 2.25,
+   "beat_pct": 47.4
+  },
   "by_books": {
    "mine": {
     "bets": 11,
@@ -20,7 +26,13 @@
     "units": -1.57,
     "roi": -14.3,
     "avg_clv_pts": 0.64,
-    "beat_close_pct": 36.4
+    "beat_close_pct": 36.4,
+    "clv_pin": {
+     "n": 10,
+     "mean": -1.02,
+     "se": 2.1,
+     "beat_pct": 40.0
+    }
    },
    "other": {
     "bets": 10,
@@ -30,7 +42,13 @@
     "units": -2.41,
     "roi": -24.1,
     "avg_clv_pts": 1.8,
-    "beat_close_pct": 70.0
+    "beat_close_pct": 70.0,
+    "clv_pin": {
+     "n": 9,
+     "mean": 4.57,
+     "se": 3.97,
+     "beat_pct": 55.6
+    }
    }
   }
  },
@@ -39,5 +57,12 @@
   "DraftKings",
   "FanDuel",
   "Kalshi"
- ]
+ ],
+ "status": "tracked",
+ "release": {
+  "n": 10,
+  "mean": -1.02,
+  "se": 2.1,
+  "need": 50
+ }
 }
