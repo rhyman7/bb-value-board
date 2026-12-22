@@ -2,7 +2,7 @@
 // in the +EDGE look" the same day). A page is in the look when its site-bar.js tag has
 // data-look="edge" (site-bar.js puts the class "edge-look" on <html>). Screen only and display
 // only: board.js draws its tables as before (they print), and calls these to draw the same numbers
-// as cards beside them. Nothing new is worked out here beyond turning a chance into fair odds.
+// as cards beside them. Nothing new is worked out here.
 // Team colours come from the dashboards' teamcolors.js (same site), loaded by the page.
 (function () {
   const EDGE = document.documentElement.classList.contains("edge-look");
@@ -16,14 +16,13 @@
     spread: "Win chances: the market's, from the spread. The model's own is worse than the market's.",
     none: "Win chances: the model's own (no market line yet). Worse than the market's on past games." };
   const cbbHasMkt = (g) => g.mkt_win_prob != null;
-  const cbbTop = (g) => g.mkt_ml_home != null && g.mkt_ml_away != null
+  const topLine = (g) => g.mkt_ml_home != null && g.mkt_ml_away != null
     ? `Moneyline ${esc(g.away)} ${am(g.mkt_ml_away)} · ${esc(g.home)} ${am(g.mkt_ml_home)}`
-    : cbbHasMkt(g) ? "No moneyline yet" : "No market line yet";
+    : g.mkt_spread != null ? "No moneyline yet" : "No market line yet";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const f1 = (x) => (x == null || isNaN(x) ? "–" : Number(x).toFixed(1));
   const pct = (x) => (100 * x < 1 ? "<1" : Math.round(100 * x)) + "%";
   const am = (o) => (o > 0 ? "+" : MINUS) + Math.abs(Math.round(o));
-  const fair = (p) => am(p >= 0.5 ? (-100 * p) / (1 - p) : (100 * (1 - p)) / p);
   const hasTC = () => typeof teamColors === "function" && typeof teamVars === "function";
   const ink = (k) => (hasTC() ? teamColors(k).ink : "#9ba3b8");
   function chip(k, cls) {
@@ -40,15 +39,18 @@
 
   // Games: the market spread and the model's on one track, the model's win chance for each team.
   // Where each card's win chances come from (CONVENTIONS "The win chance on the basketball cards"; fix H21)
-  const winFrom = (g) => g.win_prob_from === "market" ? "Win chances: from the market spread"
+  const winFrom = (g) => g.win_prob_from === "market" ? "Win chances: the market's, from the spread. The model's own is worse than the market's."
     : g.win_prob_from === "blend" ? "Win chances: from the projection, a blend of the model and the market spread"
-    : "Win chances: the model's (no market line yet)";
-  function gameCard(g, mixed) {
+    : "Win chances: the model's own (no market line yet). Worse than the market's on past games.";
+  function gameCard(g) {
     const mkt = CBB && cbbHasMkt(g);
     const ph = mkt ? g.mkt_win_prob : g.win_prob, pa = 1 - ph;
     const restTxt = (rest) => rest == null ? "" : rest === 0 ? "Back-to-back" : rest + (rest === 1 ? " day" : " days") + " rest";
     // college with a market line: the model's own chance sits under the team's name (fix G9)
-    const sub = (rest, pm) => [mkt ? `Model ${Math.round(100 * pm)}%` : "", restTxt(rest)].filter(Boolean).join(" · ");
+    // NBA (review item I16, Dec 22, 2026): the same under the name whenever the big % isn't the model's
+    const own = mkt || (!CBB && g.model_win_prob != null && g.win_prob_from && g.win_prob_from !== "model");
+    const mh = !CBB && g.model_win_prob != null ? g.model_win_prob : g.win_prob;
+    const sub = (rest, pm) => [own ? `Model ${Math.round(100 * pm)}%` : "", restTxt(rest)].filter(Boolean).join(" · ");
     const team = (k, p, rest, fav, pm) => `<div class="eb-tr">${chip(k)}<div><b>${esc(k)}</b><small>${sub(rest, pm)}</small></div><span class="eb-pc${fav ? " fav" : ""}">${Math.round(100 * p)}%</span></div>`;
     const big = Math.max(Math.abs(g.margin), g.mkt_spread == null ? 0 : Math.abs(g.mkt_spread));
     const R = Math.max(8, Math.ceil((big + 2) / 4) * 4), x = (v) => 50 + 48 * v / R;
@@ -62,13 +64,11 @@
     const out = [...outOf(g, "away"), ...outOf(g, "home")];
     // the same injury notes as the printed card (board.js card); fix H21, review finding bb F-08
     const ms = g.missing || {}, started = ms.started || [];
-    // the fair price is the raw model's (model_win_prob); the win chances above follow the card's projection
-    const mh = g.model_win_prob != null ? g.model_win_prob : ph, favH = mh >= 0.5;
     return `<a class="eb-card" href="game.html?id=${encodeURIComponent(g.id)}">
-      <div class="eb-top"><span>${esc(tipTxt(g))}${g.neutral ? " · Neutral site" : ""}</span><span>${CBB ? cbbTop(g) : `Model's fair price ${esc(favH ? g.home : g.away)} ${fair(Math.min(0.995, Math.max(mh, 1 - mh)))}`}</span></div>
-      ${team(g.away, pa, g.rest && g.rest.away, pa > ph, 1 - g.win_prob)}${team(g.home, ph, g.rest && g.rest.home, ph >= pa, g.win_prob)}
+      <div class="eb-top"><span>${esc(tipTxt(g))}${g.neutral ? " · Neutral site" : ""}</span><span>${topLine(g)}</span></div>
+      ${team(g.away, pa, g.rest && g.rest.away, pa > ph, 1 - mh)}${team(g.home, ph, g.rest && g.rest.home, ph >= pa, mh)}
       ${CBB ? `<div class="eb-src">${CBB_FROM[mkt ? g.mkt_win_from : "none"] || CBB_FROM.none}</div>`
-        : mixed || g.win_prob_from && g.win_prob_from !== "model" ? `<div class="eb-src">${winFrom(g)}</div>` : ""}
+        : `<div class="eb-src">${winFrom(g)}</div>`}
       ${track}<div class="eb-gap">${gap}</div>
       ${out.length ? `<div class="eb-out"><b>Out:</b> ${out.map(esc).join(", ")}</div>` : ""}
       ${started.length ? `<div class="eb-out">Listed out but in the starting lineup, counted as playing: ${started.map(esc).join(", ")}</div>` : ""}
@@ -80,7 +80,7 @@
   function games(list) {
     if (!EDGE) return "";
     return `<div class="eb-screen"><div class="eb-key"><span><i class="mk"></i>Market spread</span><span><i class="md"></i>Model</span><span>${CBB ? "Big %: the market's chance. Under each team: the model's own. Each card says where the big % comes from" : mixedFrom(list) ? "Each card says where its win chances come from" : list.some((g) => g.win_prob_from === "market") ? "Win chances come from the market spread" : list.some((g) => g.win_prob_from === "blend") ? "Win chances come from the projection" : "Win chances are the model's"}</span></div>
-      <div class="eb-games">${list.map((g) => gameCard(g, mixedFrom(list))).join("")}</div></div>`;
+      <div class="eb-games">${list.map((g) => gameCard(g)).join("")}</div></div>`;
   }
 
   // King of the Court: each player's chance as a bar.

@@ -619,6 +619,8 @@ projection (`pipeline.WIN_FROM_PROJECTION`, `win_fields`). While the live spread
 spread, and the cards say so. Each game also carries `model_win_prob` (the raw model's chance) and `win_prob_from`
 (`market`, `blend` or `model`). Anything labelled as the model's still reads the raw model: the Model column of the
 moneyline row, "Model's fair price", the line log and the opener record's moneyline section. College is unchanged.
+(Dec 22, 2026, review item I16: the fair price came off the NBA cards and game page. The model's own chance is shown
+small under each team instead.)
 Recheck: `data/whats_live.json`, `nba-win-chance-from-projection`.
 
 ### College: bet the model's side at the first logged line (Dec 4, 2026, fix E10): not kept (`experiments/cbb_bet_at_open_test.py`)

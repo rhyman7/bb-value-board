@@ -57,16 +57,11 @@ def test_spread_only_and_no_line_cards():
     assert "Model's fair price" not in html
 
 
-def test_nba_cards_keep_their_fair_price():
-    g = _game(1, -8.5, 279, -351) | {"model_win_prob": 0.403, "win_prob_from": "market"}
-    assert "Model's fair price" in _cards("nba", [g])
-
-
 def test_college_pages_draw_no_fair_price():
     js = (DOCS / "board.js").read_text()
-    assert 'if (L === "cbb") return "–";' in js
+    assert "fairText" not in js and "american(" not in js
     gj = (DOCS / "game.js").read_text()
-    assert 'const fairCell = CBB ? "–"' in gj
+    assert "fairCell" not in gj and "american(" not in gj
     page = (DOCS / "cbb" / "index.html").read_text()
     assert "Win probabilities are the model's" not in page
     assert "model's fair price" not in page

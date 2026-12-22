@@ -36,21 +36,33 @@ def _cards(league, games):
 
 def test_market_card_says_its_win_chance_is_the_market_spread():
     html = _cards("nba", [_game(1, "market")])
-    assert "Win chances: from the market spread" in html
+    assert "Win chances: the market's, from the spread" in html
     assert "Win chances are the model's" not in html
 
 
 def test_mixed_day_labels_every_card():
     html = _cards("nba", [_game(1, "market"), _game(2, "model", line=False)])
     assert "Each card says where its win chances come from" in html
-    assert "Win chances: from the market spread" in html
-    assert "Win chances: the model's (no market line yet)" in html
+    assert "Win chances: the market's, from the spread" in html
+    assert "Win chances: the model's own (no market line yet)" in html
 
 
-def test_all_model_nba_slate_has_no_per_card_label():
+def test_all_model_nba_slate_labels_every_card():
     html = _cards("nba", [_game(1, "model", line=False), _game(2, "model", line=False)])
-    assert "Win chances are the model's" in html
-    assert "Win chances:" not in html
+    assert html.count("Win chances: the model's own (no market line yet)") == 2
+
+
+def test_nba_card_has_no_fair_price_and_shows_the_models_chance_small():
+    """Review item I16 (Dec 22, 2026)."""
+    html = _cards("nba", [_game(1, "market") | {"mkt_ml_home": 105, "mkt_ml_away": -125}])
+    assert "fair price" not in html
+    assert "Moneyline PHI −125 · ORL +105" in html
+    assert "Model 53%" in html and "Model 47%" in html      # model_win_prob, away then home
+    assert ">55%" in html and ">45%" in html                # the big % is still win_prob
+    none = _cards("nba", [_game(2, "model", line=False)])
+    assert "fair price" not in none and "No market line yet" in none and "Model 47%" not in none
+    assert "No moneyline yet" in _cards("nba", [_game(3, "market")])
+    assert "the model's fair price" not in (DOCS / "nba" / "index.html").read_text()
 
 
 def test_screen_card_shows_injury_notes():
