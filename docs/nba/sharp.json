@@ -1,44 +1,7 @@
 {
  "generated": "2026-12-22",
- "read_at": "2026-12-22T23:07:01+00:00",
- "tonight": [
-  {
-   "fetched_at": "2026-12-22T23:07:01+00:00",
-   "game_id": "401910169",
-   "home": "Washington Wizards",
-   "away": "Toronto Raptors",
-   "minutes_to_tip": 52,
-   "side": "home",
-   "team": "Washington Wizards",
-   "spread": 1.5,
-   "price": -115,
-   "book": "DraftKings",
-   "pin_spread": -1.0,
-   "pin_home_price": 103,
-   "pin_away_price": -113,
-   "fair": 0.561,
-   "ev": 0.049,
-   "mine": true
-  },
-  {
-   "fetched_at": "2026-12-22T23:07:01+00:00",
-   "game_id": "401910169",
-   "home": "Washington Wizards",
-   "away": "Toronto Raptors",
-   "minutes_to_tip": 52,
-   "side": "away",
-   "team": "Toronto Raptors",
-   "spread": 1.5,
-   "price": -110,
-   "book": "BetMGM",
-   "pin_spread": -1.0,
-   "pin_home_price": 103,
-   "pin_away_price": -113,
-   "fair": 0.534,
-   "ev": 0.02,
-   "mine": false
-  }
- ],
+ "read_at": "2026-12-22T23:37:01+00:00",
+ "tonight": [],
  "record": {
   "bets": 21,
   "w": 9,
