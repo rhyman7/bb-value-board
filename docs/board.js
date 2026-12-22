@@ -500,25 +500,31 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     const fresh = sp.read_at && etDay(sp.read_at) === etDay(new Date().toISOString());
     const t = fresh ? (sp.tonight || []) : [];
     const when = sp.read_at ? new Date(sp.read_at).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }) + " ET" : "";
-    const row = (r) => `<tr><td><b>${esc(r.team)} ${pts(r.spread)}</b> <span class="muted">${esc(r.away)} at ${esc(r.home)}</span></td>
+    // review item I17: tracked, not bets, until the release rule passes (sharp.release)
+    const tracked = sp.status !== "bets", tag = `<span class="eb-tag">Tracked, not a bet</span>`;
+    if (!tracked) document.querySelectorAll('#sharp h2, a[href="#sharp"], [aria-controls="sharp"] span').forEach((e) => { e.textContent = e.textContent.replace(/^Tracked: (.)/, (_, c) => c.toUpperCase()); });
+    const row = (r) => `<tr><td>${tracked ? `${esc(r.team)} ${pts(r.spread)}` : `<b>${esc(r.team)} ${pts(r.spread)}</b>`} <span class="muted">${esc(r.away)} at ${esc(r.home)}</span></td>
       <td>${price(r.price)} <span class="muted">${esc(r.book)}</span>${r.mine === false ? `<br><span class="muted">Not your book. ${r.my_book ? `${esc(r.my_book)} ${pts(r.my_spread)} ${price(r.my_price)}, +${(100 * r.my_ev).toFixed(1)}%` : "Nothing at DraftKings or FanDuel clears 2%"}</span>` : ""}</td>
-      <td>${(100 * r.fair).toFixed(0)}%</td><td><b>+${(100 * r.ev).toFixed(1)}%</b></td>
+      <td>${(100 * r.fair).toFixed(0)}%</td><td>${tracked ? `<span class="muted">+${(100 * r.ev).toFixed(1)}%</span>` : `<b>+${(100 * r.ev).toFixed(1)}%</b>`}</td>
       <td><span class="muted">${esc(r.home)} ${pts(r.pin_spread)}, ${price(r.pin_home_price)}/${price(r.pin_away_price)}</span></td></tr>`;
-    const tonight = t.length ? `<h3>As of ${esc(when)}: ${t.length} spread${t.length === 1 ? "" : "s"}</h3>
-      <div class="tbl-wrap"><table><thead><tr><th>Bet</th><th>Price</th><th>Fair chance</th><th>Value</th><th>Pinnacle</th></tr></thead><tbody>${t.map(row).join("")}</tbody></table></div>`
+    const tonight = t.length ? `<h3>As of ${esc(when)}: ${t.length} spread${t.length === 1 ? "" : "s"}${tracked ? " " + tag : ""}</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>${tracked ? "Side" : "Bet"}</th><th>Price</th><th>Fair chance</th><th>Claimed edge</th><th>Pinnacle</th></tr></thead><tbody>${t.map(row).join("")}</tbody></table></div>`
       : `<p class="empty">${fresh ? `None as of ${esc(when)}.` : "None yet today. The check runs every 30 minutes from the late-afternoon update until tip."}</p>`;
     // split by where Ryan bets (fix H22, Dec 14, 2026; review finding bb F-07): DraftKings and FanDuel
     // (Kalshi has no NBA spreads here) against games flagged only at other books
     const rc = sp.record, bb = (rc && rc.by_books) || {};
-    const recRow = (label, x) => `<tr><td>${label}</td><td>${x && x.bets ? `${x.w}-${x.l}${x.p ? "-" + x.p : ""}` : "none yet"}</td>
+    const cp = (c) => c && c.n ? `${minus((c.mean > 0 ? "+" : "") + c.mean.toFixed(1))}%${c.se != null ? " ± " + c.se.toFixed(1) : ""}, beat it ${Math.round(c.beat_pct)}% (${c.n})` : "–";
+    const rl = sp.release;
+    const relTxt = rl ? `They show as bets only once the value against Pinnacle's close at DraftKings and FanDuel is above zero by 1 standard error on ${rl.need}+ spreads. Now: ${rl.n ? cp({ ...rl, beat_pct: bb.mine.clv_pin.beat_pct }) : "none yet"}.` : "";
+    const recRow = (label, x) => `<tr><td>${label}</td><td>${cp(x && x.clv_pin)}</td><td>${x && x.bets ? `${x.w}-${x.l}${x.p ? "-" + x.p : ""}` : "none yet"}</td>
         <td>${x && x.bets ? `${x.units >= 0 ? "+" : "−"}${Math.abs(x.units).toFixed(2)} (${minus(x.roi.toFixed(1))}%)` : "–"}</td>
         <td>${x && x.avg_clv_pts != null ? `${pts(x.avg_clv_pts)} pts, better ${Math.round(x.beat_close_pct)}% of the time` : "–"}</td></tr>`;
-    const record = rc && rc.bets ? `<div class="tbl-wrap"><table><thead><tr><th>First flag of each game, 1 unit</th><th>W-L-P</th><th>Units, return</th><th>Versus the last line before tip</th></tr></thead><tbody>
+    const record = rc && rc.bets ? `<div class="tbl-wrap"><table><thead><tr><th>First flag of each game, 1 unit</th><th>Against Pinnacle's close</th><th>W-L-P</th><th>Units, return</th><th>Versus the last US line before tip</th></tr></thead><tbody>
         ${rc.by_books ? recRow("At DraftKings or FanDuel", bb.mine) + recRow("Only at other books", bb.other) : ""}
         ${recRow(rc.by_books ? "All books" : "Every flag", rc)}</tbody></table></div>
-        ${rc.by_books ? `<p class="note">"At DraftKings or FanDuel" grades the first flag there in each game; "Only at other books" grades games never flagged there. Together they are every game once.</p>` : ""}`
+        ${rc.by_books ? `<p class="note">"At DraftKings or FanDuel" grades the first flag there in each game; "Only at other books" grades games never flagged there. Together they are every game once. "Against Pinnacle's close" is what the spread and price were worth, per $1, at Pinnacle's last no-vig line before tip (± is one standard error). Games before Dec 1 have no logged close.</p>` : ""}`
       : `<p class="note">No graded spreads yet.</p>`;
-    box.innerHTML = `<p class="note"><strong>Not proven.</strong> ${esc(sp.backtest || "")}</p>${tonight}<h3 style="margin-top:20px">Record</h3>${record}`;
+    box.innerHTML = `<p class="note"><strong>${tracked ? "Tracked, not bets. No stake." : "Not proven."}</strong> ${tracked ? relTxt + " " : ""}${esc(sp.backtest || "")}</p>${tonight}<h3 style="margin-top:20px">Record</h3>${record}`;
   }
 
   // fill the warning's numbers from the latest backtest so it never goes stale
@@ -540,7 +546,7 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     if (mlHtml) $("#model-body").insertAdjacentHTML("beforeend", mlHtml);
     drawOpeners(op);
     if (window.BBEDGE) window.BBEDGE.folds([
-      ["sharp", "Sharp-price spreads", "US-book spreads that beat Pinnacle's fair price"],
+      ["sharp", "Tracked: sharp-price spreads", "US-book spreads that beat Pinnacle's fair price"],
       ["ratings", "Team ratings", "Every team, adjusted for who they have played"],
       ["model", "Model record", "The backtest against the closing line"],
       ["openers", "Opening-line test", "Graded against the first line posted"],

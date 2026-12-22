@@ -17,6 +17,9 @@ split by where he bets (grade).
 The pre-tip loop (pretip.py) reads one call per run with Pinnacle and nine US books named (the
 same 1 credit as a whole region), logs flags to docs/lines/nba_sharp.csv, and grade() writes
 docs/nba/sharp.json: tonight's flags and the record (first flag of each game), with closing-line value.
+
+The flags are tracked, not bets (decision I17, Dec 22, 2026): `status` is "tracked" until release() passes,
+and the record's `clv_pin` grades each flag at Pinnacle's last logged line before tip (pin_closes).
 """
 from __future__ import annotations
 
@@ -30,6 +33,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "docs" / "lines" / "nba_sharp.csv"
+CLOSES = ROOT / "docs" / "lines" / "circa"     # Pinnacle's logged lines, the close these are graded on
 OUT = ROOT / "docs" / "nba" / "sharp.json"
 TEST = ROOT / "docs" / "sharp_price_test.json"
 MY_BOOKS = ("DraftKings", "FanDuel", "Kalshi")   # same as proppicks.MY_BOOKS (fix H22)
@@ -40,6 +44,7 @@ NAMES = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "
          "ballybet": "Bally Bet"}
 SD = 12.5
 MIN_EV = 0.02
+RELEASE_N = 50     # flags at his books with a Pinnacle close before the release rule can pass (I17)
 N = NormalDist()
 COLS = ["fetched_at", "game_id", "home", "away", "minutes_to_tip", "side", "team", "spread", "price", "book",
         "pin_spread", "pin_home_price", "pin_away_price", "fair", "ev"]
@@ -177,19 +182,74 @@ def grade(season, pretip_log):
     lg = pd.read_csv(LOG, dtype={"game_id": str}).sort_values(["fetched_at", "ev"], ascending=[True, False])
     res = data.games(season)[["game_id", "margin"]].assign(game_id=lambda d: d.game_id.astype(str))
     first = lg.drop_duplicates("game_id", keep="first")
-    rec = _record(first, res, pretip_log)
+    closes = pin_closes()
+    rec = _record(first, res, pretip_log, closes)
     if rec:
         # where Ryan bets (fix H22): the first flag at DraftKings/FanDuel/Kalshi in each game, and the
         # games flagged only at other books; together they cover every graded game once
         at_mine = lg[lg.book.isin(MY_BOOKS)].drop_duplicates("game_id", keep="first")
         other = first[~first.game_id.isin(at_mine.game_id)]
-        rec["by_books"] = {"mine": _record(at_mine, res, pretip_log), "other": _record(other, res, pretip_log)}
+        rec["by_books"] = {"mine": _record(at_mine, res, pretip_log, closes), "other": _record(other, res, pretip_log, closes)}
     out["record"] = rec
+    out["status"], out["release"] = release(rec)
     OUT.write_text(json.dumps(out, indent=1, default=float))
     return out
 
 
-def _record(first, res, pretip_log):
+def pin_closes(root=None):
+    """Pinnacle's last logged spread before tip for each game, from the Circa/Pinnacle log
+    (oddsapi/circa_log.py, about every 30 minutes until a few minutes before tip; no credits here).
+    The log stores a side only when its line or price changed, so each side is carried forward.
+    Columns: home, away, tip, pc_spread (home, Odds API sign), pc_home_price, pc_away_price."""
+    cols = ["home", "away", "tip", "pc_spread", "pc_home_price", "pc_away_price"]
+    parts = [pd.read_csv(f) for f in sorted(Path(root or CLOSES).glob("nba_????-??.csv"))]
+    if not parts:
+        return pd.DataFrame(columns=cols)
+    d = pd.concat(parts, ignore_index=True)
+    d = d[(d.book == "pinnacle") & (d.market == "spreads")].copy()
+    d["tip"] = pd.to_datetime(d.commence, utc=True)
+    d["at"] = pd.to_datetime(d.snapshot, utc=True)
+    # a moved tip time gets new rows only for the prices that changed: use the game's last known tip
+    d["tip"] = d.sort_values("at").groupby("event_id").tip.transform("last")
+    d = d[d["at"] < d.tip].sort_values("at").drop_duplicates(["event_id", "side"], keep="last")
+    h, a = d[d.side == "home"].set_index("event_id"), d[d.side == "away"].set_index("event_id")
+    x = h.join(a[["line", "price"]], rsuffix="_a", how="inner")
+    x = x[(x.line + x.line_a).abs() < 1e-9]              # both sides of the same number
+    return x.rename(columns={"line": "pc_spread", "price": "pc_home_price", "price_a": "pc_away_price"})[cols].reset_index(drop=True)
+
+
+def cover_chance(spread, side, pin_spread, pin_home_price, pin_away_price):
+    """The chance a side covers its own spread at Pinnacle's no-vig line (same maths as flags)."""
+    a, b = 1 / _dec(pin_home_price), 1 / _dec(pin_away_price)
+    m = SD * N.inv_cdf(min(max(a / (a + b), 1e-4), 1 - 1e-4)) - pin_spread
+    return N.cdf((m + spread) / SD) if side == "home" else 1 - N.cdf((m - spread) / SD)
+
+
+def close_value(x, closes):
+    """Value per $1 of each flag (its own spread and price) at Pinnacle's close; NaN with no close."""
+    out = []
+    for r in x.itertuples():
+        tip = pd.Timestamp(r.fetched_at) + pd.Timedelta(minutes=int(r.minutes_to_tip))
+        q = closes[(closes.home == r.home) & (closes.away == r.away)] if len(closes) else closes
+        q = q[(q.tip - tip).abs() < pd.Timedelta(hours=6)] if len(q) else q
+        if not len(q):
+            out.append(np.nan)
+            continue
+        c = q.iloc[-1]
+        out.append(cover_chance(r.spread, r.side, c.pc_spread, c.pc_home_price, c.pc_away_price) * _dec(r.price) - 1)
+    return np.array(out, dtype=float)
+
+
+def release(rec):
+    """(status, release): "tracked" until the CLV of the flags at his books against Pinnacle's close is
+    above zero by at least 1 standard error on RELEASE_N+ flags; then "bets". Read at every grade."""
+    c = (((rec or {}).get("by_books") or {}).get("mine") or {}).get("clv_pin") or {}
+    n, mean, se = c.get("n") or 0, c.get("mean"), c.get("se")
+    ok = n >= RELEASE_N and mean is not None and se is not None and mean - se > 0
+    return ("bets" if ok else "tracked"), {"n": n, "mean": mean, "se": se, "need": RELEASE_N}
+
+
+def _record(first, res, pretip_log, closes=None):
     """W-L-P, units, return and closing-line value for one flag per game (first: the flags to grade)."""
     x = first.merge(res, on="game_id")
     rec = None
@@ -209,4 +269,10 @@ def _record(first, res, pretip_log):
                 clv = np.where(c.side == "home", c.spread + c.close, c.spread - c.close)
                 rec["avg_clv_pts"] = round(float(np.mean(clv)), 2)
                 rec["beat_close_pct"] = round(100 * float(np.mean(clv > 0)), 1)
+        if closes is not None:
+            v = close_value(x, closes)
+            v = 100 * v[~np.isnan(v)]
+            rec["clv_pin"] = {"n": int(len(v)), "mean": round(float(v.mean()), 2) if len(v) else None,
+                              "se": round(float(v.std(ddof=1) / len(v) ** 0.5), 2) if len(v) > 1 else None,
+                              "beat_pct": round(100 * float((v > 0).mean()), 1) if len(v) else None}
     return rec

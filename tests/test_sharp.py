@@ -109,3 +109,70 @@ def test_grade_splits_record_by_where_you_bet(tmp_path, monkeypatch):
     assert rc["bets"] == 2 and (rc["w"], rc["l"]) == (1, 1)
     assert rc["by_books"]["mine"]["bets"] == 1 and rc["by_books"]["mine"]["w"] == 1      # g1 at DraftKings
     assert rc["by_books"]["other"]["bets"] == 1 and rc["by_books"]["other"]["l"] == 1    # g2, never at his books
+
+
+# decision I17 (Dec 22, 2026): tracked, graded on Pinnacle's close
+def _pin_log(path, rows):
+    cols = ["snapshot", "league", "event_id", "commence", "home", "away", "book", "market", "side", "line", "price", "updated"]
+    pd.DataFrame([dict(zip(cols, r)) for r in rows], columns=cols).to_csv(path / "nba_2026-12.csv", index=False)
+
+
+def test_pin_closes_carries_each_side_forward_and_stops_at_tip(tmp_path):
+    g = ("nba", "e1", "2026-12-20T00:00:00Z", "H", "A")
+    _pin_log(tmp_path, [("2026-12-19 20:00", *g, "pinnacle", "spreads", "home", -3.0, -110, ""),
+                        ("2026-12-19 20:00", *g, "pinnacle", "spreads", "away", 3.0, -100, ""),
+                        ("2026-12-19 23:50", *g, "pinnacle", "spreads", "home", -3.0, -120, ""),     # only this side moved
+                        ("2026-12-19 23:55", *g, "circasports", "spreads", "home", -9.0, -110, ""),
+                        ("2026-12-20 00:05", *g, "pinnacle", "spreads", "home", -8.0, -110, "")])    # after tip
+    c = sharp.pin_closes(tmp_path)
+    assert len(c) == 1
+    assert (c.pc_spread[0], c.pc_home_price[0], c.pc_away_price[0]) == (-3.0, -120, -100)
+    assert len(sharp.pin_closes(tmp_path / "none")) == 0
+
+
+def test_close_value_uses_the_flags_own_spread_and_price():
+    closes = pd.DataFrame([{"home": "H", "away": "A", "tip": pd.Timestamp("2026-12-20T00:00:00Z"), "pc_spread": -3.0,
+                            "pc_home_price": -105, "pc_away_price": -105}])
+    x = pd.DataFrame([{"fetched_at": "2026-12-19T23:00:00+00:00", "minutes_to_tip": 60, "home": "H", "away": "A", "side": s,
+                       "spread": sp, "price": 100} for s, sp in (("home", -3.0), ("away", 3.0), ("home", -1.0), ("away", 1.0))]
+                     + [{"fetched_at": "2026-11-28T23:00:00+00:00", "minutes_to_tip": 60, "home": "H", "away": "A", "side": "home",
+                         "spread": -3.0, "price": 100}])
+    v = sharp.close_value(x, closes)
+    assert abs(v[0]) < 1e-9 and abs(v[1]) < 1e-9          # the closing number at even money is worth nothing
+    assert v[2] > 0 > v[3] and abs(v[2] + v[3]) < 1e-9    # two points better, two points worse
+    assert pd.isna(v[4])                                  # another meeting of the same teams is not its close
+
+
+def test_release_rule_needs_50_at_my_books_and_one_se():
+    rec = lambda n, mean, se: {"by_books": {"mine": {"clv_pin": {"n": n, "mean": mean, "se": se}}}}
+    assert sharp.RELEASE_N == 50
+    assert sharp.release(None)[0] == "tracked"
+    assert sharp.release(rec(49, 5.0, 1.0))[0] == "tracked"
+    assert sharp.release(rec(50, 1.0, 1.0))[0] == "tracked"
+    assert sharp.release(rec(50, 1.1, 1.0))[0] == "bets"
+    assert sharp.release(rec(80, -1.0, 0.5))[0] == "tracked"
+
+
+def test_grade_writes_status_and_pinnacle_close(tmp_path, monkeypatch):
+    monkeypatch.setattr(sharp, "LOG", tmp_path / "s.csv")
+    monkeypatch.setattr(sharp, "OUT", tmp_path / "s.json")
+    monkeypatch.setattr(sharp, "CLOSES", tmp_path)
+    g = ("nba", "e1", "2026-12-20T00:00:00Z", "H", "A")
+    _pin_log(tmp_path, [("2026-12-19 23:50", *g, "pinnacle", "spreads", "home", -6.0, -105, ""),
+                        ("2026-12-19 23:50", *g, "pinnacle", "spreads", "away", 6.0, -105, "")])
+    sharp.log([{"fetched_at": "2026-12-19T23:00:00+00:00", "game_id": "g1", "home": "H", "away": "A", "minutes_to_tip": 60,
+                "side": "away", "team": "A", "spread": 8.5, "price": -110, "book": "FanDuel", "pin_spread": -5.5,
+                "pin_home_price": -105, "pin_away_price": -105, "fair": 0.59, "ev": 0.12}])
+    from nbamodel import data
+    monkeypatch.setattr(data, "games", lambda s: pd.DataFrame({"game_id": ["g1"], "margin": [8]}))
+    out = sharp.grade(2027, None)
+    c = out["record"]["by_books"]["mine"]["clv_pin"]
+    assert out["status"] == "tracked" and out["release"] == {"n": 1, "mean": c["mean"], "se": None, "need": 50}
+    assert c["n"] == 1 and c["mean"] > 0 and c["beat_pct"] == 100.0
+
+
+def test_page_says_tracked():
+    docs = sharp.ROOT / "docs"
+    js = (docs / "board.js").read_text()
+    assert 'const tracked = sp.status !== "bets"' in js and "Tracked, not bets. No stake." in js
+    assert "Tracked: spreads off Pinnacle's price" in (docs / "nba" / "index.html").read_text()

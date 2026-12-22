@@ -468,7 +468,8 @@ plain. **Screen only, and print is unchanged**: both boards were printed and com
   "More on the board" on screen (`.eb-shut`); a section link in the bar opens its fold.
   Sharp-price spreads quote the past-lines row for the 2% bar in use (39 bets, +2.5% ± 15.4%), mark a
   flag at a book other than DraftKings or FanDuel "Not your book", and split the record by where Ryan
-  bets (fix H22, Dec 14, 2026).
+  bets (fix H22, Dec 14, 2026). Since Dec 22, 2026 (decision I17) they are labelled tracked, not bets, and
+  the record leads with each flag's value at Pinnacle's close.
 - Nothing new is worked out: the cards read the same feeds `board.js` already reads.
 
 ### The rest of the basketball pages (Nov 30, 2026)
