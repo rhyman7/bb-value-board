@@ -1,7 +1,26 @@
 {
  "generated": "2026-12-22",
- "read_at": "2026-12-22T21:07:01+00:00",
- "tonight": [],
+ "read_at": "2026-12-22T21:37:02+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-22T21:37:02+00:00",
+   "game_id": "401910170",
+   "home": "Oklahoma City Thunder",
+   "away": "Detroit Pistons",
+   "minutes_to_tip": 202,
+   "side": "home",
+   "team": "Oklahoma City Thunder",
+   "spread": 0.5,
+   "price": -117,
+   "book": "BetRivers",
+   "pin_spread": -1.5,
+   "pin_home_price": -102,
+   "pin_away_price": -108,
+   "fair": 0.557,
+   "ev": 0.032,
+   "mine": false
+  }
+ ],
  "record": {
   "bets": 21,
   "w": 9,
