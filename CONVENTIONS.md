@@ -232,6 +232,17 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   never flagged there; together every game once. The backtest line is read from
   `docs/sharp_price_test.json` for the bar in use (`sharp.backtest_text`, row `ev {MIN_EV}%+`), never
   hard-coded: until Dec 14 it quoted the 0%+ row (145 bets, +9.4%) for the 2% filter (39 bets, +2.5% ± 15.4%).
+- **Sharp-price spreads are tracked, not bets (decision I17, Dec 22, 2026).** While `sharp.json` `status` is
+  "tracked" the section and its header say "Tracked", the table says "Side" and a muted "Claimed edge", and
+  the note says no stake. The record leads with `clv_pin`: what each flag's own spread and price were worth
+  at Pinnacle's last no-vig line before tip (`sharp.pin_closes` reads the Pinnacle rows in
+  `docs/lines/circa/nba_*.csv`, which store a side only when it changed, so each side is carried forward;
+  `sharp.close_value` uses the flag's own maths). That log starts Dec 1, 2026, so earlier flags have no close.
+  The points figure against the last US consensus line stays beside it. No log is rewritten.
+  **Release rule, set with the decision:** `sharp.release` makes `status` "bets" when `clv_pin` at
+  DraftKings/FanDuel is above 0 by at least 1 SE on `RELEASE_N` = 50+ flags with a close; if it falls back
+  they are tracked again. It changes the label only, never a stake. The 2% bar and the books are unchanged.
+  Don't change the rule after seeing the numbers.
 - **Matchup grades are labelled "Descriptive only"** on the Best / Toughest list (`docs/nba/matchups.html`),
   never as a prediction or a pick, while live cards show no measurable link to results (Dec 3 review:
   correlation about 0 ± 0.07 on 820 cards; fix A7, Dec 4, 2026).
