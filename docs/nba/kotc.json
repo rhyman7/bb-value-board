@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated": "2026-12-22T17:05:24+00:00",
+ "generated": "2026-12-22T21:03:31+00:00",
  "first_tip": "2026-12-22T19:00:00-05:00",
  "games": [
   {
@@ -40,12 +40,15 @@
      "Kyrie Irving"
     ],
     "home": [
-     "De'Anthony Melton"
+     "Draymond Green",
+     "Al Horford",
+     "De'Anthony Melton",
+     "Stephen Curry"
     ]
    }
   }
  ],
- "median_winning_pra": 53.0,
+ "median_winning_pra": 52.0,
  "tie_rate": 0.058,
  "players": [
   {
@@ -64,7 +67,7 @@
     "Ajay Mitchell",
     "Alex Caruso"
    ],
-   "chance": 0.2801
+   "chance": 0.2927
   },
   {
    "game_id": "401910171",
@@ -82,7 +85,7 @@
     "P.J. Washington",
     "Kyrie Irving"
    ],
-   "chance": 0.2355
+   "chance": 0.2475
   },
   {
    "game_id": "401910169",
@@ -97,24 +100,27 @@
    "ast": 2.6,
    "avg": 38.4,
    "out_team": [],
-   "chance": 0.1256
+   "chance": 0.1334
   },
   {
    "game_id": "401910171",
-   "athlete_id": 3975,
-   "name": "Stephen Curry",
+   "athlete_id": 5175737,
+   "name": "Yaxel Lendeborg",
    "team": "GS",
    "opp": "DAL",
    "tip": "2026-12-22T22:30:00-05:00",
-   "proj": 35.6,
-   "pts": 27.7,
-   "reb": 3.4,
-   "ast": 4.5,
-   "avg": 36.6,
+   "proj": 32.9,
+   "pts": 20.7,
+   "reb": 7.6,
+   "ast": 4.6,
+   "avg": 30.0,
    "out_team": [
-    "De'Anthony Melton"
+    "Draymond Green",
+    "Al Horford",
+    "De'Anthony Melton",
+    "Stephen Curry"
    ],
-   "chance": 0.1124
+   "chance": 0.0747
   },
   {
    "game_id": "401910169",
@@ -132,24 +138,7 @@
     "Scottie Barnes",
     "Trayce Jackson-Davis"
    ],
-   "chance": 0.065
-  },
-  {
-   "game_id": "401910171",
-   "athlete_id": 5175737,
-   "name": "Yaxel Lendeborg",
-   "team": "GS",
-   "opp": "DAL",
-   "tip": "2026-12-22T22:30:00-05:00",
-   "proj": 29.5,
-   "pts": 18.5,
-   "reb": 6.9,
-   "ast": 4.1,
-   "avg": 30.0,
-   "out_team": [
-    "De'Anthony Melton"
-   ],
-   "chance": 0.0353
+   "chance": 0.0697
   },
   {
    "game_id": "401910169",
@@ -164,7 +153,27 @@
    "ast": 8.7,
    "avg": 28.9,
    "out_team": [],
-   "chance": 0.0306
+   "chance": 0.0333
+  },
+  {
+   "game_id": "401910171",
+   "athlete_id": 4709138,
+   "name": "Brandin Podziemski",
+   "team": "GS",
+   "opp": "DAL",
+   "tip": "2026-12-22T22:30:00-05:00",
+   "proj": 28.7,
+   "pts": 18.4,
+   "reb": 5.7,
+   "ast": 4.6,
+   "avg": 25.3,
+   "out_team": [
+    "Draymond Green",
+    "Al Horford",
+    "De'Anthony Melton",
+    "Stephen Curry"
+   ],
+   "chance": 0.03
   },
   {
    "game_id": "401910169",
@@ -182,7 +191,7 @@
     "Scottie Barnes",
     "Trayce Jackson-Davis"
    ],
-   "chance": 0.0272
+   "chance": 0.0296
   },
   {
    "game_id": "401910169",
@@ -197,24 +206,22 @@
    "ast": 3.0,
    "avg": 27.3,
    "out_team": [],
-   "chance": 0.0171
+   "chance": 0.019
   },
   {
-   "game_id": "401910171",
-   "athlete_id": 4709138,
-   "name": "Brandin Podziemski",
-   "team": "GS",
-   "opp": "DAL",
-   "tip": "2026-12-22T22:30:00-05:00",
-   "proj": 25.5,
-   "pts": 16.3,
-   "reb": 5.1,
-   "ast": 4.1,
-   "avg": 25.3,
-   "out_team": [
-    "De'Anthony Melton"
-   ],
-   "chance": 0.0121
+   "game_id": "401910169",
+   "athlete_id": 5174563,
+   "name": "Kyshawn George",
+   "team": "WSH",
+   "opp": "TOR",
+   "tip": "2026-12-22T19:00:00-05:00",
+   "proj": 25.1,
+   "pts": 16.2,
+   "reb": 4.6,
+   "ast": 4.3,
+   "avg": 26.2,
+   "out_team": [],
+   "chance": 0.0126
   }
  ],
  "record": {
