@@ -635,6 +635,25 @@ vig needs 2.4: CLV after vig -1.32% ± 0.26% (0+) to -1.24% ± 0.31% (2+); retur
 -5.2% (2+), -12.8% (3+), -8.9% (4+). Totals (reported only) show no move toward the model. Nothing changed on the board;
 the board keeps the model as context only.
 
+### College: market-implied team ratings (Dec 22, 2026, review item I21): passed, 12 of 12, not switched on (`experiments/cbb_market_ratings_test.py`)
+
+Rule set before the run (Project doc `claude/plan-i21-cbb-market-ratings-test-2026-12-22.md`; results
+`claude/i21-cbb-market-ratings-results-2026-12-22.md`). Each team's strength is solved from earlier home-court lines
+(ESPN's, else the 11 AM consensus), as `nbamodel/market.py` does for the NBA, and used once both teams have 5+ lined
+home-court games this season. Three versions; B was chosen on 2018-19 (120-day half-life, last season's lines at half
+weight, fed to all three formulas). Candidate minus current, all Division I games, SE clustered by date:
+
+| | Games | Average miss | Squared miss | Win-chance Brier | Average miss, Nov-Dec |
+|---|---|---|---|---|---|
+| Tuning 2018-19 | 11,142 | −0.018 ± 0.005 | −0.40 ± 0.12 | −0.00044 ± 0.00016 | −0.013 ± 0.007 |
+| Holdout 2020-23 | 20,461 | −0.027 ± 0.005 | −0.72 ± 0.10 | −0.00044 ± 0.00013 | −0.032 ± 0.008 |
+| Holdout 2024-26 | 17,234 | −0.015 ± 0.005 | −0.43 ± 0.11 | −0.00034 ± 0.00013 | −0.023 ± 0.009 |
+| 2026-27 to date (reported) | 2,149 | −0.006 ± 0.019 | −0.36 ± 0.46 | +0.00005 ± 0.00057 | same games |
+
+The gain is real but small (8.986 to 8.959 on 2020-23), and it is not an edge: the model still misses by more than the
+line, and its record 3+ points off the line stays at 50.6-51.6%. Nothing on the board has changed. Going live needs
+Ryan's go-ahead.
+
 ### NBA totals running high (Dec 5, 2026, fix E7): not kept (`experiments/nba_totals_level_test.py`)
 
 Plan: Project doc `claude/plan-nba-totals-bias-2026-12-05.md`; results `claude/nba-totals-bias-results-2026-12-05.md`,
