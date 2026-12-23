@@ -452,6 +452,22 @@ the same pull request when a piece or its backup changes.
 - **Logs are append-only and written by the Actions only:** `docs/lines/*.csv`,
   `docs/players/*_log.csv`. Never edit or delete a row by hand, and a local run must not commit
   its rows.
+- **The records check (review item N9, Dec 23, 2026).** `scripts/records_check.py` compares the commit an
+  Action is about to push with `main` and stops the push when a record was rewritten or a grade is wrong.
+  The board build and the pre-tip loop run it right before they push, after any clash is settled; the
+  **Records check** Action runs it on pull requests that touch these files.
+  - **Rewrites** (`scripts/records_rules.py` `RECORDS`): no row of `docs/lines/` may change or go. The picks,
+    King of the Court and player logs may replace a night's rows until 3 AM New York time the next day, then they are
+    final. In Past nights a game's numbers are final once it has tipped (3 hours' grace for a run under way),
+    and its grade once given.
+  - **Consistency** (`CHECKS`): one pick per night, game, player, stat and side; every close has a pick; the
+    straight-up and spread grades follow from the final score.
+  - A problem the commit adds stops the push; one already on `main` only warns (4 closes of Dec 5 with no pick,
+    from before fix H20). A stopped build ends red. The loop drops that run's rows, goes on, and ends red.
+  - **An approved correction** adds `data/corrections/<name>.json` in the same commit, with `files` (the exact
+    paths it rewrites), `decision` and `date`. It covers only those files, only in that commit.
+  - A new log gets a line in `RECORDS` in the same pull request. `records_check.py` is the same file in
+    rhyman7/fb-value-board: change both.
 - **Built files under `docs/` are rewritten by the builds.** Change the code or the page scripts,
   not the built JSON.
 - **Research scripts live in `experiments/`** and never change a board. A look-back over the stored

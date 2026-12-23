@@ -105,6 +105,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs
+          if [ -d data/corrections ]; then git add data/corrections; fi   # done-markers of approved corrections (review item N9)
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "Board update ($(date -u +%Y-%m-%d))"
           # the pre-tip loop also writes Past nights snapshots, prop lines and picks (fix C4): a clash
@@ -118,6 +119,8 @@ jobs:
                 GIT_EDITOR=true git rebase --continue || true
               done
             fi
+            # review item N9: a commit that rewrites or breaks a record is never pushed (scripts/records_check.py)
+            python scripts/records_check.py || exit 1
             git push && exit 0
             sleep 10
           done
