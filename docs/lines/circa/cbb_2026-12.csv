@@ -45559,3 +45559,49 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-23 02:07,cbb,c1b1c97cb9335f319d1636e418f92e57,2026-12-23T03:00:00Z,Seattle Redhawks,UC Davis Aggies,pinnacle,h2h,away,,1022,2026-12-23T02:07:04Z
 2026-12-23 02:07,cbb,c1b1c97cb9335f319d1636e418f92e57,2026-12-23T03:00:00Z,Seattle Redhawks,UC Davis Aggies,pinnacle,spreads,home,-15.5,-119,2026-12-23T02:07:04Z
 2026-12-23 02:07,cbb,c1b1c97cb9335f319d1636e418f92e57,2026-12-23T03:00:00Z,Seattle Redhawks,UC Davis Aggies,pinnacle,spreads,away,15.5,102,2026-12-23T02:07:04Z
+2026-12-23 02:21,cbb,89dc45115c108bf6665bc612db697760,2026-12-23T00:32:12Z,Tennessee Tech Golden Eagles,Mercer Bears,pinnacle,spreads,away,14.0,-109,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,89dc45115c108bf6665bc612db697760,2026-12-23T00:32:12Z,Tennessee Tech Golden Eagles,Mercer Bears,pinnacle,spreads,home,-14.0,-115,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,89dc45115c108bf6665bc612db697760,2026-12-23T00:32:12Z,Tennessee Tech Golden Eagles,Mercer Bears,pinnacle,totals,over,180.0,-112,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,89dc45115c108bf6665bc612db697760,2026-12-23T00:32:12Z,Tennessee Tech Golden Eagles,Mercer Bears,pinnacle,totals,under,180.0,-112,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,fe5f07db6ae9c756cd9a46dc5b47cc8a,2026-12-23T01:00:00Z,Memphis Tigers,Arkansas-Little Rock Trojans,pinnacle,spreads,away,28.0,-108,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,fe5f07db6ae9c756cd9a46dc5b47cc8a,2026-12-23T01:00:00Z,Memphis Tigers,Arkansas-Little Rock Trojans,pinnacle,spreads,home,-28.0,-117,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,fe5f07db6ae9c756cd9a46dc5b47cc8a,2026-12-23T01:00:00Z,Memphis Tigers,Arkansas-Little Rock Trojans,pinnacle,totals,over,175.5,-111,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,fe5f07db6ae9c756cd9a46dc5b47cc8a,2026-12-23T01:00:00Z,Memphis Tigers,Arkansas-Little Rock Trojans,pinnacle,totals,under,175.5,-113,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,61ecd1755df3a06d4fb1bfdc43b677a7,2026-12-23T01:00:00Z,Stanford Cardinal,St. Thomas (MN) Tommies,pinnacle,spreads,away,14.0,-113,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,61ecd1755df3a06d4fb1bfdc43b677a7,2026-12-23T01:00:00Z,Stanford Cardinal,St. Thomas (MN) Tommies,pinnacle,spreads,home,-14.0,-111,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,61ecd1755df3a06d4fb1bfdc43b677a7,2026-12-23T01:00:00Z,Stanford Cardinal,St. Thomas (MN) Tommies,pinnacle,totals,over,132.5,-108,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,61ecd1755df3a06d4fb1bfdc43b677a7,2026-12-23T01:00:00Z,Stanford Cardinal,St. Thomas (MN) Tommies,pinnacle,totals,under,132.5,-116,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,d8bf3520003a6fb8fa31f9968e36f794,2026-12-23T01:30:00Z,SMU Mustangs,Oklahoma Sooners,pinnacle,h2h,away,,243,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,d8bf3520003a6fb8fa31f9968e36f794,2026-12-23T01:30:00Z,SMU Mustangs,Oklahoma Sooners,pinnacle,h2h,home,,-295,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,d8bf3520003a6fb8fa31f9968e36f794,2026-12-23T01:30:00Z,SMU Mustangs,Oklahoma Sooners,pinnacle,spreads,away,5.5,-109,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,d8bf3520003a6fb8fa31f9968e36f794,2026-12-23T01:30:00Z,SMU Mustangs,Oklahoma Sooners,pinnacle,spreads,home,-5.5,-115,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,d8bf3520003a6fb8fa31f9968e36f794,2026-12-23T01:30:00Z,SMU Mustangs,Oklahoma Sooners,pinnacle,totals,over,133.0,-111,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,d8bf3520003a6fb8fa31f9968e36f794,2026-12-23T01:30:00Z,SMU Mustangs,Oklahoma Sooners,pinnacle,totals,under,133.0,-113,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,29a785e6d94e6d8aade9cc50a15a7f86,2026-12-23T01:45:00Z,Xavier Musketeers,Creighton Bluejays,pinnacle,h2h,away,,-104,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,29a785e6d94e6d8aade9cc50a15a7f86,2026-12-23T01:45:00Z,Xavier Musketeers,Creighton Bluejays,pinnacle,h2h,home,,-113,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,29a785e6d94e6d8aade9cc50a15a7f86,2026-12-23T01:45:00Z,Xavier Musketeers,Creighton Bluejays,pinnacle,spreads,away,1.0,-116,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,29a785e6d94e6d8aade9cc50a15a7f86,2026-12-23T01:45:00Z,Xavier Musketeers,Creighton Bluejays,pinnacle,spreads,home,-1.0,-108,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,29a785e6d94e6d8aade9cc50a15a7f86,2026-12-23T01:45:00Z,Xavier Musketeers,Creighton Bluejays,pinnacle,totals,over,144.5,-109,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,29a785e6d94e6d8aade9cc50a15a7f86,2026-12-23T01:45:00Z,Xavier Musketeers,Creighton Bluejays,pinnacle,totals,under,144.5,-115,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,87a59824750126fc2461b59544cae583,2026-12-23T02:00:00Z,Valparaiso Beacons,Evansville Purple Aces,pinnacle,h2h,away,,397,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,87a59824750126fc2461b59544cae583,2026-12-23T02:00:00Z,Valparaiso Beacons,Evansville Purple Aces,pinnacle,h2h,home,,-507,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,87a59824750126fc2461b59544cae583,2026-12-23T02:00:00Z,Valparaiso Beacons,Evansville Purple Aces,pinnacle,spreads,away,10.0,-108,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,87a59824750126fc2461b59544cae583,2026-12-23T02:00:00Z,Valparaiso Beacons,Evansville Purple Aces,pinnacle,spreads,home,-10.0,-108,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,87a59824750126fc2461b59544cae583,2026-12-23T02:00:00Z,Valparaiso Beacons,Evansville Purple Aces,pinnacle,totals,over,148.0,-105,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,87a59824750126fc2461b59544cae583,2026-12-23T02:00:00Z,Valparaiso Beacons,Evansville Purple Aces,pinnacle,totals,under,148.0,-112,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,1726af524e175a7b5db408bd2e184440,2026-12-23T02:00:00Z,Saint Mary's Gaels,Harvard Crimson,pinnacle,h2h,away,,1438,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,1726af524e175a7b5db408bd2e184440,2026-12-23T02:00:00Z,Saint Mary's Gaels,Harvard Crimson,pinnacle,h2h,home,,-2361,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,1726af524e175a7b5db408bd2e184440,2026-12-23T02:00:00Z,Saint Mary's Gaels,Harvard Crimson,pinnacle,spreads,away,17.5,-110,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,1726af524e175a7b5db408bd2e184440,2026-12-23T02:00:00Z,Saint Mary's Gaels,Harvard Crimson,pinnacle,spreads,home,-17.5,-114,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,1726af524e175a7b5db408bd2e184440,2026-12-23T02:00:00Z,Saint Mary's Gaels,Harvard Crimson,pinnacle,totals,over,155.5,-112,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,1726af524e175a7b5db408bd2e184440,2026-12-23T02:00:00Z,Saint Mary's Gaels,Harvard Crimson,pinnacle,totals,under,155.5,-112,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,26ad0e556610b4bebab6e5cf50686b8c,2026-12-23T02:00:00Z,Utah Utes,Southern Utah Thunderbirds,pinnacle,h2h,away,,951,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,26ad0e556610b4bebab6e5cf50686b8c,2026-12-23T02:00:00Z,Utah Utes,Southern Utah Thunderbirds,pinnacle,h2h,home,,-1411,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,26ad0e556610b4bebab6e5cf50686b8c,2026-12-23T02:00:00Z,Utah Utes,Southern Utah Thunderbirds,pinnacle,spreads,away,14.5,-107,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,26ad0e556610b4bebab6e5cf50686b8c,2026-12-23T02:00:00Z,Utah Utes,Southern Utah Thunderbirds,pinnacle,spreads,home,-14.5,-118,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,26ad0e556610b4bebab6e5cf50686b8c,2026-12-23T02:00:00Z,Utah Utes,Southern Utah Thunderbirds,pinnacle,totals,over,144.5,-119,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,26ad0e556610b4bebab6e5cf50686b8c,2026-12-23T02:00:00Z,Utah Utes,Southern Utah Thunderbirds,pinnacle,totals,under,144.5,-105,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,40da404cb0d842f4dd29a81537571748,2026-12-23T04:59:00Z,Hawai'i Rainbow Warriors,Alabama St Hornets,pinnacle,spreads,away,22.5,-101,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,40da404cb0d842f4dd29a81537571748,2026-12-23T04:59:00Z,Hawai'i Rainbow Warriors,Alabama St Hornets,pinnacle,spreads,home,-22.5,-116,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,40da404cb0d842f4dd29a81537571748,2026-12-23T04:59:00Z,Hawai'i Rainbow Warriors,Alabama St Hornets,pinnacle,totals,over,136.0,-111,2026-12-23T02:21:35Z
+2026-12-23 02:21,cbb,40da404cb0d842f4dd29a81537571748,2026-12-23T04:59:00Z,Hawai'i Rainbow Warriors,Alabama St Hornets,pinnacle,totals,under,136.0,-109,2026-12-23T02:21:35Z
