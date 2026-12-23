@@ -1,7 +1,26 @@
 {
  "generated": "2026-12-23",
- "read_at": "2026-12-23T22:37:01+00:00",
- "tonight": [],
+ "read_at": "2026-12-23T23:07:01+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-23T23:07:01+00:00",
+   "game_id": "401910174",
+   "home": "Washington Wizards",
+   "away": "Cleveland Cavaliers",
+   "minutes_to_tip": 52,
+   "side": "away",
+   "team": "Cleveland Cavaliers",
+   "spread": -14.5,
+   "price": 185,
+   "book": "BetRivers",
+   "pin_spread": 10.0,
+   "pin_home_price": -106,
+   "pin_away_price": -106,
+   "fair": 0.359,
+   "ev": 0.024,
+   "mine": false
+  }
+ ],
  "record": {
   "bets": 23,
   "w": 10,
