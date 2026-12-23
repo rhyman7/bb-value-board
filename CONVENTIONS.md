@@ -9,9 +9,11 @@ outside review found basketball had no rules file, keep rule or list of provisio
 
 (Heading renamed Dec 18, 2026, review item B4, from "How work is done", to match the other repos and the Project instructions; the rules are unchanged.)
 
-- **Ask Ryan first** before anything that changes what a live board shows, uses up most of the
-  Odds API allowance, or can't be undone. A short plan before building anything that touches the
-  boards; a mockup before a visual change goes live.
+- **Ask Ryan first** before anything that changes what a live board shows, changes a record or a grade,
+  starts a new recurring Odds API pull or a one-time pull over 50,000 credits, or can't be undone
+  (credit limit from the Dec 18, 2026 Project instructions; line updated Dec 23, 2026, review item N8).
+  A short plan before building anything that touches the boards; a mockup before a visual change goes
+  live.
 - **Everything goes through a pull request** that Ryan merges. A merge is the approval.
 - **Report plainly**, including when a test keeps nothing and when something could not be run.
 - This is one **Sports Prediction Model** with the football boards (`rhyman7/fb-value-board`). A
