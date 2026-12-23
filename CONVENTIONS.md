@@ -306,6 +306,15 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   same rule (`watchdog.py --gate`) and does nothing when no slot needs it, so a cron GitHub starts
   hours late builds nothing at 2 AM. A build started by hand, the Watchdog or the backstop always
   runs. If ESPN can't be read, only the two daily slots are watched.
+- **A failed build is tried once more (Dec 22, 2026; Project doc plan-silent-failure-alerts-2026-12-22).** A build that
+  failed or was cancelled no longer counts as covering its slot (`watchdog.decide`); after two such runs the slot is
+  left alone. A retry can repeat the prop pull (about 6 credits a game) and the Circa log (6 credits).
+- **Keeps failing (Dec 22, 2026):** the Watchdog pushes to the phone when the last two finished runs of the board
+  build or the pre-tip loop both failed and nothing has worked since (cancelled runs and timed runs whose gate built
+  nothing are ignored), and, January to June, when a sport's Prop Ladder prices have not been read for over 3 hours
+  (fb-value-board's Watchdog has August to December); each once more per further 24 hours. It checks at least
+  hourly. The rules are in `scripts/fail_streaks.py`, the same file in both board repos, so change both together;
+  `tests/test_fail_streaks.py`.
 - **The pre-tip loop runs whenever a game is near, not only in the evening (fix C5; corrected by
   fix H20, Dec 14, 2026).** C5 started it after any successful build, but GitHub sends no
   `workflow_run` event for a build the Watchdog started (the Actions token). So from Dec 5 to Dec 14
@@ -429,10 +438,10 @@ the same pull request when a piece or its backup changes.
 
 | Piece | What stops | What covers it | How you'd know |
 |---|---|---|---|
-| **One workflow builds both boards** (`update-nba.yml`: tests, then NBA, then college, in one job) | Both boards. A failing test or an error in the NBA step stops college too | GitHub's crons and the Watchdog start it, but it is the same workflow, so the same error stops both. The page keeps the last good build. **A failed run counts as covering its slot** (`watchdog.decide`), so the next try is the next slot, or the props backstop when an NBA game has no prop lines | Status page, Basketball rows (amber 10 h, red 26 h). **No phone push** |
+| **One workflow builds both boards** (`update-nba.yml`: tests, then NBA, then college, in one job) | Both boards. A failing test or an error in the NBA step stops college too | GitHub's crons and the Watchdog start it, but it is the same workflow, so the same error stops both. The page keeps the last good build. A failed run is tried once more (`watchdog.decide`, Dec 22, 2026); then the next try is the next slot, or the props backstop when an NBA game has no prop lines | Watchdog push after two failed builds in a row; status page, Basketball rows (amber 10 h, red 26 h) |
 | **The Watchdog chain** (`watchdog.yml`; each run starts the next) | Late builds aren't started, and neither is the pre-tip loop | Its own cron every 2 hours, October to June, revives it. A build GitHub starts still starts a loop (`workflow_run`), and the loop has a 00:50 UTC cron | Status page and the Actions tab |
-| **The pre-tip loop** (`pretip.yml`) | Closing prices for prop picks, the last snapshot before tip and the props backstop | The three starters above. A close missed is not filled in later | Status page (NBA props rows); Watchdog push for an NBA game that tips with no prop lines |
-| **The Odds API key** (`ODDS_API_KEY`, shared with fb-value-board, prop-ladder and nfl) | NBA prop lines and closes, sharp-price spreads and the Circa log | Both boards still build: their game lines come from ESPN | Watchdog push for an NBA game that tips with no prop lines |
+| **The pre-tip loop** (`pretip.yml`) | Closing prices for prop picks, the last snapshot before tip and the props backstop | The three starters above. A close missed is not filled in later | Status page (NBA props rows); Watchdog push after two failed runs in a row, and for an NBA game that tips with no prop lines |
+| **The Odds API key** (`ODDS_API_KEY`, shared with fb-value-board, prop-ladder and nfl) | NBA prop lines and closes, sharp-price spreads and the Circa log | Both boards still build: their game lines come from ESPN | Watchdog push for an NBA game that tips with no prop lines, and (January to June) when Prop Ladder's prices are over 3 hours old |
 | **ESPN** (schedules, game lines, injuries, scores) | Lines, tip times and grading, both leagues | Injuries: the NBA's official report, then the last list read, if under 18 hours old. Slots: the two daily builds are still watched. Lines: none | Status page (NBA injury list row) |
 | **The ntfy topic** (`NTFY_TOPIC`, football's topic) | This repo's only phone alert | The Watchdog run still goes red | Nothing says so: a failed push only logs "push failed" |
 
