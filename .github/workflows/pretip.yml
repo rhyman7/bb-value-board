@@ -82,6 +82,10 @@ jobs:
           # the files a run writes (fix C4 added Past nights, prop lines, picks and the props-read log)
           FILES="docs/lines/nba_pretip.csv docs/lines/nba_sharp.csv docs/nba/sharp.json docs/lines/circa docs/archive/nba docs/archive/cbb docs/players/nba_log.csv docs/lines/nba_prop_picks.csv docs/nba/prop_picks.json docs/lines/nba_props_reads.csv docs/lines/nba_soft.csv docs/feed/nba.json docs/nba/props_coverage.json docs/lines/nba_prop_closes.csv docs/lines/api_usage"
           stage() { for f in $FILES; do git add "$f" 2>/dev/null || true; done; }
+          # review item N9: a commit that rewrites or breaks a record is never pushed. The run's rows are
+          # dropped, the loop goes on from main, and the job ends red so the Watchdog sees it
+          broken=0
+          safe() { python scripts/records_check.py && return 0; broken=1; git reset -q --hard origin/main; return 1; }
           while [ "$(date -u +%s)" -lt "$stop" ]; do
             git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }   # the board update may have changed the feed
             # fix H20: nothing left tonight (no game tips before the end time + 3.5 h): free the concurrency group
@@ -95,7 +99,7 @@ jobs:
               if ! git diff --staged --quiet; then
                 git commit -q -m "Pre-tip update ($(date -u +%Y-%m-%dT%H:%MZ))"
                 for i in 1 2 3; do
-                  if git pull -q --rebase origin main; then git push -q && break
+                  if git pull -q --rebase origin main; then safe || break; git push -q && break
                   else
                     # a board build changed the same files (fix H20): settle it as the build does, sides
                     # swapped (append-only logs keep both sides' rows, Past nights the newer snapshot per
@@ -106,7 +110,7 @@ jobs:
                       python scripts/resolve_clash.py --loop || { ok=0; break; }
                       GIT_EDITOR=true git rebase --continue >/dev/null 2>&1 || true
                     done
-                    if [ "$ok" = 1 ]; then echo "clash with a board build: settled"; git push -q && break; continue; fi
+                    if [ "$ok" = 1 ]; then echo "clash with a board build: settled"; safe || break; git push -q && break; continue; fi
                     # not settled: start again from the build's commit and redo the run (this run's Circa rows are lost)
                     git rebase --abort 2>/dev/null; git reset -q --hard origin/main
                     echo "clash with a board build: redoing the pre-tip run"
@@ -125,3 +129,4 @@ jobs:
             left=$(( stop - $(date -u +%s) )); [ "$wait" -gt "$left" ] && wait=$left
             [ "$wait" -gt 0 ] && sleep "$wait"
           done
+          if [ "$broken" = 1 ]; then echo "a run was not pushed: see the records check above"; exit 1; fi
