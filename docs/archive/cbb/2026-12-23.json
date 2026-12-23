@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-23",
+ "games": {
+  "401920874": {
+   "id": "401920874",
+   "date": "2026-12-23",
+   "tip": "2026-12-23T13:00:00-05:00",
+   "away": "NJIT",
+   "home": "WAG",
+   "neutral": false,
+   "margin": 7.2,
+   "total": 127.9,
+   "win_prob": 0.752,
+   "model_win_prob": null,
+   "win_prob_from": null,
+   "projection": 7.2,
+   "mkt_spread": 3.5,
+   "mkt_total": 130.5,
+   "mkt_ml_home": -173.0,
+   "mkt_ml_away": 143.0,
+   "frozenAt": "2026-12-23T09:32-05:00",
+   "frozenBy": "pretip",
+   "builtAt": "2026-12-23T02:19:58+00:00"
+  }
+ }
+}
