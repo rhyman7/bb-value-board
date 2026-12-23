@@ -30,6 +30,12 @@ Prop coverage (fix C3, Dec 4, 2026): it reads docs/nba/props_coverage.json (scri
 and raises, once, each NBA game that tipped since the previous Watchdog run with no prop lines: written
 to ALERT_FILE, and the Action's last step fails so GitHub emails. It starts nothing for this.
 
+Keeps failing (Dec 22, 2026): it raises an alert when the last two finished runs of the board build or the
+pre-tip loop both failed and nothing has worked since, and once more for each further 24 hours; January to
+June also when Prop Ladder's prices have not been read for over 3 hours (fb-value-board's Watchdog has August
+to December). Rules: scripts/fail_streaks.py, the same file in both repos. And a failed build no longer
+counts as covering its slot: it is tried once more, then left alone (`decide`).
+
 The pre-tip loop (fix H20, Dec 14, 2026): pretip.yml starts when a board build finishes
 (workflow_run), but GitHub sends no such event for a build the Watchdog itself started (the Actions
 token), so from Dec 5 to Dec 14 the 38 Watchdog builds started no loop, and with GitHub's crons hours
@@ -55,6 +61,9 @@ from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import NamedTuple
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fail_streaks as FS  # noqa: E402
 
 UTC = timezone.utc
 ET = ZoneInfo("America/New_York")
@@ -86,7 +95,9 @@ LOOP_HOURS = timedelta(hours=3.5)     # the loop works on games tipping within t
 LOOP_CAP = timedelta(minutes=330)     # pretip.yml runs at most this long from its start (GitHub stops jobs at 6 h)
 LOOP_HANDOFF = timedelta(minutes=60)  # queue the next loop this long before a running one reaches its cap
 QUEUED = ("queued", "waiting", "pending", "requested")
-MIN_SLEEP, MAX_SLEEP = 10 * 60, 5 * 3600
+MIN_SLEEP, MAX_SLEEP = 10 * 60, 3600   # at least hourly, so a streak of failures is raised soon (was 5 h until Dec 22, 2026)
+FAILED = ("failure", "timed_out", "startup_failure", "cancelled")   # a build that ended like this covers no slot
+LADDER_MONTHS = {1, 2, 3, 4, 5, 6}   # Prop Ladder's prices; fb-value-board's Watchdog has August to December
 BUSY = ("queued", "in_progress", "waiting", "pending", "requested")
 
 
@@ -211,9 +222,14 @@ def decide(runs: list[dict], slot: datetime, since: datetime | None = None, noop
     if any(r.get("status") in BUSY for r in runs):
         return False, "a run is already queued or running"
     done = [r for r in runs if _t(r["created_at"]) >= since]
-    if done:
-        last = max(_t(r["created_at"]) for r in done)
+    good = [r for r in done if r.get("conclusion") not in FAILED]
+    if good:
+        last = max(_t(r["created_at"]) for r in good)
         return False, f"a run was created at {last:%H:%M} UTC"
+    if len(done) >= 2:                               # Dec 22, 2026: one retry, so a broken build can't burn credits
+        return False, f"gave up: {len(done)} runs failed since {since:%H:%M} UTC"
+    if done:
+        return True, f"the run created at {_t(done[0]['created_at']):%H:%M} UTC ended {done[0]['conclusion']}"
     return True, f"no run since {since:%H:%M} UTC"
 
 
@@ -330,6 +346,26 @@ def previous_check(now: datetime) -> datetime:
     return now - timedelta(hours=1)
 
 
+def failing_alerts(since: datetime, now: datetime) -> list[str]:
+    """Workflows that keep failing, and Prop Ladder prices that stopped (scripts/fail_streaks.py)."""
+    out = []
+    for name, wf, noop in (("NBA and college board build", WORKFLOW, gated_noop), ("Pre-tip loop", LOOP_WORKFLOW, lambda r: False)):
+        try:
+            a = FS.streak_alert(name, _api(f"actions/workflows/{wf}/runs?per_page=100")["workflow_runs"], since, now, noop)
+            out += [a] if a else []
+        except Exception as e:
+            print(f"{name}: failure streak could not be checked ({str(e)[:120]}).")
+    if now.month in LADDER_MONTHS:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"{FS.PRICES_URL}?t={int(now.timestamp())}",
+                                                               headers={"User-Agent": "bb-value-board-watchdog"}), timeout=30) as r:
+                a = FS.prices_alert(json.loads(r.read()), since, now)
+            out += [a] if a else []
+        except Exception as e:
+            print(f"Prop Ladder prices: could not be read ({str(e)[:120]}).")
+    return out
+
+
 def main() -> int:
     dry = "--dry-run" in sys.argv[1:]
     now = datetime.now(UTC)
@@ -368,12 +404,17 @@ def main() -> int:
             print(f"Pre-tip loop: started {LOOP_WORKFLOW} ({why}).")
     except Exception as e:                        # never stops the Watchdog
         print(f"Pre-tip loop: could not be checked ({str(e)[:120]}).")
+    since = previous_check(now)
     try:
         cov = json.loads(COVERAGE.read_text()) if COVERAGE.exists() else None
-        alerts = coverage_alerts(cov, previous_check(now), now)
+        alerts = coverage_alerts(cov, since, now)
     except Exception as e:                        # the check must never stop the Watchdog
         alerts = []
         print(f"Prop coverage: could not be checked ({str(e)[:120]}).")
+    stuck = failing_alerts(since, now)            # Dec 22, 2026
+    alerts += stuck
+    if not stuck:
+        print("Keeps failing: no new problems.")
     for a in alerts:
         print(f"ALERT {a}")
     if alerts and os.environ.get("ALERT_FILE"):

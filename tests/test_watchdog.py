@@ -46,8 +46,9 @@ def test_no_second_build_when_github_was_on_time_or_one_is_running():
 
 def test_sleep_is_bounded_and_reaches_the_next_slot():
     assert W.next_sleep(u(22, 40)) == 30 * 60                 # slot open: look again in half an hour
-    s = W.next_sleep(u(20, 30))                               # between slots: until 22:27, plus a minute
-    assert s == (117 + 1) * 60
+    assert W.next_sleep(u(20, 30)) == 3600                    # between slots: at least hourly (Dec 22, 2026)
+    s = W.next_sleep(u(21, 40))                               # until 22:27, plus a minute
+    assert s == (47 + 1) * 60
     assert W.MIN_SLEEP <= W.next_sleep(u(3, 0)) <= W.MAX_SLEEP
 
 
@@ -336,3 +337,12 @@ def test_watchdog_main_passes_the_board_games_to_the_loop_decision(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["watchdog.py"])
     assert W.main() == 0
     assert "dispatch" not in seen
+
+
+def test_a_failed_build_is_tried_once_more_then_left_alone():   # Dec 22, 2026
+    bad = lambda h, m: dict(run(h, m), conclusion="failure")
+    start, why = W.decide([bad(22, 10)], u(22, 7))
+    assert start is True and "ended failure" in why
+    assert W.decide([bad(22, 10), bad(22, 40)], u(22, 7)) == (False, "gave up: 2 runs failed since 21:07 UTC")
+    assert W.decide([bad(22, 10), dict(run(22, 40), conclusion="success")], u(22, 7))[0] is False
+    assert W.decide([bad(22, 10), run(22, 40, status="in_progress")], u(22, 7))[0] is False

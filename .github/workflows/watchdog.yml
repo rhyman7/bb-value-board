@@ -24,6 +24,7 @@ name: Watchdog
 # Fix C3 (Dec 4, 2026): it also reads docs/nba/props_coverage.json and fails its last step, once per
 # game, when an NBA game has tipped with no prop lines, and pushes it to the phone through ntfy (review
 # item B6, Dec 18, 2026: GitHub's failure email went to the bot that started the run); the chain carries on.
+# Dec 22, 2026: the same when a workflow's last two runs failed, or Prop Ladder's prices stop (scripts/fail_streaks.py).
 on:
   workflow_dispatch:
   schedule:
@@ -62,15 +63,15 @@ jobs:
       # never reached Ryan. Each new alert now also goes to the phone through ntfy (secret NTFY_TOPIC,
       # the football repo's topic; this repo needs the same secret set). The job still fails so the
       # run is marked red.
-      - name: Alert on a prop-coverage problem
+      - name: Alert on a prop-coverage or keeps-failing problem
         if: always()
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           f="${{ runner.temp }}/coverage_alerts.txt"
-          [ -s "$f" ] || { echo "No prop-coverage alerts."; exit 0; }
-          { echo "### Prop coverage alerts"; sed 's/^/- /' "$f"; } >> "$GITHUB_STEP_SUMMARY"
-          while IFS= read -r line; do echo "::error title=Prop coverage::$line"; done < "$f"
+          [ -s "$f" ] || { echo "No Watchdog alerts."; exit 0; }
+          { echo "### Watchdog alerts"; sed 's/^/- /' "$f"; } >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r line; do echo "::error title=Watchdog alert::$line"; done < "$f"
           if [ -n "$NTFY_TOPIC" ]; then
             head -c 3800 "$f" > /tmp/watchdog_push.txt
             curl -sS --fail -H "Title: Watchdog alert (basketball boards)" -H "Tags: warning" \
