@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "generated": "2026-12-23T16:51:08+00:00",
+ "generated": "2026-12-23T21:16:05+00:00",
  "first_tip": "2026-12-23T19:00:00-05:00",
  "games": [
   {
@@ -9,7 +9,9 @@
    "home": "WSH",
    "tip": "2026-12-23T19:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Jaylon Tyson"
+    ],
     "home": []
    }
   },
@@ -104,7 +106,9 @@
    "home": "BOS",
    "tip": "2026-12-23T19:30:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Ja Morant"
+    ],
     "home": []
    }
   },
@@ -116,9 +120,11 @@
    "out": {
     "away": [
      "Ajay Mitchell",
+     "Jaylin Williams",
      "Alex Caruso"
     ],
     "home": [
+     "Zion Williamson",
      "Karlo Matkovic"
     ]
    }
@@ -130,7 +136,8 @@
    "tip": "2026-12-23T20:00:00-05:00",
    "out": {
     "away": [
-     "Joan Beringer"
+     "Joan Beringer",
+     "Terrence Shannon Jr."
     ],
     "home": [
      "Jaime Jaquez Jr.",
@@ -230,7 +237,7 @@
    "ast": 8.2,
    "avg": 51.0,
    "out_team": [],
-   "chance": 0.1956
+   "chance": 0.1878
   },
   {
    "game_id": "401910177",
@@ -245,7 +252,7 @@
    "ast": 5.5,
    "avg": 45.4,
    "out_team": [],
-   "chance": 0.1191
+   "chance": 0.1159
   },
   {
    "game_id": "401910182",
@@ -254,16 +261,17 @@
    "team": "OKC",
    "opp": "NO",
    "tip": "2026-12-23T20:00:00-05:00",
-   "proj": 44.7,
-   "pts": 34.3,
-   "reb": 4.4,
-   "ast": 6.0,
+   "proj": 45.6,
+   "pts": 35.0,
+   "reb": 4.5,
+   "ast": 6.1,
    "avg": 40.1,
    "out_team": [
     "Ajay Mitchell",
+    "Jaylin Williams",
     "Alex Caruso"
    ],
-   "chance": 0.1024
+   "chance": 0.1159
   },
   {
    "game_id": "401910184",
@@ -280,7 +288,7 @@
    "out_team": [
     "Trevon Brazile"
    ],
-   "chance": 0.0692
+   "chance": 0.0693
   },
   {
    "game_id": "401910176",
@@ -298,7 +306,7 @@
     "Keldon Johnson",
     "De'Aaron Fox"
    ],
-   "chance": 0.0626
+   "chance": 0.0606
   },
   {
    "game_id": "401910185",
@@ -316,7 +324,7 @@
     "P.J. Washington",
     "Kyrie Irving"
    ],
-   "chance": 0.0551
+   "chance": 0.0533
   },
   {
    "game_id": "401910178",
@@ -335,7 +343,7 @@
     "Miles McBride",
     "Mohamed Diawara"
    ],
-   "chance": 0.0426
+   "chance": 0.0423
   },
   {
    "game_id": "401910175",
@@ -350,24 +358,7 @@
    "ast": 6.2,
    "avg": 41.7,
    "out_team": [],
-   "chance": 0.0411
-  },
-  {
-   "game_id": "401910179",
-   "athlete_id": 4871144,
-   "name": "Alperen Sengun",
-   "team": "HOU",
-   "opp": "PHI",
-   "tip": "2026-12-23T19:30:00-05:00",
-   "proj": 38.0,
-   "pts": 21.6,
-   "reb": 9.1,
-   "ast": 7.3,
-   "avg": 38.5,
-   "out_team": [
-    "Jabari Smith Jr."
-   ],
-   "chance": 0.0308
+   "chance": 0.0401
   },
   {
    "game_id": "401910183",
@@ -385,7 +376,24 @@
     "Dillon Brooks",
     "Collin Gillespie"
    ],
-   "chance": 0.0303
+   "chance": 0.0296
+  },
+  {
+   "game_id": "401910179",
+   "athlete_id": 4871144,
+   "name": "Alperen Sengun",
+   "team": "HOU",
+   "opp": "PHI",
+   "tip": "2026-12-23T19:30:00-05:00",
+   "proj": 38.0,
+   "pts": 21.6,
+   "reb": 9.1,
+   "ast": 7.3,
+   "avg": 38.5,
+   "out_team": [
+    "Jabari Smith Jr."
+   ],
+   "chance": 0.0294
   }
  ],
  "record": {
