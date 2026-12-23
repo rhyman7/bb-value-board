@@ -51,3 +51,27 @@ def test_prop_ladder_prices():
     old = {"pulledAt": iso(6.5)}                                                # a file from before sportOk
     assert FS.prices_alert(old, at(9), now) and "Prop Ladder: prices" in FS.prices_alert(old, at(9), now)
     assert FS.prices_alert(old, at(33), at(34)) is not None                     # a day on
+
+
+def test_the_prop_ladder_refresh_streak_reaches_the_alerts(monkeypatch):
+    """F18: two red refreshes push even while the prices are fresh; a read error is not an alert."""
+    import io
+    import json
+    import watchdog as W
+    now, runs = at(3.5), [run(0, "success"), run(1), run(3)]
+    monkeypatch.setattr(W, "_api", lambda *a, **k: {"workflow_runs": []})
+    monkeypatch.setattr(W, "LADDER_MONTHS", {now.month})
+    monkeypatch.setenv("GH_TOKEN", "x")
+    answers = {"refresh": lambda: {"workflow_runs": runs}}
+
+    def opened(req, timeout=0):
+        body = answers["refresh"]() if "refresh.yml" in req.full_url else {"pulledAt": now.isoformat()}
+        return io.BytesIO(json.dumps(body).encode())
+    monkeypatch.setattr(W.urllib.request, "urlopen", opened)
+    call = lambda: W.failing_alerts(*([[]] if "failed" in W.failing_alerts.__code__.co_varnames[:1] else []), at(2), now)
+    assert [a[:46] for a in call()] == ["Prop Ladder refresh: the last 2 runs failed, t"]
+
+    def refused():
+        raise OSError("HTTP 500")
+    answers["refresh"] = refused
+    assert call() == []

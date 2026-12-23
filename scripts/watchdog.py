@@ -363,6 +363,13 @@ def failing_alerts(since: datetime, now: datetime) -> list[str]:
             out += [a] if a else []
         except Exception as e:
             print(f"Prop Ladder prices: could not be read ({str(e)[:120]}).")
+        try:                                      # F18: a step can fail while the prices stay fresh
+            with urllib.request.urlopen(urllib.request.Request(FS.REFRESH_RUNS_URL, headers={
+                    "Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"}), timeout=30) as r:
+                a = FS.streak_alert("Prop Ladder refresh", json.loads(r.read())["workflow_runs"], since, now)
+            out += [a] if a else []
+        except Exception as e:
+            print(f"Prop Ladder refresh: failure streak could not be checked ({str(e)[:120]}).")
     return out
 
 

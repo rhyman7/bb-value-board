@@ -10,6 +10,10 @@ published Prop Ladder file and pass the answers in.
   prices_alert   Prop Ladder prices not read for over PRICES_LIMIT_H hours (a refused key, a spent
                  balance, a crash, or its refresh chain stopped).
 
+Prop Ladder's own refresh is also a streak (REFRESH_RUNS_URL; second review F18, Dec 23, 2026): its Kalshi,
+Pinnacle or Fixed step can fail while the main prices stay fresh, so prices_alert would not see it. Replayed
+hourly on its 700 runs of Nov 28 - Dec 23, 2026: no push.
+
 Each is raised at the first check after it starts, then once more for each further 24 hours.
 """
 from __future__ import annotations
@@ -19,6 +23,7 @@ from datetime import datetime, timedelta, timezone
 BAD = ("failure", "timed_out", "startup_failure")     # a cancelled run was replaced in a queue: it says nothing
 PRICES_LIMIT_H = 3
 PRICES_URL = "https://rhyman7.github.io/prop-ladder/data.json"
+REFRESH_RUNS_URL = "https://api.github.com/repos/rhyman7/prop-ladder/actions/workflows/refresh.yml/runs?per_page=30"
 
 
 def _t(s) -> datetime:
