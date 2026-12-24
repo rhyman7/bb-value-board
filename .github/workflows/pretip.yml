@@ -69,6 +69,7 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ vars.WATCHDOG_CHAIN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -123,6 +124,7 @@ jobs:
                 done
               fi
             else echo "$(date -u +%H:%M) UTC: no game tips within 3.5 hours"; fi
+            python scripts/watchdog_alive.py || true   # second review F17: start the Watchdog if it has died
             m=$(date -u +%-M); s=$(date -u +%-S)
             if [ "$m" -lt 7 ]; then wait=$(( (7 - m) * 60 - s )); elif [ "$m" -lt 37 ]; then wait=$(( (37 - m) * 60 - s )); else wait=$(( (67 - m) * 60 - s )); fi
             # fix H25: never sleep past the stop time (the last sleep ran past the 355-minute timeout: red runs)

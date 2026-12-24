@@ -100,8 +100,19 @@ jobs:
           secs=${SLEEP:-1200}                       # the check failed: look again in 20 minutes
           echo "waiting $secs seconds"
           sleep "$secs"
-          others=$(gh api "repos/$REPO/actions/workflows/watchdog.yml/runs?per_page=20" \
-            --jq "[.workflow_runs[] | select(.id != $RUN_ID) | select(.status==\"queued\" or .status==\"in_progress\" or .status==\"waiting\" or .status==\"pending\")] | length")
-          if [ "$others" -gt 0 ]; then echo "another Watchdog run is already queued or running; ending this chain"; exit 0; fi
-          gh workflow run watchdog.yml --repo "$REPO" --ref main
-          echo "next check started"
+          # Second review F17 (Dec 23, 2026): one GitHub error here (an HTTP 500 or 502) ended the chain twice in four
+          # days. Prop Ladder's retry: each try looks for another run first, so a start that worked despite an
+          # error is never sent twice.
+          set +e
+          for try in 1 2 3 4 5 6; do
+            others=$(gh api "repos/$REPO/actions/workflows/watchdog.yml/runs?per_page=20" \
+              --jq "[.workflow_runs[] | select(.id != $RUN_ID) | select(.status==\"queued\" or .status==\"in_progress\" or .status==\"waiting\" or .status==\"pending\")] | length")
+            if [ $? -eq 0 ] && [ -n "$others" ]; then
+              if [ "$others" -gt 0 ]; then echo "another Watchdog run is already queued or running; ending this chain"; exit 0; fi
+              if gh workflow run watchdog.yml --repo "$REPO" --ref main; then echo "next check started"; exit 0; fi
+            fi
+            echo "GitHub API error (try $try of 6); retrying in $((try * 30))s"
+            sleep $((try * 30))
+          done
+          echo "::error::could not start the next check after 6 tries; the next board build or the cron starts it (scripts/watchdog_alive.py)"
+          exit 1

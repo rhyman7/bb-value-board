@@ -36,6 +36,11 @@ June also when Prop Ladder's prices have not been read for over 3 hours (fb-valu
 to December). Rules: scripts/fail_streaks.py, the same file in both repos. And a failed build no longer
 counts as covering its slot: it is tried once more, then left alone (`decide`).
 
+Stopped or unpublished (second review F17 and F31, Dec 23, 2026; `quiet_alerts`): it raises an alert when football's
+Watchdog has had no run for 1.5 hours, a board's live page has missed a build for over an hour, the shadow log
+has had nothing new for 36 hours or a league's Circa log for 24 hours while games are near.
+scripts/watchdog_alive.py restarts this Watchdog from the board build and the pre-tip loop.
+
 The pre-tip loop (fix H20, Dec 14, 2026): pretip.yml starts when a board build finishes
 (workflow_run), but GitHub sends no such event for a build the Watchdog itself started (the Actions
 token), so from Dec 5 to Dec 14 the 38 Watchdog builds started no loop, and with GitHub's crons hours
@@ -98,6 +103,12 @@ QUEUED = ("queued", "waiting", "pending", "requested")
 MIN_SLEEP, MAX_SLEEP = 10 * 60, 3600   # at least hourly, so a streak of failures is raised soon (was 5 h until Dec 22, 2026)
 FAILED = ("failure", "timed_out", "startup_failure", "cancelled")   # a build that ended like this covers no slot
 LADDER_MONTHS = {1, 2, 3, 4, 5, 6}   # Prop Ladder's prices; fb-value-board's Watchdog has August to December
+BOTH_MONTHS = {10, 11, 12, 1, 2}     # both Watchdogs in season: each looks at the other (second review F17)
+LIVE_FEEDS = (("NBA board", "docs/feed/nba.json"), ("College basketball board", "docs/feed/cbb.json"))   # F31
+LIVE_SITE = "https://rhyman7.github.io/bb-value-board/"
+OTHER_WATCHDOG = "https://api.github.com/repos/rhyman7/fb-value-board/actions/workflows/watchdog.yml/runs?per_page=20"
+SHADOW_LOG_H = 36     # its longest gap Dec 4-23, 2026 was 27 hours
+CIRCA_LOG_H = 24      # the longest gap Dec 2-23, 2026 was 20 hours
 BUSY = ("queued", "in_progress", "waiting", "pending", "requested")
 
 
@@ -349,7 +360,8 @@ def previous_check(now: datetime) -> datetime:
 def failing_alerts(since: datetime, now: datetime) -> list[str]:
     """Workflows that keep failing, and Prop Ladder prices that stopped (scripts/fail_streaks.py)."""
     out = []
-    for name, wf, noop in (("NBA and college board build", WORKFLOW, gated_noop), ("Pre-tip loop", LOOP_WORKFLOW, lambda r: False)):
+    for name, wf, noop in (("NBA and college board build", WORKFLOW, gated_noop), ("Pre-tip loop", LOOP_WORKFLOW, lambda r: False),
+                           ("Shadow columns", "shadow-columns.yml", lambda r: False)):       # second review F31
         try:
             a = FS.streak_alert(name, _api(f"actions/workflows/{wf}/runs?per_page=100")["workflow_runs"], since, now, noop)
             out += [a] if a else []
@@ -370,6 +382,57 @@ def failing_alerts(since: datetime, now: datetime) -> list[str]:
             out += [a] if a else []
         except Exception as e:
             print(f"Prop Ladder refresh: failure streak could not be checked ({str(e)[:120]}).")
+    return out
+
+
+def _get(url: str, token: bool = False):
+    h = {"User-Agent": "bb-value-board-watchdog", **({"Authorization": f"Bearer {os.environ['GH_TOKEN']}"} if token else {})}
+    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
+        return json.loads(r.read())
+
+
+def circa_last(league: str, root: Path | None = None) -> datetime | None:
+    """When docs/lines/circa/<league>_<month>.csv last got a row (oddsapi/circa_log.py hides its own errors)."""
+    root = root or Path(__file__).resolve().parent.parent / "docs" / "lines" / "circa"
+    best = None
+    for f in sorted(root.glob(f"{league}_????-??.csv"))[-2:]:
+        for line in f.read_text().splitlines()[1:]:
+            best = max(best or "", line.split(",", 1)[0])
+    return datetime.strptime(best, "%Y-%m-%d %H:%M").replace(tzinfo=UTC) if best else None
+
+
+def quiet_alerts(since: datetime, now: datetime) -> list[str]:
+    """Things that stop without a red run (second review F17, F31): football's Watchdog, a board's published
+    page, the shadow log, the Circa log. Rules: scripts/fail_streaks.py."""
+    out = []
+
+    def ask(name, fn):
+        try:
+            a = fn()
+            out.extend([a] if a else [])
+        except Exception as e:
+            print(f"{name}: could not be checked ({type(e).__name__}: {str(e)[:120]}).")
+    if now.month in BOTH_MONTHS:
+        ask("Football's Watchdog", lambda: FS.stopped_alert(
+            "Football's Watchdog", _get(OTHER_WATCHDOG, token=True)["workflow_runs"], since, now))
+    root = Path(__file__).resolve().parent.parent
+    for name, path in LIVE_FEEDS:
+        def live(name=name, path=path):
+            mine = json.loads((root / path).read_text())["generatedAt"]
+            theirs = _get(f"{LIVE_SITE}{path}?t={int(now.timestamp())}")["generatedAt"]
+            if FS.built_at(theirs) >= FS.built_at(mine):
+                return None
+            cs = _api(f"commits?path={path}&since={FS.built_at(theirs):%Y-%m-%dT%H:%M:%SZ}&per_page=100")
+            return FS.live_alert(name, theirs, mine, [c["commit"]["committer"]["date"] for c in cs], since, now)
+        ask(f"{name} live page", live)
+    near = lambda names: any(now - timedelta(hours=6) < t <= now + timedelta(hours=12) for t in feed_tips(names))
+    if near(("nba.json", "cbb.json")):
+        ask("Shadow log", lambda: FS.log_alert(
+            "Basketball shadow log", _api("commits?sha=shadow-log&per_page=1")[0]["commit"]["committer"]["date"], since, now, SHADOW_LOG_H))
+    for lg, label in (("nba", "NBA"), ("cbb", "College basketball")):
+        if near((f"{lg}.json",)):                 # only when it has games to log: Dec 24-27 has no college games
+            ask(f"{label} Circa log", lambda lg=lg, label=label: (
+                lambda last: FS.log_alert(f"{label} Circa and Pinnacle line log", last, since, now, CIRCA_LOG_H) if last else None)(circa_last(lg)))
     return out
 
 
@@ -422,6 +485,13 @@ def main() -> int:
     alerts += stuck
     if not stuck:
         print("Keeps failing: no new problems.")
+    try:                                          # second review F17, F31
+        quiet = quiet_alerts(since, now)
+        alerts += quiet
+        if not quiet:
+            print("Stopped or unpublished: no new problems.")
+    except Exception as e:
+        print(f"Stopped or unpublished: could not be checked ({str(e)[:120]}).")
     for a in alerts:
         print(f"ALERT {a}")
     if alerts and os.environ.get("ALERT_FILE"):
@@ -431,12 +501,12 @@ def main() -> int:
     return 0
 
 
-def feed_tips() -> list[datetime]:
+def feed_tips(names=("nba.json", "cbb.json")) -> list[datetime]:
     """Tip times (UTC) of every game in the built board feeds (docs/feed/nba.json and cbb.json): the
     games the pre-tip loop works on. No network. A feed that can't be read adds nothing."""
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "feed")
     out = []
-    for name in ("nba.json", "cbb.json"):
+    for name in names:
         try:
             with open(os.path.join(root, name)) as f:
                 games = json.load(f).get("games", [])

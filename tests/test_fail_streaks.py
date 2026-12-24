@@ -75,3 +75,75 @@ def test_the_prop_ladder_refresh_streak_reaches_the_alerts(monkeypatch):
         raise OSError("HTTP 500")
     answers["refresh"] = refused
     assert call() == []
+
+
+def test_the_other_watchdog_stopping_is_raised_once():
+    """Second review F17: Dec 23, 2026, basketball's chain died at 20:31 UTC and nothing said so for 4 hours."""
+    dead = [run(0, "success"), run(0.5)]
+    assert FS.stopped_alert("W", dead, at(1), at(1.9)) is None                  # 1.4 h
+    a = FS.stopped_alert("W", dead, at(1.9), at(2.1))
+    assert a and "W has stopped" in a
+    assert FS.stopped_alert("W", dead, at(2.1), at(3)) is None                  # already raised
+    assert FS.stopped_alert("W", dead, at(25.9), at(26.1)) is not None          # a day on
+    assert FS.stopped_alert("W", dead + [dict(run(1), status="in_progress")], at(1.9), at(2.1)) is None
+    assert FS.stopped_alert("W", dead, at(500), at(501)) is None                # the off-season
+    assert FS.stopped_alert("W", [], at(1.9), at(2.1)) is None
+
+
+def test_a_live_page_behind_main():
+    """F31: raised an hour after the first build the page is missing, however many follow it."""
+    iso = lambda h: at(h).isoformat()
+    utc = f"{at(0):%Y-%m-%d %H:%M} UTC"                                         # football's stamp
+    own, missing, later = iso(.1), iso(5), iso(5.9)
+    ask = lambda since, now, live=utc, repo=iso(5.8), cs=(own, missing, later): FS.live_alert("NFL board", live, repo, list(cs), at(since), at(now))
+    assert ask(5.5, 5.95) is None                                               # still publishing
+    assert "live page is behind" in ask(5.9, 6.1)
+    assert ask(6.1, 7) is None                                                  # already raised
+    assert ask(29.9, 30.1) is not None
+    assert ask(5.9, 6.1, live=iso(5.8)) is None                                 # published
+    assert ask(5.9, 6.1, live=iso(5.9)) is None                                 # the live page is newer than this checkout
+
+
+def test_a_log_that_stopped():
+    assert FS.log_alert("L", at(0), at(23), at(23.9), 24) is None
+    assert "nothing new since" in FS.log_alert("L", at(0), at(23.9), at(24.5), 24)
+    assert FS.log_alert("L", at(0).isoformat(), at(24.5), at(25), 24) is None
+    assert FS.log_alert("L", at(0), at(400), at(401), 24) is None
+
+
+def test_a_dead_watchdog_is_started_again(monkeypatch):
+    """F17: scripts/watchdog_alive.py, run by the builds."""
+    import watchdog_alive as A
+    fb, bb = "rhyman7/fb-value-board", "rhyman7/bb-value-board"
+    done, busy = run(1), dict(run(2), status="in_progress")
+    assert A.needed([done], 12, fb)[0] and A.needed([], 12, bb)[0]
+    assert not A.needed([done, busy], 12, fb)[0]
+    assert not A.needed([done], 12, fb, "off")[0]
+    assert not A.needed([done], 5, fb)[0] and A.needed([done], 5, bb)[0]
+    sent, fails = [], [2]
+
+    def api(path, method="GET", body=None):
+        if method == "POST":
+            if fails[0]:
+                fails[0] -= 1
+                raise OSError("HTTP 500")                                       # what ended the chain on Dec 23
+            sent.append(body)
+            return None
+        return {"workflow_runs": [done]}
+    monkeypatch.setattr(A, "_api", api)
+    monkeypatch.setattr(A.time, "sleep", lambda s: None)
+    monkeypatch.setattr(A, "SEASON", {})
+    monkeypatch.setenv("GITHUB_REPOSITORY", fb)
+    assert A.main() == 0 and sent == [{"ref": "main"}]
+    fails[0] = 99
+    assert A.main() == 0 and len(sent) == 1                                     # never fails the build that calls it
+
+
+def test_the_chain_retries_and_the_builds_restart_it():
+    """F17: the workflows carry the retry and the restart step."""
+    wf = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+    assert "for try in 1 2 3 4 5 6" in (wf / "watchdog.yml").read_text()
+    names = ("update.yml", "update-cfb.yml", "market.yml") if (wf / "update.yml").exists() else ("update-nba.yml", "pretip.yml")
+    for n in names:
+        s = (wf / n).read_text()
+        assert "watchdog_alive.py" in s and "actions: write" in s and "vars.WATCHDOG_CHAIN" in s, n
