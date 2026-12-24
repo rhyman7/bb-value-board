@@ -14,6 +14,12 @@ Prop Ladder's own refresh is also a streak (REFRESH_RUNS_URL; second review F18,
 Pinnacle or Fixed step can fail while the main prices stay fresh, so prices_alert would not see it. Replayed
 hourly on its 700 runs of Nov 28 - Dec 23, 2026: no push.
 
+  stopped_alert  the other repo's Watchdog has had no run for over WATCHDOG_LIMIT_H (F17). October to February,
+                 the months both are in season.
+  live_alert     a board's live page is an older build than main, for over LIVE_LIMIT_H after the first build it
+                 is missing (F31: 11 page publishes failed on Dec 9-11, 2026, and nothing said so).
+  log_alert      a log that can't be filled in later has had nothing new for too long (F31).
+
 Each is raised at the first check after it starts, then once more for each further 24 hours.
 """
 from __future__ import annotations
@@ -23,6 +29,10 @@ from datetime import datetime, timedelta, timezone
 BAD = ("failure", "timed_out", "startup_failure")     # a cancelled run was replaced in a queue: it says nothing
 PRICES_LIMIT_H = 3
 PRICES_URL = "https://rhyman7.github.io/prop-ladder/data.json"
+ACTIVE = ("queued", "in_progress", "waiting", "pending", "requested")
+WATCHDOG_LIMIT_H = 1.5     # it checks at least hourly
+LIVE_LIMIT_H = 1
+SEASON_GAP = timedelta(days=14)     # nothing for this long is the off-season, not a fault
 REFRESH_RUNS_URL = "https://api.github.com/repos/rhyman7/prop-ladder/actions/workflows/refresh.yml/runs?per_page=30"
 
 
@@ -70,3 +80,42 @@ def prices_alert(data: dict, since: datetime, now: datetime, limit_h: float = PR
     who = "" if len(late) == len(ok) else ", ".join(sorted(late)) + " "
     return (f"Prop Ladder: {who}prices not read since {oldest:%a %b %-d %H:%M} UTC ({(now - oldest).total_seconds() / 3600:.0f} h). "
             "The page is showing the last prices. Check the Refresh prices run, the ODDS_API_KEY secret and the credit balance.")
+
+
+def stopped_alert(name: str, runs: list[dict], since: datetime, now: datetime, limit_h: float = WATCHDOG_LIMIT_H) -> str | None:
+    """`runs`: a self-chaining workflow's recent runs. A healthy chain always has one queued or running."""
+    if not runs or any(r.get("status") in ACTIVE for r in runs):
+        return None
+    last = max(_t(r.get("updated_at") or r["created_at"]) for r in runs)
+    if now - last > SEASON_GAP or not _due(last + timedelta(hours=limit_h), since, now):
+        return None
+    return (f"{name} has stopped: no run since {last:%a %b %-d %H:%M} UTC ({(now - last).total_seconds() / 3600:.1f} h). "
+            "Late builds and alerts there are not covered. Start it by hand: Actions, Watchdog, Run workflow.")
+
+
+def built_at(s) -> datetime:
+    """A feed's build time: ISO, or "2026-12-23 22:10 UTC"."""
+    return _t(str(s).replace(" UTC", ""))
+
+
+def live_alert(name: str, live: str, repo: str, commits: list, since: datetime, now: datetime,
+               limit_h: float = LIVE_LIMIT_H) -> str | None:
+    """`live`, `repo`: the build time in the published feed and in main's copy. `commits`: when main's copy was
+    committed, from the live build on: the first is the live build's own, the second the first one missing."""
+    if built_at(live) >= built_at(repo):
+        return None
+    c = sorted(_t(x) for x in commits if _t(x) >= built_at(live))
+    missing = max(c[1] if len(c) > 1 else built_at(repo), built_at(live))
+    if not _due(missing + timedelta(hours=limit_h), since, now):
+        return None
+    return (f"{name}: the live page is behind. It shows the {built_at(live):%a %b %-d %H:%M} UTC build; a newer one has been "
+            f"waiting since {missing:%H:%M} UTC. Its prices are old. Re-run the last \"pages build and deployment\" in Actions.")
+
+
+def log_alert(name: str, last, since: datetime, now: datetime, limit_h: float) -> str | None:
+    """`last`: when the log last got a new row. Ask only when there are games it should be logging."""
+    last = last if isinstance(last, datetime) else _t(last)
+    if now - last > SEASON_GAP or not _due(last + timedelta(hours=limit_h), since, now):
+        return None
+    return (f"{name}: nothing new since {last:%a %b %-d %H:%M} UTC ({(now - last).total_seconds() / 3600:.0f} h). "
+            "What it misses can't be filled in later.")

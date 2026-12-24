@@ -316,7 +316,12 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   nothing are ignored), and, January to June, when a sport's Prop Ladder prices have not been read for over 3 hours
   or its last two finished refreshes both failed (second review F18, Dec 23, 2026: a Kalshi, Pinnacle or Fixed step can
   fail while the prices stay fresh) (fb-value-board's Watchdog has August to December); each once more per further 24 hours. It checks at least
-  hourly. The rules are in `scripts/fail_streaks.py`, the same file in both board repos, so change both together;
+  hourly. Shadow columns is watched the same way since second review F31.
+- **Stopped or unpublished (second review F17 and F31, Dec 23, 2026; `watchdog.quiet_alerts`):** the Watchdog pushes
+  when football's Watchdog has had no run for 1.5 hours; when a board's live page is an older build than `main` for
+  over an hour after the first build it missed; when the shadow log has had nothing new for 36 hours, or a league's
+  Circa log for 24, while games are near (the Circa log hides its own errors, and a gap can't be filled in later).
+  `tests/test_quiet_alerts.py`. The rules are in `scripts/fail_streaks.py`, the same file in both board repos, so change both together;
   `tests/test_fail_streaks.py`.
 - **The pre-tip loop runs whenever a game is near, not only in the evening (fix C5; corrected by
   fix H20, Dec 14, 2026).** C5 started it after any successful build, but GitHub sends no
@@ -442,7 +447,7 @@ the same pull request when a piece or its backup changes.
 | Piece | What stops | What covers it | How you'd know |
 |---|---|---|---|
 | **One workflow builds both boards** (`update-nba.yml`: tests, then NBA, then college, in one job) | Both boards. A failing test or an error in the NBA step stops college too | GitHub's crons and the Watchdog start it, but it is the same workflow, so the same error stops both. The page keeps the last good build. A failed run is tried once more (`watchdog.decide`, Dec 22, 2026); then the next try is the next slot, or the props backstop when an NBA game has no prop lines | Watchdog push after two failed builds in a row; status page, Basketball rows (amber 10 h, red 26 h) |
-| **The Watchdog chain** (`watchdog.yml`; each run starts the next) | Late builds aren't started, and neither is the pre-tip loop | Its own cron every 2 hours, October to June, revives it. A build GitHub starts still starts a loop (`workflow_run`), and the loop has a 00:50 UTC cron | Status page and the Actions tab |
+| **The Watchdog chain** (`watchdog.yml`; each run starts the next) | Late builds aren't started, and neither is the pre-tip loop | The start of the next run is tried 6 times; the board build and the pre-tip loop start it again if it has died (`scripts/watchdog_alive.py`, second review F17, Dec 23, 2026); its own cron every 2 hours, October to June, is the last resort. A build GitHub starts still starts a loop (`workflow_run`), and the loop has a 00:50 UTC cron | If it stops for 1.5 hours, football's Watchdog pushes (October to February; from March nothing does). Status page and the Actions tab |
 | **The pre-tip loop** (`pretip.yml`) | Closing prices for prop picks, the last snapshot before tip and the props backstop | The three starters above. A close missed is not filled in later | Status page (NBA props rows); Watchdog push after two failed runs in a row, and for an NBA game that tips with no prop lines |
 | **The Odds API key** (`ODDS_API_KEY`, shared with fb-value-board, prop-ladder and nfl) | NBA prop lines and closes, sharp-price spreads and the Circa log | Both boards still build: their game lines come from ESPN | Watchdog push for an NBA game that tips with no prop lines, and (January to June) when Prop Ladder's prices are over 3 hours old |
 | **ESPN** (schedules, game lines, injuries, scores) | Lines, tip times and grading, both leagues | Injuries: the NBA's official report, then the last list read, if under 18 hours old. Slots: the two daily builds are still watched. Lines: none | Status page (NBA injury list row) |

@@ -19,7 +19,7 @@ on:
 
 permissions:
   contents: write
-  actions: read     # the gate lists recent runs
+  actions: write    # the gate lists recent runs; the last step starts the Watchdog if it has died (F17)
 
 concurrency:
   group: update-nba
@@ -125,3 +125,11 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Start the Watchdog if it has died
+        # second review F17: it can't restart itself (scripts/watchdog_alive.py). Never fails this run.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ vars.WATCHDOG_CHAIN }}
+        run: python3 scripts/watchdog_alive.py
