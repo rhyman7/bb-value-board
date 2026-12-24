@@ -314,7 +314,8 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 - **Keeps failing (Dec 22, 2026):** the Watchdog pushes to the phone when the last two finished runs of the board
   build or the pre-tip loop both failed and nothing has worked since (cancelled runs and timed runs whose gate built
   nothing are ignored), and, January to June, when a sport's Prop Ladder prices have not been read for over 3 hours
-  (fb-value-board's Watchdog has August to December); each once more per further 24 hours. It checks at least
+  or its last two finished refreshes both failed (second review F18, Dec 23, 2026: a Kalshi, Pinnacle or Fixed step can
+  fail while the prices stay fresh) (fb-value-board's Watchdog has August to December); each once more per further 24 hours. It checks at least
   hourly. The rules are in `scripts/fail_streaks.py`, the same file in both board repos, so change both together;
   `tests/test_fail_streaks.py`.
 - **The pre-tip loop runs whenever a game is near, not only in the evening (fix C5; corrected by
