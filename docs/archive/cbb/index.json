@@ -1,58 +1,58 @@
 {
- "generatedAt": "2026-12-24T00:44:37+00:00",
+ "generatedAt": "2026-12-24T16:34:07+00:00",
  "seasonStart": "2026-10-01",
  "ouGradedThrough": null,
  "season": {
   "games": 1239,
-  "graded": 1228,
+  "graded": 1237,
   "su": {
-   "w": 910,
-   "l": 318,
+   "w": 918,
+   "l": 319,
    "p": 0,
-   "pct": 74.1
+   "pct": 74.2
   },
   "ats": {
-   "w": 558,
-   "l": 649,
+   "w": 562,
+   "l": 654,
    "p": 0,
    "pct": 46.2
   },
   "ou": {
-   "w": 593,
-   "l": 626,
+   "w": 595,
+   "l": 633,
    "p": 0,
-   "pct": 48.6
+   "pct": 48.5
   },
-  "model_mae": 9.77,
-  "line_mae": 9.36,
-  "with_line": 1227
+  "model_mae": 9.75,
+  "line_mae": 9.34,
+  "with_line": 1236
  },
  "nights": [
   {
    "date": "2026-12-23",
    "games": 9,
-   "graded": 0,
+   "graded": 9,
    "su": {
-    "w": 0,
-    "l": 0,
+    "w": 8,
+    "l": 1,
     "p": 0,
-    "pct": null
+    "pct": 88.9
    },
    "ats": {
-    "w": 0,
-    "l": 0,
+    "w": 4,
+    "l": 5,
     "p": 0,
-    "pct": null
+    "pct": 44.4
    },
    "ou": {
-    "w": 0,
-    "l": 0,
+    "w": 2,
+    "l": 7,
     "p": 0,
-    "pct": null
+    "pct": 22.2
    },
-   "model_mae": null,
-   "line_mae": null,
-   "with_line": 0
+   "model_mae": 7.31,
+   "line_mae": 7.5,
+   "with_line": 9
   },
   {
    "date": "2026-12-22",
