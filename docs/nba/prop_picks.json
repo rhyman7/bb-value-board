@@ -1,6 +1,51 @@
 {
- "generated": "2026-12-24",
- "tonight": [],
+ "generated": "2026-12-25",
+ "tonight": [
+  {
+   "date": "2026-12-25",
+   "game_id": "401909097",
+   "athlete_id": 3136195,
+   "name": "Karl-Anthony Towns",
+   "team": "NY",
+   "opp": "SA",
+   "stat": "points",
+   "side": "over",
+   "line": 19.5,
+   "price": 109,
+   "book": "Kalshi",
+   "chance": 0.502,
+   "model_chance": 0.553,
+   "market_chance": 0.481,
+   "edge": 0.05,
+   "projection": 21.3,
+   "my_price": 109.0,
+   "my_book": "Kalshi",
+   "my_edge": 0.05,
+   "first_seen": "2026-12-25T13:32Z"
+  },
+  {
+   "date": "2026-12-25",
+   "game_id": "401909097",
+   "athlete_id": 3062679,
+   "name": "Josh Hart",
+   "team": "NY",
+   "opp": "SA",
+   "stat": "threes",
+   "side": "over",
+   "line": 1.5,
+   "price": 130,
+   "book": "BetRivers",
+   "chance": 0.45,
+   "model_chance": 0.466,
+   "market_chance": 0.443,
+   "edge": 0.035,
+   "projection": 1.6,
+   "my_price": 114.0,
+   "my_book": "Kalshi",
+   "my_edge": -0.037,
+   "first_seen": "2026-12-25T13:32Z"
+  }
+ ],
  "record": {
   "season": {
    "picks": 1621,
@@ -1848,7 +1893,7 @@
  },
  "stopped_since": "2026-12-19",
  "clv": {
-  "picks": 1649,
+  "picks": 1651,
   "with_close": 838,
   "since": "2026-12-05",
   "vs_pinnacle": {

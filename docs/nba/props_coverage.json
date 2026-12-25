@@ -1,10 +1,10 @@
 {
- "written": "2026-12-24T21:22:29Z",
+ "written": "2026-12-25T13:32:25Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
  "board_built": "2026-12-24T21:16:45Z",
- "newest_price": "2026-12-24T00:07:01Z",
+ "newest_price": "2026-12-25T13:32:20Z",
  "close": "kept",
  "games": [
   {
@@ -12,9 +12,9 @@
    "date": "2026-12-25",
    "label": "SA at NY",
    "tip": "2026-12-25T17:00:00Z",
-   "players_with_lines": 0,
-   "pretip_read": null,
-   "picks": 0,
+   "players_with_lines": 12,
+   "pretip_read": "2026-12-25T13:32:20Z",
+   "picks": 2,
    "picks_closed": 0,
    "close_read": null
   },

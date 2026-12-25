@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-25",
+ "games": {
+  "401909097": {
+   "id": "401909097",
+   "date": "2026-12-25",
+   "tip": "2026-12-25T12:00:00-05:00",
+   "away": "SA",
+   "home": "NY",
+   "neutral": null,
+   "margin": -2.7,
+   "total": 216.3,
+   "win_prob": 0.313,
+   "model_win_prob": 0.406,
+   "win_prob_from": "market",
+   "projection": -5.5,
+   "mkt_spread": -5.5,
+   "mkt_total": 213.5,
+   "mkt_ml_home": 170.0,
+   "mkt_ml_away": -204.0,
+   "frozenAt": "2026-12-25T08:32-05:00",
+   "frozenBy": "pretip",
+   "builtAt": "2026-12-24T21:16:45+00:00"
+  }
+ }
+}
