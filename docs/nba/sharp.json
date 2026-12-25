@@ -1,13 +1,13 @@
 {
  "generated": "2026-12-25",
- "read_at": "2026-12-25T19:03:10+00:00",
+ "read_at": "2026-12-25T19:07:01+00:00",
  "tonight": [
   {
-   "fetched_at": "2026-12-25T19:03:10+00:00",
+   "fetched_at": "2026-12-25T19:07:01+00:00",
    "game_id": "401909099",
    "home": "Los Angeles Lakers",
    "away": "Philadelphia 76ers",
-   "minutes_to_tip": 176,
+   "minutes_to_tip": 172,
    "side": "home",
    "team": "Los Angeles Lakers",
    "spread": 1.5,
@@ -15,9 +15,9 @@
    "book": "FanDuel",
    "pin_spread": -1.0,
    "pin_home_price": -111,
-   "pin_away_price": 100,
-   "fair": 0.592,
-   "ev": 0.069,
+   "pin_away_price": 101,
+   "fair": 0.593,
+   "ev": 0.071,
    "mine": true
   }
  ],
