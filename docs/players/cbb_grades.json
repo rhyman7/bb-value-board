@@ -14,8 +14,8 @@
    "model_closer_pct": 53.0
   },
   "rebounds": {
-   "model_mae": 1.94,
-   "season_avg_mae": 2.0,
+   "model_mae": 1.95,
+   "season_avg_mae": 2.01,
    "model_closer_pct": 55.0
   },
   "assists": {
@@ -39,10 +39,10 @@
   "points": {
    "model_mae": 4.09,
    "season_avg_mae": 4.11,
-   "model_closer_pct": 48.6
+   "model_closer_pct": 48.7
   },
   "rebounds": {
-   "model_mae": 1.73,
+   "model_mae": 1.72,
    "season_avg_mae": 1.78,
    "model_closer_pct": 49.1
   },
@@ -58,11 +58,11 @@
   }
  },
  "season": {
-  "player_games": 27709,
+  "player_games": 27711,
   "minutes": {
    "model_mae": 5.11,
    "season_avg_mae": 5.24,
-   "model_closer_pct": 51.2
+   "model_closer_pct": 51.1
   },
   "points": {
    "model_mae": 4.15,
@@ -108,7 +108,7 @@
    "p_points": 22.6,
    "a_points": 28.0,
    "p_rebounds": 3.7,
-   "a_rebounds": 6.0,
+   "a_rebounds": 7.0,
    "p_assists": 2.3,
    "a_assists": 2.0,
    "p_threes": 3.2,
@@ -212,7 +212,7 @@
    "p_points": 15.1,
    "a_points": 13.0,
    "p_rebounds": 7.6,
-   "a_rebounds": 4.0,
+   "a_rebounds": 5.0,
    "p_assists": 2.0,
    "a_assists": 1.0,
    "p_threes": 0.3,

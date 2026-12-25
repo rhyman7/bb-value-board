@@ -1,7 +1,263 @@
 {
- "date": "2026-12-24",
- "players": [],
- "games": [],
+ "date": "2026-12-25",
+ "generated": "2026-12-25T15:03:18+00:00",
+ "first_tip": "2026-12-25T12:00:00-05:00",
+ "games": [
+  {
+   "id": "401909097",
+   "away": "SA",
+   "home": "NY",
+   "tip": "2026-12-25T12:00:00-05:00",
+   "out": {
+    "away": [
+     "Keldon Johnson",
+     "De'Aaron Fox"
+    ],
+    "home": [
+     "Landry Shamet",
+     "Miles McBride",
+     "Mohamed Diawara"
+    ]
+   }
+  },
+  {
+   "id": "401909098",
+   "away": "MIA",
+   "home": "BOS",
+   "tip": "2026-12-25T14:30:00-05:00",
+   "out": {
+    "away": [],
+    "home": []
+   }
+  },
+  {
+   "id": "401909099",
+   "away": "PHI",
+   "home": "LAL",
+   "tip": "2026-12-25T17:00:00-05:00",
+   "out": {
+    "away": [
+     "Joel Embiid"
+    ],
+    "home": [
+     "Luka Doncic"
+    ]
+   }
+  },
+  {
+   "id": "401909100",
+   "away": "OKC",
+   "home": "MIN",
+   "tip": "2026-12-25T20:00:00-05:00",
+   "out": {
+    "away": [
+     "Ajay Mitchell"
+    ],
+    "home": [
+     "Joan Beringer",
+     "Terrence Shannon Jr.",
+     "Bones Hyland"
+    ]
+   }
+  },
+  {
+   "id": "401909101",
+   "away": "DEN",
+   "home": "GS",
+   "tip": "2026-12-25T22:30:00-05:00",
+   "out": {
+    "away": [
+     "Spencer Jones",
+     "Trevon Brazile",
+     "DeMar DeRozan"
+    ],
+    "home": [
+     "De'Anthony Melton",
+     "Draymond Green"
+    ]
+   }
+  }
+ ],
+ "median_winning_pra": 59.0,
+ "tie_rate": 0.064,
+ "players": [
+  {
+   "game_id": "401909097",
+   "athlete_id": 5104157,
+   "name": "Victor Wembanyama",
+   "team": "SA",
+   "opp": "NY",
+   "tip": "2026-12-25T12:00:00-05:00",
+   "proj": 44.8,
+   "pts": 29.7,
+   "reb": 12.1,
+   "ast": 3.0,
+   "avg": 47.2,
+   "out_team": [
+    "Keldon Johnson",
+    "De'Aaron Fox"
+   ],
+   "chance": 0.1779
+  },
+  {
+   "game_id": "401909101",
+   "athlete_id": 3112335,
+   "name": "Nikola Jokic",
+   "team": "DEN",
+   "opp": "GS",
+   "tip": "2026-12-25T22:30:00-05:00",
+   "proj": 43.7,
+   "pts": 24.0,
+   "reb": 10.0,
+   "ast": 9.7,
+   "avg": 42.2,
+   "out_team": [
+    "Spencer Jones",
+    "Trevon Brazile",
+    "DeMar DeRozan"
+   ],
+   "chance": 0.1545
+  },
+  {
+   "game_id": "401909098",
+   "athlete_id": 4065648,
+   "name": "Jayson Tatum",
+   "team": "BOS",
+   "opp": "MIA",
+   "tip": "2026-12-25T14:30:00-05:00",
+   "proj": 43.1,
+   "pts": 27.8,
+   "reb": 8.2,
+   "ast": 7.1,
+   "avg": 41.5,
+   "out_team": [],
+   "chance": 0.1434
+  },
+  {
+   "game_id": "401909100",
+   "athlete_id": 4278073,
+   "name": "Shai Gilgeous-Alexander",
+   "team": "OKC",
+   "opp": "MIN",
+   "tip": "2026-12-25T20:00:00-05:00",
+   "proj": 40.0,
+   "pts": 30.5,
+   "reb": 4.1,
+   "ast": 5.4,
+   "avg": 39.7,
+   "out_team": [
+    "Ajay Mitchell"
+   ],
+   "chance": 0.0933
+  },
+  {
+   "game_id": "401909098",
+   "athlete_id": 3032977,
+   "name": "Giannis Antetokounmpo",
+   "team": "MIA",
+   "opp": "BOS",
+   "tip": "2026-12-25T14:30:00-05:00",
+   "proj": 40.1,
+   "pts": 24.3,
+   "reb": 10.8,
+   "ast": 5.0,
+   "avg": 45.2,
+   "out_team": [],
+   "chance": 0.091
+  },
+  {
+   "game_id": "401909097",
+   "athlete_id": 3136195,
+   "name": "Karl-Anthony Towns",
+   "team": "NY",
+   "opp": "SA",
+   "tip": "2026-12-25T12:00:00-05:00",
+   "proj": 38.3,
+   "pts": 21.1,
+   "reb": 13.3,
+   "ast": 3.9,
+   "avg": 39.0,
+   "out_team": [
+    "Landry Shamet",
+    "Miles McBride",
+    "Mohamed Diawara"
+   ],
+   "chance": 0.0684
+  },
+  {
+   "game_id": "401909101",
+   "athlete_id": 3975,
+   "name": "Stephen Curry",
+   "team": "GS",
+   "opp": "DEN",
+   "tip": "2026-12-25T22:30:00-05:00",
+   "proj": 36.9,
+   "pts": 28.5,
+   "reb": 3.8,
+   "ast": 4.6,
+   "avg": 37.1,
+   "out_team": [
+    "De'Anthony Melton",
+    "Draymond Green"
+   ],
+   "chance": 0.0515
+  },
+  {
+   "game_id": "401909101",
+   "athlete_id": 3936299,
+   "name": "Jamal Murray",
+   "team": "DEN",
+   "opp": "GS",
+   "tip": "2026-12-25T22:30:00-05:00",
+   "proj": 35.0,
+   "pts": 24.7,
+   "reb": 4.1,
+   "ast": 6.2,
+   "avg": 36.2,
+   "out_team": [
+    "Spencer Jones",
+    "Trevon Brazile",
+    "DeMar DeRozan"
+   ],
+   "chance": 0.034
+  },
+  {
+   "game_id": "401909097",
+   "athlete_id": 3934672,
+   "name": "Jalen Brunson",
+   "team": "NY",
+   "opp": "SA",
+   "tip": "2026-12-25T12:00:00-05:00",
+   "proj": 34.6,
+   "pts": 25.2,
+   "reb": 3.1,
+   "ast": 6.3,
+   "avg": 34.4,
+   "out_team": [
+    "Landry Shamet",
+    "Miles McBride",
+    "Mohamed Diawara"
+   ],
+   "chance": 0.0302
+  },
+  {
+   "game_id": "401909099",
+   "athlete_id": 4066457,
+   "name": "Austin Reaves",
+   "team": "LAL",
+   "opp": "PHI",
+   "tip": "2026-12-25T17:00:00-05:00",
+   "proj": 33.7,
+   "pts": 24.1,
+   "reb": 4.3,
+   "ast": 5.3,
+   "avg": 34.3,
+   "out_team": [
+    "Luka Doncic"
+   ],
+   "chance": 0.0263
+  }
+ ],
  "record": {
   "nights": 28,
   "top_pick_won": 7.33,
