@@ -1,78 +1,78 @@
 {
- "nights": 35,
- "lastNight": "2026-12-23",
+ "nights": 36,
+ "lastNight": "2026-12-25",
  "last_night": {
-  "player_games": 317,
+  "player_games": 105,
   "minutes": {
-   "model_mae": 5.09,
-   "season_avg_mae": 5.49,
-   "model_closer_pct": 53.6
+   "model_mae": 4.4,
+   "season_avg_mae": 4.28,
+   "model_closer_pct": 46.7
   },
   "points": {
-   "model_mae": 4.61,
-   "season_avg_mae": 4.68,
-   "model_closer_pct": 50.2
+   "model_mae": 4.21,
+   "season_avg_mae": 4.23,
+   "model_closer_pct": 44.8
   },
   "rebounds": {
-   "model_mae": 1.87,
-   "season_avg_mae": 1.94,
+   "model_mae": 1.57,
+   "season_avg_mae": 1.63,
    "model_closer_pct": 50.5
   },
   "assists": {
    "model_mae": 1.3,
-   "season_avg_mae": 1.32,
-   "model_closer_pct": 44.2
+   "season_avg_mae": 1.31,
+   "model_closer_pct": 42.9
   },
   "threes": {
-   "model_mae": 0.92,
-   "season_avg_mae": 0.91,
-   "model_closer_pct": 33.8
+   "model_mae": 0.78,
+   "season_avg_mae": 0.76,
+   "model_closer_pct": 32.4
   }
  },
  "last_7_days": {
-  "player_games": 1132,
+  "player_games": 944,
   "minutes": {
-   "model_mae": 4.78,
-   "season_avg_mae": 5.1,
-   "model_closer_pct": 51.8
+   "model_mae": 4.64,
+   "season_avg_mae": 4.97,
+   "model_closer_pct": 51.6
   },
   "points": {
-   "model_mae": 4.59,
-   "season_avg_mae": 4.67,
-   "model_closer_pct": 51.4
+   "model_mae": 4.54,
+   "season_avg_mae": 4.6,
+   "model_closer_pct": 50.1
+  },
+  "rebounds": {
+   "model_mae": 1.81,
+   "season_avg_mae": 1.86,
+   "model_closer_pct": 48.9
+  },
+  "assists": {
+   "model_mae": 1.32,
+   "season_avg_mae": 1.35,
+   "model_closer_pct": 44.9
+  },
+  "threes": {
+   "model_mae": 0.89,
+   "season_avg_mae": 0.88,
+   "model_closer_pct": 34.0
+  }
+ },
+ "season": {
+  "player_games": 4792,
+  "minutes": {
+   "model_mae": 4.58,
+   "season_avg_mae": 4.85,
+   "model_closer_pct": 52.7
+  },
+  "points": {
+   "model_mae": 4.56,
+   "season_avg_mae": 4.61,
+   "model_closer_pct": 49.9
   },
   "rebounds": {
    "model_mae": 1.84,
    "season_avg_mae": 1.89,
-   "model_closer_pct": 47.7
-  },
-  "assists": {
-   "model_mae": 1.3,
-   "season_avg_mae": 1.32,
-   "model_closer_pct": 45.0
-  },
-  "threes": {
-   "model_mae": 0.89,
-   "season_avg_mae": 0.89,
-   "model_closer_pct": 35.7
-  }
- },
- "season": {
-  "player_games": 4687,
-  "minutes": {
-   "model_mae": 4.58,
-   "season_avg_mae": 4.86,
-   "model_closer_pct": 52.8
-  },
-  "points": {
-   "model_mae": 4.57,
-   "season_avg_mae": 4.62,
-   "model_closer_pct": 50.0
-  },
-  "rebounds": {
-   "model_mae": 1.85,
-   "season_avg_mae": 1.9,
-   "model_closer_pct": 48.4
+   "model_closer_pct": 48.5
   },
   "assists": {
    "model_mae": 1.35,
@@ -81,48 +81,48 @@
   },
   "threes": {
    "model_mae": 0.92,
-   "season_avg_mae": 0.92,
-   "model_closer_pct": 36.5
+   "season_avg_mae": 0.91,
+   "model_closer_pct": 36.4
   }
  },
  "props": {
   "points": {
    "0+": {
-    "picks": 2644,
-    "w": 1316,
-    "l": 1328,
-    "pct": 49.8,
-    "roi": -7.1
+    "picks": 2714,
+    "w": 1347,
+    "l": 1367,
+    "pct": 49.6,
+    "roi": -7.4
    },
    "1.5+": {
-    "picks": 794,
-    "w": 393,
-    "l": 401,
-    "pct": 49.5,
-    "roi": -8.3
+    "picks": 813,
+    "w": 403,
+    "l": 410,
+    "pct": 49.6,
+    "roi": -8.1
    },
    "3+": {
-    "picks": 114,
-    "w": 57,
-    "l": 57,
+    "picks": 120,
+    "w": 60,
+    "l": 60,
     "pct": 50.0,
-    "roi": -7.8
+    "roi": -7.7
    }
   },
   "rebounds": {
    "0+": {
-    "picks": 2428,
-    "w": 1306,
-    "l": 1122,
-    "pct": 53.8,
-    "roi": -4.7
+    "picks": 2490,
+    "w": 1341,
+    "l": 1149,
+    "pct": 53.9,
+    "roi": -4.6
    },
    "1+": {
-    "picks": 195,
-    "w": 107,
-    "l": 88,
-    "pct": 54.9,
-    "roi": -3.4
+    "picks": 205,
+    "w": 113,
+    "l": 92,
+    "pct": 55.1,
+    "roi": -2.9
    },
    "2+": {
     "picks": 20,
@@ -134,18 +134,18 @@
   },
   "assists": {
    "0+": {
-    "picks": 2100,
-    "w": 1162,
-    "l": 938,
-    "pct": 55.3,
-    "roi": -2.4
+    "picks": 2144,
+    "w": 1183,
+    "l": 961,
+    "pct": 55.2,
+    "roi": -2.6
    },
    "1+": {
-    "picks": 120,
-    "w": 66,
+    "picks": 123,
+    "w": 69,
     "l": 54,
-    "pct": 55.0,
-    "roi": -5.1
+    "pct": 56.1,
+    "roi": -3.2
    },
    "2+": {
     "picks": 5,
@@ -157,89 +157,89 @@
   },
   "threes": {
    "0+": {
-    "picks": 2073,
-    "w": 1162,
-    "l": 911,
-    "pct": 56.1,
-    "roi": -6.5
+    "picks": 2130,
+    "w": 1191,
+    "l": 939,
+    "pct": 55.9,
+    "roi": -6.7
    },
    "0.5+": {
-    "picks": 528,
-    "w": 300,
-    "l": 228,
-    "pct": 56.8,
-    "roi": -9.8
+    "picks": 545,
+    "w": 310,
+    "l": 235,
+    "pct": 56.9,
+    "roi": -9.7
    },
    "1+": {
-    "picks": 5,
-    "w": 3,
-    "l": 2,
-    "pct": 60.0,
-    "roi": -5.6
+    "picks": 7,
+    "w": 4,
+    "l": 3,
+    "pct": 57.1,
+    "roi": -10.4
    }
   }
  },
  "props_last_night": {
   "points": {
    "0+": {
-    "picks": 186,
-    "w": 93,
-    "l": 93,
-    "pct": 50.0,
-    "roi": -6.7
+    "picks": 70,
+    "w": 31,
+    "l": 39,
+    "pct": 44.3,
+    "roi": -17.5
    },
    "1.5+": {
-    "picks": 48,
-    "w": 25,
-    "l": 23,
-    "pct": 52.1,
-    "roi": -3.0
+    "picks": 19,
+    "w": 10,
+    "l": 9,
+    "pct": 52.6,
+    "roi": -2.7
    },
    "3+": {
-    "picks": 5,
-    "w": 2,
+    "picks": 6,
+    "w": 3,
     "l": 3,
-    "pct": 40.0,
-    "roi": -25.5
+    "pct": 50.0,
+    "roi": -6.2
    }
   },
   "rebounds": {
    "0+": {
-    "picks": 177,
-    "w": 94,
-    "l": 83,
-    "pct": 53.1,
-    "roi": -6.3
+    "picks": 62,
+    "w": 35,
+    "l": 27,
+    "pct": 56.5,
+    "roi": -0.4
    },
    "1+": {
-    "picks": 14,
-    "w": 7,
-    "l": 7,
-    "pct": 50.0,
-    "roi": -11.6
+    "picks": 10,
+    "w": 6,
+    "l": 4,
+    "pct": 60.0,
+    "roi": 8.2
    },
    "2+": {
-    "picks": 3,
-    "w": 1,
-    "l": 2,
-    "pct": 33.3,
-    "roi": -42.9
+    "picks": 0,
+    "w": 0,
+    "l": 0,
+    "pct": null,
+    "roi": null
    }
   },
   "assists": {
    "0+": {
-    "picks": 160,
-    "w": 80,
-    "l": 80,
-    "pct": 50.0,
-    "roi": -12.0
+    "picks": 44,
+    "w": 21,
+    "l": 23,
+    "pct": 47.7,
+    "roi": -14.7
    },
    "1+": {
-    "picks": 8,
+    "picks": 3,
     "w": 3,
-    "l": 5,
-    "pct": 37.5,
-    "roi": -37.1
+    "l": 0,
+    "pct": 100.0,
+    "roi": 72.8
    },
    "2+": {
     "picks": 0,
@@ -251,25 +251,25 @@
   },
   "threes": {
    "0+": {
-    "picks": 162,
-    "w": 91,
-    "l": 71,
-    "pct": 56.2,
-    "roi": -7.0
+    "picks": 57,
+    "w": 29,
+    "l": 28,
+    "pct": 50.9,
+    "roi": -14.0
    },
    "0.5+": {
-    "picks": 39,
-    "w": 22,
-    "l": 17,
-    "pct": 56.4,
-    "roi": -11.4
+    "picks": 17,
+    "w": 10,
+    "l": 7,
+    "pct": 58.8,
+    "roi": -4.3
    },
    "1+": {
-    "picks": 1,
-    "w": 0,
+    "picks": 2,
+    "w": 1,
     "l": 1,
-    "pct": 0.0,
-    "roi": -100.0
+    "pct": 50.0,
+    "roi": -22.5
    }
   }
  },
@@ -277,158 +277,158 @@
   {
    "name": "Shai Gilgeous-Alexander",
    "team": "OKC",
-   "opp": "NO",
-   "p_points": 35.0,
-   "a_points": 20.0,
-   "p_rebounds": 4.5,
+   "opp": "MIN",
+   "p_points": 30.5,
+   "a_points": 38.0,
+   "p_rebounds": 4.1,
    "a_rebounds": 4.0,
-   "p_assists": 6.1,
-   "a_assists": 4.0,
-   "p_threes": 2.2,
-   "a_threes": 3.0
-  },
-  {
-   "name": "Luka Doncic",
-   "team": "LAL",
-   "opp": "DEN",
-   "p_points": 34.5,
-   "a_points": 24.0,
-   "p_rebounds": 6.7,
-   "a_rebounds": 2.0,
-   "p_assists": 8.2,
-   "a_assists": 8.0,
-   "p_threes": 4.4,
-   "a_threes": 4.0
-  },
-  {
-   "name": "Devin Booker",
-   "team": "PHX",
-   "opp": "IND",
-   "p_points": 28.7,
-   "a_points": 26.0,
-   "p_rebounds": 3.5,
-   "a_rebounds": 2.0,
-   "p_assists": 5.7,
-   "a_assists": 1.0,
-   "p_threes": 2.2,
-   "a_threes": 2.0
-  },
-  {
-   "name": "Giannis Antetokounmpo",
-   "team": "MIA",
-   "opp": "CHI",
-   "p_points": 28.7,
-   "a_points": 28.0,
-   "p_rebounds": 11.5,
-   "a_rebounds": 9.0,
-   "p_assists": 5.5,
-   "a_assists": 3.0,
-   "p_threes": 0.5,
+   "p_assists": 5.4,
+   "a_assists": 7.0,
+   "p_threes": 1.9,
    "a_threes": 2.0
   },
   {
    "name": "Victor Wembanyama",
    "team": "SA",
-   "opp": "BKN",
-   "p_points": 28.4,
-   "a_points": 25.0,
-   "p_rebounds": 10.4,
-   "a_rebounds": 16.0,
-   "p_assists": 2.9,
+   "opp": "NY",
+   "p_points": 29.7,
+   "a_points": 41.0,
+   "p_rebounds": 12.1,
+   "a_rebounds": 13.0,
+   "p_assists": 3.0,
    "a_assists": 0.0,
-   "p_threes": 1.9,
-   "a_threes": 1.0
-  },
-  {
-   "name": "Cooper Flagg",
-   "team": "DAL",
-   "opp": "SAC",
-   "p_points": 26.9,
-   "a_points": 39.0,
-   "p_rebounds": 6.9,
-   "a_rebounds": 7.0,
-   "p_assists": 7.1,
-   "a_assists": 15.0,
-   "p_threes": 1.4,
-   "a_threes": 2.0
-  },
-  {
-   "name": "Donovan Mitchell",
-   "team": "CLE",
-   "opp": "WSH",
-   "p_points": 26.8,
-   "a_points": 21.0,
-   "p_rebounds": 4.5,
-   "a_rebounds": 2.0,
-   "p_assists": 5.8,
-   "a_assists": 6.0,
-   "p_threes": 2.8,
+   "p_threes": 2.2,
    "a_threes": 2.0
   },
   {
    "name": "Stephen Curry",
    "team": "GS",
-   "opp": "LAC",
-   "p_points": 26.2,
-   "a_points": 32.0,
-   "p_rebounds": 3.4,
-   "a_rebounds": 10.0,
-   "p_assists": 4.2,
-   "a_assists": 3.0,
-   "p_threes": 4.0,
-   "a_threes": 5.0
-  },
-  {
-   "name": "Tyrese Maxey",
-   "team": "PHI",
-   "opp": "HOU",
-   "p_points": 25.9,
-   "a_points": 17.0,
-   "p_rebounds": 3.2,
-   "a_rebounds": 6.0,
-   "p_assists": 5.6,
+   "opp": "DEN",
+   "p_points": 28.5,
+   "a_points": 23.0,
+   "p_rebounds": 3.8,
+   "a_rebounds": 3.0,
+   "p_assists": 4.6,
    "a_assists": 2.0,
-   "p_threes": 2.4,
-   "a_threes": 0.0
+   "p_threes": 4.7,
+   "a_threes": 4.0
   },
   {
    "name": "Jayson Tatum",
    "team": "BOS",
-   "opp": "POR",
-   "p_points": 25.5,
-   "a_points": 26.0,
-   "p_rebounds": 7.8,
-   "a_rebounds": 6.0,
-   "p_assists": 6.2,
-   "a_assists": 4.0,
-   "p_threes": 2.8,
-   "a_threes": 2.0
+   "opp": "MIA",
+   "p_points": 27.8,
+   "a_points": 30.0,
+   "p_rebounds": 8.2,
+   "a_rebounds": 4.0,
+   "p_assists": 7.1,
+   "a_assists": 9.0,
+   "p_threes": 3.1,
+   "a_threes": 5.0
   },
   {
    "name": "Jalen Brunson",
    "team": "NY",
-   "opp": "UTAH",
-   "p_points": 25.4,
-   "a_points": 29.0,
-   "p_rebounds": 2.8,
-   "a_rebounds": 2.0,
-   "p_assists": 5.9,
+   "opp": "SA",
+   "p_points": 25.2,
+   "a_points": 32.0,
+   "p_rebounds": 3.1,
+   "a_rebounds": 7.0,
+   "p_assists": 6.3,
+   "a_assists": 5.0,
+   "p_threes": 2.4,
+   "a_threes": 1.0
+  },
+  {
+   "name": "Jamal Murray",
+   "team": "DEN",
+   "opp": "GS",
+   "p_points": 24.9,
+   "a_points": 27.0,
+   "p_rebounds": 4.1,
+   "a_rebounds": 3.0,
+   "p_assists": 6.2,
    "a_assists": 7.0,
-   "p_threes": 2.3,
+   "p_threes": 3.1,
+   "a_threes": 5.0
+  },
+  {
+   "name": "Giannis Antetokounmpo",
+   "team": "MIA",
+   "opp": "BOS",
+   "p_points": 24.3,
+   "a_points": 21.0,
+   "p_rebounds": 10.8,
+   "a_rebounds": 7.0,
+   "p_assists": 5.0,
+   "a_assists": 1.0,
+   "p_threes": 0.6,
    "a_threes": 2.0
+  },
+  {
+   "name": "Nikola Jokic",
+   "team": "DEN",
+   "opp": "GS",
+   "p_points": 24.2,
+   "a_points": 22.0,
+   "p_rebounds": 10.1,
+   "a_rebounds": 14.0,
+   "p_assists": 9.8,
+   "a_assists": 14.0,
+   "p_threes": 1.4,
+   "a_threes": 0.0
   },
   {
    "name": "Austin Reaves",
    "team": "LAL",
-   "opp": "DEN",
-   "p_points": 24.6,
-   "a_points": 18.0,
-   "p_rebounds": 4.1,
-   "a_rebounds": 3.0,
-   "p_assists": 5.6,
-   "a_assists": 4.0,
-   "p_threes": 2.5,
+   "opp": "PHI",
+   "p_points": 24.1,
+   "a_points": 25.0,
+   "p_rebounds": 4.3,
+   "a_rebounds": 7.0,
+   "p_assists": 5.3,
+   "a_assists": 6.0,
+   "p_threes": 2.3,
    "a_threes": 1.0
+  },
+  {
+   "name": "Tyrese Maxey",
+   "team": "PHI",
+   "opp": "LAL",
+   "p_points": 23.7,
+   "a_points": 29.0,
+   "p_rebounds": 3.2,
+   "a_rebounds": 4.0,
+   "p_assists": 5.4,
+   "a_assists": 4.0,
+   "p_threes": 2.2,
+   "a_threes": 2.0
+  },
+  {
+   "name": "LaMelo Ball",
+   "team": "MIN",
+   "opp": "OKC",
+   "p_points": 22.6,
+   "a_points": 21.0,
+   "p_rebounds": 5.2,
+   "a_rebounds": 6.0,
+   "p_assists": 7.9,
+   "a_assists": 4.0,
+   "p_threes": 4.5,
+   "a_threes": 3.0
+  },
+  {
+   "name": "Jaylen Brown",
+   "team": "PHI",
+   "opp": "LAL",
+   "p_points": 21.3,
+   "a_points": 12.0,
+   "p_rebounds": 5.2,
+   "a_rebounds": 3.0,
+   "p_assists": 3.8,
+   "a_assists": 3.0,
+   "p_threes": 1.6,
+   "a_threes": 0.0
   }
  ]
 }

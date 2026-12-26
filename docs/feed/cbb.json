@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T21:20:19+00:00",
+ "generatedAt": "2026-12-26T16:33:42+00:00",
  "season": 2027,
  "gamesRated": 2233,
  "marketWeight": 0.0,
@@ -13,7 +13,3674 @@
   "miss_diff": -0.574,
   "lineup_diff": 0.082
  },
- "games": [],
- "teams": {},
+ "games": [
+  {
+   "id": "401911388",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T17:00:00-05:00",
+   "away": "CHSO",
+   "home": "ODU",
+   "neutral": false,
+   "margin": 11.8,
+   "total": 144.7,
+   "pace": 68.5,
+   "win_prob": 0.86,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 11.8,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [],
+   "missing": {
+    "home": [],
+    "away": [
+     "Mathok Majok (missed last 4)"
+    ]
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "ODU team rating (+4.4 per 100)",
+      "pts": 2.72,
+      "kind": "team"
+     },
+     {
+      "label": "CHSO team rating (-10.7 per 100)",
+      "pts": 6.56,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 3.08,
+      "kind": "site"
+     },
+     {
+      "label": "CHSO without Mathok Majok (missed last 4)",
+      "pts": 0.21,
+      "kind": "missing"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (ODU 53.7, CHSO 58.2, Game Score per 40 across five players)",
+      "pts": -0.36,
+      "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": -0.4,
+      "kind": "blend"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 68.5 possessions at each side's efficiency",
+      "pts": 144.71,
+      "kind": "team"
+     }
+    ]
+   }
+  },
+  {
+   "id": "401921041",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T19:00:00-05:00",
+   "away": "JKST",
+   "home": "MISS",
+   "neutral": false,
+   "margin": 33.4,
+   "total": 141.2,
+   "pace": 70.7,
+   "win_prob": 0.994,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 33.4,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [],
+   "missing": {
+    "home": [],
+    "away": []
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "MISS team rating (+28.8 per 100)",
+      "pts": 18.31,
+      "kind": "team"
+     },
+     {
+      "label": "JKST team rating (-17.1 per 100)",
+      "pts": 10.87,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 3.18,
+      "kind": "site"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (MISS 66.1, JKST 46.6, Game Score per 40 across five players)",
+      "pts": 1.6,
+      "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": -0.54,
+      "kind": "blend"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 70.7 possessions at each side's efficiency",
+      "pts": 141.15,
+      "kind": "team"
+     }
+    ]
+   }
+  },
+  {
+   "id": "401911400",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T19:00:00-05:00",
+   "away": "GWEB",
+   "home": "UK",
+   "neutral": false,
+   "margin": 29.5,
+   "total": 146.3,
+   "pace": 67.3,
+   "win_prob": 0.989,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 29.5,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [],
+   "missing": {
+    "home": [],
+    "away": []
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "UK team rating (+21.4 per 100)",
+      "pts": 12.93,
+      "kind": "team"
+     },
+     {
+      "label": "GWEB team rating (-20.2 per 100)",
+      "pts": 12.2,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 3.02,
+      "kind": "site"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (UK 66.6, GWEB 48.7, Game Score per 40 across five players)",
+      "pts": 1.46,
+      "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": -0.1,
+      "kind": "blend"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 67.3 possessions at each side's efficiency",
+      "pts": 146.28,
+      "kind": "team"
+     }
+    ]
+   }
+  },
+  {
+   "id": "401921138",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T19:30:00-05:00",
+   "away": "MVSU",
+   "home": "TTU",
+   "neutral": false,
+   "margin": 32.9,
+   "total": 126.3,
+   "pace": 64.8,
+   "win_prob": 0.994,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 32.9,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [],
+   "missing": {
+    "home": [],
+    "away": []
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "TTU team rating (+29.1 per 100)",
+      "pts": 16.97,
+      "kind": "team"
+     },
+     {
+      "label": "MVSU team rating (-18.2 per 100)",
+      "pts": 10.63,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 2.91,
+      "kind": "site"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (TTU 63.3, MVSU 44.3, Game Score per 40 across five players)",
+      "pts": 1.55,
+      "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": 0.85,
+      "kind": "blend"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 64.8 possessions at each side's efficiency",
+      "pts": 126.32,
+      "kind": "team"
+     }
+    ]
+   }
+  },
+  {
+   "id": "401917946",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T19:30:00-05:00",
+   "away": "STET",
+   "home": "CARK",
+   "neutral": false,
+   "margin": 14.7,
+   "total": 157.2,
+   "pace": 70.0,
+   "win_prob": 0.905,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 14.7,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [],
+   "missing": {
+    "home": [],
+    "away": []
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "CARK team rating (+2.7 per 100)",
+      "pts": 1.69,
+      "kind": "team"
+     },
+     {
+      "label": "STET team rating (-14.6 per 100)",
+      "pts": 9.21,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 3.15,
+      "kind": "site"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (CARK 66.3, STET 57.5, Game Score per 40 across five players)",
+      "pts": 0.72,
+      "kind": "players"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 70.0 possessions at each side's efficiency",
+      "pts": 157.23,
+      "kind": "team"
+     }
+    ]
+   }
+  },
+  {
+   "id": "401906799",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T19:30:00-05:00",
+   "away": "CAM",
+   "home": "MSST",
+   "neutral": false,
+   "margin": 14.9,
+   "total": 155.0,
+   "pace": 68.3,
+   "win_prob": 0.908,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 14.9,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [],
+   "missing": {
+    "home": [],
+    "away": []
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "MSST team rating (+18.7 per 100)",
+      "pts": 11.48,
+      "kind": "team"
+     },
+     {
+      "label": "CAM team rating (-0.4 per 100)",
+      "pts": 0.25,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 3.07,
+      "kind": "site"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (MSST 65.0, CAM 56.2, Game Score per 40 across five players)",
+      "pts": 0.71,
+      "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": -0.59,
+      "kind": "blend"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 68.3 possessions at each side's efficiency",
+      "pts": 154.97,
+      "kind": "team"
+     }
+    ]
+   }
+  },
+  {
+   "id": "401921814",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T20:00:00-05:00",
+   "away": "WSU",
+   "home": "LSU",
+   "neutral": false,
+   "margin": 21.4,
+   "total": 156.6,
+   "pace": 70.2,
+   "win_prob": 0.964,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 21.4,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [
+    "WSU is 2+ time zones from home"
+   ],
+   "missing": {
+    "home": [],
+    "away": []
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "LSU team rating (+27.0 per 100)",
+      "pts": 17.04,
+      "kind": "team"
+     },
+     {
+      "label": "WSU team rating (+0.3 per 100)",
+      "pts": -0.19,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 3.15,
+      "kind": "site"
+     },
+     {
+      "label": "Long road trip (2+ time zones from home)",
+      "pts": 1.41,
+      "kind": "schedule"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (LSU 70.0, WSU 54.3, Game Score per 40 across five players)",
+      "pts": 1.28,
+      "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": -1.25,
+      "kind": "blend"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 70.2 possessions at each side's efficiency",
+      "pts": 156.56,
+      "kind": "team"
+     }
+    ]
+   }
+  },
+  {
+   "id": "401922258",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T20:00:00-05:00",
+   "away": "UWF",
+   "home": "TAR",
+   "neutral": false,
+   "margin": 7.0,
+   "total": 147.5,
+   "pace": 69.1,
+   "win_prob": 0.746,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 7.0,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [],
+   "missing": {
+    "home": [],
+    "away": [
+     "Tim Hall Jr. (missed last 5)"
+    ]
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "TAR team rating (-8.4 per 100)",
+      "pts": -5.23,
+      "kind": "team"
+     },
+     {
+      "label": "UWF team rating (-15.3 per 100)",
+      "pts": 9.51,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 3.1,
+      "kind": "site"
+     },
+     {
+      "label": "UWF without Tim Hall Jr. (missed last 5)",
+      "pts": 0.24,
+      "kind": "missing"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (TAR 53.9, UWF 58.3, Game Score per 40 across five players)",
+      "pts": -0.36,
+      "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": -0.27,
+      "kind": "blend"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 69.1 possessions at each side's efficiency",
+      "pts": 147.52,
+      "kind": "team"
+     }
+    ]
+   }
+  },
+  {
+   "id": "401906814",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T20:00:00-05:00",
+   "away": "ULM",
+   "home": "OU",
+   "neutral": false,
+   "margin": 22.5,
+   "total": 144.8,
+   "pace": 68.1,
+   "win_prob": 0.97,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 22.5,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [],
+   "missing": {
+    "home": [
+     "Duke Brennan (missed last 9)"
+    ],
+    "away": []
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "OU team rating (+13.8 per 100)",
+      "pts": 8.45,
+      "kind": "team"
+     },
+     {
+      "label": "ULM team rating (-16.1 per 100)",
+      "pts": 9.88,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 3.06,
+      "kind": "site"
+     },
+     {
+      "label": "OU without Duke Brennan (missed last 9)",
+      "pts": -0.89,
+      "kind": "missing"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (OU 61.1, ULM 49.7, Game Score per 40 across five players)",
+      "pts": 0.94,
+      "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": 1.08,
+      "kind": "blend"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 68.1 possessions at each side's efficiency",
+      "pts": 144.83,
+      "kind": "team"
+     }
+    ]
+   }
+  },
+  {
+   "id": "401909749",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T21:00:00-05:00",
+   "away": "UIW",
+   "home": "ARIZ",
+   "neutral": false,
+   "margin": 34.3,
+   "total": 150.7,
+   "pace": 71.8,
+   "win_prob": 0.995,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 34.3,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [
+    "ARIZ has a key game next (lookahead spot)"
+   ],
+   "missing": {
+    "home": [
+     "Ivan Kharchenkov (missed last 2)"
+    ],
+    "away": []
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "ARIZ team rating (+32.5 per 100)",
+      "pts": 20.98,
+      "kind": "team"
+     },
+     {
+      "label": "UIW team rating (-16.5 per 100)",
+      "pts": 10.61,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 3.23,
+      "kind": "site"
+     },
+     {
+      "label": "ARIZ without Ivan Kharchenkov (missed last 2)",
+      "pts": -1.56,
+      "kind": "missing"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (ARIZ 65.2, UIW 45.8, Game Score per 40 across five players)",
+      "pts": 1.58,
+      "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": -0.56,
+      "kind": "blend"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 71.8 possessions at each side's efficiency",
+      "pts": 150.7,
+      "kind": "team"
+     }
+    ]
+   }
+  },
+  {
+   "id": "401924726",
+   "date": "2026-12-28",
+   "tip": "2026-12-28T22:00:00-05:00",
+   "away": "COR",
+   "home": "WASH",
+   "neutral": false,
+   "margin": 11.4,
+   "total": 161.8,
+   "pace": 71.9,
+   "win_prob": 0.853,
+   "mkt_win_prob": null,
+   "mkt_win_from": "none",
+   "projection": 11.4,
+   "mkt_spread": null,
+   "mkt_total": null,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
+   "spots": [
+    "COR is 2+ time zones from home"
+   ],
+   "missing": {
+    "home": [],
+    "away": [
+     "Anthony Nimani (missed last 2)"
+    ]
+   },
+   "build": {
+    "margin": [
+     {
+      "label": "WASH team rating (+9.4 per 100)",
+      "pts": 6.07,
+      "kind": "team"
+     },
+     {
+      "label": "COR team rating (-2.5 per 100)",
+      "pts": 1.59,
+      "kind": "team"
+     },
+     {
+      "label": "Home court",
+      "pts": 3.23,
+      "kind": "site"
+     },
+     {
+      "label": "Long road trip (2+ time zones from home)",
+      "pts": 1.41,
+      "kind": "schedule"
+     },
+     {
+      "label": "COR without Anthony Nimani (missed last 2)",
+      "pts": 0.24,
+      "kind": "missing"
+     },
+     {
+      "label": "Expected lineup, from players' box scores (WASH 56.9, COR 62.3, Game Score per 40 across five players)",
+      "pts": -0.44,
+      "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": -0.66,
+      "kind": "blend"
+     }
+    ],
+    "total": [
+     {
+      "label": "League baseline",
+      "pts": 0.0,
+      "kind": "base"
+     },
+     {
+      "label": "Ratings: 71.9 possessions at each side's efficiency",
+      "pts": 161.8,
+      "kind": "team"
+     }
+    ]
+   }
+  }
+ ],
+ "teams": {
+  "WASH": {
+   "net": 9.4,
+   "stats": {
+    "games": 12,
+    "off": {
+     "efg": 53.2,
+     "tov": 16.8,
+     "orb": 28.0,
+     "ftr": 30.5,
+     "tpr": 48.1,
+     "ortg": 111.1,
+     "pace": 68.3
+    },
+    "def": {
+     "efg": 50.1,
+     "tov": 15.7,
+     "orb": 31.2,
+     "ftr": 26.4,
+     "tpr": 40.2,
+     "ortg": 107.9,
+     "pace": 68.0
+    },
+    "ranks": {
+     "off_efg": 117,
+     "def_efg": 149,
+     "off_tov": 124,
+     "def_tov": 278,
+     "off_orb": 286,
+     "def_orb": 160,
+     "off_ftr": 56,
+     "def_ftr": 224,
+     "off_tpr": 34,
+     "def_tpr": 198,
+     "off_ortg": 132,
+     "def_ortg": 183,
+     "off_pace": 234,
+     "def_pace": 252
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-19",
+     "opp": "BAY",
+     "site": "vs (N)",
+     "score": "70-79",
+     "result": "L",
+     "line": 7.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "UCLA",
+     "site": "vs",
+     "score": "78-91",
+     "result": "L",
+     "line": 9.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-08",
+     "opp": "SUU",
+     "site": "vs",
+     "score": "87-63",
+     "result": "W",
+     "line": -18.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "UTAH",
+     "site": "at",
+     "score": "67-76",
+     "result": "L",
+     "line": 2.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-02",
+     "opp": "USC",
+     "site": "at",
+     "score": "72-77",
+     "result": "L",
+     "line": 14.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-29",
+     "opp": "NORF",
+     "site": "vs",
+     "score": "68-59",
+     "result": "W",
+     "line": -21.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-25",
+     "opp": "VCU",
+     "site": "vs (N)",
+     "score": "78-80",
+     "result": "L",
+     "line": 4.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "CLEM",
+     "site": "vs (N)",
+     "score": "64-63",
+     "result": "W",
+     "line": 1.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-23",
+     "opp": "BYU",
+     "site": "vs (N)",
+     "score": "77-83",
+     "result": "L",
+     "line": 10.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-19",
+     "opp": "UTU",
+     "site": "vs",
+     "score": "82-69",
+     "result": "W",
+     "line": -16.5,
+     "ats": "L"
+    }
+   ]
+  },
+  "WSU": {
+   "net": 0.3,
+   "stats": {
+    "games": 14,
+    "off": {
+     "efg": 49.2,
+     "tov": 22.3,
+     "orb": 39.3,
+     "ftr": 24.4,
+     "tpr": 40.8,
+     "ortg": 104.0,
+     "pace": 68.1
+    },
+    "def": {
+     "efg": 52.9,
+     "tov": 19.2,
+     "orb": 33.8,
+     "ftr": 26.9,
+     "tpr": 43.8,
+     "ortg": 109.6,
+     "pace": 67.8
+    },
+    "ranks": {
+     "off_efg": 239,
+     "def_efg": 247,
+     "off_tov": 349,
+     "def_tov": 98,
+     "off_orb": 23,
+     "def_orb": 249,
+     "off_ftr": 199,
+     "def_ftr": 238,
+     "off_tpr": 181,
+     "def_tpr": 90,
+     "off_ortg": 222,
+     "def_ortg": 218,
+     "off_pace": 245,
+     "def_pace": 257
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-22",
+     "opp": "EWU",
+     "site": "vs (N)",
+     "score": "65-59",
+     "result": "W",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-19",
+     "opp": "SEA",
+     "site": "vs (N)",
+     "score": "48-78",
+     "result": "L",
+     "line": 4.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "UNLV",
+     "site": "vs (N)",
+     "score": "72-66",
+     "result": "W",
+     "line": 5.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-09",
+     "opp": "WEB",
+     "site": "at",
+     "score": "75-76",
+     "result": "L",
+     "line": -8.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-06",
+     "opp": "NDSU",
+     "site": "vs",
+     "score": "86-95",
+     "result": "L",
+     "line": -10.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-03",
+     "opp": "SIU",
+     "site": "at",
+     "score": "69-84",
+     "result": "L",
+     "line": -1.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-30",
+     "opp": "MUR",
+     "site": "at",
+     "score": "72-76",
+     "result": "L",
+     "line": 11.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-27",
+     "opp": "IDHO",
+     "site": "vs",
+     "score": "69-61",
+     "result": "W",
+     "line": -11.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "SHSU",
+     "site": "vs",
+     "score": "80-73",
+     "result": "W",
+     "line": -6.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-21",
+     "opp": "DUKE",
+     "site": "vs (N)",
+     "score": "74-78",
+     "result": "L",
+     "line": 24.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "CARK": {
+   "net": 2.7,
+   "stats": {
+    "games": 10,
+    "off": {
+     "efg": 52.5,
+     "tov": 18.8,
+     "orb": 28.2,
+     "ftr": 24.4,
+     "tpr": 51.1,
+     "ortg": 105.2,
+     "pace": 70.2
+    },
+    "def": {
+     "efg": 54.9,
+     "tov": 18.6,
+     "orb": 31.7,
+     "ftr": 20.4,
+     "tpr": 52.2,
+     "ortg": 110.6,
+     "pace": 71.0
+    },
+    "ranks": {
+     "off_efg": 130,
+     "def_efg": 305,
+     "off_tov": 254,
+     "def_tov": 126,
+     "off_orb": 280,
+     "def_orb": 189,
+     "off_ftr": 198,
+     "def_ftr": 53,
+     "off_tpr": 14,
+     "def_tpr": 5,
+     "off_ortg": 208,
+     "def_ortg": 232,
+     "off_pace": 144,
+     "def_pace": 111
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-19",
+     "opp": "ORU",
+     "site": "at",
+     "score": "96-93",
+     "result": "W",
+     "line": -2.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-15",
+     "opp": "ETAM",
+     "site": "vs",
+     "score": "93-87",
+     "result": "W",
+     "line": -12.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "COLO",
+     "site": "at",
+     "score": "72-70",
+     "result": "W",
+     "line": 12.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-02",
+     "opp": "HOU",
+     "site": "at",
+     "score": "38-77",
+     "result": "L",
+     "line": 31.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-23",
+     "opp": "UNF",
+     "site": "at",
+     "score": "80-66",
+     "result": "W",
+     "line": -8.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-21",
+     "opp": "JAX",
+     "site": "at",
+     "score": "82-67",
+     "result": "W",
+     "line": -3.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-16",
+     "opp": "OKST",
+     "site": "at",
+     "score": "66-99",
+     "result": "L",
+     "line": 18.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-13",
+     "opp": "ARK",
+     "site": "at",
+     "score": "66-79",
+     "result": "L",
+     "line": 22.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-06",
+     "opp": "MISS",
+     "site": "at",
+     "score": "60-92",
+     "result": "L",
+     "line": 16.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-02",
+     "opp": "ORU",
+     "site": "vs",
+     "score": "85-55",
+     "result": "W",
+     "line": -9.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "MSST": {
+   "net": 18.7,
+   "stats": {
+    "games": 13,
+    "off": {
+     "efg": 52.2,
+     "tov": 15.3,
+     "orb": 39.0,
+     "ftr": 26.9,
+     "tpr": 39.2,
+     "ortg": 116.6,
+     "pace": 69.5
+    },
+    "def": {
+     "efg": 46.3,
+     "tov": 18.1,
+     "orb": 30.0,
+     "ftr": 29.8,
+     "tpr": 38.3,
+     "ortg": 99.9,
+     "pace": 69.5
+    },
+    "ranks": {
+     "off_efg": 147,
+     "def_efg": 46,
+     "off_tov": 52,
+     "def_tov": 149,
+     "off_orb": 26,
+     "def_orb": 131,
+     "off_ftr": 127,
+     "def_ftr": 291,
+     "off_tpr": 225,
+     "def_tpr": 259,
+     "off_ortg": 63,
+     "def_ortg": 72,
+     "off_pace": 171,
+     "def_pace": 172
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-19",
+     "opp": "VCU",
+     "site": "vs (N)",
+     "score": "90-86",
+     "result": "W",
+     "line": 1.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-15",
+     "opp": "MVSU",
+     "site": "vs",
+     "score": "85-47",
+     "result": "W",
+     "line": -30.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "MARQ",
+     "site": "at",
+     "score": "59-73",
+     "result": "L",
+     "line": 9.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-07",
+     "opp": "AAMU",
+     "site": "vs",
+     "score": "89-57",
+     "result": "W",
+     "line": -26.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-02",
+     "opp": "GT",
+     "site": "vs",
+     "score": "90-80",
+     "result": "W",
+     "line": -14.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-27",
+     "opp": "PSU",
+     "site": "vs (N)",
+     "score": "63-68",
+     "result": "L",
+     "line": -6.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-25",
+     "opp": "WAKE",
+     "site": "vs (N)",
+     "score": "71-78",
+     "result": "L",
+     "line": -3.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-20",
+     "opp": "TLSA",
+     "site": "vs (N)",
+     "score": "72-61",
+     "result": "W",
+     "line": -6.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-17",
+     "opp": "UCF",
+     "site": "at",
+     "score": "86-83",
+     "result": "W",
+     "line": 1.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-13",
+     "opp": "XAV",
+     "site": "vs (N)",
+     "score": "63-81",
+     "result": "L",
+     "line": 4.5,
+     "ats": "L"
+    }
+   ]
+  },
+  "COR": {
+   "net": -2.5,
+   "stats": {
+    "games": 10,
+    "off": {
+     "efg": 56.4,
+     "tov": 19.7,
+     "orb": 28.1,
+     "ftr": 17.0,
+     "tpr": 51.2,
+     "ortg": 109.2,
+     "pace": 72.6
+    },
+    "def": {
+     "efg": 48.2,
+     "tov": 13.7,
+     "orb": 27.9,
+     "ftr": 25.4,
+     "tpr": 33.9,
+     "ortg": 105.0,
+     "pace": 73.5
+    },
+    "ranks": {
+     "off_efg": 35,
+     "def_efg": 84,
+     "off_tov": 284,
+     "def_tov": 349,
+     "off_orb": 282,
+     "def_orb": 60,
+     "off_ftr": 349,
+     "def_ftr": 197,
+     "off_tpr": 13,
+     "def_tpr": 347,
+     "off_ortg": 156,
+     "def_ortg": 134,
+     "off_pace": 62,
+     "def_pace": 34
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-21",
+     "opp": "MONM",
+     "site": "at",
+     "score": "66-70",
+     "result": "L",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-08",
+     "opp": "UALB",
+     "site": "vs",
+     "score": "89-70",
+     "result": "W",
+     "line": -9.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "COLG",
+     "site": "at",
+     "score": "74-82",
+     "result": "L",
+     "line": 4.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-02",
+     "opp": "LIU",
+     "site": "at",
+     "score": "92-81",
+     "result": "W",
+     "line": 1.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "BUCK",
+     "site": "vs",
+     "score": "92-71",
+     "result": "W",
+     "line": -11.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-21",
+     "opp": "MORG",
+     "site": "at",
+     "score": "84-63",
+     "result": "W",
+     "line": -5.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "SYR",
+     "site": "at",
+     "score": "82-91",
+     "result": "L",
+     "line": 18.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-11",
+     "opp": "SBU",
+     "site": "at",
+     "score": "64-88",
+     "result": "L",
+     "line": 7.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-05",
+     "opp": "LEH",
+     "site": "at",
+     "score": "64-71",
+     "result": "L",
+     "line": -1.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-02",
+     "opp": "PEPP",
+     "site": "vs",
+     "score": "86-85",
+     "result": "W",
+     "line": 2.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "MVSU": {
+   "net": -18.2,
+   "stats": {
+    "games": 12,
+    "off": {
+     "efg": 43.1,
+     "tov": 19.0,
+     "orb": 24.9,
+     "ftr": 18.0,
+     "tpr": 36.8,
+     "ortg": 87.4,
+     "pace": 68.3
+    },
+    "def": {
+     "efg": 61.2,
+     "tov": 18.9,
+     "orb": 38.7,
+     "ftr": 12.6,
+     "tpr": 52.8,
+     "ortg": 123.3,
+     "pace": 67.9
+    },
+    "ranks": {
+     "off_efg": 351,
+     "def_efg": 363,
+     "off_tov": 265,
+     "def_tov": 112,
+     "off_orb": 333,
+     "def_orb": 348,
+     "off_ftr": 338,
+     "def_ftr": 1,
+     "off_tpr": 275,
+     "def_tpr": 4,
+     "off_ortg": 357,
+     "def_ortg": 354,
+     "off_pace": 232,
+     "def_pace": 253
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-22",
+     "opp": "OSU",
+     "site": "at",
+     "score": "55-74",
+     "result": "L",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "TULN",
+     "site": "at",
+     "score": "60-69",
+     "result": "L",
+     "line": 11.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-15",
+     "opp": "MSST",
+     "site": "at",
+     "score": "47-85",
+     "result": "L",
+     "line": 30.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-08",
+     "opp": "CONN",
+     "site": "at",
+     "score": "50-86",
+     "result": "L",
+     "line": 41.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-06",
+     "opp": "UNT",
+     "site": "at",
+     "score": "60-67",
+     "result": "L",
+     "line": 22.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-01",
+     "opp": "MICH",
+     "site": "at",
+     "score": "67-90",
+     "result": "L",
+     "line": 40.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-25",
+     "opp": "UNM",
+     "site": "at",
+     "score": "77-100",
+     "result": "L",
+     "line": 36.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-20",
+     "opp": "ARK",
+     "site": "at",
+     "score": "48-92",
+     "result": "L",
+     "line": 35.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-13",
+     "opp": "ORST",
+     "site": "at",
+     "score": "65-81",
+     "result": "L",
+     "line": 34.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-11",
+     "opp": "ORE",
+     "site": "at",
+     "score": "66-100",
+     "result": "L",
+     "line": 33.5,
+     "ats": "L"
+    }
+   ]
+  },
+  "TTU": {
+   "net": 29.1,
+   "stats": {
+    "games": 12,
+    "off": {
+     "efg": 50.6,
+     "tov": 16.8,
+     "orb": 35.6,
+     "ftr": 24.5,
+     "tpr": 46.4,
+     "ortg": 110.7,
+     "pace": 66.5
+    },
+    "def": {
+     "efg": 44.4,
+     "tov": 27.9,
+     "orb": 28.9,
+     "ftr": 25.1,
+     "tpr": 49.8,
+     "ortg": 83.2,
+     "pace": 67.3
+    },
+    "ranks": {
+     "off_efg": 209,
+     "def_efg": 14,
+     "off_tov": 121,
+     "def_tov": 2,
+     "off_orb": 79,
+     "def_orb": 89,
+     "off_ftr": 195,
+     "def_ftr": 184,
+     "off_tpr": 61,
+     "def_tpr": 11,
+     "off_ortg": 140,
+     "def_ortg": 1,
+     "off_pace": 311,
+     "def_pace": 285
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-21",
+     "opp": "DUKE",
+     "site": "vs (N)",
+     "score": "48-68",
+     "result": "L",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-15",
+     "opp": "UIW",
+     "site": "vs",
+     "score": "79-35",
+     "result": "W",
+     "line": -34.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "USC",
+     "site": "vs (N)",
+     "score": "63-69",
+     "result": "L",
+     "line": -6.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-08",
+     "opp": "OMA",
+     "site": "vs",
+     "score": "79-38",
+     "result": "W",
+     "line": -32.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-27",
+     "opp": "SDSU",
+     "site": "vs (N)",
+     "score": "78-75",
+     "result": "W",
+     "line": -9.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-26",
+     "opp": "ORE",
+     "site": "vs (N)",
+     "score": "62-59",
+     "result": "W",
+     "line": -10.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "LOU",
+     "site": "vs (N)",
+     "score": "64-72",
+     "result": "L",
+     "line": -2.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "NOLA",
+     "site": "vs",
+     "score": "86-41",
+     "result": "W",
+     "line": -36.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-14",
+     "opp": "STO",
+     "site": "vs",
+     "score": "88-37",
+     "result": "W",
+     "line": -39.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-10",
+     "opp": "ILL",
+     "site": "vs",
+     "score": "84-78",
+     "result": "W",
+     "line": 2.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "OU": {
+   "net": 13.8,
+   "stats": {
+    "games": 13,
+    "off": {
+     "efg": 52.8,
+     "tov": 16.9,
+     "orb": 31.4,
+     "ftr": 29.0,
+     "tpr": 45.9,
+     "ortg": 111.3,
+     "pace": 66.3
+    },
+    "def": {
+     "efg": 50.0,
+     "tov": 20.5,
+     "orb": 29.5,
+     "ftr": 18.2,
+     "tpr": 40.1,
+     "ortg": 98.7,
+     "pace": 66.3
+    },
+    "ranks": {
+     "off_efg": 123,
+     "def_efg": 143,
+     "off_tov": 131,
+     "def_tov": 53,
+     "off_orb": 187,
+     "def_orb": 106,
+     "off_ftr": 90,
+     "def_ftr": 21,
+     "off_tpr": 74,
+     "def_tpr": 200,
+     "off_ortg": 127,
+     "def_ortg": 61,
+     "off_pace": 317,
+     "def_pace": 322
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-22",
+     "opp": "SMU",
+     "site": "at",
+     "score": "51-73",
+     "result": "L",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-17",
+     "opp": "JKST",
+     "site": "vs",
+     "score": "100-58",
+     "result": "W",
+     "line": -25.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "OKST",
+     "site": "vs (N)",
+     "score": "79-75",
+     "result": "W",
+     "line": 5.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-07",
+     "opp": "ALST",
+     "site": "vs",
+     "score": "86-45",
+     "result": "W",
+     "line": -23.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "ASU",
+     "site": "vs (N)",
+     "score": "54-59",
+     "result": "L",
+     "line": 1.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-01",
+     "opp": "SYR",
+     "site": "vs",
+     "score": "62-66",
+     "result": "L",
+     "line": -4.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-26",
+     "opp": "PUR",
+     "site": "vs (N)",
+     "score": "70-63",
+     "result": "W",
+     "line": 5.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "PITT",
+     "site": "vs (N)",
+     "score": "68-79",
+     "result": "L",
+     "line": 1.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "CAM",
+     "site": "vs",
+     "score": "87-78",
+     "result": "W",
+     "line": -20.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-13",
+     "opp": "FDU",
+     "site": "vs",
+     "score": "74-58",
+     "result": "W",
+     "line": -31.5,
+     "ats": "L"
+    }
+   ]
+  },
+  "ARIZ": {
+   "net": 32.5,
+   "stats": {
+    "games": 13,
+    "off": {
+     "efg": 58.0,
+     "tov": 15.8,
+     "orb": 33.7,
+     "ftr": 33.5,
+     "tpr": 35.1,
+     "ortg": 122.8,
+     "pace": 72.7
+    },
+    "def": {
+     "efg": 46.7,
+     "tov": 15.6,
+     "orb": 28.3,
+     "ftr": 18.6,
+     "tpr": 43.9,
+     "ortg": 100.3,
+     "pace": 73.4
+    },
+    "ranks": {
+     "off_efg": 15,
+     "def_efg": 53,
+     "off_tov": 70,
+     "def_tov": 285,
+     "off_orb": 126,
+     "def_orb": 73,
+     "off_ftr": 22,
+     "def_ftr": 26,
+     "off_tpr": 307,
+     "def_tpr": 86,
+     "off_ortg": 15,
+     "def_ortg": 79,
+     "off_pace": 57,
+     "def_pace": 39
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-21",
+     "opp": "NIU",
+     "site": "vs",
+     "score": "91-60",
+     "result": "W",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-19",
+     "opp": "ARK",
+     "site": "vs (N)",
+     "score": "81-72",
+     "result": "W",
+     "line": -6.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "TNTC",
+     "site": "vs",
+     "score": "132-101",
+     "result": "W",
+     "line": -22.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "SJU",
+     "site": "at",
+     "score": "62-64",
+     "result": "L",
+     "line": 3.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-01",
+     "opp": "NOLA",
+     "site": "vs",
+     "score": "97-63",
+     "result": "W",
+     "line": -35.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-25",
+     "opp": "MISS",
+     "site": "vs (N)",
+     "score": "84-73",
+     "result": "W",
+     "line": -5.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "PROV",
+     "site": "vs (N)",
+     "score": "84-66",
+     "result": "W",
+     "line": -7.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-23",
+     "opp": "CSU",
+     "site": "vs (N)",
+     "score": "96-83",
+     "result": "W",
+     "line": -17.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "CONN",
+     "site": "vs",
+     "score": "85-79",
+     "result": "W",
+     "line": -3.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-13",
+     "opp": "AUB",
+     "site": "at",
+     "score": "80-69",
+     "result": "W",
+     "line": -2.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "UK": {
+   "net": 21.4,
+   "stats": {
+    "games": 13,
+    "off": {
+     "efg": 56.2,
+     "tov": 14.3,
+     "orb": 32.5,
+     "ftr": 19.5,
+     "tpr": 40.2,
+     "ortg": 118.8,
+     "pace": 67.8
+    },
+    "def": {
+     "efg": 46.3,
+     "tov": 16.9,
+     "orb": 33.6,
+     "ftr": 22.0,
+     "tpr": 48.7,
+     "ortg": 102.6,
+     "pace": 68.3
+    },
+    "ranks": {
+     "off_efg": 37,
+     "def_efg": 48,
+     "off_tov": 16,
+     "def_tov": 220,
+     "off_orb": 153,
+     "def_orb": 243,
+     "off_ftr": 314,
+     "def_ftr": 89,
+     "off_tpr": 202,
+     "def_tpr": 20,
+     "off_ortg": 40,
+     "def_ortg": 110,
+     "off_pace": 260,
+     "def_pace": 232
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-22",
+     "opp": "SHU",
+     "site": "vs",
+     "score": "91-66",
+     "result": "W",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-19",
+     "opp": "UNC",
+     "site": "vs (N)",
+     "score": "105-74",
+     "result": "W",
+     "line": -1.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "LOU",
+     "site": "vs",
+     "score": "68-66",
+     "result": "W",
+     "line": 3.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-08",
+     "opp": "BRY",
+     "site": "vs",
+     "score": "75-42",
+     "result": "W",
+     "line": -23.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "APP",
+     "site": "vs",
+     "score": "76-65",
+     "result": "W",
+     "line": -17.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-02",
+     "opp": "UVA",
+     "site": "at",
+     "score": "76-73",
+     "result": "W",
+     "line": 13.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-27",
+     "opp": "WICH",
+     "site": "vs",
+     "score": "71-73",
+     "result": "L",
+     "line": -4.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-20",
+     "opp": "IU",
+     "site": "vs (N)",
+     "score": "76-90",
+     "result": "L",
+     "line": 3.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-16",
+     "opp": "GRAM",
+     "site": "vs",
+     "score": "88-59",
+     "result": "W",
+     "line": -28.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-13",
+     "opp": "NAU",
+     "site": "vs",
+     "score": "78-77",
+     "result": "W",
+     "line": -30.5,
+     "ats": "L"
+    }
+   ]
+  },
+  "MISS": {
+   "net": 28.8,
+   "stats": {
+    "games": 13,
+    "off": {
+     "efg": 55.8,
+     "tov": 13.7,
+     "orb": 34.6,
+     "ftr": 22.1,
+     "tpr": 30.0,
+     "ortg": 120.1,
+     "pace": 70.4
+    },
+    "def": {
+     "efg": 46.2,
+     "tov": 26.6,
+     "orb": 29.3,
+     "ftr": 27.4,
+     "tpr": 45.6,
+     "ortg": 88.1,
+     "pace": 69.9
+    },
+    "ranks": {
+     "off_efg": 47,
+     "def_efg": 43,
+     "off_tov": 7,
+     "def_tov": 3,
+     "off_orb": 105,
+     "def_orb": 97,
+     "off_ftr": 271,
+     "def_ftr": 255,
+     "off_tpr": 358,
+     "def_tpr": 49,
+     "off_ortg": 32,
+     "def_ortg": 4,
+     "off_pace": 137,
+     "def_pace": 154
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-22",
+     "opp": "USM",
+     "site": "vs (N)",
+     "score": "85-56",
+     "result": "W",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-19",
+     "opp": "NCSU",
+     "site": "vs (N)",
+     "score": "84-66",
+     "result": "W",
+     "line": -5.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-15",
+     "opp": "YSU",
+     "site": "vs",
+     "score": "94-64",
+     "result": "W",
+     "line": -27.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "ULM",
+     "site": "vs (N)",
+     "score": "85-58",
+     "result": "W",
+     "line": -30.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-07",
+     "opp": "W&M",
+     "site": "vs",
+     "score": "93-72",
+     "result": "W",
+     "line": -21.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-01",
+     "opp": "VT",
+     "site": "at",
+     "score": "72-66",
+     "result": "W",
+     "line": 1.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-25",
+     "opp": "ARIZ",
+     "site": "vs (N)",
+     "score": "73-84",
+     "result": "L",
+     "line": 5.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "BYU",
+     "site": "vs (N)",
+     "score": "73-63",
+     "result": "W",
+     "line": -2.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-23",
+     "opp": "CLEM",
+     "site": "vs (N)",
+     "score": "82-62",
+     "result": "W",
+     "line": -5.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-17",
+     "opp": "NICH",
+     "site": "vs",
+     "score": "76-41",
+     "result": "W",
+     "line": -27.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "LSU": {
+   "net": 27.0,
+   "stats": {
+    "games": 13,
+    "off": {
+     "efg": 60.4,
+     "tov": 16.3,
+     "orb": 33.7,
+     "ftr": 33.4,
+     "tpr": 34.6,
+     "ortg": 125.3,
+     "pace": 72.4
+    },
+    "def": {
+     "efg": 45.4,
+     "tov": 19.4,
+     "orb": 31.4,
+     "ftr": 21.8,
+     "tpr": 36.4,
+     "ortg": 95.2,
+     "pace": 73.0
+    },
+    "ranks": {
+     "off_efg": 6,
+     "def_efg": 27,
+     "off_tov": 90,
+     "def_tov": 86,
+     "off_orb": 130,
+     "def_orb": 177,
+     "off_ftr": 23,
+     "def_ftr": 83,
+     "off_tpr": 315,
+     "def_tpr": 308,
+     "off_ortg": 9,
+     "def_ortg": 37,
+     "off_pace": 69,
+     "def_pace": 47
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-22",
+     "opp": "UL",
+     "site": "vs",
+     "score": "83-66",
+     "result": "W",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-18",
+     "opp": "HPU",
+     "site": "vs",
+     "score": "113-74",
+     "result": "W",
+     "line": -8.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "HOU",
+     "site": "vs (N)",
+     "score": "76-63",
+     "result": "W",
+     "line": 10.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "HOF",
+     "site": "vs",
+     "score": "86-63",
+     "result": "W",
+     "line": -24.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-01",
+     "opp": "WAKE",
+     "site": "vs",
+     "score": "84-80",
+     "result": "W",
+     "line": -10.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-26",
+     "opp": "SMU",
+     "site": "vs (N)",
+     "score": "95-86",
+     "result": "W",
+     "line": -6.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-25",
+     "opp": "ASU",
+     "site": "vs (N)",
+     "score": "94-92",
+     "result": "W",
+     "line": -3.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-21",
+     "opp": "QUC",
+     "site": "vs",
+     "score": "106-75",
+     "result": "W",
+     "line": -25.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "ULM",
+     "site": "vs",
+     "score": "79-67",
+     "result": "W",
+     "line": -37.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-14",
+     "opp": "GONZ",
+     "site": "at",
+     "score": "81-80",
+     "result": "W",
+     "line": 5.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "CAM": {
+   "net": -0.4,
+   "stats": {
+    "games": 13,
+    "off": {
+     "efg": 52.8,
+     "tov": 15.0,
+     "orb": 30.4,
+     "ftr": 16.8,
+     "tpr": 44.6,
+     "ortg": 111.3,
+     "pace": 67.2
+    },
+    "def": {
+     "efg": 54.5,
+     "tov": 17.0,
+     "orb": 35.0,
+     "ftr": 22.0,
+     "tpr": 44.1,
+     "ortg": 114.8,
+     "pace": 67.0
+    },
+    "ranks": {
+     "off_efg": 122,
+     "def_efg": 297,
+     "off_tov": 44,
+     "def_tov": 210,
+     "off_orb": 215,
+     "def_orb": 286,
+     "off_ftr": 352,
+     "def_ftr": 88,
+     "off_tpr": 105,
+     "def_tpr": 84,
+     "off_ortg": 126,
+     "def_ortg": 296,
+     "off_pace": 287,
+     "def_pace": 295
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-18",
+     "opp": "ECU",
+     "site": "at",
+     "score": "89-80",
+     "result": "W",
+     "line": -1.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-15",
+     "opp": "DUKE",
+     "site": "at",
+     "score": "69-80",
+     "result": "L",
+     "line": 30.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "GWEB",
+     "site": "at",
+     "score": "75-71",
+     "result": "W",
+     "line": -5.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-09",
+     "opp": "DAV",
+     "site": "at",
+     "score": "70-80",
+     "result": "L",
+     "line": 12.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "NORF",
+     "site": "vs",
+     "score": "84-72",
+     "result": "W",
+     "line": -11.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-02",
+     "opp": "LONG",
+     "site": "at",
+     "score": "76-79",
+     "result": "L",
+     "line": 1.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "CCU",
+     "site": "at",
+     "score": "70-66",
+     "result": "W",
+     "line": 1.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-20",
+     "opp": "KSU",
+     "site": "at",
+     "score": "80-70",
+     "result": "W",
+     "line": 15.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "OU",
+     "site": "at",
+     "score": "78-87",
+     "result": "L",
+     "line": 20.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-14",
+     "opp": "UPST",
+     "site": "vs",
+     "score": "93-77",
+     "result": "W",
+     "line": -9.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "TAR": {
+   "net": -8.4,
+   "stats": {
+    "games": 10,
+    "off": {
+     "efg": 53.7,
+     "tov": 19.0,
+     "orb": 22.3,
+     "ftr": 24.7,
+     "tpr": 40.5,
+     "ortg": 101.0,
+     "pace": 71.9
+    },
+    "def": {
+     "efg": 50.7,
+     "tov": 19.0,
+     "orb": 35.9,
+     "ftr": 28.4,
+     "tpr": 43.6,
+     "ortg": 108.4,
+     "pace": 72.6
+    },
+    "ranks": {
+     "off_efg": 94,
+     "def_efg": 177,
+     "off_tov": 264,
+     "def_tov": 107,
+     "off_orb": 358,
+     "def_orb": 305,
+     "off_ftr": 187,
+     "def_ftr": 270,
+     "off_tpr": 191,
+     "def_tpr": 98,
+     "off_ortg": 258,
+     "def_ortg": 192,
+     "off_pace": 86,
+     "def_pace": 58
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-21",
+     "opp": "STET",
+     "site": "at",
+     "score": "83-76",
+     "result": "W",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-19",
+     "opp": "FGCU",
+     "site": "at",
+     "score": "68-99",
+     "result": "L",
+     "line": 4.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "MOST",
+     "site": "vs",
+     "score": "66-58",
+     "result": "W",
+     "line": -6.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "PITT",
+     "site": "at",
+     "score": "50-70",
+     "result": "L",
+     "line": 22.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-29",
+     "opp": "TXSO",
+     "site": "at",
+     "score": "76-55",
+     "result": "W",
+     "line": -3.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "WEB",
+     "site": "at",
+     "score": "87-89",
+     "result": "L",
+     "line": 1.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-19",
+     "opp": "USC",
+     "site": "at",
+     "score": "51-96",
+     "result": "L",
+     "line": 28.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-16",
+     "opp": "DRKE",
+     "site": "at",
+     "score": "83-79",
+     "result": "W",
+     "line": 8.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-13",
+     "opp": "ALCN",
+     "site": "vs",
+     "score": "73-69",
+     "result": "W",
+     "line": -16.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-06",
+     "opp": "USD",
+     "site": "at",
+     "score": "90-96",
+     "result": "L",
+     "line": 7.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "JKST": {
+   "net": -17.1,
+   "stats": {
+    "games": 13,
+    "off": {
+     "efg": 42.9,
+     "tov": 21.3,
+     "orb": 24.6,
+     "ftr": 17.9,
+     "tpr": 38.7,
+     "ortg": 84.2,
+     "pace": 72.4
+    },
+    "def": {
+     "efg": 58.0,
+     "tov": 21.7,
+     "orb": 41.2,
+     "ftr": 41.7,
+     "tpr": 41.5,
+     "ortg": 118.4,
+     "pace": 72.0
+    },
+    "ranks": {
+     "off_efg": 353,
+     "def_efg": 351,
+     "off_tov": 329,
+     "def_tov": 34,
+     "off_orb": 341,
+     "def_orb": 357,
+     "off_ftr": 342,
+     "def_ftr": 364,
+     "off_tpr": 238,
+     "def_tpr": 155,
+     "off_ortg": 360,
+     "def_ortg": 331,
+     "off_pace": 70,
+     "def_pace": 84
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-22",
+     "opp": "LT",
+     "site": "at",
+     "score": "52-65",
+     "result": "L",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-20",
+     "opp": "SLU",
+     "site": "at",
+     "score": "63-79",
+     "result": "L",
+     "line": 29.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-17",
+     "opp": "OU",
+     "site": "at",
+     "score": "58-100",
+     "result": "L",
+     "line": 25.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-15",
+     "opp": "TLSA",
+     "site": "at",
+     "score": "66-86",
+     "result": "L",
+     "line": 22.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-08",
+     "opp": "TEX",
+     "site": "at",
+     "score": "41-83",
+     "result": "L",
+     "line": 38.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-02",
+     "opp": "MEM",
+     "site": "at",
+     "score": "57-83",
+     "result": "L",
+     "line": 26.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-25",
+     "opp": "OKST",
+     "site": "at",
+     "score": "58-93",
+     "result": "L",
+     "line": 34.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "BAY",
+     "site": "at",
+     "score": "55-104",
+     "result": "L",
+     "line": 33.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-14",
+     "opp": "WIN",
+     "site": "at",
+     "score": "76-72",
+     "result": "W",
+     "line": 9.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-11",
+     "opp": "USM",
+     "site": "at",
+     "score": "80-84",
+     "result": "L",
+     "line": 7.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "STET": {
+   "net": -14.6,
+   "stats": {
+    "games": 11,
+    "off": {
+     "efg": 51.5,
+     "tov": 19.3,
+     "orb": 25.1,
+     "ftr": 16.9,
+     "tpr": 42.0,
+     "ortg": 98.5,
+     "pace": 68.8
+    },
+    "def": {
+     "efg": 59.9,
+     "tov": 14.3,
+     "orb": 36.6,
+     "ftr": 22.4,
+     "tpr": 41.6,
+     "ortg": 127.0,
+     "pace": 69.2
+    },
+    "ranks": {
+     "off_efg": 179,
+     "def_efg": 357,
+     "off_tov": 273,
+     "def_tov": 336,
+     "off_orb": 332,
+     "def_orb": 319,
+     "off_ftr": 350,
+     "def_ftr": 97,
+     "off_tpr": 154,
+     "def_tpr": 151,
+     "off_ortg": 287,
+     "def_ortg": 360,
+     "off_pace": 209,
+     "def_pace": 190
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-21",
+     "opp": "TAR",
+     "site": "vs",
+     "score": "76-83",
+     "result": "L",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-19",
+     "opp": "ACU",
+     "site": "vs",
+     "score": "87-84",
+     "result": "W",
+     "line": 2.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "WRST",
+     "site": "at",
+     "score": "79-94",
+     "result": "L",
+     "line": 17.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-14",
+     "opp": "CIN",
+     "site": "at",
+     "score": "64-89",
+     "result": "L",
+     "line": 29.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "MIA",
+     "site": "at",
+     "score": "61-102",
+     "result": "L",
+     "line": 35.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "USF",
+     "site": "at",
+     "score": "67-100",
+     "result": "L",
+     "line": 16.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-19",
+     "opp": "LOU",
+     "site": "at",
+     "score": "69-83",
+     "result": "L",
+     "line": 36.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-12",
+     "opp": "HOW",
+     "site": "at",
+     "score": "62-75",
+     "result": "L",
+     "line": 8.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-06",
+     "opp": "WVU",
+     "site": "at",
+     "score": "53-91",
+     "result": "L",
+     "line": 27.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-03",
+     "opp": "SC",
+     "site": "at",
+     "score": "55-81",
+     "result": "L",
+     "line": 18.5,
+     "ats": "L"
+    }
+   ]
+  },
+  "ULM": {
+   "net": -16.1,
+   "stats": {
+    "games": 12,
+    "off": {
+     "efg": 47.5,
+     "tov": 22.0,
+     "orb": 30.1,
+     "ftr": 21.7,
+     "tpr": 42.3,
+     "ortg": 94.6,
+     "pace": 71.6
+    },
+    "def": {
+     "efg": 55.1,
+     "tov": 16.0,
+     "orb": 36.8,
+     "ftr": 23.6,
+     "tpr": 47.7,
+     "ortg": 121.0,
+     "pace": 71.5
+    },
+    "ranks": {
+     "off_efg": 280,
+     "def_efg": 314,
+     "off_tov": 342,
+     "def_tov": 262,
+     "off_orb": 224,
+     "def_orb": 321,
+     "off_ftr": 274,
+     "def_ftr": 128,
+     "off_tpr": 143,
+     "def_tpr": 29,
+     "off_ortg": 320,
+     "def_ortg": 344,
+     "off_pace": 96,
+     "def_pace": 98
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-16",
+     "opp": "UL",
+     "site": "at",
+     "score": "58-56",
+     "result": "W",
+     "line": 10.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "MISS",
+     "site": "vs (N)",
+     "score": "58-85",
+     "result": "L",
+     "line": 30.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "GAST",
+     "site": "vs",
+     "score": "75-80",
+     "result": "L",
+     "line": 6.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-02",
+     "opp": "LAM",
+     "site": "at",
+     "score": "78-95",
+     "result": "L",
+     "line": 17.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-29",
+     "opp": "TULN",
+     "site": "at",
+     "score": "68-88",
+     "result": "L",
+     "line": 9.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "HCU",
+     "site": "vs",
+     "score": "58-84",
+     "result": "L",
+     "line": 1.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "LSU",
+     "site": "at",
+     "score": "67-79",
+     "result": "L",
+     "line": 37.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-14",
+     "opp": "GCU",
+     "site": "at",
+     "score": "52-88",
+     "result": "L",
+     "line": 31.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-13",
+     "opp": "ASU",
+     "site": "at",
+     "score": "62-92",
+     "result": "L",
+     "line": 29.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-10",
+     "opp": "TCU",
+     "site": "at",
+     "score": "92-100",
+     "result": "L",
+     "line": 33.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "ODU": {
+   "net": 4.4,
+   "stats": {
+    "games": 12,
+    "off": {
+     "efg": 54.7,
+     "tov": 19.3,
+     "orb": 32.9,
+     "ftr": 23.2,
+     "tpr": 45.0,
+     "ortg": 111.0,
+     "pace": 63.9
+    },
+    "def": {
+     "efg": 48.0,
+     "tov": 17.0,
+     "orb": 28.2,
+     "ftr": 31.6,
+     "tpr": 42.9,
+     "ortg": 103.2,
+     "pace": 64.3
+    },
+    "ranks": {
+     "off_efg": 69,
+     "def_efg": 78,
+     "off_tov": 274,
+     "def_tov": 213,
+     "off_orb": 141,
+     "def_orb": 72,
+     "off_ftr": 233,
+     "def_ftr": 323,
+     "off_tpr": 95,
+     "def_tpr": 114,
+     "off_ortg": 133,
+     "def_ortg": 117,
+     "off_pace": 357,
+     "def_pace": 353
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-19",
+     "opp": "USA",
+     "site": "at",
+     "score": "84-56",
+     "result": "W",
+     "line": -2.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "MRSH",
+     "site": "at",
+     "score": "75-88",
+     "result": "L",
+     "line": 2.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "GMU",
+     "site": "at",
+     "score": "70-79",
+     "result": "L",
+     "line": 11.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "RICH",
+     "site": "vs",
+     "score": "66-59",
+     "result": "W",
+     "line": -1.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-01",
+     "opp": "DREX",
+     "site": "vs",
+     "score": "65-55",
+     "result": "W",
+     "line": -5.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-27",
+     "opp": "VT",
+     "site": "at",
+     "score": "61-70",
+     "result": "L",
+     "line": 17.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "HAMP",
+     "site": "vs",
+     "score": "71-59",
+     "result": "W",
+     "line": -8.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-17",
+     "opp": "UVA",
+     "site": "at",
+     "score": "65-85",
+     "result": "L",
+     "line": 26.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-14",
+     "opp": "LONG",
+     "site": "vs",
+     "score": "80-74",
+     "result": "W",
+     "line": -6.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-11",
+     "opp": "NORF",
+     "site": "at",
+     "score": "71-60",
+     "result": "W",
+     "line": -6.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "GWEB": {
+   "net": -20.2,
+   "stats": {
+    "games": 11,
+    "off": {
+     "efg": 46.4,
+     "tov": 22.5,
+     "orb": 32.4,
+     "ftr": 25.9,
+     "tpr": 42.3,
+     "ortg": 95.3,
+     "pace": 67.0
+    },
+    "def": {
+     "efg": 60.3,
+     "tov": 17.5,
+     "orb": 31.4,
+     "ftr": 35.6,
+     "tpr": 38.9,
+     "ortg": 121.1,
+     "pace": 67.5
+    },
+    "ranks": {
+     "off_efg": 301,
+     "def_efg": 359,
+     "off_tov": 354,
+     "def_tov": 184,
+     "off_orb": 159,
+     "def_orb": 172,
+     "off_ftr": 161,
+     "def_ftr": 345,
+     "off_tpr": 145,
+     "def_tpr": 247,
+     "off_ortg": 314,
+     "def_ortg": 346,
+     "off_pace": 297,
+     "def_pace": 265
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-20",
+     "opp": "UGA",
+     "site": "at",
+     "score": "50-71",
+     "result": "L",
+     "line": 29.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-15",
+     "opp": "WAKE",
+     "site": "at",
+     "score": "61-96",
+     "result": "L",
+     "line": 27.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-12",
+     "opp": "CAM",
+     "site": "vs",
+     "score": "71-75",
+     "result": "L",
+     "line": 5.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "QUC",
+     "site": "vs",
+     "score": "75-86",
+     "result": "L",
+     "line": 7.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-28",
+     "opp": "NCCU",
+     "site": "vs",
+     "score": "82-69",
+     "result": "W",
+     "line": -2.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "BGSU",
+     "site": "at",
+     "score": "65-91",
+     "result": "L",
+     "line": 12.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-21",
+     "opp": "VMI",
+     "site": "at",
+     "score": "68-71",
+     "result": "L",
+     "line": 8.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "UNCG",
+     "site": "vs",
+     "score": "72-78",
+     "result": "L",
+     "line": 2.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-14",
+     "opp": "SC",
+     "site": "at",
+     "score": "62-79",
+     "result": "L",
+     "line": 26.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-05",
+     "opp": "TEX",
+     "site": "at",
+     "score": "50-98",
+     "result": "L",
+     "line": 40.5,
+     "ats": "L"
+    }
+   ]
+  },
+  "CHSO": {
+   "net": -10.7,
+   "stats": {
+    "games": 12,
+    "off": {
+     "efg": 51.3,
+     "tov": 22.5,
+     "orb": 34.1,
+     "ftr": 23.8,
+     "tpr": 51.5,
+     "ortg": 102.7,
+     "pace": 72.3
+    },
+    "def": {
+     "efg": 46.9,
+     "tov": 12.1,
+     "orb": 36.6,
+     "ftr": 21.4,
+     "tpr": 31.4,
+     "ortg": 109.7,
+     "pace": 72.5
+    },
+    "ranks": {
+     "off_efg": 185,
+     "def_efg": 58,
+     "off_tov": 352,
+     "def_tov": 365,
+     "off_orb": 115,
+     "def_orb": 320,
+     "off_ftr": 212,
+     "def_ftr": 74,
+     "off_tpr": 11,
+     "def_tpr": 364,
+     "off_ortg": 238,
+     "def_ortg": 219,
+     "off_pace": 72,
+     "def_pace": 63
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-22",
+     "opp": "IUIN",
+     "site": "at",
+     "score": "78-98",
+     "result": "L",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "UNF",
+     "site": "at",
+     "score": "86-91",
+     "result": "L",
+     "line": 2.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "SCST",
+     "site": "at",
+     "score": "54-59",
+     "result": "L",
+     "line": -1.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-01",
+     "opp": "CIT",
+     "site": "vs",
+     "score": "83-75",
+     "result": "W",
+     "line": -3.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-28",
+     "opp": "MORE",
+     "site": "vs (N)",
+     "score": "88-86",
+     "result": "W",
+     "line": -3.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-27",
+     "opp": "ETSU",
+     "site": "at",
+     "score": "76-67",
+     "result": "W",
+     "line": 9.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-24",
+     "opp": "JMU",
+     "site": "at",
+     "score": "58-82",
+     "result": "L",
+     "line": 12.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-21",
+     "opp": "MER",
+     "site": "at",
+     "score": "64-69",
+     "result": "L",
+     "line": 9.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "WOF",
+     "site": "vs",
+     "score": "77-79",
+     "result": "L",
+     "line": 1.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-14",
+     "opp": "WGA",
+     "site": "vs",
+     "score": "92-68",
+     "result": "W",
+     "line": -3.5,
+     "ats": "W"
+    }
+   ]
+  },
+  "UIW": {
+   "net": -16.5,
+   "stats": {
+    "games": 13,
+    "off": {
+     "efg": 45.1,
+     "tov": 23.2,
+     "orb": 27.8,
+     "ftr": 25.2,
+     "tpr": 40.3,
+     "ortg": 88.1,
+     "pace": 69.2
+    },
+    "def": {
+     "efg": 53.2,
+     "tov": 15.6,
+     "orb": 30.5,
+     "ftr": 26.9,
+     "tpr": 38.9,
+     "ortg": 112.1,
+     "pace": 69.0
+    },
+    "ranks": {
+     "off_efg": 325,
+     "def_efg": 257,
+     "off_tov": 358,
+     "def_tov": 288,
+     "off_orb": 291,
+     "def_orb": 141,
+     "off_ftr": 172,
+     "def_ftr": 236,
+     "off_tpr": 197,
+     "def_tpr": 244,
+     "off_ortg": 354,
+     "def_ortg": 266,
+     "off_pace": 185,
+     "def_pace": 197
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-21",
+     "opp": "NOLA",
+     "site": "vs",
+     "score": "68-62",
+     "result": "W",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-19",
+     "opp": "NICH",
+     "site": "vs",
+     "score": "62-64",
+     "result": "L",
+     "line": -4.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-15",
+     "opp": "TTU",
+     "site": "at",
+     "score": "35-79",
+     "result": "L",
+     "line": 34.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-09",
+     "opp": "GONZ",
+     "site": "at",
+     "score": "55-88",
+     "result": "L",
+     "line": 36.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-07",
+     "opp": "MCN",
+     "site": "at",
+     "score": "64-70",
+     "result": "L",
+     "line": 17.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-12-05",
+     "opp": "SELA",
+     "site": "at",
+     "score": "63-68",
+     "result": "L",
+     "line": 6.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-29",
+     "opp": "GCU",
+     "site": "at",
+     "score": "71-91",
+     "result": "L",
+     "line": 30.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-25",
+     "opp": "HAW",
+     "site": "at",
+     "score": "81-83",
+     "result": "L",
+     "line": 17.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-18",
+     "opp": "TXST",
+     "site": "at",
+     "score": "51-84",
+     "result": "L",
+     "line": 18.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-11",
+     "opp": "UCD",
+     "site": "at",
+     "score": "69-81",
+     "result": "L",
+     "line": 11.5,
+     "ats": "L"
+    }
+   ]
+  },
+  "UWF": {
+   "net": -15.3,
+   "stats": {
+    "games": 12,
+    "off": {
+     "efg": 48.2,
+     "tov": 17.6,
+     "orb": 28.8,
+     "ftr": 33.0,
+     "tpr": 47.0,
+     "ortg": 104.3,
+     "pace": 67.1
+    },
+    "def": {
+     "efg": 57.8,
+     "tov": 21.2,
+     "orb": 37.2,
+     "ftr": 36.2,
+     "tpr": 38.0,
+     "ortg": 117.3,
+     "pace": 66.8
+    },
+    "ranks": {
+     "off_efg": 258,
+     "def_efg": 350,
+     "off_tov": 179,
+     "def_tov": 39,
+     "off_orb": 264,
+     "def_orb": 330,
+     "off_ftr": 33,
+     "def_ftr": 350,
+     "off_tpr": 51,
+     "def_tpr": 269,
+     "off_ortg": 219,
+     "def_ortg": 321,
+     "off_pace": 290,
+     "def_pace": 309
+    }
+   },
+   "last10": [
+    {
+     "date": "2026-12-21",
+     "opp": "UNA",
+     "site": "at",
+     "score": "77-87",
+     "result": "L",
+     "line": null,
+     "ats": null
+    },
+    {
+     "date": "2026-12-19",
+     "opp": "WGA",
+     "site": "at",
+     "score": "66-74",
+     "result": "L",
+     "line": 5.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-16",
+     "opp": "ALST",
+     "site": "vs",
+     "score": "57-58",
+     "result": "L",
+     "line": -4.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "NAVY",
+     "site": "vs",
+     "score": "73-76",
+     "result": "L",
+     "line": -4.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-12-02",
+     "opp": "USF",
+     "site": "at",
+     "score": "60-94",
+     "result": "L",
+     "line": 17.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-29",
+     "opp": "FSU",
+     "site": "vs (N)",
+     "score": "72-93",
+     "result": "L",
+     "line": 24.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-25",
+     "opp": "NWST",
+     "site": "at",
+     "score": "57-71",
+     "result": "L",
+     "line": 1.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-22",
+     "opp": "USA",
+     "site": "at",
+     "score": "66-79",
+     "result": "L",
+     "line": 5.5,
+     "ats": "L"
+    },
+    {
+     "date": "2026-11-17",
+     "opp": "GB",
+     "site": "vs",
+     "score": "87-69",
+     "result": "W",
+     "line": 5.5,
+     "ats": "W"
+    },
+    {
+     "date": "2026-11-13",
+     "opp": "CLE",
+     "site": "vs (N)",
+     "score": "67-69",
+     "result": "L",
+     "line": -1.5,
+     "ats": "L"
+    }
+   ]
+  }
+ },
  "nTeams": 365
 }
