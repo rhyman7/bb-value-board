@@ -1,10 +1,10 @@
 {
- "written": "2026-12-26T22:07:06Z",
+ "written": "2026-12-26T22:34:16Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
- "board_built": "2026-12-26T20:04:53Z",
- "newest_price": "2026-12-26T20:04:53Z",
+ "board_built": "2026-12-26T22:30:47Z",
+ "newest_price": "2026-12-26T22:30:47Z",
  "close": "kept",
  "games": [
   {
@@ -58,7 +58,7 @@
    "tip": "2026-12-27T00:00:00Z",
    "players_with_lines": 14,
    "pretip_read": null,
-   "picks": 10,
+   "picks": 12,
    "picks_closed": 0,
    "close_read": null
   },
@@ -67,9 +67,9 @@
    "date": "2026-12-26",
    "label": "PHX at DAL",
    "tip": "2026-12-27T01:00:00Z",
-   "players_with_lines": 12,
+   "players_with_lines": 14,
    "pretip_read": null,
-   "picks": 12,
+   "picks": 15,
    "picks_closed": 0,
    "close_read": null
   },
@@ -80,7 +80,7 @@
    "tip": "2026-12-27T01:00:00Z",
    "players_with_lines": 13,
    "pretip_read": null,
-   "picks": 4,
+   "picks": 6,
    "picks_closed": 0,
    "close_read": null
   },
@@ -89,9 +89,9 @@
    "date": "2026-12-26",
    "label": "MEM at LAC",
    "tip": "2026-12-27T03:30:00Z",
-   "players_with_lines": 0,
+   "players_with_lines": 13,
    "pretip_read": null,
-   "picks": 0,
+   "picks": 15,
    "picks_closed": 0,
    "close_read": null
   },
