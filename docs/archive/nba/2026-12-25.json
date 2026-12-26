@@ -81,7 +81,7 @@
    "mkt_total": 223.5,
    "mkt_ml_home": -179.0,
    "mkt_ml_away": 150.0,
-   "frozenAt": "2026-12-25T18:37-05:00",
+   "frozenAt": "2026-12-25T19:07-05:00",
    "frozenBy": "pretip",
    "builtAt": "2026-12-25T21:17:06+00:00"
   },
@@ -95,15 +95,15 @@
    "margin": -0.3,
    "total": 233.8,
    "win_prob": 0.345,
-   "model_win_prob": 0.49,
+   "model_win_prob": 0.489,
    "win_prob_from": "market",
    "projection": -4.5,
    "mkt_spread": -4.5,
    "mkt_total": 235.5,
    "mkt_ml_home": 155.0,
    "mkt_ml_away": -185.0,
-   "frozenAt": "2026-12-25T16:16-05:00",
-   "frozenBy": "build",
+   "frozenAt": "2026-12-25T19:07-05:00",
+   "frozenBy": "pretip",
    "builtAt": "2026-12-25T21:17:06+00:00"
   }
  }
