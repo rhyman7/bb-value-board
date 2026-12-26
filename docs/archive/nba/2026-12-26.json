@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-26",
+ "games": {
+  "401910187": {
+   "id": "401910187",
+   "date": "2026-12-26",
+   "tip": "2026-12-26T13:00:00-05:00",
+   "away": "POR",
+   "home": "WSH",
+   "neutral": null,
+   "margin": -7.1,
+   "total": 228.8,
+   "win_prob": 0.313,
+   "model_win_prob": 0.266,
+   "win_prob_from": "market",
+   "projection": -5.5,
+   "mkt_spread": -5.5,
+   "mkt_total": 222.5,
+   "mkt_ml_home": 186.0,
+   "mkt_ml_away": -224.0,
+   "frozenAt": "2026-12-26T09:32-05:00",
+   "frozenBy": "pretip",
+   "builtAt": "2026-12-25T21:17:06+00:00"
+  }
+ }
+}
