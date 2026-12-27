@@ -1,24 +1,28 @@
 {
  "generated": "2026-12-27",
- "read_at": "2026-12-27T23:07:00+00:00",
+ "read_at": "2026-12-27T23:37:00+00:00",
  "tonight": [
   {
-   "fetched_at": "2026-12-27T23:07:00+00:00",
-   "game_id": "401910202",
-   "home": "San Antonio Spurs",
-   "away": "Atlanta Hawks",
-   "minutes_to_tip": 52,
+   "fetched_at": "2026-12-27T23:37:00+00:00",
+   "game_id": "401910204",
+   "home": "Golden State Warriors",
+   "away": "Minnesota Timberwolves",
+   "minutes_to_tip": 112,
    "side": "away",
-   "team": "Atlanta Hawks",
-   "spread": 5.5,
+   "team": "Minnesota Timberwolves",
+   "spread": 1.5,
    "price": -110,
-   "book": "FanDuel",
-   "pin_spread": -4.0,
-   "pin_home_price": -107,
-   "pin_away_price": -105,
-   "fair": 0.545,
-   "ev": 0.041,
-   "mine": true
+   "book": "BetMGM",
+   "pin_spread": 1.0,
+   "pin_home_price": -111,
+   "pin_away_price": -101,
+   "fair": 0.568,
+   "ev": 0.084,
+   "mine": false,
+   "my_book": "DraftKings",
+   "my_spread": 1.5,
+   "my_price": -120,
+   "my_ev": 0.041
   }
  ],
  "record": {
