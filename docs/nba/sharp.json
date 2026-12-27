@@ -1,7 +1,26 @@
 {
  "generated": "2026-12-27",
- "read_at": "2026-12-27T22:37:00+00:00",
- "tonight": [],
+ "read_at": "2026-12-27T23:07:00+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-27T23:07:00+00:00",
+   "game_id": "401910202",
+   "home": "San Antonio Spurs",
+   "away": "Atlanta Hawks",
+   "minutes_to_tip": 52,
+   "side": "away",
+   "team": "Atlanta Hawks",
+   "spread": 5.5,
+   "price": -110,
+   "book": "FanDuel",
+   "pin_spread": -4.0,
+   "pin_home_price": -107,
+   "pin_away_price": -105,
+   "fair": 0.545,
+   "ev": 0.041,
+   "mine": true
+  }
+ ],
  "record": {
   "bets": 26,
   "w": 11,
