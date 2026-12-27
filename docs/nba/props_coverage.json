@@ -1,5 +1,5 @@
 {
- "written": "2026-12-27T00:07:07Z",
+ "written": "2026-12-27T00:37:08Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
@@ -70,8 +70,8 @@
    "players_with_lines": 14,
    "pretip_read": null,
    "picks": 15,
-   "picks_closed": 0,
-   "close_read": null
+   "picks_closed": 15,
+   "close_read": "2026-12-27T00:37:00Z"
   },
   {
    "id": "401910192",
@@ -81,8 +81,8 @@
    "players_with_lines": 13,
    "pretip_read": null,
    "picks": 6,
-   "picks_closed": 0,
-   "close_read": null
+   "picks_closed": 6,
+   "close_read": "2026-12-27T00:37:00Z"
   },
   {
    "id": "401910194",

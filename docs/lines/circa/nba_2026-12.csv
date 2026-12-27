@@ -15706,3 +15706,31 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-27 00:07,nba,3301eda55963f5f3b07831c63daf38c8,2026-12-27T01:10:00Z,Chicago Bulls,Detroit Pistons,pinnacle,spreads,home,4.5,100,2026-12-27T00:07:04Z
 2026-12-27 00:07,nba,3301eda55963f5f3b07831c63daf38c8,2026-12-27T01:10:00Z,Chicago Bulls,Detroit Pistons,pinnacle,spreads,away,-4.5,-110,2026-12-27T00:07:04Z
 2026-12-27 00:07,nba,3301eda55963f5f3b07831c63daf38c8,2026-12-27T01:10:00Z,Chicago Bulls,Detroit Pistons,pinnacle,totals,under,225.0,102,2026-12-27T00:07:04Z
+2026-12-27 00:37,nba,d9c0710852c86a326f1fc450fb4c25cd,2026-12-26T23:10:39Z,Brooklyn Nets,New Orleans Pelicans,pinnacle,h2h,home,,-106,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,d9c0710852c86a326f1fc450fb4c25cd,2026-12-26T23:10:39Z,Brooklyn Nets,New Orleans Pelicans,pinnacle,h2h,away,,-118,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,d9c0710852c86a326f1fc450fb4c25cd,2026-12-26T23:10:39Z,Brooklyn Nets,New Orleans Pelicans,pinnacle,spreads,home,1.5,-110,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,d9c0710852c86a326f1fc450fb4c25cd,2026-12-26T23:10:39Z,Brooklyn Nets,New Orleans Pelicans,pinnacle,spreads,away,-1.5,-114,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,d9c0710852c86a326f1fc450fb4c25cd,2026-12-26T23:10:39Z,Brooklyn Nets,New Orleans Pelicans,pinnacle,totals,over,220.5,-109,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,d9c0710852c86a326f1fc450fb4c25cd,2026-12-26T23:10:39Z,Brooklyn Nets,New Orleans Pelicans,pinnacle,totals,under,220.5,-116,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,a6fc2e76df6f3a0287aa5dd686ed7adf,2026-12-27T00:12:47Z,Orlando Magic,Toronto Raptors,pinnacle,h2h,home,,-300,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,a6fc2e76df6f3a0287aa5dd686ed7adf,2026-12-27T00:12:47Z,Orlando Magic,Toronto Raptors,pinnacle,h2h,away,,247,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,a6fc2e76df6f3a0287aa5dd686ed7adf,2026-12-27T00:12:47Z,Orlando Magic,Toronto Raptors,pinnacle,spreads,home,-7.5,-109,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,a6fc2e76df6f3a0287aa5dd686ed7adf,2026-12-27T00:12:47Z,Orlando Magic,Toronto Raptors,pinnacle,spreads,away,7.5,-107,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,a6fc2e76df6f3a0287aa5dd686ed7adf,2026-12-27T00:12:47Z,Orlando Magic,Toronto Raptors,pinnacle,totals,over,211.0,-108,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,a6fc2e76df6f3a0287aa5dd686ed7adf,2026-12-27T00:12:47Z,Orlando Magic,Toronto Raptors,pinnacle,totals,under,211.0,-108,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,3301eda55963f5f3b07831c63daf38c8,2026-12-27T01:10:00Z,Chicago Bulls,Detroit Pistons,pinnacle,h2h,home,,165,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,3301eda55963f5f3b07831c63daf38c8,2026-12-27T01:10:00Z,Chicago Bulls,Detroit Pistons,pinnacle,h2h,away,,-180,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,3301eda55963f5f3b07831c63daf38c8,2026-12-27T01:10:00Z,Chicago Bulls,Detroit Pistons,pinnacle,spreads,home,4.5,101,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,3301eda55963f5f3b07831c63daf38c8,2026-12-27T01:10:00Z,Chicago Bulls,Detroit Pistons,pinnacle,spreads,away,-4.5,-111,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,3301eda55963f5f3b07831c63daf38c8,2026-12-27T01:10:00Z,Chicago Bulls,Detroit Pistons,pinnacle,totals,under,225.0,101,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,c93e7c4124dedbbbdae8c014f49b46ce,2026-12-27T01:10:00Z,Dallas Mavericks,Phoenix Suns,pinnacle,h2h,home,,-141,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,c93e7c4124dedbbbdae8c014f49b46ce,2026-12-27T01:10:00Z,Dallas Mavericks,Phoenix Suns,pinnacle,h2h,away,,130,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,c93e7c4124dedbbbdae8c014f49b46ce,2026-12-27T01:10:00Z,Dallas Mavericks,Phoenix Suns,pinnacle,spreads,home,-2.5,-110,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,c93e7c4124dedbbbdae8c014f49b46ce,2026-12-27T01:10:00Z,Dallas Mavericks,Phoenix Suns,pinnacle,spreads,away,2.5,100,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,c93e7c4124dedbbbdae8c014f49b46ce,2026-12-27T01:10:00Z,Dallas Mavericks,Phoenix Suns,pinnacle,totals,over,220.5,-104,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,c93e7c4124dedbbbdae8c014f49b46ce,2026-12-27T01:10:00Z,Dallas Mavericks,Phoenix Suns,pinnacle,totals,under,220.5,-108,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,ab2c8ee57af001c27ae4db05e15e3b00,2026-12-27T03:40:00Z,Los Angeles Clippers,Memphis Grizzlies,pinnacle,h2h,away,,-373,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,ab2c8ee57af001c27ae4db05e15e3b00,2026-12-27T03:40:00Z,Los Angeles Clippers,Memphis Grizzlies,pinnacle,totals,over,221.5,-111,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,ab2c8ee57af001c27ae4db05e15e3b00,2026-12-27T03:40:00Z,Los Angeles Clippers,Memphis Grizzlies,pinnacle,totals,under,221.5,-101,2026-12-27T00:36:55Z
+2026-12-27 00:37,nba,ab2c8ee57af001c27ae4db05e15e3b00,2026-12-27T03:40:00Z,Los Angeles Clippers,Memphis Grizzlies,circasports,h2h,home,,310,2026-12-27T00:36:30Z
+2026-12-27 00:37,nba,ab2c8ee57af001c27ae4db05e15e3b00,2026-12-27T03:40:00Z,Los Angeles Clippers,Memphis Grizzlies,circasports,h2h,away,,-380,2026-12-27T00:36:30Z
