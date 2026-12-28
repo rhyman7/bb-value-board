@@ -46844,3 +46844,35 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-28 18:37,cbb,a356d27c94681d440ff9b7d7b815acdf,2026-12-29T00:30:00Z,Central Arkansas Bears,Stetson Hatters,pinnacle,spreads,away,14.0,-106,2026-12-28T18:36:49Z
 2026-12-28 18:37,cbb,a356d27c94681d440ff9b7d7b815acdf,2026-12-29T00:30:00Z,Central Arkansas Bears,Stetson Hatters,pinnacle,totals,over,157.5,-109,2026-12-28T18:36:49Z
 2026-12-28 18:37,cbb,a356d27c94681d440ff9b7d7b815acdf,2026-12-29T00:30:00Z,Central Arkansas Bears,Stetson Hatters,pinnacle,totals,under,157.5,-111,2026-12-28T18:36:49Z
+2026-12-28 19:07,cbb,6e25088f50cd8557f2fbf145a870ad55,2026-12-29T00:30:00Z,Mississippi St Bulldogs,Campbell Fighting Camels,circasports,h2h,away,,1350,2026-12-28T19:06:07Z
+2026-12-28 19:07,cbb,6e25088f50cd8557f2fbf145a870ad55,2026-12-29T00:30:00Z,Mississippi St Bulldogs,Campbell Fighting Camels,circasports,h2h,home,,-2800,2026-12-28T19:06:07Z
+2026-12-28 19:07,cbb,6e25088f50cd8557f2fbf145a870ad55,2026-12-29T00:30:00Z,Mississippi St Bulldogs,Campbell Fighting Camels,circasports,spreads,away,18.0,-110,2026-12-28T19:06:07Z
+2026-12-28 19:07,cbb,6e25088f50cd8557f2fbf145a870ad55,2026-12-29T00:30:00Z,Mississippi St Bulldogs,Campbell Fighting Camels,circasports,spreads,home,-18.0,-110,2026-12-28T19:06:07Z
+2026-12-28 19:07,cbb,6e25088f50cd8557f2fbf145a870ad55,2026-12-29T00:30:00Z,Mississippi St Bulldogs,Campbell Fighting Camels,pinnacle,spreads,away,18.5,-110,2026-12-28T19:06:42Z
+2026-12-28 19:07,cbb,6e25088f50cd8557f2fbf145a870ad55,2026-12-29T00:30:00Z,Mississippi St Bulldogs,Campbell Fighting Camels,pinnacle,spreads,home,-18.5,-106,2026-12-28T19:06:42Z
+2026-12-28 19:07,cbb,6e25088f50cd8557f2fbf145a870ad55,2026-12-29T00:30:00Z,Mississippi St Bulldogs,Campbell Fighting Camels,pinnacle,totals,over,153.0,-103,2026-12-28T19:06:42Z
+2026-12-28 19:07,cbb,6e25088f50cd8557f2fbf145a870ad55,2026-12-29T00:30:00Z,Mississippi St Bulldogs,Campbell Fighting Camels,pinnacle,totals,under,153.0,-117,2026-12-28T19:06:42Z
+2026-12-28 19:07,cbb,a356d27c94681d440ff9b7d7b815acdf,2026-12-29T00:30:00Z,Central Arkansas Bears,Stetson Hatters,pinnacle,h2h,home,,-1215,2026-12-28T19:06:42Z
+2026-12-28 19:07,cbb,a356d27c94681d440ff9b7d7b815acdf,2026-12-29T00:30:00Z,Central Arkansas Bears,Stetson Hatters,pinnacle,h2h,away,,773,2026-12-28T19:06:42Z
+2026-12-28 19:07,cbb,a356d27c94681d440ff9b7d7b815acdf,2026-12-29T00:30:00Z,Central Arkansas Bears,Stetson Hatters,pinnacle,spreads,home,-14.0,-108,2026-12-28T19:06:42Z
+2026-12-28 19:07,cbb,a356d27c94681d440ff9b7d7b815acdf,2026-12-29T00:30:00Z,Central Arkansas Bears,Stetson Hatters,pinnacle,spreads,away,14.0,-108,2026-12-28T19:06:42Z
+2026-12-28 19:07,cbb,a356d27c94681d440ff9b7d7b815acdf,2026-12-29T00:30:00Z,Central Arkansas Bears,Stetson Hatters,pinnacle,totals,over,156.5,-112,2026-12-28T19:06:42Z
+2026-12-28 19:07,cbb,a356d27c94681d440ff9b7d7b815acdf,2026-12-29T00:30:00Z,Central Arkansas Bears,Stetson Hatters,pinnacle,totals,under,156.5,-108,2026-12-28T19:06:42Z
+2026-12-28 19:07,cbb,5842eba937740ae02ed257b67881dc26,2026-12-29T01:00:00Z,LSU Tigers,Washington St Cougars,circasports,totals,over,151.5,-110,2026-12-28T19:06:07Z
+2026-12-28 19:07,cbb,5842eba937740ae02ed257b67881dc26,2026-12-29T01:00:00Z,LSU Tigers,Washington St Cougars,circasports,totals,under,151.5,-110,2026-12-28T19:06:07Z
+2026-12-28 19:07,cbb,5842eba937740ae02ed257b67881dc26,2026-12-29T01:00:00Z,LSU Tigers,Washington St Cougars,pinnacle,spreads,home,-19.5,-104,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,5842eba937740ae02ed257b67881dc26,2026-12-29T01:00:00Z,LSU Tigers,Washington St Cougars,pinnacle,spreads,away,19.5,-112,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,5842eba937740ae02ed257b67881dc26,2026-12-29T01:00:00Z,LSU Tigers,Washington St Cougars,pinnacle,totals,over,151.5,-112,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,5842eba937740ae02ed257b67881dc26,2026-12-29T01:00:00Z,LSU Tigers,Washington St Cougars,pinnacle,totals,under,151.5,-108,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,187caecaf091f8458d10647c13cb7c38,2026-12-29T01:00:00Z,Tarleton State Texans,West Florida Argonauts,pinnacle,h2h,home,,-362,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,187caecaf091f8458d10647c13cb7c38,2026-12-29T01:00:00Z,Tarleton State Texans,West Florida Argonauts,pinnacle,h2h,away,,292,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,187caecaf091f8458d10647c13cb7c38,2026-12-29T01:00:00Z,Tarleton State Texans,West Florida Argonauts,pinnacle,spreads,home,-8.5,-101,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,187caecaf091f8458d10647c13cb7c38,2026-12-29T01:00:00Z,Tarleton State Texans,West Florida Argonauts,pinnacle,spreads,away,8.5,-115,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,187caecaf091f8458d10647c13cb7c38,2026-12-29T01:00:00Z,Tarleton State Texans,West Florida Argonauts,pinnacle,totals,over,139.5,-110,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,187caecaf091f8458d10647c13cb7c38,2026-12-29T01:00:00Z,Tarleton State Texans,West Florida Argonauts,pinnacle,totals,under,139.5,-110,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,05df94b23600bcb58539bac252393ba0,2026-12-29T03:00:00Z,Washington Huskies,Cornell Big Red,pinnacle,h2h,away,,1043,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,05df94b23600bcb58539bac252393ba0,2026-12-29T03:00:00Z,Washington Huskies,Cornell Big Red,pinnacle,h2h,home,,-1940,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,05df94b23600bcb58539bac252393ba0,2026-12-29T03:00:00Z,Washington Huskies,Cornell Big Red,pinnacle,spreads,away,16.5,-112,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,05df94b23600bcb58539bac252393ba0,2026-12-29T03:00:00Z,Washington Huskies,Cornell Big Red,pinnacle,spreads,home,-16.5,-104,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,05df94b23600bcb58539bac252393ba0,2026-12-29T03:00:00Z,Washington Huskies,Cornell Big Red,pinnacle,totals,over,161.0,-114,2026-12-28T19:06:43Z
+2026-12-28 19:07,cbb,05df94b23600bcb58539bac252393ba0,2026-12-29T03:00:00Z,Washington Huskies,Cornell Big Red,pinnacle,totals,under,161.0,-106,2026-12-28T19:06:43Z
