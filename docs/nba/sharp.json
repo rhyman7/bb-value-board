@@ -1,37 +1,37 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "read_at": "2026-12-28T01:37:01+00:00",
  "tonight": [],
  "record": {
-  "bets": 26,
-  "w": 11,
-  "l": 15,
+  "bets": 30,
+  "w": 14,
+  "l": 16,
   "p": 0,
-  "units": -5.16,
-  "roi": -19.8,
-  "avg_clv_pts": 0.94,
-  "beat_close_pct": 53.8,
+  "units": -3.27,
+  "roi": -10.9,
+  "avg_clv_pts": 0.89,
+  "beat_close_pct": 53.3,
   "clv_pin": {
-   "n": 24,
-   "mean": 0.4,
-   "se": 2.03,
-   "beat_pct": 41.7
+   "n": 28,
+   "mean": 0.75,
+   "se": 1.87,
+   "beat_pct": 39.3
   },
   "by_books": {
    "mine": {
-    "bets": 15,
-    "w": 7,
-    "l": 8,
+    "bets": 19,
+    "w": 10,
+    "l": 9,
     "p": 0,
-    "units": -1.85,
-    "roi": -12.3,
-    "avg_clv_pts": 0.9,
-    "beat_close_pct": 46.7,
+    "units": -0.16,
+    "roi": -0.9,
+    "avg_clv_pts": 0.88,
+    "beat_close_pct": 47.4,
     "clv_pin": {
-     "n": 14,
-     "mean": -1.2,
-     "se": 1.91,
-     "beat_pct": 35.7
+     "n": 18,
+     "mean": -0.53,
+     "se": 1.88,
+     "beat_pct": 33.3
     }
    },
    "other": {
@@ -60,9 +60,9 @@
  ],
  "status": "tracked",
  "release": {
-  "n": 14,
-  "mean": -1.2,
-  "se": 1.91,
+  "n": 18,
+  "mean": -0.53,
+  "se": 1.88,
   "need": 50
  }
 }
