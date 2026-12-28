@@ -1,44 +1,7 @@
 {
  "generated": "2026-12-27",
- "read_at": "2026-12-28T01:07:00+00:00",
- "tonight": [
-  {
-   "fetched_at": "2026-12-28T01:07:00+00:00",
-   "game_id": "401910204",
-   "home": "Golden State Warriors",
-   "away": "Minnesota Timberwolves",
-   "minutes_to_tip": 22,
-   "side": "home",
-   "team": "Golden State Warriors",
-   "spread": 0.5,
-   "price": -106,
-   "book": "Bally Bet",
-   "pin_spread": -1.0,
-   "pin_home_price": -105,
-   "pin_away_price": -107,
-   "fair": 0.545,
-   "ev": 0.06,
-   "mine": false
-  },
-  {
-   "fetched_at": "2026-12-28T01:07:00+00:00",
-   "game_id": "401910206",
-   "home": "Los Angeles Lakers",
-   "away": "Memphis Grizzlies",
-   "minutes_to_tip": 52,
-   "side": "away",
-   "team": "Memphis Grizzlies",
-   "spread": 0.5,
-   "price": -118,
-   "book": "BetRivers",
-   "pin_spread": 1.5,
-   "pin_home_price": -107,
-   "pin_away_price": -105,
-   "fair": 0.561,
-   "ev": 0.037,
-   "mine": false
-  }
- ],
+ "read_at": "2026-12-28T01:37:01+00:00",
+ "tonight": [],
  "record": {
   "bets": 26,
   "w": 11,
