@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "generated": "2026-12-28T16:32:20+00:00",
+ "generated": "2026-12-28T21:05:40+00:00",
  "first_tip": "2026-12-28T19:30:00-05:00",
  "games": [
   {
@@ -51,19 +51,21 @@
    "tip": "2026-12-28T22:30:00-05:00",
    "out": {
     "away": [
+     "Jonathan Kuminga",
      "Joan Beringer",
-     "Terrence Shannon Jr."
+     "Terrence Shannon Jr.",
+     "Bones Hyland",
+     "Jaylen Clark"
     ],
     "home": [
      "Spencer Jones",
-     "Trevon Brazile",
-     "DeMar DeRozan"
+     "Trevon Brazile"
     ]
    }
   }
  ],
  "median_winning_pra": 54.0,
- "tie_rate": 0.069,
+ "tie_rate": 0.068,
  "players": [
   {
    "game_id": "401910210",
@@ -72,17 +74,16 @@
    "team": "DEN",
    "opp": "MIN",
    "tip": "2026-12-28T22:30:00-05:00",
-   "proj": 40.9,
-   "pts": 22.5,
-   "reb": 9.7,
-   "ast": 8.7,
+   "proj": 40.4,
+   "pts": 22.2,
+   "reb": 9.6,
+   "ast": 8.6,
    "avg": 42.5,
    "out_team": [
     "Spencer Jones",
-    "Trevon Brazile",
-    "DeMar DeRozan"
+    "Trevon Brazile"
    ],
-   "chance": 0.2008
+   "chance": 0.1839
   },
   {
    "game_id": "401910208",
@@ -97,7 +98,7 @@
    "ast": 6.8,
    "avg": 41.6,
    "out_team": [],
-   "chance": 0.1851
+   "chance": 0.1787
   },
   {
    "game_id": "401910209",
@@ -114,7 +115,28 @@
    "out_team": [
     "Dillon Brooks"
    ],
-   "chance": 0.0926
+   "chance": 0.0888
+  },
+  {
+   "game_id": "401910210",
+   "athlete_id": 4432816,
+   "name": "LaMelo Ball",
+   "team": "MIN",
+   "opp": "DEN",
+   "tip": "2026-12-28T22:30:00-05:00",
+   "proj": 35.5,
+   "pts": 22.3,
+   "reb": 5.2,
+   "ast": 8.0,
+   "avg": 29.8,
+   "out_team": [
+    "Jonathan Kuminga",
+    "Joan Beringer",
+    "Terrence Shannon Jr.",
+    "Bones Hyland",
+    "Jaylen Clark"
+   ],
+   "chance": 0.0841
   },
   {
    "game_id": "401910210",
@@ -123,17 +145,16 @@
    "team": "DEN",
    "opp": "MIN",
    "tip": "2026-12-28T22:30:00-05:00",
-   "proj": 35.4,
-   "pts": 25.6,
+   "proj": 35.0,
+   "pts": 25.2,
    "reb": 4.2,
    "ast": 5.6,
    "avg": 36.5,
    "out_team": [
     "Spencer Jones",
-    "Trevon Brazile",
-    "DeMar DeRozan"
+    "Trevon Brazile"
    ],
-   "chance": 0.0865
+   "chance": 0.0774
   },
   {
    "game_id": "401910209",
@@ -153,7 +174,7 @@
     "Al Horford",
     "Stephen Curry"
    ],
-   "chance": 0.0656
+   "chance": 0.0635
   },
   {
    "game_id": "401910208",
@@ -170,25 +191,7 @@
    "out_team": [
     "Jaylon Tyson"
    ],
-   "chance": 0.062
-  },
-  {
-   "game_id": "401910210",
-   "athlete_id": 4432816,
-   "name": "LaMelo Ball",
-   "team": "MIN",
-   "opp": "DEN",
-   "tip": "2026-12-28T22:30:00-05:00",
-   "proj": 32.4,
-   "pts": 20.3,
-   "reb": 4.7,
-   "ast": 7.4,
-   "avg": 29.8,
-   "out_team": [
-    "Joan Beringer",
-    "Terrence Shannon Jr."
-   ],
-   "chance": 0.0484
+   "chance": 0.0572
   },
   {
    "game_id": "401910207",
@@ -203,7 +206,7 @@
    "ast": 3.2,
    "avg": 31.2,
    "out_team": [],
-   "chance": 0.0439
+   "chance": 0.0424
   },
   {
    "game_id": "401910207",
@@ -220,7 +223,7 @@
    "out_team": [
     "Scottie Barnes"
    ],
-   "chance": 0.0373
+   "chance": 0.0352
   },
   {
    "game_id": "401910208",
@@ -237,7 +240,7 @@
    "out_team": [
     "Jaylon Tyson"
    ],
-   "chance": 0.0287
+   "chance": 0.0268
   }
  ],
  "record": {
