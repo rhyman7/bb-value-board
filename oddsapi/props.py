@@ -15,7 +15,7 @@ import statistics
 import unicodedata
 from datetime import datetime, timezone
 
-from . import client
+from . import books, client
 
 MARKETS = {"player_points": "points", "player_rebounds": "rebounds", "player_assists": "assists", "player_threes": "threes"}
 GAME_MARKETS = ["spreads_h1", "totals_h1"]
@@ -127,7 +127,8 @@ def today_props(game_teams, day_iso):
 
 
 OFFSHORE = {"betonlineag", "bovada", "mybookieag", "betus", "lowvig"}
-MY_BOOKS = ("draftkings", "fanduel", "kalshi")   # where Ryan bets props
+MY_BOOKS = books.my_books()                     # where Ryan bets props NOW (DraftKings, FanDuel, Kalshi; F19: Kalshi
+                                                # until books.KALSHI_UNTIL). Code that picks a book calls books.my_books()
 
 # ---- Kalshi (Dec 3, 2026; Ryan asked for it after the probe in claude/kalshi-nba-props-probe-2026-12-03.md)
 # The Odds API carries Kalshi's NBA player props only as alternate lines: points every 5 (4.5,
@@ -180,7 +181,7 @@ def with_kalshi(entry: dict, rungs: dict | None) -> dict:
         if k is None:
             continue
         entry[f"kalshi_{side}"] = k
-        for pre in ("best", "mine"):
+        for pre in ("best", "mine") if books.kalshi_mine() else ("best",):   # F19: still the best price shown, not his
             cur = entry.get(f"{pre}_{side}")
             if pre == "best" and cur is None:
                 continue                       # no sportsbook price at all: the entry is not a pick candidate
@@ -201,7 +202,7 @@ def _best(at):
     o = max(legal, key=lambda q: _dec(q[1]))
     u = max(legal, key=lambda q: _dec(q[2]))
     out = {"best_over": o[1], "best_over_book": o[3], "best_under": u[2], "best_under_book": u[3]}
-    mine = [q for q in at if q[3] in MY_BOOKS]          # the best price where Ryan bets, beside the best anywhere
+    mine = [q for q in at if q[3] in books.my_books()]   # the best price where Ryan bets, beside the best anywhere
     if mine:
         mo, mu = max(mine, key=lambda q: _dec(q[1])), max(mine, key=lambda q: _dec(q[2]))
         out.update({"mine_over": mo[1], "mine_over_book": mo[3], "mine_under": mu[2], "mine_under_book": mu[3]})

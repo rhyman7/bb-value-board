@@ -197,6 +197,22 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   a correction is a one-time, dated change Ryan approves first, with a before-and-after.
 - **Ryan's books are DraftKings, FanDuel and Kalshi**, $10 units. Every book is still shown on the
   prop picks; a pick at another book is marked "Not your book" (`proppicks.MY_BOOKS`).
+- **The Kalshi end date (`oddsapi/books.py` `KALSHI_UNTIL`; second review F19, Ryan's decision of Dec 29,
+  2026).** Empty (`None`) today: Kalshi is one of his books and nothing below changes anything. It is set, to
+  a US Eastern day, only by Ryan's dated decision in `claude/fix-decisions.md`, in the same pull request as
+  the football setting (fb-value-board `nflmodel/ledger.py` `KALSHI_UNTIL`). From that day Kalshi is a price
+  he sees, like BetMGM: still read, shown and logged, and still the "best price" when it is; never his price
+  (`oddsapi.props._best` and `with_kalshi` leave it out of `mine_*`, so a new pick's `my_book` is DraftKings
+  or FanDuel or empty), and a sharp flag at Kalshi is `mine: false` (`sharp.best`). Code that picks a book
+  calls `books.my_books()` / `books.my_names()`; the `MY_BOOKS` constants are that list when the build
+  starts. The logs are not touched: `books.mine_mask` counts a Kalshi row as his when its own day (the prop
+  log's `date`, the sharp log's `fetched_at` in Eastern time) is before the end date, so `record.by_books`
+  keeps old Kalshi rows under his books, and the release and stop rules already read each row's own
+  `my_price`. The pages take the names from `my_books` in `prop_picks.json` (`myBooks` in `board.js`); the
+  rule sentences (`RELEASE_RULE`, `STOP_RULE`) follow `books.books_text()`. When the date is set, also
+  reword by hand the one sentence written into `docs/nba/index.html` (`picks-lede`, shown until the script
+  runs). The condition that reverses it: Kalshi reopens to him, by a new dated decision; clear the date and
+  note the gap here. Tests: `tests/test_kalshi_until.py`.
 - **Kalshi prices are always after its fee** (`oddsapi.props.kalshi_net`). Kalshi's NBA player props
   exist only as alternate lines, so it is compared only where a player's line is one of its rungs.
   It is a place to bet and is never part of the consensus line or the market's no-vig chance.
