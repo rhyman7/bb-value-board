@@ -54,6 +54,25 @@ is applied:
    window it is judged on (better on every measure, the main one by at least 1 paired SE); anything
    less, or under about 100 scored games, moves it to waiting (switched off) for the next season. Its
    old "goes back if worse" text now only names the measures. `whats_live.json` `recheck.bar`.
+4b. **A bundled test lists each part on its own (from Dec 29, 2026, Ryan; the same rule as
+   fb-value-board "Model tests: the keep rule").** A test whose candidate changes more than one
+   thing (two or more inputs, settings or steps that could each be switched on without the others,
+   or one change that can be switched on for one stat, position or league alone) is a bundle. Its
+   plan, saved before the run, lists each part as its own lettered version (that part alone against
+   the current model) beside the whole bundle, and gives each its own measures and, where it can
+   reach a prop, its own props check. A bundle is not run until its plan does. Each listed part is
+   taken through the tuning seasons and the holdout on its own: "one version chosen on tuning"
+   still applies between different forms of the same part, not between parts. A listed part that
+   passes the keep rule alone is a clean keep (provisional like any other) even if the bundle or
+   another part fails. The plan also says, before the run, what goes live when more than one
+   version passes. If it doesn't: the whole bundle is kept when it passes; if it fails and exactly
+   one part passes, that part is kept; if it fails and two or more parts pass, they are a trade-off
+   and wait, because their combination was never scored. If the parts cannot be separated, the plan
+   says so and the change is judged whole. A part pulled out after the results are seen is still a
+   trade-off and waits. This is about parts of a change, not measures: a part must still pass every
+   one of its own measures, and a measure dropped after the results are seen makes a trade-off.
+   Plans saved before Dec 29, 2026 are not rewritten. Cost accepted: each listed part is one more
+   read of the holdout.
 5. **Every model test includes a props check** where the change can reach a player prop.
 6. A correction to how an input is read or a number is computed (a bug) is a fix, not a model
    change. If it moves what a board shows, Ryan still approves it first.
