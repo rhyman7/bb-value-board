@@ -1,0 +1,98 @@
+{
+ "stage": "tuning",
+ "seasons": [
+  2017,
+  2021
+ ],
+ "accounting": [
+  {
+   "season": 2015,
+   "team_games": 2624,
+   "regular_season": 2462,
+   "left_out_neutral_or_bubble": 6,
+   "visiting_team_games": 1228
+  },
+  {
+   "season": 2016,
+   "team_games": 2634,
+   "regular_season": 2462,
+   "left_out_neutral_or_bubble": 6,
+   "visiting_team_games": 1228
+  },
+  {
+   "season": 2017,
+   "team_games": 2618,
+   "regular_season": 2460,
+   "left_out_neutral_or_bubble": 8,
+   "visiting_team_games": 1226
+  },
+  {
+   "season": 2018,
+   "team_games": 2626,
+   "regular_season": 2462,
+   "left_out_neutral_or_bubble": 10,
+   "visiting_team_games": 1226
+  },
+  {
+   "season": 2019,
+   "team_games": 2628,
+   "regular_season": 2464,
+   "left_out_neutral_or_bubble": 10,
+   "visiting_team_games": 1227
+  },
+  {
+   "season": 2020,
+   "team_games": 2290,
+   "regular_season": 2122,
+   "left_out_neutral_or_bubble": 186,
+   "visiting_team_games": 968
+  },
+  {
+   "season": 2021,
+   "team_games": 2332,
+   "regular_season": 2162,
+   "left_out_neutral_or_bubble": 2,
+   "visiting_team_games": 1080
+  }
+ ],
+ "tuning": {
+  "visiting_team_games": 5727,
+  "mse_zero": 0.008837,
+  "versions": {
+   "A20": {
+    "diff": -0.0003149,
+    "se": 0.0001778
+   },
+   "A41": {
+    "diff": -0.0003491,
+    "se": 0.0001591
+   },
+   "A82": {
+    "diff": -0.000365,
+    "se": 0.0001325
+   },
+   "A164": {
+    "diff": -0.0003395,
+    "se": 0.0001002
+   },
+   "C20": {
+    "diff": -0.0004536,
+    "se": 0.0001586
+   },
+   "C41": {
+    "diff": -0.0004884,
+    "se": 0.0001364
+   },
+   "C82": {
+    "diff": -0.0004677,
+    "se": 0.0001079
+   },
+   "C164": {
+    "diff": -0.0003789,
+    "se": 7.65e-05
+   }
+  }
+ },
+ "chosen": "C41",
+ "gate": true
+}

@@ -742,3 +742,24 @@ spot-up) and jumper types (catch and shoot, pull-up) from ESPN play-by-play, per
 each defence with ranks, for the matchup page's "Play types and shot types" card. NBA.com's own play
 types and defender matchups can't be read: stats.nba.com doesn't answer from GitHub's servers (probe
 Dec 10, 2026). Display only. Plan: CFB/NFL Model project doc `claude/plan-nba-play-types-2026-12-10.md`.
+
+### NBA arena scorekeepers and assists (Dec 29, 2026): the habit carries over, but far less since 2021-22; no prices yet (`experiments/nba_arena_scorekeepers_check.py`)
+
+A read-only persistence check with no prop price, so nothing can be kept from it. Pre-set rule: CFB/NFL Model project doc
+`claude/plan-nba-arena-scorekeepers-check-2026-12-29.md`; results `claude/nba-arena-scorekeepers-check-results-2026-12-29.md`.
+Nothing on the boards changed. For each visiting team-game: assists per made field goal, minus that visitor's rate in its
+other road games that season. An arena's effect is the mean of that over its visitors. The candidate predicts it from the
+arena's last two seasons (K 41, chosen on tuning).
+
+| | Visiting team-games | Squared error, candidate minus no arena effect |
+|---|---|---|
+| Tuning 2016-17 to 2020-21 | 5,727 | −0.00049 ± 0.00014 (5.5% of 0.00884) |
+| Holdout 2021-22 to 2025-26 | 6,139 | −0.00012 ± 0.00006 (1.5% of 0.00779) |
+| 2026-27 to date (reported) | 476 | +0.00017 ± 0.00016 |
+
+Carry-over of an arena's effect against all its earlier seasons: +0.40 ± 0.04 on 300 arena-seasons, so the rule is met
+and the idea may go on to a lines step. But the carry-over was +0.56 ± 0.08 in 2016-17 to 2020-21 and +0.06 ± 0.10 in
+2021-22 to 2025-26: old habits no longer predict, and only recent seasons do (the all-seasons version was worse than
+no effect on the holdout). Over the holdout, visitors were credited about 1.7 fewer assists a game in Indiana, 1.6 in
+Houston and 1.4 in Boston, and about 1.1 more in Denver. Home teams' assists (+0.37 ± 0.04) and visitors' blocks
+(+0.29 ± 0.08) carry over too. Whether assists prop lines already allow for it is untested.
