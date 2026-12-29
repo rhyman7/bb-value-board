@@ -392,6 +392,9 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
   // A pick as shown: at its best price anywhere, or (My books only) at DraftKings' or FanDuel's price
   // when that still clears the bar. `mine` says whether the price shown is at one of his books.
   let PICKS_MINE_ONLY = false;
+  // His books in words, from the build (prop_picks.json my_books; oddsapi/books.py). Second review F19: Kalshi drops
+  // out of the list from the day it closes to him, and the wording follows. The fallback is for an older file.
+  const myBooks = (pp, join) => { const m = (pp && pp.my_books) || ["DraftKings", "FanDuel", "Kalshi"]; return m.length > 1 ? m.slice(0, -1).join(", ") + " " + join + " " + m[m.length - 1] : (m[0] || ""); };
   function pickView(p, pp, mineOnly) {
     const my = pp.my_books || ["DraftKings", "FanDuel", "Kalshi"], bar = pp.min_edge == null ? 0.03 : pp.min_edge;
     if (my.includes(p.book)) return { ...p, mine: true };
@@ -402,7 +405,7 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
   // Decision H-D4 (Dec 13, 2026; fix H-D4a): while pp.status is not "picks" the section is
   // "Tracked props": no claimed edge headline, the market's chance beside the blend, and the
   // closing-price result with the rule for showing them as picks again (pp.release).
-  const LEDE_PICKS = "Player props where a blended chance beats the best price at a US-regulated book by 3% or more. The blend is 30% the model's chance and 70% the market's own, because the model alone is overconfident. So far the blend has not beaten the market's number, so read \"claimed edge\" as the blend's claim, not a proven one. Every book is shown; a pick at a book other than DraftKings, FanDuel or Kalshi is marked. Kalshi prices are after its fee, and Kalshi is only compared where a player's line is one of its rungs. Picks post once prop lines are read, within six hours of tip, and are graded the next morning.";
+  const LEDE_PICKS = (pp) => "Player props where a blended chance beats the best price at a US-regulated book by 3% or more. The blend is 30% the model's chance and 70% the market's own, because the model alone is overconfident. So far the blend has not beaten the market's number, so read \"claimed edge\" as the blend's claim, not a proven one. Every book is shown; a pick at a book other than " + myBooks(pp, "or") + " is marked. Kalshi prices are after its fee, and Kalshi is only compared where a player's line is one of its rungs. Picks post once prop lines are read, within six hours of tip, and are graded the next morning.";
   const ptsTxt = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(1);
   // Decision I13 (Dec 19, 2026; fix I13a): while pp.status is "stopped" nothing is listed for tonight
   // (no table, cards or switch); the lede gives the close result that stopped them and what brings
@@ -410,7 +413,7 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
   function stoppedLede(pp) {
     const st = pp.stop || {}, rl = pp.release || {};
     const when = pp.stopped_since ? ` on ${esc(dayLabel(pp.stopped_since, true))}` : "";
-    const why = st.n ? ` At DraftKings, FanDuel or Kalshi's price they closed ${Math.abs(st.mean_pts).toFixed(1)} ± ${st.se_pts.toFixed(1)} points of chance worse than Pinnacle's closing price on average, beating it ${Math.round(st.beat_pct)}% of the time (${st.n} with a close).` : "";
+    const why = st.n ? ` At ${myBooks(pp, "or")}'s price they closed ${Math.abs(st.mean_pts).toFixed(1)} ± ${st.se_pts.toFixed(1)} points of chance worse than Pinnacle's closing price on average, beating it ${Math.round(st.beat_pct)}% of the time (${st.n} with a close).` : "";
     const back = rl.n ? ` Since the stop: ${ptsTxt(rl.mean_pts)}${rl.se_pts != null ? " ± " + rl.se_pts.toFixed(1) : ""} pts on ${rl.n} (${rl.need} needed).` : ` Since the stop: none with a close yet (${rl.need || 100} needed).`;
     return `<b>Stopped${when}, so none are listed.</b>${esc(why)} Every side is still logged, graded and closed so the record keeps building. They come back as picks only if sides made after the stop beat Pinnacle's close by more than 1 standard error over 100 or more with a close.${esc(back)}`;
   }
@@ -422,9 +425,9 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     if (link) link.textContent = tracked ? "Tracked props" : "Prop picks";
     if (!lede) return tracked;
     if (stopped) { lede.innerHTML = stoppedLede(pp); return tracked; }
-    if (!tracked) { lede.textContent = LEDE_PICKS; return tracked; }
-    const close = rl && rl.n ? ` At DraftKings, FanDuel or Kalshi's price they have closed ${Math.abs(rl.mean_pts).toFixed(1)} points of chance ${rl.mean_pts < 0 ? "worse" : "better"} than Pinnacle's closing price on average, beating it ${Math.round(rl.beat_pct)}% of the time (${rl.n} with a close).` : "";
-    lede.innerHTML = `Player props where the blend (30% the model's chance, 70% the market's own) sits 3% or more above the best price at a US-regulated book. <b>These are tracked, not picks.</b>${esc(close)} Every side is still logged, graded and closed so the record keeps building. ${esc((rl && rl.rule) || "")} Every book is shown; a side at a book other than DraftKings, FanDuel or Kalshi is marked. Kalshi prices are after its fee, and Kalshi is only compared where a player's line is one of its rungs.`;
+    if (!tracked) { lede.textContent = LEDE_PICKS(pp); return tracked; }
+    const close = rl && rl.n ? ` At ${myBooks(pp, "or")}'s price they have closed ${Math.abs(rl.mean_pts).toFixed(1)} points of chance ${rl.mean_pts < 0 ? "worse" : "better"} than Pinnacle's closing price on average, beating it ${Math.round(rl.beat_pct)}% of the time (${rl.n} with a close).` : "";
+    lede.innerHTML = `Player props where the blend (30% the model's chance, 70% the market's own) sits 3% or more above the best price at a US-regulated book. <b>These are tracked, not picks.</b>${esc(close)} Every side is still logged, graded and closed so the record keeps building. ${esc((rl && rl.rule) || "")} Every book is shown; a side at a book other than ${myBooks(pp, "or")} is marked. Kalshi prices are after its fee, and Kalshi is only compared where a player's line is one of its rungs.`;
     return tracked;
   }
   // decision I13: the two close figures while stopped, the one that stopped them and the one since
@@ -449,7 +452,7 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     const stopped = pp.status === "stopped";
     const all = stopped ? [] : (pp.tonight || []);
     const t = all.map((p) => pickView(p, pp, PICKS_MINE_ONLY)).filter(Boolean).sort((a, b) => b.edge - a.edge);
-    const sw = all.length ? `<p class="note" id="picks-switch"><label><input type="checkbox" id="picks-mine"${PICKS_MINE_ONLY ? " checked" : ""}> My books only (DraftKings, FanDuel and Kalshi)</label>${PICKS_MINE_ONLY ? ` <span class="muted">${t.length} of ${all.length} clear the bar there</span>` : ""}</p>` : "";
+    const sw = all.length ? `<p class="note" id="picks-switch"><label><input type="checkbox" id="picks-mine"${PICKS_MINE_ONLY ? " checked" : ""}> My books only (${myBooks(pp, "and")})</label>${PICKS_MINE_ONLY ? ` <span class="muted">${t.length} of ${all.length} clear the bar there</span>` : ""}</p>` : "";
     const head = `<thead><tr><th>Player</th><th>Bet</th><th>Best price</th><th>Blend</th><th>${tracked ? "Market" : "Claimed edge"}</th><th>Projection</th></tr></thead>`;
     const SHOW = 15;
     const noun = (n) => tracked ? `${n} tracked side${n === 1 ? "" : "s"}` : `${n} pick${n === 1 ? "" : "s"}`;
@@ -457,7 +460,7 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
       <div class="tbl-wrap"><table>${head}<tbody id="picks-rows">${t.slice(0, SHOW).map(row).join("")}</tbody></table></div>
       ${t.length > SHOW ? `<p><button type="button" id="picks-more">Show all ${t.length}</button></p>` : ""}`
       : stopped ? ""
-      : all.length ? `<p class="empty">No ${tracked ? "side" : "pick"} clears the bar at DraftKings, FanDuel or Kalshi.</p>`
+      : all.length ? `<p class="empty">No ${tracked ? "side" : "pick"} clears the bar at ${myBooks(pp, "or")}.</p>`
       : `<p class="empty">None for ${esc(dayLabel(pp.generated, true))} yet. They post once prop lines are read, within six hours of tip.</p>`;
     const rc = pp.record, line = (x) => x && x.picks ? `${x.w}-${x.l}${x.p ? "-" + x.p : ""}, ${x.units >= 0 ? "+" : "−"}${Math.abs(x.units).toFixed(2)} units (${minus(x.roi.toFixed(1))}%)` : "none yet";
     // fix G10: the record at his own price carries a game-clustered ± on the return
@@ -468,12 +471,12 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
       : rl.n ? `<tr><td>Against Pinnacle's close, at your books' price</td><td>${ptsTxt(rl.mean_pts)}${rl.se_pts != null ? " ± " + rl.se_pts.toFixed(1) : ""} pts, beat it ${Math.round(rl.beat_pct)}% (${rl.n}). ${tracked ? `Shows as picks again above 0 by 1 SE on ${rl.need}+` : "Above 0 by 1 SE: shown as picks"}</td></tr>` : "");
     const record = rc ? `<div class="tbl-wrap"><table><thead><tr><th>Record (1 unit a ${tracked ? "side" : "pick"})</th><th>W-L-P, units, return</th></tr></thead><tbody>
         <tr><td>Season (best price anywhere)</td><td>${line(rc.season)}</td></tr>${closeRows}
-        ${rc.by_my_price && rc.by_my_price.picks ? `<tr><td>At your books' price</td><td>${lineSe(rc.by_my_price)} (${rc.by_my_price.picks} ${tracked ? "sides" : "picks"} DraftKings, FanDuel or Kalshi quote, each at your price)</td></tr>` : ""}
+        ${rc.by_my_price && rc.by_my_price.picks ? `<tr><td>At your books' price</td><td>${lineSe(rc.by_my_price)} (${rc.by_my_price.picks} ${tracked ? "sides" : "picks"} ${myBooks(pp, "or")} quote, each at your price)</td></tr>` : ""}
         ${rc.by_my_price_bar && rc.by_my_price_bar.picks ? `<tr><td>…still ${Math.round(100 * (pp.min_edge || 0.03))}%+ at your price</td><td>${lineSe(rc.by_my_price_bar)} (${rc.by_my_price_bar.picks})</td></tr>` : ""}
         ${rc.by_books ? `<tr><td>Best price was at your books</td><td>${line(rc.by_books.mine)}</td></tr><tr><td>Best price was at other books</td><td>${line(rc.by_books.other)}</td></tr>` : ""}
         <tr><td>Last night (${esc(rc.last_night_date)})</td><td>${line(rc.last_night)}</td></tr>
         ${Object.entries(rc.by_stat || {}).map(([s, x]) => `<tr><td>${esc((STAT[s] || s).replace(/^./, (c) => c.toUpperCase()))}</td><td>${line(x)}</td></tr>`).join("")}</tbody></table></div>
-      ${rc.by_my_price && rc.by_my_price.picks ? `<p class="note">"At your books' price" grades each ${tracked ? "side" : "pick"} DraftKings, FanDuel or Kalshi quotes at that price, the one you would actually bet (± is one standard error, by game). "Best price was at…" rows grade at the best price anywhere and only say where it was.</p>` : ""}`
+      ${rc.by_my_price && rc.by_my_price.picks ? `<p class="note">"At your books' price" grades each ${tracked ? "side" : "pick"} ${myBooks(pp, "or")} quotes at that price, the one you would actually bet (± is one standard error, by game). "Best price was at…" rows grade at the best price anywhere and only say where it was.</p>` : ""}`
       : `<p class="note">No graded picks yet.</p>`;
     box.innerHTML = `<p class="note"><strong>Not proven.</strong> ${esc(pp.backtest)}</p>${sw}${tonight}<h3 style="margin-top:20px">Record</h3>${record}`;
     const mineBox = $("#picks-mine");

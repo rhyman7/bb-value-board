@@ -26,6 +26,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from oddsapi import books
+
 from . import propprob
 from .players import NBA, STATS
 
@@ -35,7 +37,8 @@ OUT = ROOT / "docs" / "nba" / "prop_picks.json"
 COLS = ["date", "game_id", "athlete_id", "name", "team", "opp", "stat", "side", "line", "price", "book", "chance",
         "model_chance", "market_chance", "edge", "projection", "my_price", "my_book", "my_edge",
         "first_seen"]   # first_seen: UTC time the pick first appeared (decision I13, Dec 19, 2026); blank before
-MY_BOOKS = ("DraftKings", "FanDuel", "Kalshi")   # where Ryan bets props; every book is still shown, marked (Dec 3, 2026).
+MY_BOOKS = books.my_names()                      # where Ryan bets props NOW; every book is still shown, marked (Dec 3, 2026).
+                                                 # F19: Kalshi drops out from oddsapi.books.KALSHI_UNTIL (None today).
                                                  # A Kalshi price is after its fee (oddsapi.props.kalshi_net)
 BOOKS = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "williamhill_us": "Caesars",
          "betrivers": "BetRivers", "fanatics": "Fanatics", "espnbet": "ESPN BET", "hardrockbet": "Hard Rock",
@@ -159,7 +162,7 @@ def relabel_books(lg: pd.DataFrame) -> pd.DataFrame:
 # CLV at his books' price against Pinnacle's no-vig close (clv_pin_my), clustered by game, above 0
 # by at least 1 standard error over RELEASE_N or more picks with a close. Set before more data came in.
 RELEASE_N = 100
-RELEASE_RULE = ("Shown as picks again only when, at DraftKings, FanDuel or Kalshi's price, they beat Pinnacle's "
+RELEASE_RULE = (f"Shown as picks again only when, at {books.books_text()}'s price, they beat Pinnacle's "
                 "closing price by more than 1 standard error over 100 or more picks with a close.")
 
 
@@ -188,7 +191,7 @@ def release_stat(j: pd.DataFrame) -> dict:
 # are shown as picks again only if the release rule passes on them; until then, or if it falls back,
 # they stay stopped. The bars were set before the numbers that follow them.
 STOP_N = 200
-STOP_RULE = ("Stopped while, at DraftKings, FanDuel or Kalshi's price, they close worse than Pinnacle's closing "
+STOP_RULE = (f"Stopped while, at {books.books_text()}'s price, they close worse than Pinnacle's closing "
              "price by more than 2 standard errors over 200 or more picks with a close. Once stopped, they come "
              "back only if picks made after the stop beat Pinnacle's close by more than 1 standard error over "
              "100 or more picks with a close.")
@@ -259,7 +262,7 @@ def grade(season, day, tonight):
     # tonight's rows come back from the CSV, where a pick with no DraftKings or FanDuel price has
     # blanks: blanks become null, or the strict JSON write below would fail and drop the whole file
     tonight = [{k: (None if isinstance(v, float) and np.isnan(v) else v) for k, v in r.items()} for r in tonight]
-    out = {"generated": day.isoformat(), "tonight": tonight, "record": None, "min_edge": params()[2], "my_books": list(MY_BOOKS),
+    out = {"generated": day.isoformat(), "tonight": tonight, "record": None, "min_edge": params()[2], "my_books": list(books.my_names()),
            "method": "Blend = 30% model + 70% market (no vig, power method); a pick needs a 3%+ claimed edge at the best US-regulated price.",
            "backtest": BACKTEST_NOTE, "status": "tracked", "release": release_stat(pd.DataFrame())}
     prev = None                         # decision I13: the last grade's file carries stopped_since
@@ -280,7 +283,7 @@ def grade(season, day, tonight):
             m["res"] = np.where(m.side == "over", np.sign(m.actual - m.line), np.sign(m.line - m.actual))
             m["profit"] = np.where(m.res > 0, m.price.map(_dec) - 1, np.where(m.res < 0, -1.0, 0.0))
             last = m.date.max()
-            mine = m.book.isin(MY_BOOKS)
+            mine = books.mine_mask(m.book, m.date)        # his books as of each pick's own day (F19)
             out["record"] = {"season": _record(m), "last_night": _record(m[m.date == last]), "last_night_date": last,
                              "by_books": {"mine": _record(m[mine]), "other": _record(m[~mine])},
                              "by_my_price": _record_my_price(m),

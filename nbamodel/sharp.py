@@ -31,12 +31,14 @@ from statistics import NormalDist
 import numpy as np
 import pandas as pd
 
+from oddsapi import books
+
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "docs" / "lines" / "nba_sharp.csv"
 CLOSES = ROOT / "docs" / "lines" / "circa"     # Pinnacle's logged lines, the close these are graded on
 OUT = ROOT / "docs" / "nba" / "sharp.json"
 TEST = ROOT / "docs" / "sharp_price_test.json"
-MY_BOOKS = ("DraftKings", "FanDuel", "Kalshi")   # same as proppicks.MY_BOOKS (fix H22)
+MY_BOOKS = books.my_names()                      # same as proppicks.MY_BOOKS (fix H22; F19: oddsapi.books)
 BOOKS = ["pinnacle", "draftkings", "fanduel", "betmgm", "williamhill_us", "betrivers", "fanatics", "espnbet",
          "hardrockbet", "ballybet"]
 NAMES = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "williamhill_us": "Caesars",
@@ -132,6 +134,7 @@ def best(rows):
     as my_book / my_spread / my_price / my_ev (none when no book of his clears it)."""
     rows = sorted(rows, key=lambda r: -r["ev"])
     seen, out, mine = set(), [], {}
+    MY_BOOKS = books.my_names()
     for r in rows:
         k = (r["game_id"], r["side"])
         if r["book"] in MY_BOOKS and k not in mine:
@@ -175,7 +178,7 @@ def grade(season, pretip_log):
     prev = json.loads(OUT.read_text()) if OUT.exists() else {}
     out = {"generated": datetime.now().date().isoformat(), "read_at": prev.get("read_at"),
            "tonight": prev.get("tonight", []), "record": None,
-           "backtest": backtest_text(), "my_books": list(MY_BOOKS)}
+           "backtest": backtest_text(), "my_books": list(books.my_names())}
     if not LOG.exists():
         OUT.write_text(json.dumps(out, indent=1))
         return out
@@ -187,7 +190,7 @@ def grade(season, pretip_log):
     if rec:
         # where Ryan bets (fix H22): the first flag at DraftKings/FanDuel/Kalshi in each game, and the
         # games flagged only at other books; together they cover every graded game once
-        at_mine = lg[lg.book.isin(MY_BOOKS)].drop_duplicates("game_id", keep="first")
+        at_mine = lg[books.mine_mask(lg.book, lg.fetched_at)].drop_duplicates("game_id", keep="first")   # as of each flag's day (F19)
         other = first[~first.game_id.isin(at_mine.game_id)]
         rec["by_books"] = {"mine": _record(at_mine, res, pretip_log, closes), "other": _record(other, res, pretip_log, closes)}
     out["record"] = rec
