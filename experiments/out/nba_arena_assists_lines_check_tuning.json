@@ -1,0 +1,422 @@
+{
+ "stage": "tuning",
+ "seasons": [
+  2024,
+  2025
+ ],
+ "accounting": [
+  {
+   "season": 2024,
+   "assists_rows_read": 46493,
+   "dk_fd_15pt_apart_dropped": 0,
+   "main_line_props": 9801,
+   "not_regular_season_dropped": 808,
+   "name_not_in_box_scores": 79,
+   "did_not_play_dropped": 86,
+   "box_team_not_in_event_dropped": 0,
+   "matched_to_box": 8828,
+   "home_players": 4502,
+   "visiting_players": 4326,
+   "neutral_site_or_no_game_dropped": 23,
+   "no_arena_number_dropped": 0,
+   "pushes_dropped": 0,
+   "graded_visiting": 4317,
+   "graded_home": 4488,
+   "games": 1223
+  },
+  {
+   "season": 2025,
+   "assists_rows_read": 24163,
+   "dk_fd_15pt_apart_dropped": 0,
+   "main_line_props": 11169,
+   "not_regular_season_dropped": 1109,
+   "name_not_in_box_scores": 140,
+   "did_not_play_dropped": 143,
+   "box_team_not_in_event_dropped": 0,
+   "matched_to_box": 9777,
+   "home_players": 4937,
+   "visiting_players": 4840,
+   "neutral_site_or_no_game_dropped": 54,
+   "no_arena_number_dropped": 0,
+   "pushes_dropped": 0,
+   "graded_visiting": 4815,
+   "graded_home": 4908,
+   "games": 1214
+  }
+ ],
+ "visiting": {
+  "n": 9132,
+  "arena_seasons": 60,
+  "games": 2402,
+  "over_hit": 0.4816,
+  "novig_median": 0.49242,
+  "arena_num_sd": 0.57917,
+  "arena_num_min": -1.37792,
+  "arena_num_max": 1.26397,
+  "m1_slope_hit_vs_price": {
+   "slope": 0.01241,
+   "se": 0.01005
+  },
+  "m2_slope_stat_vs_line": {
+   "slope": 0.04243,
+   "se": 0.05944
+  },
+  "m3": [
+   {
+    "T": 0.25,
+    "bets": 6306,
+    "wins": 3166,
+    "ret": -0.04039,
+    "se": 0.01783,
+    "unders_low": {
+     "n": 3135,
+     "ret": -0.01467,
+     "se": 0.02286,
+     "arena_seasons": 21
+    },
+    "overs_high": {
+     "n": 3171,
+     "ret": -0.06583,
+     "se": 0.02641,
+     "arena_seasons": 21
+    }
+   },
+   {
+    "T": 0.5,
+    "bets": 3605,
+    "wins": 1825,
+    "ret": -0.02917,
+    "se": 0.01913,
+    "unders_low": {
+     "n": 1632,
+     "ret": -0.01747,
+     "se": 0.02692,
+     "arena_seasons": 11
+    },
+    "overs_high": {
+     "n": 1973,
+     "ret": -0.03884,
+     "se": 0.02689,
+     "arena_seasons": 13
+    }
+   },
+   {
+    "T": 0.75,
+    "bets": 1648,
+    "wins": 867,
+    "ret": 0.00143,
+    "se": 0.02361,
+    "unders_low": {
+     "n": 1005,
+     "ret": 0.02751,
+     "se": 0.02864,
+     "arena_seasons": 7
+    },
+    "overs_high": {
+     "n": 643,
+     "ret": -0.03934,
+     "se": 0.03257,
+     "arena_seasons": 4
+    }
+   }
+  ],
+  "slope_vs_pinnacle": {
+   "n": 5225,
+   "slope": 0.01537,
+   "se": 0.01112
+  },
+  "slope_vs_draftkings": {
+   "n": 7891,
+   "slope": 0.01125,
+   "se": 0.01081
+  },
+  "slope_vs_fanduel": {
+   "n": 6696,
+   "slope": 0.01409,
+   "se": 0.01185
+  }
+ },
+ "visiting_by_season": {
+  "2024": {
+   "n": 4317,
+   "arena_seasons": 30,
+   "games": 1204,
+   "over_hit": 0.47834,
+   "novig_median": 0.49291,
+   "arena_num_sd": 0.60353,
+   "arena_num_min": -1.36909,
+   "arena_num_max": 1.26397,
+   "m1_slope_hit_vs_price": {
+    "slope": 0.00553,
+    "se": 0.01453
+   },
+   "m2_slope_stat_vs_line": {
+    "slope": 0.0505,
+    "se": 0.08718
+   },
+   "m3": [
+    {
+     "T": 0.25,
+     "bets": 3440,
+     "wins": 1710,
+     "ret": -0.04706,
+     "se": 0.02461,
+     "unders_low": {
+      "n": 1726,
+      "ret": 0.00185,
+      "se": 0.03239,
+      "arena_seasons": 12
+     },
+     "overs_high": {
+      "n": 1714,
+      "ret": -0.09632,
+      "se": 0.03128,
+      "arena_seasons": 12
+     }
+    },
+    {
+     "T": 0.5,
+     "bets": 1866,
+     "wins": 918,
+     "ret": -0.05057,
+     "se": 0.0257,
+     "unders_low": {
+      "n": 865,
+      "ret": -0.03099,
+      "se": 0.0335,
+      "arena_seasons": 6
+     },
+     "overs_high": {
+      "n": 1001,
+      "ret": -0.06748,
+      "se": 0.03744,
+      "arena_seasons": 7
+     }
+    },
+    {
+     "T": 0.75,
+     "bets": 861,
+     "wins": 443,
+     "ret": -0.01332,
+     "se": 0.03157,
+     "unders_low": {
+      "n": 559,
+      "ret": 0.01977,
+      "se": 0.02449,
+      "arena_seasons": 4
+     },
+     "overs_high": {
+      "n": 302,
+      "ret": -0.07456,
+      "se": 0.05836,
+      "arena_seasons": 2
+     }
+    }
+   ],
+   "slope_vs_pinnacle": {
+    "n": 2751,
+    "slope": 0.00706,
+    "se": 0.01261
+   },
+   "slope_vs_draftkings": {
+    "n": 3385,
+    "slope": 0.00504,
+    "se": 0.01361
+   },
+   "slope_vs_fanduel": {
+    "n": 3488,
+    "slope": 0.00255,
+    "se": 0.01542
+   }
+  },
+  "2025": {
+   "n": 4815,
+   "arena_seasons": 30,
+   "games": 1198,
+   "over_hit": 0.48453,
+   "novig_median": 0.49198,
+   "arena_num_sd": 0.55647,
+   "arena_num_min": -1.37792,
+   "arena_num_max": 1.20394,
+   "m1_slope_hit_vs_price": {
+    "slope": 0.01959,
+    "se": 0.01367
+   },
+   "m2_slope_stat_vs_line": {
+    "slope": 0.03394,
+    "se": 0.07961
+   },
+   "m3": [
+    {
+     "T": 0.25,
+     "bets": 2866,
+     "wins": 1456,
+     "ret": -0.03239,
+     "se": 0.0257,
+     "unders_low": {
+      "n": 1409,
+      "ret": -0.0349,
+      "se": 0.0304,
+      "arena_seasons": 9
+     },
+     "overs_high": {
+      "n": 1457,
+      "ret": -0.02996,
+      "se": 0.04108,
+      "arena_seasons": 9
+     }
+    },
+    {
+     "T": 0.5,
+     "bets": 1739,
+     "wins": 907,
+     "ret": -0.0062,
+     "se": 0.02681,
+     "unders_low": {
+      "n": 767,
+      "ret": -0.00222,
+      "se": 0.04202,
+      "arena_seasons": 5
+     },
+     "overs_high": {
+      "n": 972,
+      "ret": -0.00934,
+      "se": 0.03471,
+      "arena_seasons": 6
+     }
+    },
+    {
+     "T": 0.75,
+     "bets": 787,
+     "wins": 424,
+     "ret": 0.01755,
+     "se": 0.03398,
+     "unders_low": {
+      "n": 446,
+      "ret": 0.03721,
+      "se": 0.05618,
+      "arena_seasons": 3
+     },
+     "overs_high": {
+      "n": 341,
+      "ret": -0.00815,
+      "se": 0.01354,
+      "arena_seasons": 2
+     }
+    }
+   ],
+   "slope_vs_pinnacle": {
+    "n": 2474,
+    "slope": 0.02626,
+    "se": 0.01975
+   },
+   "slope_vs_draftkings": {
+    "n": 4506,
+    "slope": 0.0167,
+    "se": 0.01599
+   },
+   "slope_vs_fanduel": {
+    "n": 3208,
+    "slope": 0.0289,
+    "se": 0.01827
+   }
+  }
+ },
+ "home_reported_only": {
+  "n": 9396,
+  "arena_seasons": 60,
+  "games": 2413,
+  "over_hit": 0.49691,
+  "novig_median": 0.49396,
+  "arena_num_sd": 0.60605,
+  "arena_num_min": -1.37792,
+  "arena_num_max": 1.26397,
+  "m1_slope_hit_vs_price": {
+   "slope": 0.00335,
+   "se": 0.00781
+  },
+  "m2_slope_stat_vs_line": {
+   "slope": 0.03469,
+   "se": 0.03296
+  },
+  "m3": [
+   {
+    "T": 0.25,
+    "bets": 6620,
+    "wins": 3284,
+    "ret": -0.05245,
+    "se": 0.011,
+    "unders_low": {
+     "n": 3317,
+     "ret": -0.06243,
+     "se": 0.01389,
+     "arena_seasons": 21
+    },
+    "overs_high": {
+     "n": 3303,
+     "ret": -0.04243,
+     "se": 0.01678,
+     "arena_seasons": 21
+    }
+   },
+   {
+    "T": 0.5,
+    "bets": 3825,
+    "wins": 1903,
+    "ret": -0.05018,
+    "se": 0.01507,
+    "unders_low": {
+     "n": 1772,
+     "ret": -0.06005,
+     "se": 0.02255,
+     "arena_seasons": 11
+    },
+    "overs_high": {
+     "n": 2053,
+     "ret": -0.04165,
+     "se": 0.01997,
+     "arena_seasons": 13
+    }
+   },
+   {
+    "T": 0.75,
+    "bets": 1896,
+    "wins": 984,
+    "ret": -0.01565,
+    "se": 0.0166,
+    "unders_low": {
+     "n": 1220,
+     "ret": -0.02397,
+     "se": 0.0215,
+     "arena_seasons": 7
+    },
+    "overs_high": {
+     "n": 676,
+     "ret": -0.00063,
+     "se": 0.02307,
+     "arena_seasons": 4
+    }
+   }
+  ],
+  "slope_vs_pinnacle": {
+   "n": 5242,
+   "slope": 0.00644,
+   "se": 0.00761
+  },
+  "slope_vs_draftkings": {
+   "n": 8088,
+   "slope": 0.00386,
+   "se": 0.00776
+  },
+  "slope_vs_fanduel": {
+   "n": 6721,
+   "slope": 0.00234,
+   "se": 0.00859
+  }
+ },
+ "gate": {
+  "T": 0.75,
+  "m3_ret": 0.00143,
+  "met": true
+ }
+}

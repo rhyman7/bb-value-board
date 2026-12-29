@@ -763,3 +763,20 @@ and the idea may go on to a lines step. But the carry-over was +0.56 ± 0.08 in 
 no effect on the holdout). Over the holdout, visitors were credited about 1.7 fewer assists a game in Indiana, 1.6 in
 Houston and 1.4 in Boston, and about 1.1 more in Denver. Home teams' assists (+0.37 ± 0.04) and visitors' blocks
 (+0.29 ± 0.08) carry over too. Whether assists prop lines already allow for it is untested.
+
+### NBA arena scorekeepers, the lines step (Dec 29, 2026): a trade-off, 2 of 3; the lines miss a little of it, not enough to beat the price (`experiments/nba_arena_assists_lines_check.py`)
+
+Pre-set rule: CFB/NFL Model project doc `claude/plan-nba-arena-assists-lines-check-2026-12-29.md`; results
+`claude/nba-arena-assists-lines-check-results-2026-12-29.md`. Nothing on the boards changed. No Odds API credits; the 2026-27
+lines were not opened. Visiting players' assists props at the main line, about an hour before tip, against the arena number
+from the check above (the arena's last two seasons, in assists per visiting team-game). SE clustered by arena-season.
+
+| Measure | Tuning 2023-24, 2024-25 (9,132 props) | Holdout 2025-26 (5,555 props) | Holdout by 1 SE? |
+|---|---|---|---|
+| 1 Over hit minus no-vig chance, per assist of arena number | +1.2 ± 1.0 points | +1.6 ± 0.8 points | Yes |
+| 2 Assists minus line, per assist of arena number | +0.04 ± 0.06 | +0.10 ± 0.04 | Yes |
+| 3 Return, unders in low arenas and overs in high (0.75+), better of DraftKings/FanDuel | +0.1% ± 2.4% (1,648 bets) | −1.4% ± 2.1% (1,480 bets, 768 won) | No |
+
+The arena number runs from about −1.7 to +1.1, so the most it moves an over is about 2 to 3 points of hit rate, against a
+hold of 5.4 points at the better of the DraftKings and FanDuel prices (6 to 7 at either book alone). Not a bet. Home players' props show the same slope (+1.7 ± 1.0 points, reported only),
+so it is the arena, not only the visitors' scorer. A trade-off under the keep rule: nothing goes live.
