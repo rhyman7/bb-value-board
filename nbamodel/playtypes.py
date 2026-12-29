@@ -45,7 +45,8 @@ def events(season: int, refresh: bool = False) -> pd.DataFrame:
             "scoring_play", "score_value", "points_attempted", "athlete_id_1", "team_id", "home_team_id",
             "away_team_id", "start_game_seconds_remaining", "is_assisted", "is_putback_type", "coordinate_x", "coordinate_y"]
     d = pd.read_parquet(f, columns=[c for c in cols if c in have])
-    d = d[d.season_type == 2].copy()
+    from . import data
+    d = data.drop_exhibition(d[d.season_type == 2], season).copy()      # no All-Star weekend games (F11)
     d["seq"] = pd.to_numeric(d.sequence_number, errors="coerce")
     d = d.sort_values(["game_id", "seq"])
     return d

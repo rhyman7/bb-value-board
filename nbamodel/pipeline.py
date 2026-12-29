@@ -108,6 +108,7 @@ def live_market(g, season, day):
 def upcoming(season, today):
     s = data.schedule(season, refresh=True)
     s = s[(s.season_type == 2) & (~s.status_type_completed.astype(bool))].copy()
+    s = data.drop_exhibition(s, season).copy()               # the All-Star games are never board games (F11)
     s["et"] = pd.to_datetime(s.date, utc=True).dt.tz_convert(ET)
     s["day"] = s.et.dt.date
     s = s[(s.day >= today) & (s.day < today + timedelta(days=DAYS_AHEAD)) & (s.home_abbreviation != "TBD")]

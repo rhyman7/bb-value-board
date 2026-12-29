@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 
 from . import players as P
+from . import data as _data
 from . import propprob
 from .data import CACHE, _get, team_box, schedule
 
@@ -111,6 +112,8 @@ def pace_table(season, kit=None):
     kit = kit or NBA_KIT
     tb = kit.team_box(season)
     tb = tb[tb.season_type.isin(kit.season_types)].copy()
+    if kit.nba_extras:        # NBA: no All-Star weekend games, or their teams join the pace average (F11)
+        tb = _data.drop_exhibition(tb, season).copy()
     for c in ["field_goals_attempted", "offensive_rebounds", "free_throws_attempted", "total_turnovers", "turnovers"]:
         tb[c] = pd.to_numeric(tb[c], errors="coerce").fillna(0)
     tov = tb.total_turnovers.where(tb.total_turnovers > 0, tb.turnovers)
@@ -278,6 +281,8 @@ def defence_tables(season, kit=None):
     kit = kit or NBA_KIT
     raw = pd.read_parquet(kit.cache / f"player_box_{season}.parquet")
     raw = raw[raw.season_type.isin(kit.season_types)].copy()
+    if kit.nba_extras:        # NBA: no All-Star weekend games, or their teams are ranked as defences (F11)
+        raw = _data.drop_exhibition(raw, season).copy()
     raw = raw[pd.to_numeric(raw.minutes, errors="coerce").fillna(0) > 0]
     if kit.teams is not None:
         raw = raw[pd.to_numeric(raw.team_id, errors="coerce").isin(kit.teams)

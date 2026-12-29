@@ -42,7 +42,8 @@ def espn_athlete_id(ath):
 
 def player_box(season: int, refresh: bool = False) -> pd.DataFrame:
     p = pd.read_parquet(_get(f"player_box/parquet/player_box_{season}.parquet", CACHE / f"player_box_{season}.parquet", refresh))
-    p = p[p.season_type == 2].copy()
+    from . import data
+    p = data.drop_exhibition(p[p.season_type == 2], season).copy()      # no All-Star weekend rows (F11)
     num = ["minutes", "points", "field_goals_made", "field_goals_attempted", "free_throws_made", "free_throws_attempted",
            "offensive_rebounds", "defensive_rebounds", "steals", "assists", "blocks", "fouls", "turnovers"]
     for c in num:

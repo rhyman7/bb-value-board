@@ -332,6 +332,32 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   2025-26, made from `data/odds/`) is their fallback line; don't rebuild it with different matching. Before switching
   on: add them to `cbbmodel/backtest.py`, so the weekly backtest grades the model the board runs.
 
+## All-Star weekend games (second review F11, Dec 29, 2026)
+
+hoopR marks the All-Star weekend games `season_type` 2, the same as the regular season, played by teams
+that exist for that weekend only (three in 2026: Stars, Stripes, World). They are never board games and
+never count in a player's or a team's numbers.
+
+- **One place decides which games they are:** `nbamodel/data.py` `exhibition_games(season)`. A team with
+  fewer than half the usual number of games on the season's schedule is a weekend team, and every game
+  it plays is dropped. The schedule lists the whole season from the start, so the rule does not depend
+  on how many games have been played. `data.drop_exhibition(df, season)` takes those games out of any
+  hoopR table with a `game_id`; if the schedule can't be read it prints a line and uses the table's
+  own team counts.
+- **Who uses it:** the slate (`pipeline.upcoming`), the player projections (`players.box`), the injury
+  values (`availability.player_box`), the impact lineup step (`impact.today_by`; the impact fit itself is
+  untouched, and already skips games under 200 team minutes), the matchup grades' pace and defence
+  tables (`matchup.pace_table`, `matchup.defence_tables`, NBA only) and the play types
+  (`playtypes.events`). A new loader of player or play rows goes through `drop_exhibition` too.
+- **What it fixed.** An All-Star's last team in the player numbers was his All-Star team, so he had no
+  projection, and his injury did not count, in his club's first game after the break (a replay of Feb
+  19, 2026: 25 players on 18 clubs). The matchup grades' defence tables failed outright on a season
+  holding those rows, and the pace average was 96.3 instead of 102.5.
+- `data.games` keeps its own older rule (teams with under half the median games played so far); its
+  result is the same. Not covered, and listed for Ryan: `shotzones.py`, `pbp_impact.py`,
+  `gamepage.team_stats` and `formulas.py` still read those rows.
+- Tests: `tests/test_exhibition.py`.
+
 ## Injuries
 
 - The list is ESPN's, then the NBA's official report (`nbamodel/injuryreport.py`).

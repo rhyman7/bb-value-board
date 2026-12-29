@@ -47,7 +47,8 @@ OUT = Path(__file__).resolve().parent.parent / "docs" / "nba"
 
 def box(season: int, refresh: bool = False) -> pd.DataFrame:
     p = pd.read_parquet(_get(f"player_box/parquet/player_box_{season}.parquet", CACHE / f"player_box_{season}.parquet", refresh))
-    return clean_box(p[p.season_type == 2].copy())
+    from . import data
+    return clean_box(data.drop_exhibition(p[p.season_type == 2], season).copy())      # no All-Star weekend rows (F11)
 
 
 def clean_box(p: pd.DataFrame) -> pd.DataFrame:
