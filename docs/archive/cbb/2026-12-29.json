@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-29",
+ "games": {
+  "401918095": {
+   "id": "401918095",
+   "date": "2026-12-29",
+   "tip": "2026-12-29T12:00:00-05:00",
+   "away": "UVA",
+   "home": "CLEM",
+   "neutral": false,
+   "margin": -9.9,
+   "total": 138.1,
+   "win_prob": 0.18,
+   "model_win_prob": null,
+   "win_prob_from": null,
+   "projection": -9.9,
+   "mkt_spread": -10.5,
+   "mkt_total": 140.5,
+   "mkt_ml_home": 434.0,
+   "mkt_ml_away": -569.0,
+   "frozenAt": "2026-12-29T08:32-05:00",
+   "frozenBy": "pretip",
+   "builtAt": "2026-12-28T22:39:57+00:00"
+  }
+ }
+}
