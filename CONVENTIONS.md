@@ -60,7 +60,10 @@ is applied:
    what counts as passing. The plan goes in the CFB/NFL Model project docs (`claude/plan-...`).
 2. **Kept only if better on every measure** on both the tuning seasons and the holdout, the holdout
    by **at least 1 standard error**.
-3. **Anything kept is provisional** and is rechecked on the next full season it has not seen.
+3. **Anything kept is provisional.** It is rechecked on the first games it has not seen, at the next
+   season-end recheck, and stays on only if it passes the bar in 4a: better on every measure there,
+   the main one by at least 1 paired SE. Anything less, or a window under about 100 scored games,
+   moves it to waiting. (Reworded by second review F44, Dec 29, 2026, to say the same as 4a.)
 4. **A mixed result goes to Ryan as a trade-off, and trade-offs wait; they don't go live (from
    Dec 3, 2026, Ryan, decision 0.3).** A mixed result, a result under 1 SE on the holdout, a flat
    result, or a piece split out after the results were seen is recorded in `data/whats_live.json`

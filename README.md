@@ -225,6 +225,12 @@ again only when `proppicks.release_stat` (CLV at his books' price, game-clustere
 on 100+ picks with a close (`status` in `docs/nba/prop_picks.json`). Decision: CFB/NFL Model Project doc
 `claude/fix-decisions.md`, H-D4.
 
+**NBA tracked props stopped (decision I13, Dec 19, 2026).** Since Dec 19 they are not listed: nothing
+for tonight on the board, and one line with no table in the matchup PDF. They are still logged, closed and graded, and the
+section keeps its record and says why they stopped. They come back only if picks made after the stop
+beat Pinnacle's close by more than 1 standard error over 100 or more picks with a close
+(`proppicks.STOP_RULE`; CONVENTIONS.md, "Betting rules the boards follow").
+
 **Small fixes from the outside review (Dec 3, 2026; `tests/test_small_fixes.py`, `tests/test_proppicks.py`).**
 - **Vig on the prop picks is removed by the power method** (`proppicks.no_vig_power`, as football does):
   dividing each side by their sum overstated long underdogs by 1.6 to 2.4 points. Even prices are
