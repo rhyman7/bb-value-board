@@ -26,6 +26,20 @@ outside review found basketball had no rules file, keep rule or list of provisio
   "Results · CBB"; Matchup grades "Stats · NBA" (Ryan, Dec 12, 2026) and "Stats · CBB" (Dec 16, 2026). No "New here?" link to another
   page (the bar's Learn tab holds them); a jump to the page's own help reads "How to read this page ↓".
 
+## Links to a section of a board (second review F12, Dec 29, 2026)
+
+- The site bar links to sections of the boards (`/nba/#picks`, `#ratings`, `#model`; college `#model`). A page
+  opened at such an address moves to that section after the board is drawn, and again as each late piece
+  arrives (prop picks, King of the Court, sharp spreads, the softer markets), opening the section first if it is
+  folded (`jump()` in `docs/board.js`, `openFold` in `docs/board-edge.js`). Before, the browser jumped while the
+  page was still empty: Prop picks landed 1,400 to 1,700 px short, and Team ratings and Model record landed on a
+  folded, hidden section.
+- It stops at the reader's first scroll, tap or key press, so the page never pulls them back. Screen only; no
+  number is worked out there and print is unchanged.
+- A new section the bar links to needs nothing more, as long as it is a `<section id>` on the page. A new piece
+  that is drawn late calls `jump()` after it draws. When `board.js` or `board-edge.js` changes, raise its `?v=`
+  in both boards' `index.html`.
+
 ## The keep rule
 
 A model change (anything that moves a projection, a chance, a pick or a stake) is tested before it

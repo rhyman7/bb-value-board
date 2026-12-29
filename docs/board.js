@@ -536,11 +536,30 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
     set("cv-model", f1(m.model)); set("cv-close", f1(m.close)); set("cv-ats", a.pct.toFixed(1) + "%");
   }
 
+  // Second review F12 (Dec 29, 2026): a page opened at a section's address (the bar's Prop picks, Team ratings
+  // and Model record links, from another page) landed short of it or on a folded section, because the browser
+  // jumps before the sections above are drawn and before the folds exist. So move to the named section once the
+  // board is drawn, and again as each late piece arrives. It stops for good at the reader's first scroll, tap or
+  // key, so the page never pulls them back. Screen only; nothing is worked out here.
+  let JUMP = true;
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) =>
+    window.addEventListener(ev, () => { JUMP = false; }, { once: true, passive: true, capture: true }));
+  function jump() {
+    if (!JUMP) return;
+    const id = (location.hash || "").slice(1);
+    if (!/^[a-z][a-z0-9-]*$/i.test(id)) return;
+    const s = document.getElementById(id);
+    if (!s || s.tagName !== "SECTION") return;
+    if (window.BBEDGE && window.BBEDGE.openFold) window.BBEDGE.openFold(id);
+    s.scrollIntoView({ block: "start" });
+  }
+  const then = (draw) => (x) => { draw(x); jump(); };
+
   async function boot() {
     const [feed, bt, op, ml] = await Promise.all([get(`../feed/${L}.json`), get(`../${L}/backtest.json`), get("../openers.json"), get("../moneyline.json")]);
     drawCaveat(bt);
     drawGames(feed);
-    if (L === "nba") { get("kotc.json").then(drawKotc); get("prop_picks.json").then(drawPicks); get("sharp.json").then(drawSharp); }
+    if (L === "nba") { get("kotc.json").then(then(drawKotc)); get("prop_picks.json").then(then(drawPicks)); get("sharp.json").then(then(drawSharp)); }
     if (L === "nba") { drawRecordNBA(bt); drawRatings(feed); } else drawRecordCBB(bt);
     const mlHtml = mlSection(ml);
     if (mlHtml) $("#model-body").insertAdjacentHTML("beforeend", mlHtml);
@@ -552,10 +571,12 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
       ["openers", "Opening-line test", "Graded against the first line posted"],
       ["soft", "Softer markets", "First halves, team totals and props"],
     ]);
+    jump();
     if (L === "nba") {
       const [past, tt, sm, pt] = await Promise.all([get("../opening_lines_test.json"), get("../team_totals_test.json"), get("soft_markets.json"), get("pretip.json")]);
       drawSoft(past, tt, sm);
       drawPretip(pt);
+      jump();
     }
   }
   boot();
