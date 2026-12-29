@@ -1,7 +1,26 @@
 {
  "generated": "2026-12-29",
- "read_at": "2026-12-29T03:07:00+00:00",
- "tonight": [],
+ "read_at": "2026-12-29T20:37:01+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-29T20:37:01+00:00",
+   "game_id": "401910212",
+   "home": "Charlotte Hornets",
+   "away": "Orlando Magic",
+   "minutes_to_tip": 202,
+   "side": "home",
+   "team": "Charlotte Hornets",
+   "spread": 0.5,
+   "price": -112,
+   "book": "Bally Bet",
+   "pin_spread": -1.0,
+   "pin_home_price": -105,
+   "pin_away_price": -105,
+   "fair": 0.548,
+   "ev": 0.037,
+   "mine": false
+  }
+ ],
  "record": {
   "bets": 30,
   "w": 14,
