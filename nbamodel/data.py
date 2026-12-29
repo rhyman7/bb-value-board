@@ -50,6 +50,42 @@ def schedule(season: int, refresh: bool = False) -> pd.DataFrame:
     return pd.read_parquet(_get(f"schedules/parquet/nba_schedule_{season}.parquet", CACHE / f"nba_schedule_{season}.parquet", refresh))
 
 
+def exhibition_games(season: int, refresh: bool = False) -> set:
+    """Game ids (as text) of the All-Star weekend games in hoopR's "regular season" rows.
+
+    hoopR marks them season_type 2, played by teams that exist for that weekend only (three in 2026:
+    Stars, Stripes, World). A team with fewer than half the usual number of games on the season's
+    schedule is one of those, and every game it plays is an exhibition. The schedule lists the whole
+    season from the start, so this does not depend on how many games have been played.
+
+    The one place this is worked out (second review F11, Dec 29, 2026). Until then only `games` below
+    dropped these rows, so each All-Star's last team in the player numbers became his All-Star team:
+    he lost his projection, and his injury stopped counting, in his club's first game after the break."""
+    s = schedule(season, refresh)
+    s = s[s.season_type == 2]
+    counts = pd.concat([s.home_id, s.away_id]).value_counts()
+    if counts.empty:
+        return set()
+    odd = set(counts[counts < 0.5 * counts.median()].index)
+    return set(s[s.home_id.isin(odd) | s.away_id.isin(odd)].game_id.astype(str))
+
+
+def drop_exhibition(df: pd.DataFrame, season: int, refresh: bool = False) -> pd.DataFrame:
+    """`df` (any hoopR table with a game_id column) without the All-Star weekend games. Every loader
+    of player rows, and the slate, goes through this. If the schedule can't be read it says so and
+    falls back to the same rule on the table's own teams, when the table has them."""
+    try:
+        bad = exhibition_games(season, refresh)
+    except Exception as e:
+        print(f"exhibition games {season}: schedule not read ({e!r}); using the table's own team counts")
+        bad = set()
+        if "team_id" in df.columns:
+            n = df.groupby("team_id").game_id.nunique()
+            odd = set(n[n < 0.5 * n.median()].index)
+            bad = set(df[df.team_id.isin(odd)].game_id.astype(str))
+    return df[~df.game_id.astype(str).isin(bad)] if bad else df
+
+
 def closing_lines(refresh: bool = False) -> pd.DataFrame:
     c = pd.read_parquet(_get("betting_lines/closing_lines_odds_api.parquet", CACHE / "closing_lines.parquet", refresh))
     c = c.rename(columns={"over_under": "close_total"})
@@ -67,7 +103,8 @@ def games(season: int, refresh: bool = False) -> pd.DataFrame:
     """One row per regular-season game: home and away team ids/abbreviations, points, possessions."""
     tb = team_box(season, refresh)
     tb = tb[tb.season_type == 2].copy()
-    # drop exhibition teams (All-Star and the like): keep teams with a real schedule
+    # drop exhibition teams (All-Star and the like): keep teams with a real schedule. This is the
+    # older rule, on games played so far; the player loaders and the slate use drop_exhibition above.
     counts = tb.team_id.value_counts()
     real = set(counts[counts >= 0.5 * counts.median()].index)
     tb = tb[tb.team_id.isin(real) & tb.opponent_team_id.isin(real)]

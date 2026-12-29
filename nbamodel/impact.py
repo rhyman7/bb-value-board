@@ -276,7 +276,11 @@ def today_by(season, out_sets: dict, lam=LAMBDA):
         return {}, {}, {}
     r = fits[-1][1]
     rating = {a: float(r[i]) for a, i in index.items()}
-    pb = box(season).sort_values(["date", "game_id"])
+    from . import data
+    # no All-Star weekend rows (second review F11): with them an All-Star's last team was his All-Star
+    # team, so he dropped out of his club's lineup strength after the break. The fit above is not
+    # touched: it already skips games under 200 team minutes, which the 2025 and 2026 formats are.
+    pb = data.drop_exhibition(box(season), season).sort_values(["date", "game_id"])
     names = dict(zip(pb.athlete_id, pb.athlete_display_name))
     last_team = dict(zip(pb.athlete_id, pb.team_id))
     usual = defaultdict(lambda: deque(maxlen=15))
