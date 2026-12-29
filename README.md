@@ -778,5 +778,5 @@ from the check above (the arena's last two seasons, in assists per visiting team
 | 3 Return, unders in low arenas and overs in high (0.75+), better of DraftKings/FanDuel | +0.1% ± 2.4% (1,648 bets) | −1.4% ± 2.1% (1,480 bets, 768 won) | No |
 
 The arena number runs from about −1.7 to +1.1, so the most it moves an over is about 2 to 3 points of hit rate, against a
-hold of about 4.5 points a side pair. Not a bet. Home players' props show the same slope (+1.7 ± 1.0 points, reported only),
+hold of 5.4 points at the better of the DraftKings and FanDuel prices (6 to 7 at either book alone). Not a bet. Home players' props show the same slope (+1.7 ± 1.0 points, reported only),
 so it is the arena, not only the visitors' scorer. A trade-off under the keep rule: nothing goes live.
