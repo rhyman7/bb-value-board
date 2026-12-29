@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "generated": "2026-12-29T21:04:16+00:00",
+ "generated": "2026-12-29T22:10:07+00:00",
  "first_tip": "2026-12-29T19:00:00-05:00",
  "games": [
   {
@@ -96,7 +96,9 @@
    "home": "SAC",
    "tip": "2026-12-29T22:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Jaylen Brown"
+    ],
     "home": [
      "Keegan Murray",
      "Leaky Black"
@@ -125,7 +127,7 @@
   }
  ],
  "median_winning_pra": 59.0,
- "tie_rate": 0.072,
+ "tie_rate": 0.071,
  "players": [
   {
    "game_id": "401910214",
@@ -140,7 +142,7 @@
    "ast": 5.3,
    "avg": 44.6,
    "out_team": [],
-   "chance": 0.1447
+   "chance": 0.1418
   },
   {
    "game_id": "401910214",
@@ -158,7 +160,7 @@
     "Kyrie Irving",
     "P.J. Washington"
    ],
-   "chance": 0.1412
+   "chance": 0.1386
   },
   {
    "game_id": "401910215",
@@ -176,7 +178,7 @@
     "De'Aaron Fox",
     "Keldon Johnson"
    ],
-   "chance": 0.1028
+   "chance": 0.1003
   },
   {
    "game_id": "401910219",
@@ -191,7 +193,7 @@
    "ast": 6.6,
    "avg": 50.3,
    "out_team": [],
-   "chance": 0.1024
+   "chance": 0.0998
   },
   {
    "game_id": "401910216",
@@ -208,7 +210,7 @@
    "out_team": [
     "Ajay Mitchell"
    ],
-   "chance": 0.0813
+   "chance": 0.0792
   },
   {
    "game_id": "401910219",
@@ -223,7 +225,7 @@
    "ast": 7.3,
    "avg": 39.4,
    "out_team": [],
-   "chance": 0.0729
+   "chance": 0.0712
   },
   {
    "game_id": "401910217",
@@ -242,6 +244,40 @@
   },
   {
    "game_id": "401910218",
+   "athlete_id": 4431678,
+   "name": "Tyrese Maxey",
+   "team": "PHI",
+   "opp": "SAC",
+   "tip": "2026-12-29T22:00:00-05:00",
+   "proj": 36.7,
+   "pts": 27.4,
+   "reb": 3.6,
+   "ast": 5.7,
+   "avg": 33.2,
+   "out_team": [
+    "Jaylen Brown"
+   ],
+   "chance": 0.05
+  },
+  {
+   "game_id": "401910218",
+   "athlete_id": 3059318,
+   "name": "Joel Embiid",
+   "team": "PHI",
+   "opp": "SAC",
+   "tip": "2026-12-29T22:00:00-05:00",
+   "proj": 36.5,
+   "pts": 23.7,
+   "reb": 8.4,
+   "ast": 4.4,
+   "avg": 33.1,
+   "out_team": [
+    "Jaylen Brown"
+   ],
+   "chance": 0.048
+  },
+  {
+   "game_id": "401910218",
    "athlete_id": 5142620,
    "name": "Darius Acuff Jr.",
    "team": "SAC",
@@ -256,37 +292,7 @@
     "Keegan Murray",
     "Leaky Black"
    ],
-   "chance": 0.0369
-  },
-  {
-   "game_id": "401910218",
-   "athlete_id": 4431678,
-   "name": "Tyrese Maxey",
-   "team": "PHI",
-   "opp": "SAC",
-   "tip": "2026-12-29T22:00:00-05:00",
-   "proj": 35.0,
-   "pts": 26.1,
-   "reb": 3.4,
-   "ast": 5.5,
-   "avg": 33.2,
-   "out_team": [],
-   "chance": 0.0361
-  },
-  {
-   "game_id": "401910218",
-   "athlete_id": 3059318,
-   "name": "Joel Embiid",
-   "team": "PHI",
-   "opp": "SAC",
-   "tip": "2026-12-29T22:00:00-05:00",
-   "proj": 34.9,
-   "pts": 22.6,
-   "reb": 8.1,
-   "ast": 4.2,
-   "avg": 33.1,
-   "out_team": [],
-   "chance": 0.0352
+   "chance": 0.0359
   }
  ],
  "record": {
