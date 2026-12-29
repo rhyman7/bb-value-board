@@ -73,6 +73,11 @@ is applied:
    one of its own measures, and a measure dropped after the results are seen makes a trade-off.
    Plans saved before Dec 29, 2026 are not rewritten. Cost accepted: each listed part is one more
    read of the holdout.
+4c. **No sealed window for basketball yet (Dec 29, 2026, Ryan; Second review tracker Q11).** Football
+   seals its 2027 weeks 10 on for at most five named tests (fb-value-board "Model tests: the keep
+   rule", "The sealed 2027 window"). The same wear applies to the basketball holdouts, but this
+   repo is not covered: whether to seal a basketball window is decided at the April 2027 rechecks.
+   Until then basketball tests run under this rule as before.
 5. **Every model test includes a props check** where the change can reach a player prop.
 6. A correction to how an input is read or a number is computed (a bug) is a fix, not a model
    change. If it moves what a board shows, Ryan still approves it first.
