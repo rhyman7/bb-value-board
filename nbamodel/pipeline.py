@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from . import archive, availability, backtest, data, gamepage, guard, impact, injuryreport, lines as line_log, market, model, players, ratings, soft
+from . import arena, archive, availability, backtest, data, gamepage, guard, impact, injuryreport, lines as line_log, market, model, players, ratings, soft
 
 ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent.parent
@@ -337,6 +337,8 @@ def run(do_backtest: bool = False):
                         "later_day": bool(og["later"]),
                         "started": [imp_names.get(a, str(a)) for a in og["started"]]},
         })
+        if arena.ARENA_ASSISTS:      # waiting, off: logged by the shadow column only [whats_live: nba-arena-assists]
+            games[-1]["arena_assists"] = arena.number(x.home_abbreviation)
 
     teams = {}
     abbr = {}

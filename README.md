@@ -780,3 +780,9 @@ from the check above (the arena's last two seasons, in assists per visiting team
 The arena number runs from about −1.7 to +1.1, so the most it moves an over is about 2 to 3 points of hit rate, against a
 hold of 5.4 points at the better of the DraftKings and FanDuel prices (6 to 7 at either book alone). Not a bet. Home players' props show the same slope (+1.7 ± 1.0 points, reported only),
 so it is the arena, not only the visitors' scorer. A trade-off under the keep rule: nothing goes live.
+
+**Recorded as waiting (Ryan, Dec 29, 2026).** The arena number is not a bet and is not shown. It is fixed for 2026-27 in
+`data/arena_assists_2027.json`, behind `nbamodel/arena.ARENA_ASSISTS` (off), What's live row `nba-arena-assists`. It is read
+once on the 2026-27 assists lines at the April 2027 context test, judged on measures 1 and 2 only, each by 1 SE. A pass
+earns a tag on NBA assists props (tracked, not staked) after a mockup; a miss removes the row. Project doc
+`claude/fix-decisions.md`, Dec 29, 2026.
