@@ -15,6 +15,17 @@ outside review found basketball had no rules file, keep rule or list of provisio
   A short plan before building anything that touches the boards; a mockup before a visual change goes
   live.
 - **Everything goes through a pull request** that Ryan merges. A merge is the approval.
+- **Smoke test (second review F36, Dec 29, 2026).** `python scripts/smoke.py` loads the pages listed in
+  `smoke.json` in headless Chromium, from this checkout, and fails on a script error, a missing
+  script or stylesheet, a table with too few rows, or "undefined"/"NaN" showing on a page. The
+  **Smoke test** Action (`smoke.yml`) runs it on every pull request and on `main` when a merge
+  changes page code; data-only commits don't start it. A red run on a pull request means don't
+  merge. It loads the landing page, and for each league the board, the first game's page, Players, Archive and Matchup grades, then What's live. The NBA board must show its ratings, prop picks, sharp-price, King of the Court and first-half sections; the college board has none of those.
+  If a page is added, renamed or removed, or an element it checks is renamed, update `smoke.json` in
+  the same change. A day with no games passes: the games list may be its "no games" note, and a
+  `follow` marked `optional` is skipped, with a line saying so, when there is no game to open.
+  `scripts/smoke.py` is the same file in rhyman7/nfl, rhyman7/cfb, rhyman7/nba, rhyman7/cbb,
+  rhyman7/fb-value-board, rhyman7/bb-value-board and rhyman7.github.io: change it in all seven.
 - **Report plainly**, including when a test keeps nothing and when something could not be run.
 - This is one **Sports Prediction Model** with the football boards (`rhyman7/fb-value-board`). A
   change that applies to both sports is made in both, or the pull request says why not.

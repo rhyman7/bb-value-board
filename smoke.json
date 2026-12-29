@@ -1,0 +1,15 @@
+{
+ "base": "/bb-value-board/",
+ "pages": [
+  {"path": "", "need": {"a.league-main": 2}},
+  {"path": "docs/nba/", "need": {"#wgb-bar .wgb-two a": 4, "#wgb-foot a": 2, "#day-seg button": 2, "#sort-seg button": 2, "#games-body .eb-card, #games-body .empty": 1, "#model-body table tbody tr": 10, "#openers-body > *": 1, "#ratings-body table tbody tr": 30, "#picks-body > *": 1, "#sharp-body > *": 1, "#kotc-body > *": 1, "#soft-body > *": 1}, "follow": {"link": "#games-body a[href*='game.html?id=']", "optional": true, "need": {"#wgb-bar .wgb-two a": 4, "#page section": 3, "#page table tbody tr": 10}}},
+  {"path": "docs/nba/players.html", "need": {"#wgb-bar .wgb-two a": 4, "#day-seg button": 2, "#tonight-body > *": 1, "#graded-body > *": 1, "#bt-body table tbody tr": 5}},
+  {"path": "docs/nba/archive.html", "need": {"#wgb-bar .wgb-two a": 4, "#season-body > *": 1, "#nights-body table tbody tr": 5, "#night-body > *": 1}},
+  {"path": "docs/nba/matchups.html", "need": {"#wgb-bar .wgb-two a": 4, "#app > *": 4}},
+  {"path": "docs/cbb/", "need": {"#wgb-bar .wgb-two a": 4, "#wgb-foot a": 2, "#day-seg button": 2, "#sort-seg button": 2, "#games-body .eb-card, #games-body .empty": 1, "#model-body table tbody tr": 10, "#openers-body > *": 1}, "follow": {"link": "#games-body a[href*='game.html?id=']", "optional": true, "need": {"#wgb-bar .wgb-two a": 4, "#page section": 3, "#page table tbody tr": 10}}},
+  {"path": "docs/cbb/players.html", "need": {"#wgb-bar .wgb-two a": 4, "#day-seg button": 2, "#tonight-body > *": 1, "#graded-body > *": 1, "#bt-body table tbody tr": 5}},
+  {"path": "docs/cbb/archive.html", "need": {"#wgb-bar .wgb-two a": 4, "#season-body > *": 1, "#nights-body table tbody tr": 5, "#night-body > *": 1}},
+  {"path": "docs/cbb/matchups.html", "need": {"#wgb-bar .wgb-two a": 4, "#app > *": 4}},
+  {"path": "docs/whats-live/", "allow_text": true, "need": {"article.item": 5, "#waiting tbody tr": 1}}
+ ]
+}
