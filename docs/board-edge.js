@@ -124,6 +124,7 @@
   }
 
   // The longer sections fold behind headers on screen; they stay in place, so print is unchanged.
+  let openFold = () => {};
   function folds(items) {
     if (!EDGE) return;
     const host = document.createElement("section");
@@ -142,6 +143,14 @@
       b.setAttribute("aria-expanded", open);
       if (s) { s.classList.toggle("eb-shut", !open); if (open) s.scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
+    // Second review F12 (Dec 29, 2026): open a fold without the smooth scroll, for a page that was opened at a
+    // section's address (/nba/#ratings from another page). board.js then moves to it (jump()).
+    openFold = (id) => {
+      const b = host.querySelector(`[aria-controls="${id}"]`), s = document.getElementById(id);
+      if (!b || !s) return;
+      b.setAttribute("aria-expanded", "true");
+      s.classList.remove("eb-shut");
+    };
     // a link to a folded section (the bar's section links) opens it
     document.addEventListener("click", (e) => {
       const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -150,5 +159,5 @@
     });
   }
 
-  window.BBEDGE = { on: EDGE, games, kotc, picks, folds };
+  window.BBEDGE = { on: EDGE, games, kotc, picks, folds, openFold: (id) => openFold(id) };
 })();
