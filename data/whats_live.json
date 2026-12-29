@@ -10,7 +10,8 @@
       "claude/nba-threes-attempts-opponent-test-results-2026-11-30.md",
       "claude/basketball-win-chance-scale-results-2026-12-03.md",
       "claude/t5-nba-impact-today-results-2026-12-14.md",
-      "claude/i21-cbb-market-ratings-results-2026-12-22.md"
+      "claude/i21-cbb-market-ratings-results-2026-12-22.md",
+      "claude/nba-arena-assists-lines-check-results-2026-12-29.md"
     ]
   },
   "applied": [
@@ -305,6 +306,51 @@
         "README.md: College: market-implied team ratings",
         "experiments/cbb_market_ratings_test.py",
         "claude/i21-cbb-market-ratings-results-2026-12-22.md"
+      ]
+    },
+    {
+      "id": "nba-arena-assists",
+      "status": "waiting",
+      "flip": {
+        "boards": [
+          "nba"
+        ],
+        "edits": [
+          {
+            "file": "nbamodel/arena.py",
+            "find": "ARENA_ASSISTS = False",
+            "to": "ARENA_ASSISTS = True"
+          }
+        ],
+        "note": "Turns it on. It adds one number per game (arena_assists) to the feed and moves no projection, price, pick or stake."
+      },
+      "league": "NBA",
+      "area": "Player props",
+      "since": "2026-12-29",
+      "title": "Arena assists number (how many assists visitors are credited at this arena)",
+      "basis": "Trade-off, 2 of 3 (Dec 29, 2026): on the 2025-26 holdout, visiting players' assists overs hit 1.6 ± 0.8 points more often than priced per assist of arena number and assists beat the line by 0.10 ± 0.04, but betting it returned −1.4% ± 2.1% at the better of DraftKings and FanDuel. Recorded as waiting by Ryan's decision, Dec 29, 2026 (claude/fix-decisions.md).",
+      "what": "One fixed number per arena for 2026-27 (data/arena_assists_2027.json), from the arena's 2024-25 and 2025-26 seasons. Switched on, each NBA game in the feed carries it. It changes no projection, chance, price, pick or stake, and nothing shows on a page.",
+      "settings": [
+        {
+          "label": "arena.ARENA_ASSISTS",
+          "file": "nbamodel/arena.py",
+          "regex": "^ARENA_ASSISTS = (True|False)"
+        }
+      ],
+      "off": "arena.ARENA_ASSISTS = False (as now); True turns it on.",
+      "unseen": "NBA assists prop lines for the 2026-27 season (rhyman7/prop-ladder data/history NBA_2027), not opened by arena before the April 2027 read. 2023-24 to 2025-26 were used to decide it.",
+      "rule": "Read once at the April 2027 context test, on visiting players' main-line assists props, standard errors clustered by arena: (1) the slope of over hit minus the books' no-vig chance on the arena number and (2) the slope of assists minus the line on it must both be above zero by at least 1 SE, on at least 100 props; fewer waits another season. The return measure is reported, not judged. A pass earns a tag on NBA assists props only (tracked, not staked), after Ryan sees a mockup; it never flags or stakes a bet. A miss on either measure removes the row.",
+      "code": [
+        "nbamodel/arena.py",
+        "nbamodel/pipeline.py",
+        "data/arena_assists_2027.json"
+      ],
+      "docs": [
+        "README.md: NBA arena scorekeepers, the lines step",
+        "experiments/nba_arena_scorekeepers_check.py",
+        "experiments/nba_arena_assists_lines_check.py",
+        "claude/nba-arena-assists-lines-check-results-2026-12-29.md",
+        "claude/plan-nba-prop-context-contrasts-april-2027.md"
       ]
     }
   ]

@@ -101,7 +101,7 @@ def extract(league: str, now: float | None = None) -> dict[str, float]:
         gid = str(g["id"])
         upcoming.add(gid)
         put("game", gid, "kickoff", tip)
-        for q in ("margin", "total", "projection", "projection_total", "win_prob", "mkt_spread", "mkt_total"):
+        for q in ("margin", "total", "projection", "projection_total", "win_prob", "mkt_spread", "mkt_total", "arena_assists"):
             put("game", gid, q, g.get(q))
 
     STATS = ("minutes", "points", "rebounds", "assists", "threes")

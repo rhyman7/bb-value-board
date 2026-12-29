@@ -128,7 +128,8 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 - **What:** each row with its `flip` applied (**off** for a live row, **on** for `"status": "waiting"`),
   plus `all_off`. Only games not yet tipped (a game's last row is its pre-tip number): the model's own
   margin and total, the board's (`projection`, `projection_total`), win chance, the market line (live
-  only), tip; each player's projected minutes, points, rebounds, assists and threes (NBA and college);
+  only), tip, and the arena assists number (`arena_assists`, only in the column of the waiting row
+  `nba-arena-assists`, Dec 29, 2026: it is a tag waiting on its April 2027 read, not a model number); each player's projected minutes, points, rebounds, assists and threes (NBA and college);
   NBA the model's chance over at each player's main line (`nbamodel/propprob.py`), at the published
   board's lines (the shadow has no Odds API key) and the rebuilt projections. Tonight's prop picks
   need live prices and are not rebuilt; their blend can be redone from the model chance. College
