@@ -157,7 +157,10 @@ def main(argv=None):
         hv = v[v["season"].between(*HOLDOUT)]
         tot = hv.groupby("arena").agg(n=("res", "size"), res=("res", "mean"), fgm=("fgm", "mean")).sort_values("res")
         fgm = float(hv["fgm"].mean())
-        hm = add_resid(x[x["side"] == "home"], "ast_rate")
+        # reported only: the home team's rate at home minus its own road rate that season
+        road = x[x["side"] == "away"].groupby(["season", "team"])["ast_rate"].mean().rename("road").reset_index()
+        hm = x[x["side"] == "home"].merge(road, on=["season", "team"], how="inner")
+        hm["res"] = hm["ast_rate"] - hm["road"]
         vb = add_resid(x[x["side"] == "away"], "blk_rate")
         # lasting spread: sd of the predictable part = slope * sd of the prior effect, about corr * sd_now
         rep = {"stage": "holdout", "seasons": HOLDOUT, "accounting": acct, "chosen": tun["chosen"], "holdout": h, "chosen_holdout": ch,
