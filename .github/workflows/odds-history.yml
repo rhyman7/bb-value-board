@@ -8,6 +8,9 @@ on:
       max_credits:
         description: "Stop before using more than this many credits"
         default: "13000"
+      keys:
+        description: "Only these seasons from data/odds/plan.json, comma separated (blank = all). F32, Apr 12, 2027: nba_2027"
+        default: ""
 
 permissions:
   contents: write
@@ -29,6 +32,7 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           MAX_CREDITS: ${{ inputs.max_credits || '13000' }}
+          KEYS: ${{ inputs.keys }}
       - name: Commit
         if: always()
         run: |
@@ -37,4 +41,9 @@ jobs:
           git add data/odds; git add docs/lines/api_usage 2>/dev/null || true
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "Past spreads and totals from the Odds API"
-          git push
+          # board updates push to main all day (F32, Dec 30, 2026); only this Action writes data/odds
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 15
+          done
+          echo "::error::not pushed after 5 tries"; exit 1
