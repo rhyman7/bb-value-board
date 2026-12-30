@@ -1939,6 +1939,68 @@
        "rebounds": 6.0,
        "assists": 4.2,
        "threes": 1.4
+      },
+      "props": {
+       "assists": {
+        "line": 4.5,
+        "over": -135,
+        "under": 100,
+        "books": 8,
+        "best_over": -118,
+        "best_over_book": "draftkings",
+        "best_under": 105,
+        "best_under_book": "fanatics",
+        "mine_over": -118,
+        "mine_over_book": "draftkings",
+        "mine_under": 104,
+        "mine_under_book": "fanduel"
+       },
+       "points": {
+        "line": 22.5,
+        "over": -114,
+        "under": -113,
+        "books": 8,
+        "best_over": -105,
+        "best_over_book": "betmgm",
+        "best_under": -107,
+        "best_under_book": "williamhill_us",
+        "mine_over": -115,
+        "mine_over_book": "draftkings",
+        "mine_under": -111,
+        "mine_under_book": "draftkings"
+       },
+       "rebounds": {
+        "line": 5.5,
+        "over": -140,
+        "under": 107,
+        "books": 8,
+        "best_over": -135,
+        "best_over_book": "fanatics",
+        "best_under": 118,
+        "best_under_book": "kalshi",
+        "mine_over": -140,
+        "mine_over_book": "fanduel",
+        "mine_under": 118,
+        "mine_under_book": "kalshi",
+        "kalshi_over": -143,
+        "kalshi_under": 118
+       },
+       "threes": {
+        "line": 1.5,
+        "over": -114,
+        "under": -115,
+        "books": 8,
+        "best_over": -103,
+        "best_over_book": "kalshi",
+        "best_under": -106,
+        "best_under_book": "fanduel",
+        "mine_over": -103,
+        "mine_over_book": "kalshi",
+        "mine_under": -106,
+        "mine_under_book": "fanduel",
+        "kalshi_over": -103,
+        "kalshi_under": -116
+       }
       }
      },
      {
@@ -1957,6 +2019,64 @@
        "rebounds": 3.8,
        "assists": 7.1,
        "threes": 2.5
+      },
+      "props": {
+       "assists": {
+        "line": 7.5,
+        "over": 113,
+        "under": -149,
+        "books": 8,
+        "best_over": 120,
+        "best_over_book": "fanduel",
+        "best_under": -132,
+        "best_under_book": "betrivers",
+        "mine_over": 120,
+        "mine_over_book": "fanduel",
+        "mine_under": -149,
+        "mine_under_book": "draftkings"
+       },
+       "points": {
+        "line": 19.5,
+        "over": -113,
+        "under": -116,
+        "books": 8,
+        "best_over": -108,
+        "best_over_book": "draftkings",
+        "best_under": -108,
+        "best_under_book": "fanduel",
+        "mine_over": -108,
+        "mine_over_book": "draftkings",
+        "mine_under": -108,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 3.5,
+        "over": -125,
+        "under": -104,
+        "books": 8,
+        "best_over": -117,
+        "best_over_book": "betrivers",
+        "best_under": 102,
+        "best_under_book": "draftkings",
+        "mine_over": -122,
+        "mine_over_book": "fanduel",
+        "mine_under": 102,
+        "mine_under_book": "draftkings"
+       },
+       "threes": {
+        "line": 2.5,
+        "over": -108,
+        "under": -121,
+        "books": 8,
+        "best_over": 102,
+        "best_over_book": "draftkings",
+        "best_under": -111,
+        "best_under_book": "betmgm",
+        "mine_over": 102,
+        "mine_over_book": "draftkings",
+        "mine_under": -115,
+        "mine_under_book": "fanduel"
+       }
       }
      },
      {
@@ -1975,6 +2095,54 @@
        "rebounds": 3.6,
        "assists": 2.0,
        "threes": 2.1
+      },
+      "props": {
+       "points": {
+        "line": 10.5,
+        "over": -125,
+        "under": -105,
+        "books": 8,
+        "best_over": -121,
+        "best_over_book": "draftkings",
+        "best_under": 100,
+        "best_under_book": "fanduel",
+        "mine_over": -121,
+        "mine_over_book": "draftkings",
+        "mine_under": 100,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 3.5,
+        "over": -115,
+        "under": -114,
+        "books": 8,
+        "best_over": -107,
+        "best_over_book": "kalshi",
+        "best_under": -110,
+        "best_under_book": "williamhill_us",
+        "mine_over": -107,
+        "mine_over_book": "kalshi",
+        "mine_under": -112,
+        "mine_under_book": "draftkings",
+        "kalshi_over": -107,
+        "kalshi_under": -112
+       },
+       "threes": {
+        "line": 1.5,
+        "over": -160,
+        "under": 121,
+        "books": 8,
+        "best_over": -155,
+        "best_over_book": "fanatics",
+        "best_under": 130,
+        "best_under_book": "betmgm",
+        "mine_over": -155,
+        "mine_over_book": "kalshi",
+        "mine_under": 129,
+        "mine_under_book": "kalshi",
+        "kalshi_over": -155,
+        "kalshi_under": 129
+       }
       }
      },
      {
@@ -1993,6 +2161,68 @@
        "rebounds": 6.0,
        "assists": 2.1,
        "threes": 0.5
+      },
+      "props": {
+       "assists": {
+        "line": 2.5,
+        "over": -164,
+        "under": 125,
+        "books": 6,
+        "best_over": -156,
+        "best_over_book": "fanduel",
+        "best_under": 128,
+        "best_under_book": "draftkings",
+        "mine_over": -156,
+        "mine_over_book": "fanduel",
+        "mine_under": 128,
+        "mine_under_book": "draftkings"
+       },
+       "points": {
+        "line": 15.5,
+        "over": -109,
+        "under": -122,
+        "books": 8,
+        "best_over": -105,
+        "best_over_book": "betmgm",
+        "best_under": -113,
+        "best_under_book": "fanduel",
+        "mine_over": -110,
+        "mine_over_book": "draftkings",
+        "mine_under": -113,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 7.5,
+        "over": 104,
+        "under": -135,
+        "books": 8,
+        "best_over": 110,
+        "best_over_book": "betmgm",
+        "best_under": -121,
+        "best_under_book": "betrivers",
+        "mine_over": 108,
+        "mine_over_book": "fanduel",
+        "mine_under": -126,
+        "mine_under_book": "kalshi",
+        "kalshi_over": 101,
+        "kalshi_under": -126
+       },
+       "threes": {
+        "line": 0.5,
+        "over": 115,
+        "under": -150,
+        "books": 5,
+        "best_over": 118,
+        "best_over_book": "kalshi",
+        "best_under": -143,
+        "best_under_book": "kalshi",
+        "mine_over": 118,
+        "mine_over_book": "kalshi",
+        "mine_under": -143,
+        "mine_under_book": "kalshi",
+        "kalshi_over": 118,
+        "kalshi_under": -143
+       }
       }
      },
      {
@@ -2011,6 +2241,36 @@
        "rebounds": 7.4,
        "assists": 1.7,
        "threes": 0.0
+      },
+      "props": {
+       "points": {
+        "line": 12.5,
+        "over": -111,
+        "under": -116,
+        "books": 8,
+        "best_over": -106,
+        "best_over_book": "betrivers",
+        "best_under": -113,
+        "best_under_book": "fanduel",
+        "mine_over": -110,
+        "mine_over_book": "draftkings",
+        "mine_under": -113,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 8.5,
+        "over": 108,
+        "under": -143,
+        "books": 8,
+        "best_over": 110,
+        "best_over_book": "betmgm",
+        "best_under": -136,
+        "best_under_book": "betrivers",
+        "mine_over": 108,
+        "mine_over_book": "fanduel",
+        "mine_under": -138,
+        "mine_under_book": "fanduel"
+       }
       }
      },
      {
@@ -2029,6 +2289,52 @@
        "rebounds": 1.9,
        "assists": 5.8,
        "threes": 0.8
+      },
+      "props": {
+       "assists": {
+        "line": 6.5,
+        "over": 109,
+        "under": -144,
+        "books": 4,
+        "best_over": 109,
+        "best_over_book": "draftkings",
+        "best_under": -120,
+        "best_under_book": "fanatics",
+        "mine_over": 109,
+        "mine_over_book": "draftkings",
+        "mine_under": -144,
+        "mine_under_book": "draftkings"
+       },
+       "points": {
+        "line": 8.5,
+        "over": -107,
+        "under": -122,
+        "books": 5,
+        "best_over": -105,
+        "best_over_book": "fanatics",
+        "best_under": -118,
+        "best_under_book": "draftkings",
+        "mine_over": -108,
+        "mine_over_book": "draftkings",
+        "mine_under": -118,
+        "mine_under_book": "draftkings"
+       },
+       "threes": {
+        "line": 0.5,
+        "over": -170,
+        "under": 125,
+        "books": 1,
+        "best_over": -161,
+        "best_over_book": "kalshi",
+        "best_under": 134,
+        "best_under_book": "kalshi",
+        "kalshi_over": -161,
+        "mine_over": -161,
+        "mine_over_book": "kalshi",
+        "kalshi_under": 134,
+        "mine_under": 134,
+        "mine_under_book": "kalshi"
+       }
       }
      },
      {
@@ -2047,6 +2353,52 @@
        "rebounds": 4.3,
        "assists": 0.7,
        "threes": 0.8
+      },
+      "props": {
+       "points": {
+        "line": 7.5,
+        "over": -115,
+        "under": -113,
+        "books": 5,
+        "best_over": -114,
+        "best_over_book": "draftkings",
+        "best_under": -112,
+        "best_under_book": "draftkings",
+        "mine_over": -114,
+        "mine_over_book": "draftkings",
+        "mine_under": -112,
+        "mine_under_book": "draftkings"
+       },
+       "rebounds": {
+        "line": 4.5,
+        "over": -114,
+        "under": -114,
+        "books": 3,
+        "best_over": -114,
+        "best_over_book": "draftkings",
+        "best_under": -115,
+        "best_under_book": "draftkings",
+        "mine_over": -114,
+        "mine_over_book": "draftkings",
+        "mine_under": -115,
+        "mine_under_book": "draftkings"
+       },
+       "threes": {
+        "line": 0.5,
+        "over": -165,
+        "under": 120,
+        "books": 1,
+        "best_over": -143,
+        "best_over_book": "kalshi",
+        "best_under": 120,
+        "best_under_book": "fanatics",
+        "kalshi_over": -143,
+        "mine_over": -143,
+        "mine_over_book": "kalshi",
+        "kalshi_under": 118,
+        "mine_under": 118,
+        "mine_under_book": "kalshi"
+       }
       }
      },
      {
@@ -2065,6 +2417,38 @@
        "rebounds": 3.1,
        "assists": 0.5,
        "threes": 2.1
+      },
+      "props": {
+       "points": {
+        "line": 8.5,
+        "over": -127,
+        "under": 100,
+        "books": 4,
+        "best_over": -125,
+        "best_over_book": "fanatics",
+        "best_under": 100,
+        "best_under_book": "draftkings",
+        "mine_over": -127,
+        "mine_over_book": "draftkings",
+        "mine_under": 100,
+        "mine_under_book": "draftkings"
+       },
+       "threes": {
+        "line": 1.5,
+        "over": -165,
+        "under": 120,
+        "books": 1,
+        "best_over": -136,
+        "best_over_book": "kalshi",
+        "best_under": 120,
+        "best_under_book": "fanatics",
+        "kalshi_over": -136,
+        "mine_over": -136,
+        "mine_over_book": "kalshi",
+        "kalshi_under": 114,
+        "mine_under": 114,
+        "mine_under_book": "kalshi"
+       }
       }
      },
      {
@@ -2157,6 +2541,68 @@
        "rebounds": 2.8,
        "assists": 9.1,
        "threes": 2.4
+      },
+      "props": {
+       "assists": {
+        "line": 8.5,
+        "over": -114,
+        "under": -115,
+        "books": 9,
+        "best_over": 102,
+        "best_over_book": "fanduel",
+        "best_under": -105,
+        "best_under_book": "betmgm",
+        "mine_over": 102,
+        "mine_over_book": "fanduel",
+        "mine_under": -109,
+        "mine_under_book": "draftkings"
+       },
+       "points": {
+        "line": 19.5,
+        "over": -110,
+        "under": -118,
+        "books": 9,
+        "best_over": -103,
+        "best_over_book": "kalshi",
+        "best_under": -113,
+        "best_under_book": "fanduel",
+        "mine_over": -103,
+        "mine_over_book": "kalshi",
+        "mine_under": -113,
+        "mine_under_book": "fanduel",
+        "kalshi_over": -103,
+        "kalshi_under": -116
+       },
+       "rebounds": {
+        "line": 2.5,
+        "over": -147,
+        "under": 113,
+        "books": 6,
+        "best_over": -130,
+        "best_over_book": "fanduel",
+        "best_under": 120,
+        "best_under_book": "betmgm",
+        "mine_over": -130,
+        "mine_over_book": "fanduel",
+        "mine_under": 111,
+        "mine_under_book": "draftkings"
+       },
+       "threes": {
+        "line": 2.5,
+        "over": 134,
+        "under": -178,
+        "books": 9,
+        "best_over": 140,
+        "best_over_book": "draftkings",
+        "best_under": -155,
+        "best_under_book": "betmgm",
+        "mine_over": 140,
+        "mine_over_book": "draftkings",
+        "mine_under": -161,
+        "mine_under_book": "kalshi",
+        "kalshi_over": 134,
+        "kalshi_under": -161
+       }
       }
      },
      {
@@ -2175,6 +2621,70 @@
        "rebounds": 7.0,
        "assists": 3.2,
        "threes": 1.0
+      },
+      "props": {
+       "assists": {
+        "line": 3.5,
+        "over": -105,
+        "under": -123,
+        "books": 8,
+        "best_over": 109,
+        "best_over_book": "kalshi",
+        "best_under": -118,
+        "best_under_book": "betmgm",
+        "mine_over": 109,
+        "mine_over_book": "kalshi",
+        "mine_under": -119,
+        "mine_under_book": "draftkings",
+        "kalshi_over": 109,
+        "kalshi_under": -131
+       },
+       "points": {
+        "line": 19.5,
+        "over": -123,
+        "under": -107,
+        "books": 9,
+        "best_over": -115,
+        "best_over_book": "betmgm",
+        "best_under": -102,
+        "best_under_book": "draftkings",
+        "mine_over": -116,
+        "mine_over_book": "kalshi",
+        "mine_under": -102,
+        "mine_under_book": "draftkings",
+        "kalshi_over": -116,
+        "kalshi_under": -103
+       },
+       "rebounds": {
+        "line": 6.5,
+        "over": -129,
+        "under": -101,
+        "books": 9,
+        "best_over": -125,
+        "best_over_book": "betmgm",
+        "best_under": 105,
+        "best_under_book": "circasports",
+        "mine_over": -130,
+        "mine_over_book": "fanduel",
+        "mine_under": 102,
+        "mine_under_book": "fanduel"
+       },
+       "threes": {
+        "line": 1.5,
+        "over": 136,
+        "under": -185,
+        "books": 9,
+        "best_over": 152,
+        "best_over_book": "kalshi",
+        "best_under": -166,
+        "best_under_book": "draftkings",
+        "mine_over": 152,
+        "mine_over_book": "kalshi",
+        "mine_under": -166,
+        "mine_under_book": "draftkings",
+        "kalshi_over": 152,
+        "kalshi_under": -182
+       }
       }
      },
      {
@@ -2211,6 +2721,72 @@
        "rebounds": 6.1,
        "assists": 1.6,
        "threes": 1.4
+      },
+      "props": {
+       "points": {
+        "line": 14.5,
+        "over": -102,
+        "under": -127,
+        "books": 9,
+        "best_over": 114,
+        "best_over_book": "kalshi",
+        "best_under": -124,
+        "best_under_book": "draftkings",
+        "mine_over": 114,
+        "mine_over_book": "kalshi",
+        "mine_under": -124,
+        "mine_under_book": "draftkings",
+        "kalshi_over": 114,
+        "kalshi_under": -136
+       },
+       "rebounds": {
+        "line": 7.5,
+        "over": -109,
+        "under": -120,
+        "books": 8,
+        "best_over": 101,
+        "best_over_book": "kalshi",
+        "best_under": -113,
+        "best_under_book": "fanduel",
+        "mine_over": 101,
+        "mine_over_book": "kalshi",
+        "mine_under": -113,
+        "mine_under_book": "fanduel",
+        "kalshi_over": 101,
+        "kalshi_under": -121
+       },
+       "threes": {
+        "line": 1.5,
+        "over": -102,
+        "under": -128,
+        "books": 8,
+        "best_over": 105,
+        "best_over_book": "kalshi",
+        "best_under": -125,
+        "best_under_book": "draftkings",
+        "mine_over": 105,
+        "mine_over_book": "kalshi",
+        "mine_under": -125,
+        "mine_under_book": "draftkings",
+        "kalshi_over": 105,
+        "kalshi_under": -126
+       },
+       "assists": {
+        "line": 1.5,
+        "over": -108,
+        "under": -125,
+        "books": 1,
+        "best_over": -107,
+        "best_over_book": "kalshi",
+        "best_under": -112,
+        "best_under_book": "kalshi",
+        "kalshi_over": -107,
+        "mine_over": -107,
+        "mine_over_book": "kalshi",
+        "kalshi_under": -112,
+        "mine_under": -112,
+        "mine_under_book": "kalshi"
+       }
       }
      },
      {
@@ -2247,6 +2823,52 @@
        "rebounds": 3.5,
        "assists": 0.9,
        "threes": 0.7
+      },
+      "props": {
+       "points": {
+        "line": 8.5,
+        "over": -117,
+        "under": -110,
+        "books": 7,
+        "best_over": -114,
+        "best_over_book": "betrivers",
+        "best_under": -104,
+        "best_under_book": "williamhill_us",
+        "mine_over": -115,
+        "mine_over_book": "fanduel",
+        "mine_under": -111,
+        "mine_under_book": "fanduel"
+       },
+       "rebounds": {
+        "line": 4.5,
+        "over": 114,
+        "under": -150,
+        "books": 7,
+        "best_over": 120,
+        "best_over_book": "fanatics",
+        "best_under": -149,
+        "best_under_book": "draftkings",
+        "mine_over": 113,
+        "mine_over_book": "draftkings",
+        "mine_under": -149,
+        "mine_under_book": "draftkings"
+       },
+       "threes": {
+        "line": 0.5,
+        "over": -211,
+        "under": 152,
+        "books": 2,
+        "best_over": -191,
+        "best_over_book": "kalshi",
+        "best_under": 165,
+        "best_under_book": "betrivers",
+        "kalshi_over": -191,
+        "mine_over": -191,
+        "mine_over_book": "kalshi",
+        "kalshi_under": 159,
+        "mine_under": 159,
+        "mine_under_book": "kalshi"
+       }
       }
      },
      {
@@ -2265,6 +2887,52 @@
        "rebounds": 1.8,
        "assists": 0.9,
        "threes": 1.5
+      },
+      "props": {
+       "points": {
+        "line": 12.5,
+        "over": -100,
+        "under": -127,
+        "books": 7,
+        "best_over": 100,
+        "best_over_book": "fanduel",
+        "best_under": -125,
+        "best_under_book": "williamhill_us",
+        "mine_over": 100,
+        "mine_over_book": "fanduel",
+        "mine_under": -127,
+        "mine_under_book": "draftkings"
+       },
+       "rebounds": {
+        "line": 2.5,
+        "over": 128,
+        "under": -167,
+        "books": 5,
+        "best_over": 132,
+        "best_over_book": "fanduel",
+        "best_under": -164,
+        "best_under_book": "draftkings",
+        "mine_over": 132,
+        "mine_over_book": "fanduel",
+        "mine_under": -164,
+        "mine_under_book": "draftkings"
+       },
+       "threes": {
+        "line": 1.5,
+        "over": -165,
+        "under": 126,
+        "books": 5,
+        "best_over": -155,
+        "best_over_book": "kalshi",
+        "best_under": 132,
+        "best_under_book": "williamhill_us",
+        "mine_over": -155,
+        "mine_over_book": "kalshi",
+        "mine_under": 130,
+        "mine_under_book": "fanduel",
+        "kalshi_over": -155,
+        "kalshi_under": 129
+       }
       }
      },
      {
@@ -2337,6 +3005,18 @@
        "rebounds": 1.8,
        "assists": 1.0,
        "threes": 0.6
+      },
+      "props": {
+       "points": {
+        "line": 5.5,
+        "over": -105,
+        "under": -125,
+        "books": 1,
+        "best_over": -105,
+        "best_over_book": "fanatics",
+        "best_under": -125,
+        "best_under_book": "fanatics"
+       }
       }
      }
     ]
