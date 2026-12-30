@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "generated": "2026-12-30T21:04:10+00:00",
+ "generated": "2026-12-30T22:00:11+00:00",
  "first_tip": "2026-12-30T19:00:00-05:00",
  "games": [
   {
@@ -82,7 +82,10 @@
    "home": "GS",
    "tip": "2026-12-30T22:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Kevin Durant",
+     "Fred VanVleet"
+    ],
     "home": [
      "Draymond Green",
      "De'Anthony Melton",
@@ -91,9 +94,27 @@
    }
   }
  ],
- "median_winning_pra": 55.0,
- "tie_rate": 0.073,
+ "median_winning_pra": 56.0,
+ "tie_rate": 0.069,
  "players": [
+  {
+   "game_id": "401910225",
+   "athlete_id": 4871144,
+   "name": "Alperen Sengun",
+   "team": "HOU",
+   "opp": "GS",
+   "tip": "2026-12-30T22:00:00-05:00",
+   "proj": 44.2,
+   "pts": 25.9,
+   "reb": 9.9,
+   "ast": 8.4,
+   "avg": 39.6,
+   "out_team": [
+    "Kevin Durant",
+    "Fred VanVleet"
+   ],
+   "chance": 0.2409
+  },
   {
    "game_id": "401910222",
    "athlete_id": 4065648,
@@ -107,22 +128,7 @@
    "ast": 6.8,
    "avg": 41.3,
    "out_team": [],
-   "chance": 0.1831
-  },
-  {
-   "game_id": "401910225",
-   "athlete_id": 4871144,
-   "name": "Alperen Sengun",
-   "team": "HOU",
-   "opp": "GS",
-   "tip": "2026-12-30T22:00:00-05:00",
-   "proj": 39.2,
-   "pts": 22.9,
-   "reb": 8.8,
-   "ast": 7.5,
-   "avg": 39.6,
-   "out_team": [],
-   "chance": 0.1379
+   "chance": 0.1641
   },
   {
    "game_id": "401910224",
@@ -140,7 +146,7 @@
     "Mohamed Diawara",
     "Miles McBride"
    ],
-   "chance": 0.1204
+   "chance": 0.1097
   },
   {
    "game_id": "401910224",
@@ -158,7 +164,7 @@
     "Mohamed Diawara",
     "Miles McBride"
    ],
-   "chance": 0.085
+   "chance": 0.0747
   },
   {
    "game_id": "401910223",
@@ -175,7 +181,7 @@
    "out_team": [
     "Dillon Brooks"
    ],
-   "chance": 0.074
+   "chance": 0.0661
   },
   {
    "game_id": "401910221",
@@ -194,7 +200,7 @@
     "Kyshawn George",
     "Will Riley"
    ],
-   "chance": 0.0446
+   "chance": 0.0412
   },
   {
    "game_id": "401910223",
@@ -212,7 +218,7 @@
     "LeBron James",
     "Joel Embiid"
    ],
-   "chance": 0.0416
+   "chance": 0.036
   },
   {
    "game_id": "401910224",
@@ -230,7 +236,7 @@
     "Darryn Peterson",
     "Jusuf Nurkic"
    ],
-   "chance": 0.0315
+   "chance": 0.0282
   },
   {
    "game_id": "401910220",
@@ -247,7 +253,7 @@
    "out_team": [
     "Saddiq Bey"
    ],
-   "chance": 0.0309
+   "chance": 0.0277
   },
   {
    "game_id": "401910221",
@@ -264,7 +270,7 @@
    "out_team": [
     "Scottie Barnes"
    ],
-   "chance": 0.029
+   "chance": 0.0254
   }
  ],
  "record": {
