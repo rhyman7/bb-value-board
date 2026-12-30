@@ -1,7 +1,30 @@
 {
  "generated": "2026-12-29",
- "read_at": "2026-12-30T02:07:00+00:00",
- "tonight": [],
+ "read_at": "2026-12-30T02:37:01+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-30T02:37:01+00:00",
+   "game_id": "401910219",
+   "home": "Los Angeles Lakers",
+   "away": "Houston Rockets",
+   "minutes_to_tip": 52,
+   "side": "away",
+   "team": "Houston Rockets",
+   "spread": 1.5,
+   "price": -115,
+   "book": "ESPN BET",
+   "pin_spread": 2.0,
+   "pin_home_price": 100,
+   "pin_away_price": -112,
+   "fair": 0.623,
+   "ev": 0.166,
+   "mine": false,
+   "my_book": "DraftKings",
+   "my_spread": -1.5,
+   "my_price": 100,
+   "my_ev": 0.059
+  }
+ ],
  "record": {
   "bets": 30,
   "w": 14,
