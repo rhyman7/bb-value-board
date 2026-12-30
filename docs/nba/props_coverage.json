@@ -1,111 +1,12 @@
 {
- "written": "2026-12-30T15:07:02Z",
+ "written": "2026-12-30T15:07:59Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
- "board_built": "2026-12-29T22:10:08Z",
- "newest_price": "2026-12-29T22:10:08Z",
+ "board_built": "2026-12-30T15:03:42Z",
+ "newest_price": "2026-12-29T20:37:01Z",
  "close": "kept",
  "games": [
-  {
-   "id": "401910213",
-   "date": "2026-12-29",
-   "label": "LAC at IND",
-   "tip": "2026-12-30T00:00:00Z",
-   "players_with_lines": 12,
-   "pretip_read": "2026-12-29T20:37:01Z",
-   "picks": 19,
-   "picks_closed": 19,
-   "close_read": "2026-12-29T23:37:01Z"
-  },
-  {
-   "id": "401910211",
-   "date": "2026-12-29",
-   "label": "CHI at ATL",
-   "tip": "2026-12-30T00:00:00Z",
-   "players_with_lines": 14,
-   "pretip_read": "2026-12-29T20:37:01Z",
-   "picks": 13,
-   "picks_closed": 13,
-   "close_read": "2026-12-29T23:37:01Z"
-  },
-  {
-   "id": "401910212",
-   "date": "2026-12-29",
-   "label": "ORL at CHA",
-   "tip": "2026-12-30T00:00:00Z",
-   "players_with_lines": 13,
-   "pretip_read": "2026-12-29T20:37:01Z",
-   "picks": 8,
-   "picks_closed": 8,
-   "close_read": "2026-12-29T23:37:01Z"
-  },
-  {
-   "id": "401910216",
-   "date": "2026-12-29",
-   "label": "MIL at OKC",
-   "tip": "2026-12-30T01:00:00Z",
-   "players_with_lines": 14,
-   "pretip_read": null,
-   "picks": 9,
-   "picks_closed": 9,
-   "close_read": "2026-12-30T00:33:43Z"
-  },
-  {
-   "id": "401910215",
-   "date": "2026-12-29",
-   "label": "SA at MEM",
-   "tip": "2026-12-30T01:00:00Z",
-   "players_with_lines": 13,
-   "pretip_read": null,
-   "picks": 7,
-   "picks_closed": 7,
-   "close_read": "2026-12-30T00:33:43Z"
-  },
-  {
-   "id": "401910214",
-   "date": "2026-12-29",
-   "label": "MIA at DAL",
-   "tip": "2026-12-30T01:00:00Z",
-   "players_with_lines": 14,
-   "pretip_read": null,
-   "picks": 6,
-   "picks_closed": 6,
-   "close_read": "2026-12-30T00:33:43Z"
-  },
-  {
-   "id": "401910218",
-   "date": "2026-12-29",
-   "label": "PHI at SAC",
-   "tip": "2026-12-30T03:00:00Z",
-   "players_with_lines": 13,
-   "pretip_read": null,
-   "picks": 3,
-   "picks_closed": 3,
-   "close_read": "2026-12-30T02:37:01Z"
-  },
-  {
-   "id": "401910217",
-   "date": "2026-12-29",
-   "label": "BKN at POR",
-   "tip": "2026-12-30T03:00:00Z",
-   "players_with_lines": 12,
-   "pretip_read": null,
-   "picks": 7,
-   "picks_closed": 7,
-   "close_read": "2026-12-30T02:37:01Z"
-  },
-  {
-   "id": "401910219",
-   "date": "2026-12-29",
-   "label": "HOU at LAL",
-   "tip": "2026-12-30T03:30:00Z",
-   "players_with_lines": 12,
-   "pretip_read": null,
-   "picks": 5,
-   "picks_closed": 5,
-   "close_read": "2026-12-30T03:07:02Z"
-  },
   {
    "id": "401910220",
    "date": "2026-12-30",
@@ -265,6 +166,72 @@
    "date": "2026-12-31",
    "label": "NY at PHX",
    "tip": "2027-01-01T02:00:00Z",
+   "players_with_lines": 0,
+   "pretip_read": null,
+   "picks": 0,
+   "picks_closed": 0,
+   "close_read": null
+  },
+  {
+   "id": "401910235",
+   "date": "2027-01-01",
+   "label": "SA at WSH",
+   "tip": "2027-01-01T22:00:00Z",
+   "players_with_lines": 0,
+   "pretip_read": null,
+   "picks": 0,
+   "picks_closed": 0,
+   "close_read": null
+  },
+  {
+   "id": "401910237",
+   "date": "2027-01-01",
+   "label": "LAC at TOR",
+   "tip": "2027-01-02T00:30:00Z",
+   "players_with_lines": 0,
+   "pretip_read": null,
+   "picks": 0,
+   "picks_closed": 0,
+   "close_read": null
+  },
+  {
+   "id": "401910236",
+   "date": "2027-01-01",
+   "label": "ORL at DET",
+   "tip": "2027-01-02T00:30:00Z",
+   "players_with_lines": 0,
+   "pretip_read": null,
+   "picks": 0,
+   "picks_closed": 0,
+   "close_read": null
+  },
+  {
+   "id": "401910238",
+   "date": "2027-01-01",
+   "label": "PHI at MIL",
+   "tip": "2027-01-02T01:00:00Z",
+   "players_with_lines": 0,
+   "pretip_read": null,
+   "picks": 0,
+   "picks_closed": 0,
+   "close_read": null
+  },
+  {
+   "id": "401910239",
+   "date": "2027-01-01",
+   "label": "DAL at HOU",
+   "tip": "2027-01-02T01:30:00Z",
+   "players_with_lines": 0,
+   "pretip_read": null,
+   "picks": 0,
+   "picks_closed": 0,
+   "close_read": null
+  },
+  {
+   "id": "401910240",
+   "date": "2027-01-01",
+   "label": "BOS at UTAH",
+   "tip": "2027-01-02T02:30:00Z",
    "players_with_lines": 0,
    "pretip_read": null,
    "picks": 0,
