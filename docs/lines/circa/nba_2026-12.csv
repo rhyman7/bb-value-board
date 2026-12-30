@@ -19128,3 +19128,42 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-30 20:07,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,pinnacle,spreads,away,-8.5,-102,2026-12-30T20:06:50Z
 2026-12-30 20:07,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,pinnacle,totals,over,222.5,102,2026-12-30T20:06:50Z
 2026-12-30 20:07,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,pinnacle,totals,under,222.5,-115,2026-12-30T20:06:50Z
+2026-12-30 20:37,nba,9a72878e17a23550f37b45ef493181a6,2026-12-31T00:10:00Z,Detroit Pistons,New Orleans Pelicans,pinnacle,h2h,home,,-390,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9a72878e17a23550f37b45ef493181a6,2026-12-31T00:10:00Z,Detroit Pistons,New Orleans Pelicans,pinnacle,h2h,away,,314,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9a72878e17a23550f37b45ef493181a6,2026-12-31T00:10:00Z,Detroit Pistons,New Orleans Pelicans,pinnacle,spreads,home,-9.5,-108,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9a72878e17a23550f37b45ef493181a6,2026-12-31T00:10:00Z,Detroit Pistons,New Orleans Pelicans,pinnacle,spreads,away,9.5,-104,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9a72878e17a23550f37b45ef493181a6,2026-12-31T00:10:00Z,Detroit Pistons,New Orleans Pelicans,pinnacle,totals,over,217.5,-111,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9a72878e17a23550f37b45ef493181a6,2026-12-31T00:10:00Z,Detroit Pistons,New Orleans Pelicans,pinnacle,totals,under,217.5,-103,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,4e10de9a396f152d6bb6b718c7a30d2f,2026-12-31T00:40:00Z,Toronto Raptors,Washington Wizards,pinnacle,h2h,home,,-295,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,4e10de9a396f152d6bb6b718c7a30d2f,2026-12-31T00:40:00Z,Toronto Raptors,Washington Wizards,pinnacle,h2h,away,,254,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,4e10de9a396f152d6bb6b718c7a30d2f,2026-12-31T00:40:00Z,Toronto Raptors,Washington Wizards,pinnacle,spreads,home,-8.0,-108,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,4e10de9a396f152d6bb6b718c7a30d2f,2026-12-31T00:40:00Z,Toronto Raptors,Washington Wizards,pinnacle,spreads,away,8.0,-102,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,79a6bc9f88e9fe5c3bd2da5b741ff0b6,2026-12-31T01:10:00Z,Chicago Bulls,Boston Celtics,circasports,h2h,away,,-630,2026-12-30T20:36:27Z
+2026-12-30 20:37,nba,79a6bc9f88e9fe5c3bd2da5b741ff0b6,2026-12-31T01:10:00Z,Chicago Bulls,Boston Celtics,circasports,h2h,home,,475,2026-12-30T20:36:27Z
+2026-12-30 20:37,nba,79a6bc9f88e9fe5c3bd2da5b741ff0b6,2026-12-31T01:10:00Z,Chicago Bulls,Boston Celtics,circasports,spreads,away,-13.0,-110,2026-12-30T20:36:27Z
+2026-12-30 20:37,nba,79a6bc9f88e9fe5c3bd2da5b741ff0b6,2026-12-31T01:10:00Z,Chicago Bulls,Boston Celtics,circasports,spreads,home,13.0,-110,2026-12-30T20:36:27Z
+2026-12-30 20:37,nba,79a6bc9f88e9fe5c3bd2da5b741ff0b6,2026-12-31T01:10:00Z,Chicago Bulls,Boston Celtics,pinnacle,h2h,away,,-576,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,79a6bc9f88e9fe5c3bd2da5b741ff0b6,2026-12-31T01:10:00Z,Chicago Bulls,Boston Celtics,pinnacle,h2h,home,,478,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,79a6bc9f88e9fe5c3bd2da5b741ff0b6,2026-12-31T01:10:00Z,Chicago Bulls,Boston Celtics,pinnacle,spreads,away,-13.0,-102,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,79a6bc9f88e9fe5c3bd2da5b741ff0b6,2026-12-31T01:10:00Z,Chicago Bulls,Boston Celtics,pinnacle,spreads,home,13.0,-108,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,3a1916abebfd93832e2e4509c09135a8,2026-12-31T02:10:00Z,Utah Jazz,New York Knicks,pinnacle,h2h,away,,-197,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,3a1916abebfd93832e2e4509c09135a8,2026-12-31T02:10:00Z,Utah Jazz,New York Knicks,pinnacle,h2h,home,,179,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,3a1916abebfd93832e2e4509c09135a8,2026-12-31T02:10:00Z,Utah Jazz,New York Knicks,pinnacle,spreads,away,-5.0,-105,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,3a1916abebfd93832e2e4509c09135a8,2026-12-31T02:10:00Z,Utah Jazz,New York Knicks,pinnacle,spreads,home,5.0,-105,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,3a1916abebfd93832e2e4509c09135a8,2026-12-31T02:10:00Z,Utah Jazz,New York Knicks,pinnacle,totals,over,225.0,-105,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,3a1916abebfd93832e2e4509c09135a8,2026-12-31T02:10:00Z,Utah Jazz,New York Knicks,pinnacle,totals,under,225.0,-107,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,2067f17f6f4960ab53cebd83111bac60,2026-12-31T02:10:00Z,Phoenix Suns,Philadelphia 76ers,circasports,totals,over,221.0,-110,2026-12-30T20:36:27Z
+2026-12-30 20:37,nba,2067f17f6f4960ab53cebd83111bac60,2026-12-31T02:10:00Z,Phoenix Suns,Philadelphia 76ers,circasports,totals,under,221.0,-110,2026-12-30T20:36:27Z
+2026-12-30 20:37,nba,2067f17f6f4960ab53cebd83111bac60,2026-12-31T02:10:00Z,Phoenix Suns,Philadelphia 76ers,pinnacle,h2h,away,,148,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,2067f17f6f4960ab53cebd83111bac60,2026-12-31T02:10:00Z,Phoenix Suns,Philadelphia 76ers,pinnacle,h2h,home,,-165,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,2067f17f6f4960ab53cebd83111bac60,2026-12-31T02:10:00Z,Phoenix Suns,Philadelphia 76ers,pinnacle,spreads,home,-4.0,-107,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,2067f17f6f4960ab53cebd83111bac60,2026-12-31T02:10:00Z,Phoenix Suns,Philadelphia 76ers,pinnacle,totals,over,221.5,-105,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,2067f17f6f4960ab53cebd83111bac60,2026-12-31T02:10:00Z,Phoenix Suns,Philadelphia 76ers,pinnacle,totals,under,221.5,-107,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,circasports,spreads,home,8.0,-110,2026-12-30T20:36:27Z
+2026-12-30 20:37,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,circasports,spreads,away,-8.0,-110,2026-12-30T20:36:27Z
+2026-12-30 20:37,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,pinnacle,h2h,home,,252,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,pinnacle,h2h,away,,-293,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,pinnacle,spreads,home,8.5,-111,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,pinnacle,spreads,away,-8.5,101,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,pinnacle,totals,over,221.0,-111,2026-12-30T20:36:57Z
+2026-12-30 20:37,nba,9391e1cfef8d16e9f36568a37301f825,2026-12-31T03:10:00Z,Golden State Warriors,Houston Rockets,pinnacle,totals,under,221.0,-102,2026-12-30T20:36:57Z
