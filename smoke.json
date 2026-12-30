@@ -10,6 +10,7 @@
   {"path": "docs/cbb/players.html", "need": {"#wgb-bar .wgb-two a": 4, "#day-seg button": 2, "#tonight-body > *": 1, "#graded-body > *": 1, "#bt-body table tbody tr": 5}},
   {"path": "docs/cbb/archive.html", "need": {"#wgb-bar .wgb-two a": 4, "#season-body > *": 1, "#nights-body table tbody tr": 5, "#night-body > *": 1}},
   {"path": "docs/cbb/matchups.html", "need": {"#wgb-bar .wgb-two a": 4, "#app > *": 4}},
-  {"path": "docs/whats-live/", "allow_text": true, "need": {"article.item": 5, "#waiting tbody tr": 1}}
+  {"path": "docs/whats-live/", "allow_text": true, "need": {"article.item": 5, "#waiting tbody tr": 1}},
+  {"path": "404.html", "need": {".wgb-h1": 1, ".nf-go a": 3, "#wgb-bar a": 8}}
  ]
 }

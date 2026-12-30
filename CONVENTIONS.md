@@ -29,6 +29,7 @@ outside review found basketball had no rules file, keep rule or list of provisio
 - **Report plainly**, including when a test keeps nothing and when something could not be run.
 - This is one **Sports Prediction Model** with the football boards (`rhyman7/fb-value-board`). A
   change that applies to both sports is made in both, or the pull request says why not.
+- **Page not found (`404.html`, second review F48, Dec 30, 2026; Ryan's OK).** A copy of the home repo's `404.html` (rhyman7/rhyman7.github.io), word for word. GitHub Pages serves a project site's own copy for a wrong address under this site, and GitHub's plain page without one. Every path in it starts at the site root. Change the home repo's file first, then copy it to nfl, cfb, nba, cbb, fb-value-board, bb-value-board and prop-ladder (`docs/404.html` there). The smoke test loads it.
 
 ## Page titles (two-part redesign, Dec 16, 2026)
 
