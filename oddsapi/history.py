@@ -6,6 +6,11 @@ day before tip). Cost: 10 credits per market per snapshot, so 20 a day for sprea
 Resumable: days already in the CSV are skipped. Stops before MAX_CREDITS (env, default 13000).
 
     python -m oddsapi.history                 # writes data/odds/<league>_<season>.csv.gz
+    KEYS=nba_2027 python -m oddsapi.history   # only that season (F32, Dec 30, 2026: every calendar day
+                                              # of the 2026-27 regular season, about 3,500 credits)
+
+A day whose snapshot time is still to come is skipped, so a run before the season ends never saves a
+wrong day; a later run carries on.
 """
 from __future__ import annotations
 
@@ -13,7 +18,7 @@ import csv
 import gzip
 import json
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import client
@@ -28,6 +33,20 @@ def snap_time(key):
     """Plan keys ending in _n are the night-before snapshot: 02:00 UTC on the game day (9 PM ET the
     evening before in winter), the nearest stand-in for the opener. Others are 16:00 UTC (11 AM ET)."""
     return "02:00:00Z" if key.endswith("_n") else "16:00:00Z"
+
+
+def due(day, key, now=None):
+    """Whether the day's snapshot time has passed. Asked early, the API answers with the latest prices."""
+    return datetime.fromisoformat(f"{day}T{snap_time(key)}".replace("Z", "+00:00")) <= (now or datetime.now(timezone.utc))
+
+
+def chosen(plan, asked):
+    """The plan's seasons named in KEYS (comma separated), or all of them when it is blank."""
+    want = [k.strip() for k in (asked or "").split(",") if k.strip()]
+    bad = [k for k in want if k not in plan]
+    if bad:
+        raise SystemExit(f"not in data/odds/plan.json: {', '.join(bad)}")
+    return {k: v for k, v in plan.items() if not want or k in want}
 
 
 def rows_from(snap, hours=40):
@@ -69,7 +88,7 @@ def rows_from(snap, hours=40):
 
 def run():
     cap = int(os.environ.get("MAX_CREDITS", "13000"))
-    plan = json.loads((DIR / "plan.json").read_text())
+    plan = chosen(json.loads((DIR / "plan.json").read_text()), os.environ.get("KEYS"))
     # MARKETS=h2h (Nov 29, 2026): US-book moneylines at the 11 AM snapshot only, into <key>_ml.csv.gz,
     # 10 credits a day. The default (spreads,totals) writes the files the backtests read, as before.
     markets = os.environ.get("MARKETS", "spreads,totals")
@@ -90,7 +109,7 @@ def run():
             if new:
                 w.writeheader()
             for d in days:
-                if d in done:
+                if d in done or not due(d, key):
                     continue
                 if client.used_total + per > cap:
                     print(f"stopping: {client.used_total} credits used, cap {cap}")

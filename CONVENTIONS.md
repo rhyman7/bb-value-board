@@ -628,7 +628,9 @@ NBA.com probe (`experiments/nbacom_probe.py`, never run), Odds API 5M backfill (
 `odds-5m`, `python -m oddsapi.history`), Odds API past props pull (push to `props-pull`,
 `python -m oddsapi.prop_history`) and Odds API Pinnacle spreads pull (push to `sharp-pull`,
 `python -m oddsapi.sharp_history`). The by-hand **Odds API history pull** (`odds-history.yml`) stays as
-the backfill tool. The **Referee log** is paused (see above).
+the backfill tool; its `keys` input pulls one season only. **`nba_2027` (F32, Dec 30, 2026; Ryan's OK):** the
+April 2027 NBA tests read `data/odds/nba_2027.csv.gz`; a one-time scheduled task starts that pull on Apr 12,
+2027 (174 days, about 3,500 credits). A day whose 11 AM snapshot is still to come is skipped. The **Referee log** is paused (see above).
 
 
 ## Branch cleanup (Dec 17, 2026)
