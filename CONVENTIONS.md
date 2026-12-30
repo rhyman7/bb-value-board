@@ -38,6 +38,14 @@ outside review found basketball had no rules file, keep rule or list of provisio
   "Results · CBB"; Matchup grades "Stats · NBA" (Ryan, Dec 12, 2026) and "Stats · CBB" (Dec 16, 2026). No "New here?" link to another
   page (the bar's Learn tab holds them); a jump to the page's own help reads "How to read this page ↓".
 
+## The top of a board on a phone (review item I15, Dec 30, 2026; Ryan approved the mockup)
+
+- At 760px and under, on screen only, the games start higher: the intro stops after its first part
+  (`.lede-rest` is hidden) and the warning shows its heading with "Read why", which opens its text.
+  **The heading "The model does not beat the market yet" always stays in view.** Wider screens and print
+  are unchanged. The rules are at the end of `docs/board.css`; the button is set up in `docs/board.js`, and
+  without script the whole text shows.
+
 ## Links to a section of a board (second review F12, Dec 29, 2026)
 
 - The site bar links to sections of the boards (`/nba/#picks`, `#ratings`, `#model`; college `#model`). A page
