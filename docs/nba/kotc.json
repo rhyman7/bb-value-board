@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "generated": "2026-12-30T16:31:13+00:00",
+ "generated": "2026-12-30T21:04:10+00:00",
  "first_tip": "2026-12-30T19:00:00-05:00",
  "games": [
   {
@@ -9,7 +9,9 @@
    "home": "DET",
    "tip": "2026-12-30T19:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "Saddiq Bey"
+    ],
     "home": [
      "John Collins"
     ]
@@ -22,7 +24,9 @@
    "tip": "2026-12-30T19:30:00-05:00",
    "out": {
     "away": [
-     "Anthony Davis"
+     "Anthony Davis",
+     "Kyshawn George",
+     "Will Riley"
     ],
     "home": [
      "Scottie Barnes"
@@ -63,7 +67,10 @@
    "home": "PHX",
    "tip": "2026-12-30T21:00:00-05:00",
    "out": {
-    "away": [],
+    "away": [
+     "LeBron James",
+     "Joel Embiid"
+    ],
     "home": [
      "Dillon Brooks"
     ]
@@ -77,6 +84,7 @@
    "out": {
     "away": [],
     "home": [
+     "Draymond Green",
      "De'Anthony Melton",
      "Stephen Curry"
     ]
@@ -84,7 +92,7 @@
   }
  ],
  "median_winning_pra": 55.0,
- "tie_rate": 0.072,
+ "tie_rate": 0.073,
  "players": [
   {
    "game_id": "401910222",
@@ -99,7 +107,7 @@
    "ast": 6.8,
    "avg": 41.3,
    "out_team": [],
-   "chance": 0.1835
+   "chance": 0.1831
   },
   {
    "game_id": "401910225",
@@ -114,7 +122,7 @@
    "ast": 7.5,
    "avg": 39.6,
    "out_team": [],
-   "chance": 0.1362
+   "chance": 0.1379
   },
   {
    "game_id": "401910224",
@@ -132,7 +140,7 @@
     "Mohamed Diawara",
     "Miles McBride"
    ],
-   "chance": 0.1227
+   "chance": 0.1204
   },
   {
    "game_id": "401910224",
@@ -150,7 +158,7 @@
     "Mohamed Diawara",
     "Miles McBride"
    ],
-   "chance": 0.0856
+   "chance": 0.085
   },
   {
    "game_id": "401910223",
@@ -167,22 +175,44 @@
    "out_team": [
     "Dillon Brooks"
    ],
-   "chance": 0.0755
+   "chance": 0.074
+  },
+  {
+   "game_id": "401910221",
+   "athlete_id": 4277905,
+   "name": "Trae Young",
+   "team": "WSH",
+   "opp": "TOR",
+   "tip": "2026-12-30T19:30:00-05:00",
+   "proj": 33.1,
+   "pts": 20.2,
+   "reb": 2.9,
+   "ast": 10.0,
+   "avg": 29.3,
+   "out_team": [
+    "Anthony Davis",
+    "Kyshawn George",
+    "Will Riley"
+   ],
+   "chance": 0.0446
   },
   {
    "game_id": "401910223",
-   "athlete_id": 3059318,
-   "name": "Joel Embiid",
+   "athlete_id": 4431678,
+   "name": "Tyrese Maxey",
    "team": "PHI",
    "opp": "PHX",
    "tip": "2026-12-30T21:00:00-05:00",
-   "proj": 33.1,
-   "pts": 21.3,
-   "reb": 7.9,
-   "ast": 3.9,
+   "proj": 32.6,
+   "pts": 24.0,
+   "reb": 3.3,
+   "ast": 5.3,
    "avg": 33.0,
-   "out_team": [],
-   "chance": 0.047
+   "out_team": [
+    "LeBron James",
+    "Joel Embiid"
+   ],
+   "chance": 0.0416
   },
   {
    "game_id": "401910224",
@@ -200,7 +230,24 @@
     "Darryn Peterson",
     "Jusuf Nurkic"
    ],
-   "chance": 0.032
+   "chance": 0.0315
+  },
+  {
+   "game_id": "401910220",
+   "athlete_id": 4395628,
+   "name": "Zion Williamson",
+   "team": "NO",
+   "opp": "DET",
+   "tip": "2026-12-30T19:00:00-05:00",
+   "proj": 31.3,
+   "pts": 22.3,
+   "reb": 5.9,
+   "ast": 3.1,
+   "avg": 30.7,
+   "out_team": [
+    "Saddiq Bey"
+   ],
+   "chance": 0.0309
   },
   {
    "game_id": "401910221",
@@ -217,37 +264,7 @@
    "out_team": [
     "Scottie Barnes"
    ],
-   "chance": 0.0286
-  },
-  {
-   "game_id": "401910223",
-   "athlete_id": 4431678,
-   "name": "Tyrese Maxey",
-   "team": "PHI",
-   "opp": "PHX",
-   "tip": "2026-12-30T21:00:00-05:00",
-   "proj": 30.8,
-   "pts": 22.7,
-   "reb": 3.1,
-   "ast": 5.0,
-   "avg": 33.0,
-   "out_team": [],
-   "chance": 0.028
-  },
-  {
-   "game_id": "401910220",
-   "athlete_id": 4395628,
-   "name": "Zion Williamson",
-   "team": "NO",
-   "opp": "DET",
-   "tip": "2026-12-30T19:00:00-05:00",
-   "proj": 30.0,
-   "pts": 21.3,
-   "reb": 5.7,
-   "ast": 3.0,
-   "avg": 30.7,
-   "out_team": [],
-   "chance": 0.0243
+   "chance": 0.029
   }
  ],
  "record": {
