@@ -386,6 +386,11 @@ never count in a player's or a team's numbers.
   from Dec 1 had the market line on the wrong team. NBA: 0 of 268. `scripts/correct_cbb_swapped_games.py` is the
   one-time correction; it is run only with Ryan's OK of its list. `tests/test_match_by_team.py`.
 - Not repaired: the wrong-team lines already in the line log (append-only), 8 games known in December.
+- **Past seasons are a different fault: ESPN's own file has some neutral spreads on the wrong team** (2022-23: 36 of
+  729 that can be checked; 0 of 92 this season), with no swap to detect. So a past neutral game is graded only
+  against the books (`data/cbb_neutral_lines.csv.gz`: Pinnacle at 11 AM ET, else the US books' median, built by
+  `scripts/build_cbb_neutral_lines.py`), never against ESPN's spread. 2018-19 and 2019-20 have no book line and are
+  left out. This season's neutral games use ESPN's spread, matched by team. The 11 AM line is not the close.
 
 ## Injuries
 

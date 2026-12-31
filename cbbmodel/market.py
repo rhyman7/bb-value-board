@@ -10,7 +10,7 @@ weighted) is fitted as
 
     line + K_MISS * (missing_home - missing_away) = home court + R_home - R_away
 
-Neutral-court lines are never used: ESPN sometimes lists them for the wrong team. The rating is used only when
+Neutral-court lines are never used: ESPN's file has some on the wrong team in past seasons. The rating is used only when
 both teams have MIN_LINED earlier lined home-court games this season; other games keep the current number.
 The settings are the test's version B; don't change them without a new pre-set test.
 

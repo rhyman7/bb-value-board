@@ -115,9 +115,12 @@ positive all five years but under two standard errors in three of them (2019 0.1
 has been over the 52.4% a −110 bet needs (6+ points: 54.7% ± 2.1%, about one standard error above
 break-even): not a bet signal.
 
-Two cautions. **Neutral-site games are left out**: ESPN sometimes lists the wrong team as favored in
-them (a 10-point favorite shown as a 10-point underdog), which makes any model look brilliant there
-(66% at 4+ points). And **this season so far the model trails ESPN by about three quarters of a
+Two cautions. **Neutral-site games are left out of the table above.** In past seasons ESPN's file puts
+some of their spreads on the wrong team (2022-23: 36 of 729 that can be checked), which made any model
+look brilliant there (66% at 4+ points). They are graded on their own against the books' 11 AM line,
+Pinnacle's or the US books' median (`neutral_games` in `backtest.json`; from Dec 31, 2026). On 3,992
+neutral games, 2020-21 to 2025-26, the model misses by 9.06 points and the line by 8.94; at 6+ points
+off the line it is 74-63 (54.0% ± 4.3), not a bet signal. And **this season so far the model trails ESPN by about three quarters of a
 point** (1,019 home-court games in `backtest.json`: 10.35 against 9.61; weight against the line
 −0.30 ± 0.10; every game against the spread 463-556, 45.4%): the line knows rosters better than last
 season's numbers do.
