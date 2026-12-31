@@ -127,6 +127,23 @@ season's numbers do.
 
 So for now both boards show the model's number next to the market's for context, not as a bet signal.
 
+## Tested and not kept: nearby crowd and short rest on neutral courts (college, Dec 31, 2026)
+
+A neutral game gets no home court, and a back-to-back counts the same everywhere. Two additions, neutral games
+only, were tested under the keep rule: a term for the team playing in its own state, and a separate short-rest
+term (two forms). On the tuning seasons, 2018 to 2020 (1,786 neutral games), every version was worse on all
+three measures, so the holdout, 2021 to 2026, was not read for them.
+
+| Version, minus the current model (negative is better) | Average miss (now 9.057) | Squared miss | Brier (now 0.2008) |
+|---|---|---|---|
+| Nearby crowd | +0.0060 ± 0.0073 | +0.213 ± 0.165 | +0.00010 ± 0.00019 |
+| Short rest, back-to-back | +0.0012 ± 0.0010 | +0.027 ± 0.023 | +0.00003 ± 0.00003 |
+| Short rest, games in 3 days | +0.0033 ± 0.0029 | +0.080 ± 0.073 | +0.00008 ± 0.00009 |
+| Nearby crowd and back-to-back | +0.0070 ± 0.0075 | +0.237 ± 0.171 | +0.00013 ± 0.00019 |
+
+The fitted sizes changed sign from season to season. `experiments/cbb_neutral_rest_test.py`,
+`docs/cbb/neutral_rest_test.json`. No board changed.
+
 ## What to try next
 
 - **Opening lines** (running): both pipelines log every ESPN line they read with the model's number

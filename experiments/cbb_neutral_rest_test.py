@@ -105,7 +105,7 @@ def compare(cur, new):
     """Every measure, new minus current (negative = better), on the same games."""
     new = new.set_index("game_id").loc[cur.game_id].reset_index()
     a, b = losses(cur.m_margin, cur.margin), losses(new.m_margin, new.margin)
-    out = {"games": int(len(cur)), "moved_0.1": int(((new.m_margin - cur.m_margin).abs() >= 0.1).sum()), "measures": {}}
+    out = {"games": int(len(cur)), "moved_0.1": int((np.abs(new.m_margin.to_numpy() - cur.m_margin.to_numpy()) >= 0.1).sum()), "measures": {}}
     for k in a:
         d, se = paired(a[k], b[k], cur.date)
         out["measures"][k] = {"current": round(float(a[k].mean()), 5), "new": round(float(b[k].mean()), 5), "diff": round(d, 6), "se": round(se, 6),
