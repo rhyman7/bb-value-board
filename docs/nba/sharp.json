@@ -1,7 +1,26 @@
 {
  "generated": "2026-12-31",
- "read_at": "2026-12-31T22:37:01+00:00",
- "tonight": [],
+ "read_at": "2026-12-31T23:07:01+00:00",
+ "tonight": [
+  {
+   "fetched_at": "2026-12-31T23:07:01+00:00",
+   "game_id": "401910232",
+   "home": "New Orleans Pelicans",
+   "away": "Los Angeles Lakers",
+   "minutes_to_tip": 112,
+   "side": "away",
+   "team": "Los Angeles Lakers",
+   "spread": -10.5,
+   "price": 100,
+   "book": "ESPN BET",
+   "pin_spread": 10.5,
+   "pin_home_price": 101,
+   "pin_away_price": -114,
+   "fair": 0.517,
+   "ev": 0.034,
+   "mine": false
+  }
+ ],
  "record": {
   "bets": 33,
   "w": 15,
