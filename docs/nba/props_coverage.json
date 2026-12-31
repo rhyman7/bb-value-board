@@ -1,10 +1,10 @@
 {
- "written": "2026-12-31T19:07:05Z",
+ "written": "2026-12-31T19:37:06Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
  "board_built": "2026-12-31T16:30:38Z",
- "newest_price": "2026-12-31T16:30:38Z",
+ "newest_price": "2026-12-31T19:37:00Z",
  "close": "kept",
  "games": [
   {
@@ -26,8 +26,8 @@
    "players_with_lines": 12,
    "pretip_read": null,
    "picks": 7,
-   "picks_closed": 0,
-   "close_read": null
+   "picks_closed": 7,
+   "close_read": "2026-12-31T19:37:00Z"
   },
   {
    "id": "401910227",
@@ -37,8 +37,8 @@
    "players_with_lines": 14,
    "pretip_read": null,
    "picks": 11,
-   "picks_closed": 0,
-   "close_read": null
+   "picks_closed": 11,
+   "close_read": "2026-12-31T19:37:00Z"
   },
   {
    "id": "401910229",
@@ -48,8 +48,8 @@
    "players_with_lines": 14,
    "pretip_read": null,
    "picks": 5,
-   "picks_closed": 0,
-   "close_read": null
+   "picks_closed": 5,
+   "close_read": "2026-12-31T19:37:00Z"
   },
   {
    "id": "401910230",
@@ -67,8 +67,8 @@
    "date": "2026-12-31",
    "label": "BKN at SAC",
    "tip": "2026-12-31T23:00:00Z",
-   "players_with_lines": 0,
-   "pretip_read": null,
+   "players_with_lines": 11,
+   "pretip_read": "2026-12-31T19:37:00Z",
    "picks": 0,
    "picks_closed": 0,
    "close_read": null
