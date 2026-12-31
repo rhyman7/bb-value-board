@@ -20388,3 +20388,26 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2026-12-31 23:07,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,h2h,home,,-131,2026-12-31T23:06:51Z
 2026-12-31 23:07,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,totals,over,212.5,-103,2026-12-31T23:06:51Z
 2026-12-31 23:07,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,totals,under,212.5,-112,2026-12-31T23:06:51Z
+2026-12-31 23:37,nba,ca33b55d99e905c3ed048ef900ce25c4,2026-12-31T21:08:00Z,Minnesota Timberwolves,Denver Nuggets,pinnacle,h2h,away,,-813,2026-12-31T23:28:31Z
+2026-12-31 23:37,nba,ca33b55d99e905c3ed048ef900ce25c4,2026-12-31T21:08:00Z,Minnesota Timberwolves,Denver Nuggets,pinnacle,h2h,home,,477,2026-12-31T23:28:31Z
+2026-12-31 23:37,nba,ca33b55d99e905c3ed048ef900ce25c4,2026-12-31T21:08:00Z,Minnesota Timberwolves,Denver Nuggets,pinnacle,spreads,away,-7.5,-118,2026-12-31T23:28:31Z
+2026-12-31 23:37,nba,ca33b55d99e905c3ed048ef900ce25c4,2026-12-31T21:08:00Z,Minnesota Timberwolves,Denver Nuggets,pinnacle,spreads,home,7.5,-112,2026-12-31T23:28:31Z
+2026-12-31 23:37,nba,ca33b55d99e905c3ed048ef900ce25c4,2026-12-31T21:08:00Z,Minnesota Timberwolves,Denver Nuggets,pinnacle,totals,over,237.0,-110,2026-12-31T23:28:31Z
+2026-12-31 23:37,nba,ca33b55d99e905c3ed048ef900ce25c4,2026-12-31T21:08:00Z,Minnesota Timberwolves,Denver Nuggets,pinnacle,totals,under,237.0,-122,2026-12-31T23:28:31Z
+2026-12-31 23:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,h2h,away,,-179,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,h2h,home,,141,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,spreads,away,-4.0,-115,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,spreads,home,4.0,-109,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,totals,over,221.5,-114,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,totals,under,221.5,-110,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,h2h,away,,-508,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,h2h,home,,393,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,spreads,away,-10.0,-109,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,spreads,home,10.0,-103,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,totals,over,225.5,-113,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,totals,under,225.5,-101,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,circasports,totals,over,226.5,-110,2026-12-31T23:36:34Z
+2026-12-31 23:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,circasports,totals,under,226.5,-110,2026-12-31T23:36:34Z
+2026-12-31 23:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,h2h,home,,-130,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,totals,over,212.5,-109,2026-12-31T23:36:55Z
+2026-12-31 23:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,totals,under,212.5,-105,2026-12-31T23:36:55Z
