@@ -558,6 +558,17 @@ function injuryCarried(feed) { return feed.injuryReport && feed.injurySource ===
   }
   const then = (draw) => (x) => { draw(x); jump(); };
 
+  // On a phone the warning's text opens from "Read why" (review item I15, Dec 30, 2026); board.css hides it there only.
+  const why = document.getElementById("cv-more");
+  if (why) {
+    document.documentElement.classList.add("cv-fold");
+    why.addEventListener("click", () => {
+      const open = why.getAttribute("aria-expanded") !== "true";
+      why.setAttribute("aria-expanded", String(open));
+      why.textContent = open ? "Hide" : "Read why";
+    });
+  }
+
   async function boot() {
     const [feed, bt, op, ml] = await Promise.all([get(`../feed/${L}.json`), get(`../${L}/backtest.json`), get("../openers.json"), get("../moneyline.json")]);
     drawCaveat(bt);
