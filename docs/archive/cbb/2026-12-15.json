@@ -726,15 +726,15 @@
    "frozenBy": "pretip",
    "builtAt": "2026-12-15T22:34:25+00:00",
    "final": {
-    "home": 64,
-    "away": 87
+    "home": 87,
+    "away": 64
    },
-   "su": "L",
-   "ats": "W",
+   "su": "W",
+   "ats": "L",
    "ou": "L",
    "err": {
-    "model": 42.3,
-    "line": 45.5
+    "model": 3.7,
+    "line": 0.5
    }
   },
   "401916300": {

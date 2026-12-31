@@ -822,15 +822,15 @@
    "frozenBy": "pretip",
    "builtAt": "2026-12-20T21:40:41+00:00",
    "final": {
-    "home": 96,
-    "away": 74
+    "home": 74,
+    "away": 96
    },
-   "su": "L",
-   "ats": "W",
+   "su": "W",
+   "ats": "L",
    "ou": "W",
    "err": {
-    "model": 25.4,
-    "line": 26.5
+    "model": 18.6,
+    "line": 17.5
    }
   },
   "401925884": {
@@ -918,15 +918,15 @@
    "frozenBy": "pretip",
    "builtAt": "2026-12-20T21:40:41+00:00",
    "final": {
-    "home": 56,
-    "away": 63
+    "home": 63,
+    "away": 56
    },
-   "su": "L",
+   "su": "W",
    "ats": "W",
    "ou": "L",
    "err": {
-    "model": 13.5,
-    "line": 16.5
+    "model": 0.5,
+    "line": 2.5
    }
   },
   "401913533": {

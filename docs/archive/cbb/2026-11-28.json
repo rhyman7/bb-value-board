@@ -410,15 +410,15 @@
    "mkt_ml_away": -238.0,
    "frozenAt": "2026-11-28T22:05-05:00",
    "final": {
-    "home": 69,
-    "away": 96
+    "home": 96,
+    "away": 69
    },
-   "su": "L",
-   "ats": "L",
+   "su": "W",
+   "ats": "W",
    "ou": "W",
    "err": {
-    "model": 29.6,
-    "line": 20.5
+    "model": 24.4,
+    "line": 33.5
    }
   }
  }
