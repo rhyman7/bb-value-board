@@ -29,6 +29,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .lines import side
+
 ROOT = Path(__file__).resolve().parent.parent / "docs" / "archive"
 KEEP = ["id", "date", "tip", "away", "home", "neutral", "margin", "total", "win_prob", "model_win_prob", "win_prob_from", "projection",
         "mkt_spread", "mkt_total", "mkt_ml_home", "mkt_ml_away"]
@@ -127,6 +129,13 @@ def grade_game(g, pts_h, pts_a, league=None):
     return g
 
 
+def points_for(g, pts_h, pts_a, home=None, away=None):
+    """(home, away) points for the teams as the frozen game lists them (nbamodel/lines.side)."""
+    if home is not None and side(g.get("home"), g.get("away"), home, away) < 0:
+        return pts_a, pts_h
+    return pts_h, pts_a
+
+
 def _rec(gs, key):
     r = [g[key] for g in gs if g.get(key)]
     w, l, p = r.count("W"), r.count("L"), r.count("P")
@@ -143,12 +152,13 @@ def summarize(gs):
 
 
 def grade(league, results, season_start: str):
-    """results: DataFrame of finished games with game_id, pts_h, pts_a. Writes index.json with each
-    night's record and the season's (nights on or after season_start)."""
+    """results: DataFrame of finished games with game_id, pts_h, pts_a and, to match by team, home and
+    away. Writes index.json with each night's record and the season's (nights on or after season_start).
+    A game whose home and away teams were swapped after it was frozen gets its score turned round (N4)."""
     d = ROOT / league
     if not d.exists():
         return None
-    fin = {str(r.game_id): (int(r.pts_h), int(r.pts_a)) for r in results.itertuples()}
+    fin = {str(r.game_id): (int(r.pts_h), int(r.pts_a), getattr(r, "home", None), getattr(r, "away", None)) for r in results.itertuples()}
     nights, season = [], []
     for p in sorted(d.glob("????-??-??.json")):
         night = _read(p)
@@ -157,7 +167,7 @@ def grade(league, results, season_start: str):
         changed = False
         for gid, g in night["games"].items():
             if not g.get("final") and gid in fin:
-                grade_game(g, *fin[gid], league=league)
+                grade_game(g, *points_for(g, *fin[gid]), league=league)
                 changed = True
         if changed:
             p.write_text(json.dumps(night, indent=1, allow_nan=False))

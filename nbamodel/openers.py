@@ -42,7 +42,7 @@ def _results(league, season):
     else:
         from cbbmodel import data
         g = data.games(season, refresh=True)
-    return g[["game_id", "margin", "total"]]
+    return g[["game_id", "margin", "total", "home", "away"]]
 
 
 def _record(actual, line, pick_over):
@@ -129,7 +129,11 @@ def grade(league, season):
         "n_lines": log.groupby("game_id").size(),
         **({"home_ml": last.home_ml, "away_ml": last.away_ml, "model_win_prob": last.model_win_prob} if "home_ml" in last else {}),
     }).reset_index()
+    d = d.merge(last[["home"]].rename(columns={"home": "log_home"}).reset_index(), on="game_id", how="left")
     d = d.merge(_results(league, season), on="game_id", how="inner")
+    # the final belongs to the team listed as home now; the log's numbers to the team listed then (N4)
+    if "home" in d:
+        d["margin"] = [-m if lines.side(x, None, h, a) < 0 else m for m, x, h, a in zip(d.margin, d.log_home, d.home, d.away)]
     out = {
         "games": int(len(d)),
         "side": _side(d, "model_margin", "open_spread", "close_spread", "margin", [0, 2, 3, 4, 6]),

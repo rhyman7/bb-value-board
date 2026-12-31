@@ -183,7 +183,7 @@ def snapshot(g: dict, espn, margin=None, weight: float = 0.0) -> dict:
 def _freeze_nba(now, feed, soon, margins):
     """Past nights: freeze the window's games as they stand now (archive.freeze, by 'pretip')."""
     try:
-        espn = line_log.espn_lines("nba", [now.date()])
+        espn = line_log.espn_lines("nba", [now.date()], line_log.listed(feed.get("games", [])))
         w = float((feed.get("marketWeight") or {}).get("side", 0.0) or 0.0)
         by_id = {str(g["id"]): g for g in feed.get("games", [])}
         snaps = [snapshot(by_id[str(x)], espn.get(str(x)), margins.get(str(x)), w) for x in soon.game_id if str(x) in by_id]
@@ -222,7 +222,7 @@ def freeze_cbb(now=None):
     if not soon:
         print("Past nights: no college games tipping in the next", WINDOW_HOURS, "hours")
         return 0
-    espn = line_log.espn_lines("cbb", [now.date()])
+    espn = line_log.espn_lines("cbb", [now.date()], line_log.listed(feed.get("games", [])))
     snaps = []
     for g in soon:
         x = dict(g)
