@@ -5,9 +5,11 @@ earlier seasons only. ESPN's spread is in hoopR's play-by-play for 2015-2023 and
 the 2023-24 to 2025-26 files carry none. Settings were chosen on 2016-2018, so 2019 on is the
 holdout.
 
-ESPN's neutral-site spreads are sometimes attached to the wrong team (a 10-point favorite listed
-as a 10-point underdog), which makes any model look good on neutral floors. Those games are
-graded separately and the headline numbers are home-court games only.
+ESPN's file puts some neutral-site spreads on the wrong team (2022-23: 36 of 729 that can be checked),
+which makes any model look good on neutral floors. So past neutral games are graded separately, against
+the books: Pinnacle's 11 AM line, or the US books' median (data/cbb_neutral_lines.csv.gz, N4 part 2,
+Dec 31, 2026). None is on file for 2018-19 and 2019-20, so those are left out. This season's neutral
+games use ESPN's spread. The headline numbers are home-court games only.
 
     python -m cbbmodel.backtest        # writes docs/cbb/backtest.json
 """
@@ -21,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 from nbamodel import model as nba_model
+from nbamodel.lines import side
 from nbamodel.ratings import rating_projection
 
 from . import availability, blend, data, lineup, ratings, roster, spots
@@ -39,6 +42,8 @@ FIRST_RATED = 2016
 GRADE = [2019, 2020, 2021, 2022, 2023]
 TUNE = [2016, 2017, 2018]
 OUT = Path(__file__).resolve().parent.parent / "docs" / "cbb"
+NEUTRAL_LINES = Path(__file__).resolve().parent.parent / "data" / "cbb_neutral_lines.csv.gz"
+NEUTRAL_SEASONS = [2021, 2022, 2023, 2024, 2025, 2026]
 
 
 def fit(train):
@@ -84,6 +89,26 @@ def grade(x):
     }
 
 
+def with_book_line(x):
+    """Neutral games with ESPN's spread replaced by the books', put on the listed home team; none on file = no line."""
+    b = pd.read_csv(NEUTRAL_LINES, dtype={"game_id": str}).set_index("game_id")
+    gid = x.game_id.astype(str)
+    team, line = gid.map(b.home), gid.map(b.spread)
+    turn = [side(t, None, h, a) for t, h, a in zip(team, x.home, x.away)]
+    return x.assign(close_spread=line * np.where(np.array(turn) < 0, -1.0, 1.0))
+
+
+def neutral_record(bt, last_season):
+    """Neutral-floor games: past seasons against the books' 11 AM line, this season against ESPN's."""
+    n = with_book_line(bt[bt.neutral & bt.season.isin(NEUTRAL_SEASONS)])
+    cur = bt[bt.neutral & (bt.season == last_season)]
+    return {"line": "Pinnacle at 11 AM ET, or the US books' median where Pinnacle has none",
+            "seasons": f"{NEUTRAL_SEASONS[0]}-{NEUTRAL_SEASONS[-1]}", "games_without_a_line": int(n.close_spread.isna().sum()),
+            **grade(n), "by_season": {int(s): grade(x) for s, x in n.groupby("season")},
+            "march_april": grade(n[n.date.dt.month.isin([3, 4])]),
+            "this_season_espn_line": grade(cur) if cur.close_spread.notna().sum() >= 200 else None}
+
+
 def run(last_season, verbose=True, extra=None):
     """extra: optional per-game feature columns (with game_id) for experiments, filled with 0 when missing."""
     g = data.all_games(last_season, refresh_spreads=True)
@@ -122,14 +147,14 @@ def run(last_season, verbose=True, extra=None):
         "settings": SETTINGS.__dict__,
         "holdout_seasons": f"{GRADE[0]}-{GRADE[-1]}",
         "home_games": grade(held[~held.neutral]),
-        "neutral_games_line_unreliable": grade(held[held.neutral]),
+        "neutral_games": neutral_record(bt, last_season),
         "by_season": {int(s): grade(x[~x.neutral]) for s, x in held.groupby("season")},
         "this_season_so_far": grade(cur[~cur.neutral]) if cur.close_spread.notna().sum() >= 200 else None,
         "spots": spot_tests,
         "coefficients": {str(k): {a: round(b, 3) for a, b in v.items()} for k, v in coefs.items()},
     }
     if verbose:
-        print(json.dumps({k: summary[k] for k in ["home_games", "neutral_games_line_unreliable", "this_season_so_far"]}, indent=1))
+        print(json.dumps({k: summary[k] for k in ["home_games", "neutral_games", "this_season_so_far"]}, indent=1))
     return {"summary": summary, "games": bt}
 
 

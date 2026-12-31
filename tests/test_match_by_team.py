@@ -87,3 +87,21 @@ def test_openers_match_the_final_by_team(tmp_path, monkeypatch):
         monkeypatch.setattr(openers, "_results", lambda lg, s: pd.DataFrame([{"game_id": "9", "margin": m, "total": 116, "home": home, "away": away}]))
         seen.append(openers.grade("cbb", 2027))
     assert seen[0] == seen[1] and seen[0]["side"]["mae"]["close"] == 16.5
+
+
+def test_neutral_games_are_graded_on_the_books_line(tmp_path, monkeypatch):
+    """N4 part 2: the books' line replaces ESPN's, on the listed home team; a game with none has no line."""
+    from cbbmodel import backtest
+    f = tmp_path / "n.csv"
+    pd.DataFrame([("1", 2023, "DUKE", 3.5, "pinnacle"), ("2", 2023, "DUKE", 3.5, "pinnacle")],
+                 columns=["game_id", "season", "home", "spread", "book"]).to_csv(f, index=False)
+    monkeypatch.setattr(backtest, "NEUTRAL_LINES", f)
+    x = pd.DataFrame({"game_id": ["1", "2", "3"], "home": ["DUKE", "TTU", "A"], "away": ["TTU", "DUKE", "B"], "close_spread": [-3.5, 9.0, 1.0]})
+    got = backtest.with_book_line(x).close_spread
+    assert list(got[:2]) == [3.5, -3.5] and pd.isna(got.iloc[2])
+
+
+def test_neutral_line_file():
+    d = pd.read_csv(lines.ROOT / "data" / "cbb_neutral_lines.csv.gz", dtype={"game_id": str})
+    assert d.game_id.is_unique and d.spread.notna().all() and d.spread.abs().max() < 60
+    assert set(d.book) == {"pinnacle", "us_median"} and set(d.season) == set(range(2021, 2027))
