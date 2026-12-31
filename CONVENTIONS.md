@@ -370,6 +370,23 @@ never count in a player's or a team's numbers.
   `gamepage.team_stats` and `formulas.py` still read those rows.
 - Tests: `tests/test_exhibition.py`.
 
+## Match games by team, not by game id alone (N4 part 1, Dec 30, 2026)
+
+- ESPN sometimes swaps which team it lists as home, mostly on neutral floors, between one read and the next.
+  Spreads and margins here are home minus away, so a number is only right for the listing it was made with.
+  **Anything that joins a line, a model number or a score from two reads goes through `nbamodel/lines.side`**
+  (same home team, swapped, or can't tell), and turns the number round when the teams are swapped.
+- **The line log's `home` column** says which team a row's numbers belong to. Rows from before Dec 30, 2026 take
+  theirs from `data/refs/cbb_line_homes.csv`, read once from the feeds published at the time (5,398 of 5,401
+  rows). Read the log through `lines.read`: it puts every row of a game on one team's side.
+- **Past nights** put the final on the team, whichever way the results list the game (`archive.points_for`).
+- **The shadow log has no team in its keys.** A recheck that scores a logged college margin against a final takes
+  the home team from the game's Past nights file (`docs/archive/cbb/`), which is frozen from the same board.
+- Found on college games to Dec 29, 2026: 41 of 1,303 graded games had the final on the wrong team, and 8 games
+  from Dec 1 had the market line on the wrong team. NBA: 0 of 268. `scripts/correct_cbb_swapped_games.py` is the
+  one-time correction; it is run only with Ryan's OK of its list. `tests/test_match_by_team.py`.
+- Not repaired: the wrong-team lines already in the line log (append-only), 8 games known in December.
+
 ## Injuries
 
 - The list is ESPN's, then the NBA's official report (`nbamodel/injuryreport.py`).

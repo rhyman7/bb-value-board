@@ -273,9 +273,10 @@ def run(do_backtest: bool = False):
     n_started = sum(len(v["started"]) for v in outs.values())
     n_back = sum(len(inj or {}) - len(v["out"] or {}) for v in outs.values() if v["later"])
     print(f"injuries by game: {n_started} listed players found in a starting lineup; {n_back} left off later-day games as expected back")
-    lines = line_log.espn_lines("nba", sorted(set(sched.day)))
+    teams_of = {str(x.game_id): (x.home_abbreviation, x.away_abbreviation) for x in sched.itertuples()}
+    lines = line_log.espn_lines("nba", sorted(set(sched.day)), teams_of)    # turned to this schedule's home team (N4)
     fresh = {k for k, v in lines.items() if v[0] is not None or v[2] is not None}   # lines ESPN still posts
-    lines = line_log.with_logged("nba", lines)    # games already under way keep their last line
+    lines = line_log.with_logged("nba", lines, teams_of)    # games already under way keep their last line
     mk = live_market(g, season, day)
     this = g[g.season == season]
     last_played = {}

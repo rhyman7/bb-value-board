@@ -65,7 +65,7 @@ def test_college_freeze_uses_espn_line_now_and_the_builds_numbers(tmp_path, monk
                                 "games": [_game("7", tip_h=20), _game("8", tip_h=23)]}))
     monkeypatch.setattr(pretip, "CBB_FEED", feed)
     monkeypatch.setattr(archive, "ROOT", tmp_path)
-    monkeypatch.setattr(pretip.line_log, "espn_lines", lambda lg, days: {"7": (-6.0, 140.5, None, None)})
+    monkeypatch.setattr(pretip.line_log, "espn_lines", lambda lg, days, teams=None: {"7": (-6.0, 140.5, None, None)})
     assert pretip.freeze_cbb(NOW) == 1                     # 8 tips outside the window
     g = json.loads((tmp_path / "cbb" / "2026-12-04.json").read_text())["games"]["7"]
     assert g["mkt_spread"] == -6.0 and g["margin"] == 3.0 and g["frozenBy"] == "pretip"

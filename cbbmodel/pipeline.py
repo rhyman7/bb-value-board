@@ -131,9 +131,10 @@ def run():
         for t in (x.home_id, x.away_id):
             last_played[t] = max(last_played.get(t, x.date), x.date)
 
-    lines = line_log.espn_lines("cbb", sorted(set(s.day)))
+    teams_of = {str(x.game_id): (x.home_abbreviation, x.away_abbreviation) for x in s.itertuples()}
+    lines = line_log.espn_lines("cbb", sorted(set(s.day)), teams_of)    # turned to this schedule's home team (N4)
     fresh = {k for k, v in lines.items() if v[0] is not None or v[2] is not None}   # lines ESPN still posts
-    lines = line_log.with_logged("cbb", lines)    # games already under way keep their last line
+    lines = line_log.with_logged("cbb", lines, teams_of)    # games already under way keep their last line
     # who is out: no college injury report, so regulars who sat their last 2 games, plus anyone ESPN
     # lists Out or Doubtful for today's games (ESPN's college coverage is thin)
     espn_out, espn_note = availability.espn_injuries([str(x) for x in s[s.day == today].game_id])
