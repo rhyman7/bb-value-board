@@ -114,18 +114,18 @@
    "home": "SAC",
    "neutral": null,
    "margin": -4.5,
-   "total": 227.2,
-   "win_prob": 0.345,
-   "model_win_prob": 0.343,
+   "total": 227.1,
+   "win_prob": 0.313,
+   "model_win_prob": 0.345,
    "win_prob_from": "market",
-   "projection": -4.5,
-   "mkt_spread": -4.5,
+   "projection": -5.5,
+   "mkt_spread": -5.5,
    "mkt_total": 224.5,
    "mkt_ml_home": 164.0,
    "mkt_ml_away": -197.0,
-   "frozenAt": "2026-12-31T16:07-05:00",
+   "frozenAt": "2026-12-31T16:37-05:00",
    "frozenBy": "pretip",
-   "builtAt": "2026-12-31T16:30:38+00:00"
+   "builtAt": "2026-12-31T21:03:35+00:00"
   },
   "401910233": {
    "id": "401910233",
@@ -144,8 +144,8 @@
    "mkt_total": 226.5,
    "mkt_ml_home": -130.0,
    "mkt_ml_away": 110.0,
-   "frozenAt": "2026-12-31T16:02-05:00",
-   "frozenBy": "build",
+   "frozenAt": "2026-12-31T16:37-05:00",
+   "frozenBy": "pretip",
    "builtAt": "2026-12-31T21:03:35+00:00"
   },
   "401910232": {
@@ -165,8 +165,8 @@
    "mkt_total": 225.5,
    "mkt_ml_home": 424.0,
    "mkt_ml_away": -566.0,
-   "frozenAt": "2026-12-31T16:02-05:00",
-   "frozenBy": "build",
+   "frozenAt": "2026-12-31T16:37-05:00",
+   "frozenBy": "pretip",
    "builtAt": "2026-12-31T21:03:35+00:00"
   },
   "401910234": {
