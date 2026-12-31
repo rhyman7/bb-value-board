@@ -242,15 +242,15 @@
    "mkt_ml_away": 280.0,
    "frozenAt": "2026-11-22T16:45-05:00",
    "final": {
-    "home": 79,
-    "away": 71
+    "home": 71,
+    "away": 79
    },
-   "su": "W",
-   "ats": "W",
+   "su": "L",
+   "ats": "L",
    "ou": "W",
    "err": {
-    "model": 2.1,
-    "line": 0.5
+    "model": 18.1,
+    "line": 15.5
    }
   },
   "401919020": {
@@ -354,15 +354,15 @@
    "mkt_ml_away": -110.0,
    "frozenAt": "2026-11-22T16:45-05:00",
    "final": {
-    "home": 90,
-    "away": 64
+    "home": 64,
+    "away": 90
    },
-   "su": "L",
-   "ats": "L",
+   "su": "W",
+   "ats": "W",
    "ou": "L",
    "err": {
-    "model": 28.1,
-    "line": 24.5
+    "model": 23.9,
+    "line": 27.5
    }
   },
   "401911233": {
@@ -382,15 +382,15 @@
    "mkt_ml_away": -185.0,
    "frozenAt": "2026-11-22T21:53-05:00",
    "final": {
-    "home": 63,
-    "away": 72
+    "home": 72,
+    "away": 63
    },
-   "su": "L",
-   "ats": "L",
+   "su": "W",
+   "ats": "W",
    "ou": "L",
    "err": {
-    "model": 11.8,
-    "line": 4.5
+    "model": 6.2,
+    "line": 13.5
    }
   }
  }

@@ -102,15 +102,15 @@
    "mkt_ml_away": -118.0,
    "frozenAt": "2026-11-20T17:41-05:00",
    "final": {
-    "home": 68,
-    "away": 82
+    "home": 82,
+    "away": 68
    },
-   "su": "W",
-   "ats": "L",
+   "su": "L",
+   "ats": "W",
    "ou": "W",
    "err": {
-    "model": 12.6,
-    "line": 12.5
+    "model": 15.4,
+    "line": 15.5
    }
   },
   "401926782": {
@@ -774,15 +774,15 @@
    "mkt_ml_away": -180.0,
    "frozenAt": "2026-11-20T17:41-05:00",
    "final": {
-    "home": 90,
-    "away": 79
+    "home": 79,
+    "away": 90
    },
-   "su": "L",
-   "ats": "L",
+   "su": "W",
+   "ats": "W",
    "ou": "W",
    "err": {
-    "model": 17.7,
-    "line": 15.5
+    "model": 4.3,
+    "line": 6.5
    }
   },
   "401909799": {

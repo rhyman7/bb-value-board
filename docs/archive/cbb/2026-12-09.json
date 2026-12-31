@@ -918,15 +918,15 @@
    "frozenBy": "build",
    "builtAt": "2026-12-09T22:34:42+00:00",
    "final": {
-    "home": 66,
-    "away": 43
+    "home": 43,
+    "away": 66
    },
-   "su": "L",
-   "ats": "W",
+   "su": "W",
+   "ats": "L",
    "ou": "L",
    "err": {
-    "model": 31.7,
-    "line": 32.5
+    "model": 14.3,
+    "line": 13.5
    }
   },
   "401921886": {

@@ -334,22 +334,22 @@
    "model_win_prob": null,
    "win_prob_from": null,
    "projection": -4.2,
-   "mkt_spread": 3.5,
+   "mkt_spread": -3.5,
    "mkt_total": 138.5,
-   "mkt_ml_home": null,
-   "mkt_ml_away": 140.0,
+   "mkt_ml_home": 140.0,
+   "mkt_ml_away": null,
    "frozenAt": "2026-12-21T15:43-05:00",
    "frozenBy": "build",
    "builtAt": "2026-12-21T20:42:40+00:00",
    "final": {
-    "home": 77,
-    "away": 48
+    "home": 48,
+    "away": 77
    },
-   "su": "L",
-   "ats": "L",
+   "su": "W",
+   "ats": "W",
    "ou": "W",
    "err": {
-    "model": 33.2,
+    "model": 24.8,
     "line": 25.5
    }
   },
@@ -430,22 +430,22 @@
    "model_win_prob": null,
    "win_prob_from": null,
    "projection": 5.1,
-   "mkt_spread": -3.5,
+   "mkt_spread": 3.5,
    "mkt_total": 167.5,
-   "mkt_ml_home": 154.0,
-   "mkt_ml_away": -187.0,
+   "mkt_ml_home": -187.0,
+   "mkt_ml_away": 154.0,
    "frozenAt": "2026-12-21T17:07-05:00",
    "frozenBy": "pretip",
    "builtAt": "2026-12-21T20:42:40+00:00",
    "final": {
-    "home": 83,
-    "away": 75
+    "home": 75,
+    "away": 83
    },
-   "su": "W",
-   "ats": "W",
+   "su": "L",
+   "ats": "L",
    "ou": "L",
    "err": {
-    "model": 2.9,
+    "model": 13.1,
     "line": 11.5
    }
   },
@@ -566,15 +566,15 @@
    "frozenBy": "pretip",
    "builtAt": "2026-12-21T22:38:39+00:00",
    "final": {
-    "home": 66,
-    "away": 78
+    "home": 78,
+    "away": 66
    },
-   "su": "W",
-   "ats": "W",
+   "su": "L",
+   "ats": "L",
    "ou": "L",
    "err": {
-    "model": 0.2,
-    "line": 2.5
+    "model": 24.2,
+    "line": 21.5
    }
   },
   "401922518": {
@@ -654,22 +654,22 @@
    "model_win_prob": null,
    "win_prob_from": null,
    "projection": -3.5,
-   "mkt_spread": 3.5,
+   "mkt_spread": -3.5,
    "mkt_total": 142.5,
-   "mkt_ml_home": -174.0,
-   "mkt_ml_away": 143.0,
+   "mkt_ml_home": 143.0,
+   "mkt_ml_away": -174.0,
    "frozenAt": "2026-12-21T18:37-05:00",
    "frozenBy": "pretip",
    "builtAt": "2026-12-21T22:38:39+00:00",
    "final": {
-    "home": 68,
-    "away": 63
+    "home": 63,
+    "away": 68
    },
-   "su": "L",
-   "ats": "L",
+   "su": "W",
+   "ats": null,
    "ou": "W",
    "err": {
-    "model": 8.5,
+    "model": 1.5,
     "line": 1.5
    }
   },
@@ -822,15 +822,15 @@
    "frozenBy": "pretip",
    "builtAt": "2026-12-21T22:38:39+00:00",
    "final": {
-    "home": 48,
-    "away": 68
+    "home": 68,
+    "away": 48
    },
-   "su": "L",
-   "ats": "W",
+   "su": "W",
+   "ats": "L",
    "ou": "W",
    "err": {
-    "model": 22.0,
-    "line": 23.5
+    "model": 18.0,
+    "line": 16.5
    }
   },
   "401920420": {
