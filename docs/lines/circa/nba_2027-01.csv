@@ -120,3 +120,7 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2027-01-01 01:33,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,spreads,home,1.5,-107,2027-01-01T01:19:08Z
 2027-01-01 01:33,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,totals,over,214.0,-114,2027-01-01T01:19:08Z
 2027-01-01 01:33,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,totals,under,214.0,101,2027-01-01T01:19:08Z
+2027-01-01 01:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,h2h,away,,-116,2027-01-01T01:36:54Z
+2027-01-01 01:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,h2h,home,,105,2027-01-01T01:36:54Z
+2027-01-01 01:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,spreads,away,-1.5,-104,2027-01-01T01:36:54Z
+2027-01-01 01:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,spreads,home,1.5,-106,2027-01-01T01:36:54Z
