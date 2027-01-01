@@ -291,3 +291,10 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2027-01-01 16:34,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,h2h,away,,-350,2027-01-01T16:34:14Z
 2027-01-01 16:34,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,totals,over,226.5,-107,2027-01-01T16:34:14Z
 2027-01-01 16:34,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,totals,under,226.5,-107,2027-01-01T16:34:14Z
+2027-01-01 16:37,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,h2h,home,,-249,2027-01-01T16:36:44Z
+2027-01-01 16:37,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,spreads,home,-6.5,-111,2027-01-01T16:36:44Z
+2027-01-01 16:37,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,totals,over,210.5,-111,2027-01-01T16:36:44Z
+2027-01-01 16:37,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,totals,under,210.5,-103,2027-01-01T16:36:44Z
+2027-01-01 16:37,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,h2h,home,,-678,2027-01-01T16:36:44Z
+2027-01-01 16:37,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,totals,over,219.0,-110,2027-01-01T16:36:44Z
+2027-01-01 16:37,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,totals,under,219.0,-103,2027-01-01T16:36:44Z
