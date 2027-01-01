@@ -376,3 +376,28 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2027-01-01 16:07,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,circasports,h2h,home,,350,2027-01-01T16:06:24Z
 2027-01-01 16:07,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,circasports,spreads,away,-9.5,-110,2027-01-01T16:06:24Z
 2027-01-01 16:07,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,circasports,spreads,home,9.5,-110,2027-01-01T16:06:24Z
+2027-01-01 16:34,cbb,7368957faaec1b4bf8524ebfb168a02f,2027-01-01T19:00:00Z,Winthrop Eagles,Gardner-Webb Bulldogs,circasports,h2h,away,,205,2027-01-01T16:33:37Z
+2027-01-01 16:34,cbb,7368957faaec1b4bf8524ebfb168a02f,2027-01-01T19:00:00Z,Winthrop Eagles,Gardner-Webb Bulldogs,circasports,h2h,home,,-240,2027-01-01T16:33:37Z
+2027-01-01 16:34,cbb,7368957faaec1b4bf8524ebfb168a02f,2027-01-01T19:00:00Z,Winthrop Eagles,Gardner-Webb Bulldogs,circasports,totals,over,155.5,-110,2027-01-01T16:33:37Z
+2027-01-01 16:34,cbb,7368957faaec1b4bf8524ebfb168a02f,2027-01-01T19:00:00Z,Winthrop Eagles,Gardner-Webb Bulldogs,circasports,totals,under,155.5,-110,2027-01-01T16:33:37Z
+2027-01-01 16:34,cbb,7368957faaec1b4bf8524ebfb168a02f,2027-01-01T19:00:00Z,Winthrop Eagles,Gardner-Webb Bulldogs,pinnacle,h2h,away,,210,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,7368957faaec1b4bf8524ebfb168a02f,2027-01-01T19:00:00Z,Winthrop Eagles,Gardner-Webb Bulldogs,pinnacle,h2h,home,,-252,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,7368957faaec1b4bf8524ebfb168a02f,2027-01-01T19:00:00Z,Winthrop Eagles,Gardner-Webb Bulldogs,pinnacle,spreads,away,5.5,100,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,7368957faaec1b4bf8524ebfb168a02f,2027-01-01T19:00:00Z,Winthrop Eagles,Gardner-Webb Bulldogs,pinnacle,spreads,home,-5.5,-116,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,706ddd597f8bd6c7e362ef0d510b126f,2027-01-01T20:00:00Z,Siena Saints,Iona Gaels,pinnacle,h2h,away,,286,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,706ddd597f8bd6c7e362ef0d510b126f,2027-01-01T20:00:00Z,Siena Saints,Iona Gaels,pinnacle,h2h,home,,-353,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,706ddd597f8bd6c7e362ef0d510b126f,2027-01-01T20:00:00Z,Siena Saints,Iona Gaels,pinnacle,spreads,away,8.0,-106,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,706ddd597f8bd6c7e362ef0d510b126f,2027-01-01T20:00:00Z,Siena Saints,Iona Gaels,pinnacle,spreads,home,-8.0,-110,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,706ddd597f8bd6c7e362ef0d510b126f,2027-01-01T20:00:00Z,Siena Saints,Iona Gaels,pinnacle,totals,over,164.5,-113,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,706ddd597f8bd6c7e362ef0d510b126f,2027-01-01T20:00:00Z,Siena Saints,Iona Gaels,pinnacle,totals,under,164.5,-107,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,68af42c668fabc145b027991b4bf6b3b,2027-01-01T21:00:00Z,Radford Highlanders,Presbyterian Blue Hose,pinnacle,h2h,home,,-129,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,68af42c668fabc145b027991b4bf6b3b,2027-01-01T21:00:00Z,Radford Highlanders,Presbyterian Blue Hose,pinnacle,totals,over,139.0,-118,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,68af42c668fabc145b027991b4bf6b3b,2027-01-01T21:00:00Z,Radford Highlanders,Presbyterian Blue Hose,pinnacle,totals,under,139.0,-103,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,02b88c739a71904e3d56b4d8a114e37d,2027-01-01T22:00:00Z,Longwood Lancers,Charleston Southern Buccaneers,circasports,totals,over,163.0,-110,2027-01-01T16:33:37Z
+2027-01-01 16:34,cbb,02b88c739a71904e3d56b4d8a114e37d,2027-01-01T22:00:00Z,Longwood Lancers,Charleston Southern Buccaneers,circasports,totals,under,163.0,-110,2027-01-01T16:33:37Z
+2027-01-01 16:34,cbb,02b88c739a71904e3d56b4d8a114e37d,2027-01-01T22:00:00Z,Longwood Lancers,Charleston Southern Buccaneers,pinnacle,h2h,away,,154,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,02b88c739a71904e3d56b4d8a114e37d,2027-01-01T22:00:00Z,Longwood Lancers,Charleston Southern Buccaneers,pinnacle,h2h,home,,-181,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,02b88c739a71904e3d56b4d8a114e37d,2027-01-01T22:00:00Z,Longwood Lancers,Charleston Southern Buccaneers,pinnacle,spreads,away,4.0,-106,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,02b88c739a71904e3d56b4d8a114e37d,2027-01-01T22:00:00Z,Longwood Lancers,Charleston Southern Buccaneers,pinnacle,spreads,home,-4.0,-110,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,02b88c739a71904e3d56b4d8a114e37d,2027-01-01T22:00:00Z,Longwood Lancers,Charleston Southern Buccaneers,pinnacle,totals,over,162.0,100,2027-01-01T16:34:14Z
+2027-01-01 16:34,cbb,02b88c739a71904e3d56b4d8a114e37d,2027-01-01T22:00:00Z,Longwood Lancers,Charleston Southern Buccaneers,pinnacle,totals,under,162.0,-121,2027-01-01T16:34:14Z
