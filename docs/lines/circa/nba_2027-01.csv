@@ -562,3 +562,13 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2027-01-01 21:03,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,h2h,home,,-696,2027-01-01T21:03:01Z
 2027-01-01 21:03,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,spreads,away,13.0,101,2027-01-01T21:03:01Z
 2027-01-01 21:03,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,spreads,home,-13.0,-111,2027-01-01T21:03:01Z
+2027-01-01 21:07,nba,6aaf2faa33b42f9639075b084d480ddb,2027-01-01T22:10:00Z,Washington Wizards,San Antonio Spurs,pinnacle,h2h,away,,-510,2027-01-01T21:07:04Z
+2027-01-01 21:07,nba,6aaf2faa33b42f9639075b084d480ddb,2027-01-01T22:10:00Z,Washington Wizards,San Antonio Spurs,pinnacle,h2h,home,,411,2027-01-01T21:07:04Z
+2027-01-01 21:07,nba,4bf3ad85e25b0ca7e0a5a6931312fc6c,2027-01-02T00:40:00Z,Toronto Raptors,Los Angeles Clippers,circasports,h2h,away,,310,2027-01-01T21:06:37Z
+2027-01-01 21:07,nba,4bf3ad85e25b0ca7e0a5a6931312fc6c,2027-01-02T00:40:00Z,Toronto Raptors,Los Angeles Clippers,circasports,h2h,home,,-380,2027-01-01T21:06:37Z
+2027-01-01 21:07,nba,8e77ce35933c6111ecd32e5cfd7bf93f,2027-01-02T01:10:00Z,Milwaukee Bucks,Philadelphia 76ers,pinnacle,h2h,home,,404,2027-01-01T21:07:04Z
+2027-01-01 21:07,nba,8e77ce35933c6111ecd32e5cfd7bf93f,2027-01-02T01:10:00Z,Milwaukee Bucks,Philadelphia 76ers,pinnacle,h2h,away,,-524,2027-01-01T21:07:04Z
+2027-01-01 21:07,nba,8e77ce35933c6111ecd32e5cfd7bf93f,2027-01-02T01:10:00Z,Milwaukee Bucks,Philadelphia 76ers,pinnacle,totals,over,230.0,-102,2027-01-01T21:07:04Z
+2027-01-01 21:07,nba,8e77ce35933c6111ecd32e5cfd7bf93f,2027-01-02T01:10:00Z,Milwaukee Bucks,Philadelphia 76ers,pinnacle,totals,under,230.0,-113,2027-01-01T21:07:04Z
+2027-01-01 21:07,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,h2h,away,,531,2027-01-01T21:07:04Z
+2027-01-01 21:07,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,h2h,home,,-692,2027-01-01T21:07:04Z
