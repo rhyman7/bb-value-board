@@ -550,3 +550,15 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2027-01-01 20:37,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,spreads,home,8.0,-102,2027-01-01T20:36:55Z
 2027-01-01 20:37,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,totals,over,224.0,-106,2027-01-01T20:36:55Z
 2027-01-01 20:37,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,totals,under,224.0,-106,2027-01-01T20:36:55Z
+2027-01-01 21:03,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,circasports,h2h,home,,-265,2027-01-01T21:02:29Z
+2027-01-01 21:03,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,circasports,h2h,away,,225,2027-01-01T21:02:29Z
+2027-01-01 21:03,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,h2h,home,,-244,2027-01-01T21:03:01Z
+2027-01-01 21:03,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,h2h,away,,214,2027-01-01T21:03:01Z
+2027-01-01 21:03,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,spreads,home,-6.5,-107,2027-01-01T21:03:01Z
+2027-01-01 21:03,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,spreads,away,6.5,-103,2027-01-01T21:03:01Z
+2027-01-01 21:03,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,totals,over,212.0,-110,2027-01-01T21:03:01Z
+2027-01-01 21:03,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,totals,under,212.0,-102,2027-01-01T21:03:01Z
+2027-01-01 21:03,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,h2h,away,,534,2027-01-01T21:03:01Z
+2027-01-01 21:03,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,h2h,home,,-696,2027-01-01T21:03:01Z
+2027-01-01 21:03,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,spreads,away,13.0,101,2027-01-01T21:03:01Z
+2027-01-01 21:03,nba,73848306120bddb1683f27c1ce84357a,2027-01-02T01:40:00Z,Houston Rockets,Dallas Mavericks,pinnacle,spreads,home,-13.0,-111,2027-01-01T21:03:01Z

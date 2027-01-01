@@ -1,10 +1,10 @@
 {
- "written": "2027-01-01T20:37:06Z",
+ "written": "2027-01-01T21:03:04Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
  "board_built": "2027-01-01T16:30:22Z",
- "newest_price": "2027-01-01T16:30:22Z",
+ "newest_price": "2027-01-01T21:02:57Z",
  "close": "kept",
  "games": [
   {
@@ -23,9 +23,9 @@
    "date": "2027-01-01",
    "label": "ORL at DET",
    "tip": "2027-01-02T00:30:00Z",
-   "players_with_lines": 0,
-   "pretip_read": null,
-   "picks": 0,
+   "players_with_lines": 14,
+   "pretip_read": "2027-01-01T21:02:57Z",
+   "picks": 8,
    "picks_closed": 0,
    "close_read": null
   },
@@ -34,8 +34,8 @@
    "date": "2027-01-01",
    "label": "LAC at TOR",
    "tip": "2027-01-02T00:30:00Z",
-   "players_with_lines": 0,
-   "pretip_read": null,
+   "players_with_lines": 11,
+   "pretip_read": "2027-01-01T21:02:57Z",
    "picks": 0,
    "picks_closed": 0,
    "close_read": null
