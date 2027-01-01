@@ -62,3 +62,57 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2027-01-01 00:07,cbb,7113db38254fa87ca75fab4587d0f8f7,2027-01-01T02:00:00Z,Idaho Vandals,Utah Tech Trailblazers,circasports,h2h,away,,220,2027-01-01T00:06:33Z
 2027-01-01 00:07,cbb,7113db38254fa87ca75fab4587d0f8f7,2027-01-01T02:00:00Z,Idaho Vandals,Utah Tech Trailblazers,circasports,spreads,home,-6.5,-105,2027-01-01T00:06:33Z
 2027-01-01 00:07,cbb,7113db38254fa87ca75fab4587d0f8f7,2027-01-01T02:00:00Z,Idaho Vandals,Utah Tech Trailblazers,circasports,spreads,away,6.5,-115,2027-01-01T00:06:33Z
+2027-01-01 00:37,cbb,3de253ddbb2553556bde3adc7a86c49f,2026-12-31T23:00:00Z,Florida Atlantic Owls,Charlotte 49ers,pinnacle,h2h,away,,-180,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,3de253ddbb2553556bde3adc7a86c49f,2026-12-31T23:00:00Z,Florida Atlantic Owls,Charlotte 49ers,pinnacle,h2h,home,,147,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,3de253ddbb2553556bde3adc7a86c49f,2026-12-31T23:00:00Z,Florida Atlantic Owls,Charlotte 49ers,pinnacle,spreads,away,-2.5,-116,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,3de253ddbb2553556bde3adc7a86c49f,2026-12-31T23:00:00Z,Florida Atlantic Owls,Charlotte 49ers,pinnacle,spreads,home,2.5,-108,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,3de253ddbb2553556bde3adc7a86c49f,2026-12-31T23:00:00Z,Florida Atlantic Owls,Charlotte 49ers,pinnacle,totals,over,156.5,-116,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,3de253ddbb2553556bde3adc7a86c49f,2026-12-31T23:00:00Z,Florida Atlantic Owls,Charlotte 49ers,pinnacle,totals,under,156.5,-108,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,715781907a3fb75fe8b408631c37fd4b,2026-12-31T23:00:00Z,Kennesaw St Owls,Western Kentucky Hilltoppers,pinnacle,h2h,home,,-103,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,715781907a3fb75fe8b408631c37fd4b,2026-12-31T23:00:00Z,Kennesaw St Owls,Western Kentucky Hilltoppers,pinnacle,h2h,away,,-117,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,715781907a3fb75fe8b408631c37fd4b,2026-12-31T23:00:00Z,Kennesaw St Owls,Western Kentucky Hilltoppers,pinnacle,spreads,home,1.0,-118,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,715781907a3fb75fe8b408631c37fd4b,2026-12-31T23:00:00Z,Kennesaw St Owls,Western Kentucky Hilltoppers,pinnacle,spreads,away,-1.0,-106,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,715781907a3fb75fe8b408631c37fd4b,2026-12-31T23:00:00Z,Kennesaw St Owls,Western Kentucky Hilltoppers,pinnacle,totals,over,127.5,-113,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,715781907a3fb75fe8b408631c37fd4b,2026-12-31T23:00:00Z,Kennesaw St Owls,Western Kentucky Hilltoppers,pinnacle,totals,under,127.5,-111,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,175001708f68b45d10385cec622aacab,2026-12-31T23:00:00Z,Long Beach St 49ers,UC Irvine Anteaters,pinnacle,spreads,home,19.0,-102,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,175001708f68b45d10385cec622aacab,2026-12-31T23:00:00Z,Long Beach St 49ers,UC Irvine Anteaters,pinnacle,spreads,away,-19.0,-115,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,175001708f68b45d10385cec622aacab,2026-12-31T23:00:00Z,Long Beach St 49ers,UC Irvine Anteaters,pinnacle,totals,over,116.5,-107,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,175001708f68b45d10385cec622aacab,2026-12-31T23:00:00Z,Long Beach St 49ers,UC Irvine Anteaters,pinnacle,totals,under,116.5,-109,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,1897c2517ad2317c6755043cffe0476f,2027-01-01T00:10:45Z,Butler Bulldogs,UConn Huskies,pinnacle,h2h,home,,330,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,1897c2517ad2317c6755043cffe0476f,2027-01-01T00:10:45Z,Butler Bulldogs,UConn Huskies,pinnacle,h2h,away,,-412,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,1897c2517ad2317c6755043cffe0476f,2027-01-01T00:10:45Z,Butler Bulldogs,UConn Huskies,pinnacle,spreads,home,8.5,-116,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,1897c2517ad2317c6755043cffe0476f,2027-01-01T00:10:45Z,Butler Bulldogs,UConn Huskies,pinnacle,spreads,away,-8.5,100,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,1897c2517ad2317c6755043cffe0476f,2027-01-01T00:10:45Z,Butler Bulldogs,UConn Huskies,pinnacle,totals,over,145.5,-110,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,1897c2517ad2317c6755043cffe0476f,2027-01-01T00:10:45Z,Butler Bulldogs,UConn Huskies,pinnacle,totals,under,145.5,-106,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,448bbe87d3363f80886f5af7939d1f73,2027-01-01T01:00:00Z,Gonzaga Bulldogs,Cornell Big Red,pinnacle,spreads,away,32.5,-107,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,448bbe87d3363f80886f5af7939d1f73,2027-01-01T01:00:00Z,Gonzaga Bulldogs,Cornell Big Red,pinnacle,spreads,home,-32.5,-109,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,448bbe87d3363f80886f5af7939d1f73,2027-01-01T01:00:00Z,Gonzaga Bulldogs,Cornell Big Red,pinnacle,totals,over,164.5,-111,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,448bbe87d3363f80886f5af7939d1f73,2027-01-01T01:00:00Z,Gonzaga Bulldogs,Cornell Big Red,pinnacle,totals,under,164.5,-109,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,ccec9831ddb47a460a1ec449ee2a0703,2027-01-01T01:00:00Z,Wichita St Shockers,North Texas Mean Green,circasports,totals,over,146.5,-110,2027-01-01T00:36:42Z
+2027-01-01 00:37,cbb,ccec9831ddb47a460a1ec449ee2a0703,2027-01-01T01:00:00Z,Wichita St Shockers,North Texas Mean Green,circasports,totals,under,146.5,-110,2027-01-01T00:36:42Z
+2027-01-01 00:37,cbb,ccec9831ddb47a460a1ec449ee2a0703,2027-01-01T01:00:00Z,Wichita St Shockers,North Texas Mean Green,pinnacle,h2h,away,,364,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,ccec9831ddb47a460a1ec449ee2a0703,2027-01-01T01:00:00Z,Wichita St Shockers,North Texas Mean Green,pinnacle,h2h,home,,-464,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,ccec9831ddb47a460a1ec449ee2a0703,2027-01-01T01:00:00Z,Wichita St Shockers,North Texas Mean Green,pinnacle,spreads,away,9.0,-107,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,ccec9831ddb47a460a1ec449ee2a0703,2027-01-01T01:00:00Z,Wichita St Shockers,North Texas Mean Green,pinnacle,spreads,home,-9.0,-109,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,ccec9831ddb47a460a1ec449ee2a0703,2027-01-01T01:00:00Z,Wichita St Shockers,North Texas Mean Green,pinnacle,totals,over,147.5,-101,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,ccec9831ddb47a460a1ec449ee2a0703,2027-01-01T01:00:00Z,Wichita St Shockers,North Texas Mean Green,pinnacle,totals,under,147.5,-119,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,65842e86ae38e18c9b410e662081fa5b,2027-01-01T01:30:00Z,Southern Indiana Screaming Eagles,Tennessee St Tigers,pinnacle,h2h,home,,341,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,65842e86ae38e18c9b410e662081fa5b,2027-01-01T01:30:00Z,Southern Indiana Screaming Eagles,Tennessee St Tigers,pinnacle,h2h,away,,-431,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,65842e86ae38e18c9b410e662081fa5b,2027-01-01T01:30:00Z,Southern Indiana Screaming Eagles,Tennessee St Tigers,pinnacle,spreads,home,9.0,-110,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,65842e86ae38e18c9b410e662081fa5b,2027-01-01T01:30:00Z,Southern Indiana Screaming Eagles,Tennessee St Tigers,pinnacle,spreads,away,-9.0,-106,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,65842e86ae38e18c9b410e662081fa5b,2027-01-01T01:30:00Z,Southern Indiana Screaming Eagles,Tennessee St Tigers,pinnacle,totals,over,150.5,-102,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,65842e86ae38e18c9b410e662081fa5b,2027-01-01T01:30:00Z,Southern Indiana Screaming Eagles,Tennessee St Tigers,pinnacle,totals,under,150.5,-119,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,68ef9e294ed7c94b4fcaddc125f9327c,2027-01-01T02:00:00Z,Cal Baptist Lancers,UC Santa Barbara Gauchos,circasports,totals,over,141.0,-110,2027-01-01T00:36:42Z
+2027-01-01 00:37,cbb,68ef9e294ed7c94b4fcaddc125f9327c,2027-01-01T02:00:00Z,Cal Baptist Lancers,UC Santa Barbara Gauchos,circasports,totals,under,141.0,-110,2027-01-01T00:36:42Z
+2027-01-01 00:37,cbb,68ef9e294ed7c94b4fcaddc125f9327c,2027-01-01T02:00:00Z,Cal Baptist Lancers,UC Santa Barbara Gauchos,pinnacle,h2h,home,,377,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,68ef9e294ed7c94b4fcaddc125f9327c,2027-01-01T02:00:00Z,Cal Baptist Lancers,UC Santa Barbara Gauchos,pinnacle,h2h,away,,-484,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,68ef9e294ed7c94b4fcaddc125f9327c,2027-01-01T02:00:00Z,Cal Baptist Lancers,UC Santa Barbara Gauchos,pinnacle,spreads,home,9.5,-103,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,68ef9e294ed7c94b4fcaddc125f9327c,2027-01-01T02:00:00Z,Cal Baptist Lancers,UC Santa Barbara Gauchos,pinnacle,spreads,away,-9.5,-113,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,68ef9e294ed7c94b4fcaddc125f9327c,2027-01-01T02:00:00Z,Cal Baptist Lancers,UC Santa Barbara Gauchos,pinnacle,totals,over,140.0,-114,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,68ef9e294ed7c94b4fcaddc125f9327c,2027-01-01T02:00:00Z,Cal Baptist Lancers,UC Santa Barbara Gauchos,pinnacle,totals,under,140.0,-106,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,7113db38254fa87ca75fab4587d0f8f7,2027-01-01T02:00:00Z,Idaho Vandals,Utah Tech Trailblazers,circasports,totals,over,156.0,-110,2027-01-01T00:36:42Z
+2027-01-01 00:37,cbb,7113db38254fa87ca75fab4587d0f8f7,2027-01-01T02:00:00Z,Idaho Vandals,Utah Tech Trailblazers,circasports,totals,under,156.0,-110,2027-01-01T00:36:42Z
+2027-01-01 00:37,cbb,7113db38254fa87ca75fab4587d0f8f7,2027-01-01T02:00:00Z,Idaho Vandals,Utah Tech Trailblazers,pinnacle,spreads,home,-6.5,-101,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,7113db38254fa87ca75fab4587d0f8f7,2027-01-01T02:00:00Z,Idaho Vandals,Utah Tech Trailblazers,pinnacle,spreads,away,6.5,-116,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,7113db38254fa87ca75fab4587d0f8f7,2027-01-01T02:00:00Z,Idaho Vandals,Utah Tech Trailblazers,pinnacle,totals,over,156.0,-109,2027-01-01T00:37:01Z
+2027-01-01 00:37,cbb,7113db38254fa87ca75fab4587d0f8f7,2027-01-01T02:00:00Z,Idaho Vandals,Utah Tech Trailblazers,pinnacle,totals,under,156.0,-111,2027-01-01T00:37:01Z

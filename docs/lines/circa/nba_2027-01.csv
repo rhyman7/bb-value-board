@@ -27,3 +27,39 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2027-01-01 00:07,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,spreads,home,1.5,-113,2027-01-01T00:06:52Z
 2027-01-01 00:07,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,totals,over,214.0,-108,2027-01-01T00:06:52Z
 2027-01-01 00:07,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,totals,under,214.0,-106,2027-01-01T00:06:52Z
+2027-01-01 00:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,h2h,away,,-1061,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,h2h,home,,650,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,spreads,away,-12.0,-111,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,spreads,home,12.0,-113,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,totals,over,222.0,-111,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,b7ccf8b2dade04b0ca055b43a1591b9b,2026-12-31T23:11:00Z,Sacramento Kings,Brooklyn Nets,pinnacle,totals,under,222.0,-113,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,h2h,away,,-566,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,h2h,home,,430,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,spreads,away,-11.0,-107,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,spreads,home,11.0,-105,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,totals,over,226.0,-106,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,pinnacle,totals,under,226.0,-108,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,circasports,h2h,away,,-600,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,circasports,h2h,home,,455,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,circasports,spreads,away,-11.5,-110,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,circasports,spreads,home,11.5,-110,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,circasports,totals,over,226.0,-110,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,676fea61db81a60da331758e3f6c434b,2027-01-01T01:10:00Z,New Orleans Pelicans,Los Angeles Lakers,circasports,totals,under,226.0,-110,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,8d621fd7ab8d2863f8d1423ea8953741,2027-01-01T01:10:00Z,Oklahoma City Thunder,Miami Heat,pinnacle,h2h,away,,118,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,8d621fd7ab8d2863f8d1423ea8953741,2027-01-01T01:10:00Z,Oklahoma City Thunder,Miami Heat,pinnacle,h2h,home,,-130,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,8d621fd7ab8d2863f8d1423ea8953741,2027-01-01T01:10:00Z,Oklahoma City Thunder,Miami Heat,pinnacle,spreads,away,2.5,-106,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,8d621fd7ab8d2863f8d1423ea8953741,2027-01-01T01:10:00Z,Oklahoma City Thunder,Miami Heat,pinnacle,spreads,home,-2.5,-104,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,8d621fd7ab8d2863f8d1423ea8953741,2027-01-01T01:10:00Z,Oklahoma City Thunder,Miami Heat,pinnacle,totals,over,226.0,-107,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,8d621fd7ab8d2863f8d1423ea8953741,2027-01-01T01:10:00Z,Oklahoma City Thunder,Miami Heat,pinnacle,totals,under,226.0,-105,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,circasports,h2h,away,,-115,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,circasports,h2h,home,,-105,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,circasports,spreads,away,-1.0,-110,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,circasports,spreads,home,1.0,-110,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,circasports,totals,over,213.5,-110,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,circasports,totals,under,213.5,-110,2027-01-01T00:37:02Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,h2h,away,,-113,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,h2h,home,,101,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,spreads,away,-1.5,-103,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,spreads,home,1.5,-110,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,totals,over,214.0,-113,2027-01-01T00:36:55Z
+2027-01-01 00:37,nba,3d321437ea99e86cb237f71333fad8fc,2027-01-01T02:11:00Z,Phoenix Suns,New York Knicks,pinnacle,totals,under,214.0,-101,2027-01-01T00:36:55Z
