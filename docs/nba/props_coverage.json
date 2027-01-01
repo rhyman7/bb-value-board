@@ -1,10 +1,10 @@
 {
- "written": "2027-01-01T21:07:07Z",
+ "written": "2027-01-01T21:37:08Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
  "board_built": "2027-01-01T16:30:22Z",
- "newest_price": "2027-01-01T21:02:57Z",
+ "newest_price": "2027-01-01T21:37:00Z",
  "close": "kept",
  "games": [
   {
@@ -15,8 +15,8 @@
    "players_with_lines": 11,
    "pretip_read": null,
    "picks": 6,
-   "picks_closed": 0,
-   "close_read": null
+   "picks_closed": 6,
+   "close_read": "2027-01-01T21:37:00Z"
   },
   {
    "id": "401910236",
@@ -45,9 +45,9 @@
    "date": "2027-01-01",
    "label": "PHI at MIL",
    "tip": "2027-01-02T01:00:00Z",
-   "players_with_lines": 0,
-   "pretip_read": null,
-   "picks": 0,
+   "players_with_lines": 12,
+   "pretip_read": "2027-01-01T21:37:00Z",
+   "picks": 8,
    "picks_closed": 0,
    "close_read": null
   },
