@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T16:33:17+00:00",
+ "generatedAt": "2027-01-01T22:13:07+00:00",
  "season": 2027,
  "gamesRated": 2383,
  "marketWeight": 0.0,
@@ -25,13 +25,13 @@
    "total": 126.4,
    "pace": 65.7,
    "win_prob": 0.854,
-   "mkt_win_prob": 0.893,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.889,
+   "mkt_win_from": "spread",
    "projection": 11.5,
    "mkt_spread": 13.5,
    "mkt_total": 130.5,
-   "mkt_ml_home": -930.0,
-   "mkt_ml_away": 660.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [
     "Rivalry game"
    ],
@@ -43,7 +43,7 @@
     "margin": [
      {
       "label": "MRST team rating (-13.9 per 100)",
-      "pts": -8.09,
+      "pts": -8.1,
       "kind": "team"
      },
      {
@@ -97,13 +97,13 @@
    "total": 131.6,
    "pace": 66.0,
    "win_prob": 0.663,
-   "mkt_win_prob": 0.62,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.631,
+   "mkt_win_from": "spread",
    "projection": 4.4,
    "mkt_spread": 3.5,
    "mkt_total": 130.5,
-   "mkt_ml_home": -178.0,
-   "mkt_ml_away": 147.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [],
    "missing": {
     "home": [],
@@ -167,13 +167,13 @@
    "total": 164.3,
    "pace": 72.3,
    "win_prob": 0.693,
-   "mkt_win_prob": 0.672,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.7,
+   "mkt_win_from": "spread",
    "projection": 5.3,
    "mkt_spread": 5.5,
    "mkt_total": 153.5,
-   "mkt_ml_home": -223.0,
-   "mkt_ml_away": 182.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [],
    "missing": {
     "home": [],
@@ -232,13 +232,13 @@
    "total": 162.2,
    "pace": 72.1,
    "win_prob": 0.809,
-   "mkt_win_prob": 0.694,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.7,
+   "mkt_win_from": "spread",
    "projection": 9.4,
    "mkt_spread": 5.5,
    "mkt_total": 156.5,
-   "mkt_ml_home": -247.0,
-   "mkt_ml_away": 201.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [
     "GWEB on a second straight road game in 4 days"
    ],
@@ -299,13 +299,13 @@
    "total": 140.3,
    "pace": 68.0,
    "win_prob": 0.517,
-   "mkt_win_prob": 0.5,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.443,
+   "mkt_win_from": "spread",
    "projection": 0.4,
    "mkt_spread": -1.5,
    "mkt_total": 143.5,
-   "mkt_ml_home": -110.0,
-   "mkt_ml_away": -110.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [],
    "missing": {
     "home": [],
@@ -364,13 +364,13 @@
    "total": 135.5,
    "pace": 63.6,
    "win_prob": 0.427,
-   "mkt_win_prob": 0.379,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.334,
+   "mkt_win_from": "spread",
    "projection": -1.9,
    "mkt_spread": -4.5,
    "mkt_total": 133.5,
-   "mkt_ml_home": 147.0,
-   "mkt_ml_away": -179.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [],
    "missing": {
     "home": [],
@@ -434,13 +434,13 @@
    "total": 161.2,
    "pace": 74.8,
    "win_prob": 0.825,
-   "mkt_win_prob": 0.775,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.787,
+   "mkt_win_from": "spread",
    "projection": 10.1,
    "mkt_spread": 8.5,
    "mkt_total": 165.5,
-   "mkt_ml_home": -375.0,
-   "mkt_ml_away": 297.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [
     "IONA on a second straight road game in 4 days",
     "Rivalry game"
@@ -502,13 +502,13 @@
    "total": 154.5,
    "pace": 71.2,
    "win_prob": 0.928,
-   "mkt_win_prob": 0.943,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.927,
+   "mkt_win_from": "spread",
    "projection": 16.6,
    "mkt_spread": 16.5,
    "mkt_total": 155.5,
-   "mkt_ml_home": -1900.0,
-   "mkt_ml_away": 1160.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [
     "DRKE on a second straight road game in 4 days"
    ],
@@ -520,7 +520,7 @@
     "margin": [
      {
       "label": "MUR team rating (+20.0 per 100)",
-      "pts": 12.68,
+      "pts": 12.67,
       "kind": "team"
      },
      {
@@ -569,13 +569,13 @@
    "total": 144.2,
    "pace": 67.7,
    "win_prob": 0.574,
-   "mkt_win_prob": 0.524,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.557,
+   "mkt_win_from": "spread",
    "projection": 1.9,
    "mkt_spread": 1.5,
    "mkt_total": 139.5,
-   "mkt_ml_home": -121.0,
-   "mkt_ml_away": 100.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [],
    "missing": {
     "home": [
@@ -646,13 +646,13 @@
    "total": 134.9,
    "pace": 65.1,
    "win_prob": 0.594,
-   "mkt_win_prob": 0.478,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.443,
+   "mkt_win_from": "spread",
    "projection": 2.5,
    "mkt_spread": -1.5,
    "mkt_total": 135.5,
-   "mkt_ml_home": -101.0,
-   "mkt_ml_away": -120.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [
     "UIC on a second straight road game, new time zone"
    ],
@@ -713,13 +713,13 @@
    "total": 163.6,
    "pace": 74.1,
    "win_prob": 0.671,
-   "mkt_win_prob": 0.625,
-   "mkt_win_from": "moneyline",
+   "mkt_win_prob": 0.666,
+   "mkt_win_from": "spread",
    "projection": 4.6,
    "mkt_spread": 4.5,
    "mkt_total": 162.5,
-   "mkt_ml_home": -182.0,
-   "mkt_ml_away": 150.0,
+   "mkt_ml_home": null,
+   "mkt_ml_away": null,
    "spots": [
     "CHSO on a second straight road game in 4 days"
    ],
@@ -731,7 +731,7 @@
     "margin": [
      {
       "label": "LONG team rating (-8.7 per 100)",
-      "pts": -5.74,
+      "pts": -5.75,
       "kind": "team"
      },
      {
@@ -780,13 +780,13 @@
    "total": 140.9,
    "pace": 67.0,
    "win_prob": 0.243,
-   "mkt_win_prob": 0.203,
+   "mkt_win_prob": 0.195,
    "mkt_win_from": "moneyline",
    "projection": -7.4,
-   "mkt_spread": -8.5,
-   "mkt_total": 139.5,
-   "mkt_ml_home": 336.0,
-   "mkt_ml_away": -429.0,
+   "mkt_spread": -9.5,
+   "mkt_total": 138.5,
+   "mkt_ml_home": 351.0,
+   "mkt_ml_away": -450.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -845,13 +845,13 @@
    "total": 146.6,
    "pace": 72.1,
    "win_prob": 0.603,
-   "mkt_win_prob": 0.517,
+   "mkt_win_prob": 0.609,
    "mkt_win_from": "moneyline",
    "projection": 2.7,
-   "mkt_spread": 1.5,
+   "mkt_spread": 4.5,
    "mkt_total": 150.5,
-   "mkt_ml_home": -118.0,
-   "mkt_ml_away": -103.0,
+   "mkt_ml_home": -170.0,
+   "mkt_ml_away": 140.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -910,13 +910,13 @@
    "total": 132.1,
    "pace": 66.5,
    "win_prob": 0.542,
-   "mkt_win_prob": 0.527,
+   "mkt_win_prob": 0.536,
    "mkt_win_from": "moneyline",
    "projection": 1.1,
    "mkt_spread": 1.5,
    "mkt_total": 137.5,
-   "mkt_ml_home": -122.0,
-   "mkt_ml_away": 101.0,
+   "mkt_ml_home": -126.0,
+   "mkt_ml_away": 105.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -975,13 +975,13 @@
    "total": 152.3,
    "pace": 72.2,
    "win_prob": 0.924,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.926,
+   "mkt_win_from": "moneyline",
    "projection": 16.2,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 15.5,
+   "mkt_total": 154.5,
+   "mkt_ml_home": -1400.0,
+   "mkt_ml_away": 920.0,
    "spots": [
     "BAY has a key game next (lookahead spot)"
    ],
@@ -1042,13 +1042,13 @@
    "total": 152.8,
    "pace": 66.4,
    "win_prob": 0.714,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.763,
+   "mkt_win_from": "moneyline",
    "projection": 6.0,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 8.5,
+   "mkt_total": 152.5,
+   "mkt_ml_home": -352.0,
+   "mkt_ml_away": 280.0,
    "spots": [
     "PUR has a key game next (lookahead spot)"
    ],
@@ -1114,13 +1114,13 @@
    "total": 138.8,
    "pace": 71.2,
    "win_prob": 0.617,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.76,
+   "mkt_win_from": "moneyline",
    "projection": 3.1,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 8.5,
+   "mkt_total": 140.5,
+   "mkt_ml_home": -345.0,
+   "mkt_ml_away": 275.0,
    "spots": [
     "HALL on a second straight road game, new time zone"
    ],
@@ -1139,7 +1139,7 @@
      },
      {
       "label": "HALL team rating (+17.3 per 100)",
-      "pts": -10.93,
+      "pts": -10.92,
       "kind": "team"
      },
      {
@@ -1188,13 +1188,13 @@
    "total": 153.2,
    "pace": 71.8,
    "win_prob": 0.942,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.946,
+   "mkt_win_from": "moneyline",
    "projection": 18.1,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 16.5,
+   "mkt_total": 149.5,
+   "mkt_ml_home": -2000.0,
+   "mkt_ml_away": 1220.0,
    "spots": [
     "SYR has a key game next (lookahead spot)"
    ],
@@ -1348,13 +1348,13 @@
    "total": 139.6,
    "pace": 66.0,
    "win_prob": 0.571,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.507,
+   "mkt_win_from": "moneyline",
    "projection": 1.9,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 1.5,
+   "mkt_total": 139.5,
+   "mkt_ml_home": -113.0,
+   "mkt_ml_away": -107.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -1418,13 +1418,13 @@
    "total": 145.3,
    "pace": 62.8,
    "win_prob": 0.663,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.588,
+   "mkt_win_from": "moneyline",
    "projection": 4.4,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 3.5,
+   "mkt_total": 140.5,
+   "mkt_ml_home": -156.0,
+   "mkt_ml_away": 129.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -1488,11 +1488,11 @@
    "total": 148.7,
    "pace": 66.4,
    "win_prob": 0.914,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.903,
+   "mkt_win_from": "spread",
    "projection": 15.4,
-   "mkt_spread": null,
-   "mkt_total": null,
+   "mkt_spread": 14.5,
+   "mkt_total": 142.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [],
@@ -1633,8 +1633,8 @@
    "mkt_win_prob": 0.785,
    "mkt_win_from": "moneyline",
    "projection": 9.8,
-   "mkt_spread": 8.5,
-   "mkt_total": 147.5,
+   "mkt_spread": 9.5,
+   "mkt_total": 150.5,
    "mkt_ml_home": -398.0,
    "mkt_ml_away": 314.0,
    "spots": [],
@@ -1666,7 +1666,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.46,
+      "pts": -0.47,
       "kind": "blend"
      }
     ],
@@ -1769,13 +1769,13 @@
    "total": 141.6,
    "pace": 63.9,
    "win_prob": 0.809,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.763,
+   "mkt_win_from": "moneyline",
    "projection": 9.4,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 7.5,
+   "mkt_total": 137.5,
+   "mkt_ml_home": -351.0,
+   "mkt_ml_away": 280.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -2108,11 +2108,11 @@
    "total": 144.3,
    "pace": 65.6,
    "win_prob": 0.334,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.213,
+   "mkt_win_from": "spread",
    "projection": -4.5,
-   "mkt_spread": null,
-   "mkt_total": null,
+   "mkt_spread": -8.5,
+   "mkt_total": 144.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [
@@ -2240,13 +2240,13 @@
    "total": 147.4,
    "pace": 68.3,
    "win_prob": 0.714,
-   "mkt_win_prob": 0.754,
+   "mkt_win_prob": 0.751,
    "mkt_win_from": "moneyline",
    "projection": 5.9,
    "mkt_spread": 8.5,
-   "mkt_total": 146.5,
-   "mkt_ml_home": -334.0,
-   "mkt_ml_away": 267.0,
+   "mkt_total": 147.5,
+   "mkt_ml_home": -329.0,
+   "mkt_ml_away": 263.0,
    "spots": [],
    "missing": {
     "home": [
@@ -2319,13 +2319,13 @@
    "total": 134.3,
    "pace": 69.5,
    "win_prob": 0.614,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.506,
+   "mkt_win_from": "moneyline",
    "projection": 3.0,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 1.5,
+   "mkt_total": 139.5,
+   "mkt_ml_home": -112.0,
+   "mkt_ml_away": -107.0,
    "spots": [
     "PROV off an emotional win (letdown spot)"
    ],
@@ -2406,7 +2406,7 @@
       "kind": "team"
      },
      {
-      "label": "BUCK team rating (-15.8 per 100)",
+      "label": "BUCK team rating (-15.9 per 100)",
       "pts": 9.08,
       "kind": "team"
      },
@@ -2516,13 +2516,13 @@
    "total": 160.7,
    "pace": 73.4,
    "win_prob": 0.844,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.874,
+   "mkt_win_from": "moneyline",
    "projection": 11.0,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 11.5,
+   "mkt_total": 162.5,
+   "mkt_ml_home": -770.0,
+   "mkt_ml_away": 561.0,
    "spots": [
     "MICH has a key game next (lookahead spot)",
     "WASH is 2+ time zones from home"
@@ -2601,13 +2601,13 @@
    "total": 155.8,
    "pace": 68.8,
    "win_prob": 0.473,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.455,
+   "mkt_win_from": "moneyline",
    "projection": -0.7,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -2.5,
+   "mkt_total": 154.5,
+   "mkt_ml_home": 109.0,
+   "mkt_ml_away": -131.0,
    "spots": [
     "ORE on a second straight road game in 4 days",
     "ORE is 2+ time zones from home"
@@ -3105,13 +3105,13 @@
    "total": 151.5,
    "pace": 71.6,
    "win_prob": 0.335,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.3,
+   "mkt_win_from": "moneyline",
    "projection": -4.5,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -6.5,
+   "mkt_total": 152.5,
+   "mkt_ml_home": 206.0,
+   "mkt_ml_away": -254.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -3177,13 +3177,13 @@
    "total": 155.6,
    "pace": 72.2,
    "win_prob": 0.725,
-   "mkt_win_prob": 0.716,
+   "mkt_win_prob": 0.73,
    "mkt_win_from": "moneyline",
    "projection": 6.3,
    "mkt_spread": 6.5,
    "mkt_total": 154.5,
-   "mkt_ml_home": -274.0,
-   "mkt_ml_away": 222.0,
+   "mkt_ml_home": -294.0,
+   "mkt_ml_away": 237.0,
    "spots": [
     "USC on a second straight road game in 4 days",
     "USC is 2+ time zones from home"
@@ -3480,7 +3480,7 @@
      },
      {
       "label": "CCSU team rating (-19.3 per 100)",
-      "pts": 10.66,
+      "pts": 10.67,
       "kind": "team"
      },
      {
@@ -4383,7 +4383,7 @@
      },
      {
       "label": "EMU team rating (-1.5 per 100)",
-      "pts": 0.92,
+      "pts": 0.93,
       "kind": "team"
      },
      {
@@ -4566,11 +4566,11 @@
    "total": 142.9,
    "pace": 67.9,
    "win_prob": 0.92,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.927,
+   "mkt_win_from": "spread",
    "projection": 15.8,
-   "mkt_spread": null,
-   "mkt_total": null,
+   "mkt_spread": 16.5,
+   "mkt_total": 145.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [
@@ -4736,7 +4736,7 @@
     "margin": [
      {
       "label": "ALST team rating (-20.3 per 100)",
-      "pts": -12.22,
+      "pts": -12.21,
       "kind": "team"
      },
      {
@@ -4808,7 +4808,7 @@
      },
      {
       "label": "USM team rating (-11.8 per 100)",
-      "pts": 8.13,
+      "pts": 8.14,
       "kind": "team"
      },
      {
@@ -4993,13 +4993,13 @@
    "total": 154.8,
    "pace": 70.4,
    "win_prob": 0.86,
-   "mkt_win_prob": 0.892,
+   "mkt_win_prob": 0.885,
    "mkt_win_from": "moneyline",
    "projection": 11.8,
    "mkt_spread": 12.5,
    "mkt_total": 149.5,
-   "mkt_ml_home": -920.0,
-   "mkt_ml_away": 650.0,
+   "mkt_ml_home": -850.0,
+   "mkt_ml_away": 610.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -5079,7 +5079,7 @@
     "margin": [
      {
       "label": "FAMU team rating (-31.3 per 100)",
-      "pts": -20.0,
+      "pts": -20.01,
       "kind": "team"
      },
      {
@@ -5133,13 +5133,13 @@
    "total": 156.6,
    "pace": 69.9,
    "win_prob": 0.62,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.531,
+   "mkt_win_from": "moneyline",
    "projection": 3.2,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 1.5,
+   "mkt_total": 152.5,
+   "mkt_ml_home": -124.0,
+   "mkt_ml_away": 103.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -5154,7 +5154,7 @@
      },
      {
       "label": "VT team rating (+17.8 per 100)",
-      "pts": -11.1,
+      "pts": -11.09,
       "kind": "team"
      },
      {
@@ -5274,7 +5274,7 @@
    "mkt_win_from": "moneyline",
    "projection": 4.2,
    "mkt_spread": 3.5,
-   "mkt_total": 150.5,
+   "mkt_total": 149.5,
    "mkt_ml_home": -163.0,
    "mkt_ml_away": 135.0,
    "spots": [],
@@ -5340,13 +5340,13 @@
    "total": 154.4,
    "pace": 69.6,
    "win_prob": 0.757,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.722,
+   "mkt_win_from": "moneyline",
    "projection": 7.4,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 7.5,
+   "mkt_total": 152.5,
+   "mkt_ml_home": -283.0,
+   "mkt_ml_away": 229.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -5499,7 +5499,7 @@
    "build": {
     "margin": [
      {
-      "label": "FUR team rating (+2.7 per 100)",
+      "label": "FUR team rating (+2.6 per 100)",
       "pts": 1.81,
       "kind": "team"
      },
@@ -5784,7 +5784,7 @@
     "margin": [
      {
       "label": "UCR team rating (-8.6 per 100)",
-      "pts": -5.36,
+      "pts": -5.35,
       "kind": "team"
      },
      {
@@ -5910,13 +5910,13 @@
    "total": 142.5,
    "pace": 67.4,
    "win_prob": 0.464,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.469,
+   "mkt_win_from": "moneyline",
    "projection": -0.9,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -1.5,
+   "mkt_total": 144.5,
+   "mkt_ml_home": 103.0,
+   "mkt_ml_away": -124.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -6115,13 +6115,13 @@
    "total": 154.3,
    "pace": 69.3,
    "win_prob": 0.913,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.876,
+   "mkt_win_from": "moneyline",
    "projection": 15.3,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 11.5,
+   "mkt_total": 148.5,
+   "mkt_ml_home": -780.0,
+   "mkt_ml_away": 568.0,
    "spots": [
     "UCF has a key game next (lookahead spot)",
     "UTAH is 2+ time zones from home"
@@ -6283,7 +6283,7 @@
      },
      {
       "label": "JOES team rating (+6.5 per 100)",
-      "pts": -4.23,
+      "pts": -4.22,
       "kind": "team"
      },
      {
@@ -6398,7 +6398,7 @@
    "mkt_win_from": "moneyline",
    "projection": -1.6,
    "mkt_spread": -1.5,
-   "mkt_total": 141.5,
+   "mkt_total": 142.5,
    "mkt_ml_home": -101.0,
    "mkt_ml_away": -120.0,
    "spots": [],
@@ -6799,13 +6799,13 @@
    "away": "USI",
    "home": "SEMO",
    "neutral": false,
-   "margin": 6.8,
+   "margin": 6.9,
    "total": 148.7,
    "pace": 70.4,
    "win_prob": 0.742,
    "mkt_win_prob": null,
    "mkt_win_from": "none",
-   "projection": 6.8,
+   "projection": 6.9,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -6824,7 +6824,7 @@
      },
      {
       "label": "USI team rating (-14.8 per 100)",
-      "pts": 9.27,
+      "pts": 9.28,
       "kind": "team"
      },
      {
@@ -6883,7 +6883,7 @@
    "build": {
     "margin": [
      {
-      "label": "WIU team rating (-18.3 per 100)",
+      "label": "WIU team rating (-18.4 per 100)",
       "pts": -10.89,
       "kind": "team"
      },
@@ -7002,7 +7002,7 @@
    "margin": -12.2,
    "total": 144.3,
    "pace": 70.0,
-   "win_prob": 0.132,
+   "win_prob": 0.133,
    "mkt_win_prob": null,
    "mkt_win_from": "none",
    "projection": -12.2,
@@ -7028,7 +7028,7 @@
      },
      {
       "label": "TNST team rating (+1.8 per 100)",
-      "pts": -1.15,
+      "pts": -1.13,
       "kind": "team"
      },
      {
@@ -7048,7 +7048,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 1.03,
+      "pts": 1.02,
       "kind": "blend"
      }
     ],
@@ -7386,7 +7386,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.39,
+      "pts": 0.4,
       "kind": "blend"
      }
     ],
@@ -7455,6 +7455,11 @@
       "label": "Expected lineup, from players' box scores (TXSO 47.6, SOU 50.0, Game Score per 40 across five players)",
       "pts": -0.19,
       "kind": "players"
+     },
+     {
+      "label": "Averaged with two other formulas (four factors, Elo, recent form)",
+      "pts": -0.01,
+      "kind": "blend"
      }
     ],
     "total": [
@@ -7701,14 +7706,14 @@
    "margin": 4.6,
    "total": 147.5,
    "pace": 69.1,
-   "win_prob": 0.67,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "win_prob": 0.671,
+   "mkt_win_prob": 0.587,
+   "mkt_win_from": "moneyline",
    "projection": 4.6,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 3.5,
+   "mkt_total": 147.5,
+   "mkt_ml_home": -155.0,
+   "mkt_ml_away": 128.0,
    "spots": [
     "HAW is 2+ time zones from home"
    ],
@@ -7720,7 +7725,7 @@
     "margin": [
      {
       "label": "SJSU team rating (+0.5 per 100)",
-      "pts": 0.3,
+      "pts": 0.31,
       "kind": "team"
      },
      {
@@ -7860,7 +7865,7 @@
     "margin": [
      {
       "label": "LIP team rating (-10.3 per 100)",
-      "pts": -6.83,
+      "pts": -6.84,
       "kind": "team"
      },
      {
@@ -8111,7 +8116,7 @@
    "mkt_win_from": "moneyline",
    "projection": 3.0,
    "mkt_spread": 2.5,
-   "mkt_total": 153.5,
+   "mkt_total": 154.5,
    "mkt_ml_home": -135.0,
    "mkt_ml_away": 112.0,
    "spots": [],
@@ -8172,13 +8177,13 @@
    "total": 155.1,
    "pace": 71.9,
    "win_prob": 0.844,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.905,
+   "mkt_win_from": "moneyline",
    "projection": 11.0,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 14.5,
+   "mkt_total": 150.5,
+   "mkt_ml_home": -1060.0,
+   "mkt_ml_away": 730.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -8237,13 +8242,13 @@
    "total": 149.1,
    "pace": 68.5,
    "win_prob": 0.25,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.325,
+   "mkt_win_from": "moneyline",
    "projection": -7.2,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -5.5,
+   "mkt_total": 147.5,
+   "mkt_ml_home": 185.0,
+   "mkt_ml_away": -226.0,
    "spots": [
     "UCLA is 2+ time zones from home"
    ],
@@ -8329,7 +8334,7 @@
       "kind": "team"
      },
      {
-      "label": "LUC team rating (+5.4 per 100)",
+      "label": "LUC team rating (+5.5 per 100)",
       "pts": -3.43,
       "kind": "team"
      },
@@ -8370,17 +8375,17 @@
    "away": "STAN",
    "home": "LOU",
    "neutral": false,
-   "margin": 11.0,
+   "margin": 10.8,
    "total": 138.2,
    "pace": 66.8,
-   "win_prob": 0.844,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
-   "projection": 11.0,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "win_prob": 0.841,
+   "mkt_win_prob": 0.861,
+   "mkt_win_from": "moneyline",
+   "projection": 10.8,
+   "mkt_spread": 11.5,
+   "mkt_total": 139.5,
+   "mkt_ml_home": -680.0,
+   "mkt_ml_away": 506.0,
    "spots": [
     "STAN on a second straight road game in 4 days",
     "STAN is 2+ time zones from home"
@@ -8432,7 +8437,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.17,
+      "pts": -0.31,
       "kind": "blend"
      }
     ],
@@ -8549,7 +8554,7 @@
     "margin": [
      {
       "label": "LIB team rating (+5.0 per 100)",
-      "pts": 2.93,
+      "pts": 2.92,
       "kind": "team"
      },
      {
@@ -8598,13 +8603,13 @@
    "total": 167.5,
    "pace": 74.3,
    "win_prob": 0.579,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.479,
+   "mkt_win_from": "moneyline",
    "projection": 2.1,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -1.5,
+   "mkt_total": 164.5,
+   "mkt_ml_home": -101.0,
+   "mkt_ml_away": -119.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -8821,7 +8826,7 @@
      },
      {
       "label": "UCI team rating (+10.7 per 100)",
-      "pts": -7.38,
+      "pts": -7.39,
       "kind": "team"
      },
      {
@@ -8865,15 +8870,15 @@
    "total": 148.7,
    "pace": 69.2,
    "win_prob": 0.338,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.34,
+   "mkt_win_from": "moneyline",
    "projection": -4.4,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -4.5,
+   "mkt_total": 151.5,
+   "mkt_ml_home": 173.0,
+   "mkt_ml_away": -211.0,
    "spots": [
-    "Rivalry game"
+    "Rivalry game, PAC a home underdog"
    ],
    "missing": {
     "home": [
@@ -9082,13 +9087,13 @@
    "total": 165.4,
    "pace": 74.6,
    "win_prob": 0.071,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.096,
+   "mkt_win_from": "moneyline",
    "projection": -16.7,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -13.5,
+   "mkt_total": 167.5,
+   "mkt_ml_home": 730.0,
+   "mkt_ml_away": -1040.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -9219,13 +9224,13 @@
    "total": 147.0,
    "pace": 68.1,
    "win_prob": 0.897,
-   "mkt_win_prob": 0.889,
-   "mkt_win_from": "spread",
+   "mkt_win_prob": 0.903,
+   "mkt_win_from": "moneyline",
    "projection": 14.1,
    "mkt_spread": 13.5,
    "mkt_total": 143.5,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_ml_home": -1040.0,
+   "mkt_ml_away": 720.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -9322,7 +9327,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": 0.67,
+      "pts": 0.68,
       "kind": "blend"
      }
     ],
@@ -9466,7 +9471,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.07,
+      "pts": -0.06,
       "kind": "blend"
      }
     ],
@@ -9842,13 +9847,13 @@
    "total": 156.5,
    "pace": 71.5,
    "win_prob": 0.802,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.885,
+   "mkt_win_from": "moneyline",
    "projection": 9.1,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 12.5,
+   "mkt_total": 155.5,
+   "mkt_ml_home": -850.0,
+   "mkt_ml_away": 610.0,
    "spots": [
     "OKST has a key game next (lookahead spot)"
    ],
@@ -9981,13 +9986,13 @@
    "total": 167.5,
    "pace": 76.5,
    "win_prob": 0.598,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.635,
+   "mkt_win_from": "moneyline",
    "projection": 2.6,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 4.5,
+   "mkt_total": 165.5,
+   "mkt_ml_home": -190.0,
+   "mkt_ml_away": 156.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -10049,13 +10054,13 @@
    "away": "UCSD",
    "home": "LBSU",
    "neutral": false,
-   "margin": 2.6,
+   "margin": 2.5,
    "total": 153.2,
    "pace": 67.7,
-   "win_prob": 0.597,
+   "win_prob": 0.595,
    "mkt_win_prob": null,
    "mkt_win_from": "none",
-   "projection": 2.6,
+   "projection": 2.5,
    "mkt_spread": null,
    "mkt_total": null,
    "mkt_ml_home": null,
@@ -10078,8 +10083,8 @@
       "kind": "team"
      },
      {
-      "label": "UCSD team rating (-7.2 per 100)",
-      "pts": 4.35,
+      "label": "UCSD team rating (-7.1 per 100)",
+      "pts": 4.26,
       "kind": "team"
      },
      {
@@ -10099,7 +10104,7 @@
      },
      {
       "label": "Averaged with two other formulas (four factors, Elo, recent form)",
-      "pts": -0.09,
+      "pts": -0.06,
       "kind": "blend"
      }
     ],
@@ -10128,11 +10133,11 @@
    "total": 139.4,
    "pace": 69.7,
    "win_prob": 0.873,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.872,
+   "mkt_win_from": "spread",
    "projection": 12.5,
-   "mkt_spread": null,
-   "mkt_total": null,
+   "mkt_spread": 12.5,
+   "mkt_total": 143.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [
@@ -10150,8 +10155,8 @@
       "kind": "team"
      },
      {
-      "label": "LMU team rating (-2.4 per 100)",
-      "pts": 1.46,
+      "label": "LMU team rating (-2.3 per 100)",
+      "pts": 1.45,
       "kind": "team"
      },
      {
@@ -10195,13 +10200,13 @@
    "total": 153.6,
    "pace": 70.7,
    "win_prob": 0.412,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.466,
+   "mkt_win_from": "moneyline",
    "projection": -2.3,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": -1.5,
+   "mkt_total": 152.5,
+   "mkt_ml_home": 104.0,
+   "mkt_ml_away": -126.0,
    "spots": [],
    "missing": {
     "home": [],
@@ -10267,13 +10272,13 @@
    "total": 151.9,
    "pace": 75.1,
    "win_prob": 0.459,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.55,
+   "mkt_win_from": "moneyline",
    "projection": -1.1,
-   "mkt_spread": null,
-   "mkt_total": null,
-   "mkt_ml_home": null,
-   "mkt_ml_away": null,
+   "mkt_spread": 2.5,
+   "mkt_total": 155.5,
+   "mkt_ml_home": -134.0,
+   "mkt_ml_away": 111.0,
    "spots": [
     "CSUB on a second straight road game, new time zone"
    ],
@@ -10334,11 +10339,11 @@
    "total": 158.0,
    "pace": 69.4,
    "win_prob": 0.868,
-   "mkt_win_prob": null,
-   "mkt_win_from": "none",
+   "mkt_win_prob": 0.834,
+   "mkt_win_from": "spread",
    "projection": 12.2,
-   "mkt_spread": null,
-   "mkt_total": null,
+   "mkt_spread": 10.5,
+   "mkt_total": 152.5,
    "mkt_ml_home": null,
    "mkt_ml_away": null,
    "spots": [
@@ -10756,7 +10761,7 @@
      },
      {
       "label": "NIA team rating (-19.2 per 100)",
-      "pts": 11.7,
+      "pts": 11.71,
       "kind": "team"
      },
      {
@@ -10820,7 +10825,7 @@
     "margin": [
      {
       "label": "CREI team rating (+21.7 per 100)",
-      "pts": 13.25,
+      "pts": 13.24,
       "kind": "team"
      },
      {
@@ -11238,7 +11243,7 @@
      },
      {
       "label": "CAN team rating (-28.9 per 100)",
-      "pts": 17.9,
+      "pts": 17.91,
       "kind": "team"
      },
      {
@@ -28451,7 +28456,7 @@
    ]
   },
   "LUC": {
-   "net": 5.4,
+   "net": 5.5,
    "stats": {
     "games": 13,
     "off": {
@@ -35843,7 +35848,7 @@
    ]
   },
   "LMU": {
-   "net": -2.4,
+   "net": -2.3,
    "stats": {
     "games": 15,
     "off": {
@@ -35975,7 +35980,7 @@
    ]
   },
   "UCSD": {
-   "net": -7.2,
+   "net": -7.1,
    "stats": {
     "games": 11,
     "off": {
@@ -39794,7 +39799,7 @@
    ]
   },
   "FUR": {
-   "net": 2.7,
+   "net": 2.6,
    "stats": {
     "games": 13,
     "off": {
@@ -46394,7 +46399,7 @@
    ]
   },
   "WIU": {
-   "net": -18.3,
+   "net": -18.4,
    "stats": {
     "games": 12,
     "off": {
@@ -48506,7 +48511,7 @@
    ]
   },
   "BUCK": {
-   "net": -15.8,
+   "net": -15.9,
    "stats": {
     "games": 14,
     "off": {
