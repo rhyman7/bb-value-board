@@ -647,3 +647,16 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2027-01-01 22:14,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,h2h,home,,266,2027-01-01T22:14:32Z
 2027-01-01 22:14,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,spreads,away,-8.0,-112,2027-01-01T22:14:32Z
 2027-01-01 22:14,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,spreads,home,8.0,101,2027-01-01T22:14:32Z
+2027-01-01 22:37,nba,6aaf2faa33b42f9639075b084d480ddb,2027-01-01T22:12:00Z,Washington Wizards,San Antonio Spurs,pinnacle,h2h,away,,-459,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,6aaf2faa33b42f9639075b084d480ddb,2027-01-01T22:12:00Z,Washington Wizards,San Antonio Spurs,pinnacle,h2h,home,,327,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,6aaf2faa33b42f9639075b084d480ddb,2027-01-01T22:12:00Z,Washington Wizards,San Antonio Spurs,pinnacle,spreads,away,-9.5,-111,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,6aaf2faa33b42f9639075b084d480ddb,2027-01-01T22:12:00Z,Washington Wizards,San Antonio Spurs,pinnacle,spreads,home,9.5,-113,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,6aaf2faa33b42f9639075b084d480ddb,2027-01-01T22:12:00Z,Washington Wizards,San Antonio Spurs,pinnacle,totals,over,224.0,-113,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,6aaf2faa33b42f9639075b084d480ddb,2027-01-01T22:12:00Z,Washington Wizards,San Antonio Spurs,pinnacle,totals,under,224.0,-111,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,h2h,home,,-248,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,totals,over,212.0,-111,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,fd7f1e2627194d4c3aac56e52b2313f2,2027-01-02T00:40:00Z,Detroit Pistons,Orlando Magic,pinnacle,totals,under,212.0,-101,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,h2h,away,,-323,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,h2h,home,,276,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,spreads,away,-8.5,-108,2027-01-01T22:36:30Z
+2027-01-01 22:37,nba,1ab2241c43e97bc22420e000a1521e9e,2027-01-02T02:40:00Z,Utah Jazz,Boston Celtics,pinnacle,spreads,home,8.5,-102,2027-01-01T22:36:30Z
