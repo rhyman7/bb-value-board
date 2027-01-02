@@ -132,6 +132,8 @@ def player_spots(g, plist, dash, min_minutes, min_points):
         rows = sorted((v["pts"], a) for a, t in teams.items() if (v := (t.get("vsPos") or {}).get(pos)))
         for i, (_, a) in enumerate(rows, 1):
             vpos[(a, pos)] = {**teams[a]["vsPos"][pos], "rank": i, "of": len(rows)}
+    # the college dashboard ranks forwards and centers together (Outstanding tracker L24, Jan 2, 2027)
+    joined = not any(pos == "C" for _, pos in vpos)
     out = []
     for side in ("home", "away"):
         for p in plist.get(side, []):
@@ -140,6 +142,8 @@ def player_spots(g, plist, dash, min_minutes, min_points):
             team, opp = p["team"], p["opp"]
             dp = next((x for x in (teams.get(team) or {}).get("players", []) if str(x.get("id")) == str(p["id"])), None)
             pos = (dp or {}).get("pos")
+            if joined and pos == "C":
+                pos = "F"
             vp = vpos.get((opp, pos))
             avg = (p.get("avg") or {}).get("points")
             if avg is None or vp is None:
@@ -149,7 +153,7 @@ def player_spots(g, plist, dash, min_minutes, min_points):
             delta = p["points"] - avg
             proj_z = max(-1.0, min(1.0, delta / max(avg, 6.0) / 0.25))  # +/-25% of his average = +/-1
             score = 0.6 * pos_z + 0.4 * proj_z
-            out.append({**p, "pos": pos, "vp": vp, "score": score, "delta": delta, "avg_pts": avg,
+            out.append({**p, "pos": pos, "pos_name": "forwards and centers" if joined and pos == "F" else POS_NAME[pos], "vp": vp, "score": score, "delta": delta, "avg_pts": avg,
                         "l5": (dp or {}).get("l5pts"), "n": n, "side": side})
     return out
 
@@ -163,8 +167,8 @@ def is_bad(s):
 
 
 def spot_reason(s, good: bool):
-    vp, n, pos = s["vp"], s["n"], s["pos"]
-    d = f"{s['opp']} allow {most_rank(vp['rank'], n)} points to {POS_NAME[pos]} ({vp['pts']:.1f}/g)"
+    vp, n = s["vp"], s["n"]
+    d = f"{s['opp']} allow {most_rank(vp['rank'], n)} points to {s['pos_name']} ({vp['pts']:.1f}/g)"
     sign = "+" if s["delta"] >= 0 else "-"
     proj = f"proj. {s['points']:.1f} pts vs {s['avg_pts']:.1f} avg ({sign}{abs(s['delta']):.1f})"
     extra = ""
