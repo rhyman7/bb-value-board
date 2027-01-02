@@ -883,3 +883,453 @@ snapshot,league,event_id,commence,home,away,book,market,side,line,price,updated
 2027-01-02 01:07,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,pinnacle,spreads,home,9.5,-105,2027-01-02T01:06:49Z
 2027-01-02 01:07,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,pinnacle,totals,over,152.5,-116,2027-01-02T01:06:49Z
 2027-01-02 01:07,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,pinnacle,totals,under,152.5,100,2027-01-02T01:06:49Z
+2027-01-02 01:37,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,pinnacle,h2h,away,,-2283,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,pinnacle,h2h,home,,1400,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,pinnacle,spreads,away,-11.5,-106,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,pinnacle,spreads,home,11.5,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,pinnacle,totals,over,158.0,-101,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ccf526641364c7061383bd004a3f12f7,2027-01-02T00:00:00Z,Rider Broncs,Fairfield Stags,pinnacle,totals,under,158.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3fb371cf52adbb3dc076d5a23db40c0,2027-01-02T17:00:00Z,Iowa State Cyclones,Arizona Wildcats,pinnacle,h2h,away,,139,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3fb371cf52adbb3dc076d5a23db40c0,2027-01-02T17:00:00Z,Iowa State Cyclones,Arizona Wildcats,pinnacle,h2h,home,,-166,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3fb371cf52adbb3dc076d5a23db40c0,2027-01-02T17:00:00Z,Iowa State Cyclones,Arizona Wildcats,pinnacle,spreads,away,3.5,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3fb371cf52adbb3dc076d5a23db40c0,2027-01-02T17:00:00Z,Iowa State Cyclones,Arizona Wildcats,pinnacle,spreads,home,-3.5,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3fb371cf52adbb3dc076d5a23db40c0,2027-01-02T17:00:00Z,Iowa State Cyclones,Arizona Wildcats,pinnacle,totals,over,150.5,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3fb371cf52adbb3dc076d5a23db40c0,2027-01-02T17:00:00Z,Iowa State Cyclones,Arizona Wildcats,pinnacle,totals,under,150.5,-119,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3fb371cf52adbb3dc076d5a23db40c0,2027-01-02T17:00:00Z,Iowa State Cyclones,Arizona Wildcats,circasports,spreads,away,3.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,e3fb371cf52adbb3dc076d5a23db40c0,2027-01-02T17:00:00Z,Iowa State Cyclones,Arizona Wildcats,circasports,spreads,home,-3.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,e3fb371cf52adbb3dc076d5a23db40c0,2027-01-02T17:00:00Z,Iowa State Cyclones,Arizona Wildcats,circasports,totals,over,150.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,e3fb371cf52adbb3dc076d5a23db40c0,2027-01-02T17:00:00Z,Iowa State Cyclones,Arizona Wildcats,circasports,totals,under,150.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,316c4961586b5dde357ac8f18e0b3703,2027-01-02T17:00:00Z,Baylor Bears,Kansas St Wildcats,pinnacle,h2h,home,,-1849,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,316c4961586b5dde357ac8f18e0b3703,2027-01-02T17:00:00Z,Baylor Bears,Kansas St Wildcats,pinnacle,h2h,away,,960,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,316c4961586b5dde357ac8f18e0b3703,2027-01-02T17:00:00Z,Baylor Bears,Kansas St Wildcats,pinnacle,spreads,home,-15.5,-105,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,316c4961586b5dde357ac8f18e0b3703,2027-01-02T17:00:00Z,Baylor Bears,Kansas St Wildcats,pinnacle,spreads,away,15.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,316c4961586b5dde357ac8f18e0b3703,2027-01-02T17:00:00Z,Baylor Bears,Kansas St Wildcats,pinnacle,totals,over,154.0,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,316c4961586b5dde357ac8f18e0b3703,2027-01-02T17:00:00Z,Baylor Bears,Kansas St Wildcats,pinnacle,totals,under,154.0,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,316c4961586b5dde357ac8f18e0b3703,2027-01-02T17:00:00Z,Baylor Bears,Kansas St Wildcats,circasports,spreads,home,-15.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,316c4961586b5dde357ac8f18e0b3703,2027-01-02T17:00:00Z,Baylor Bears,Kansas St Wildcats,circasports,spreads,away,15.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,316c4961586b5dde357ac8f18e0b3703,2027-01-02T17:00:00Z,Baylor Bears,Kansas St Wildcats,circasports,totals,over,154.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,316c4961586b5dde357ac8f18e0b3703,2027-01-02T17:00:00Z,Baylor Bears,Kansas St Wildcats,circasports,totals,under,154.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,af1e6d5a721eed6166795064118e8faa,2027-01-02T17:00:00Z,Campbell Fighting Camels,Towson Tigers,circasports,spreads,home,-1.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,af1e6d5a721eed6166795064118e8faa,2027-01-02T17:00:00Z,Campbell Fighting Camels,Towson Tigers,circasports,spreads,away,1.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,af1e6d5a721eed6166795064118e8faa,2027-01-02T17:00:00Z,Campbell Fighting Camels,Towson Tigers,circasports,totals,over,139.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,af1e6d5a721eed6166795064118e8faa,2027-01-02T17:00:00Z,Campbell Fighting Camels,Towson Tigers,circasports,totals,under,139.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,af1e6d5a721eed6166795064118e8faa,2027-01-02T17:00:00Z,Campbell Fighting Camels,Towson Tigers,pinnacle,h2h,home,,-116,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,af1e6d5a721eed6166795064118e8faa,2027-01-02T17:00:00Z,Campbell Fighting Camels,Towson Tigers,pinnacle,h2h,away,,-102,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,af1e6d5a721eed6166795064118e8faa,2027-01-02T17:00:00Z,Campbell Fighting Camels,Towson Tigers,pinnacle,spreads,home,-1.5,-105,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,af1e6d5a721eed6166795064118e8faa,2027-01-02T17:00:00Z,Campbell Fighting Camels,Towson Tigers,pinnacle,spreads,away,1.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,af1e6d5a721eed6166795064118e8faa,2027-01-02T17:00:00Z,Campbell Fighting Camels,Towson Tigers,pinnacle,totals,over,139.0,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,af1e6d5a721eed6166795064118e8faa,2027-01-02T17:00:00Z,Campbell Fighting Camels,Towson Tigers,pinnacle,totals,under,139.0,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,18a16e48c24998ab3ca114cfaf4a1c2f,2027-01-02T17:00:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,circasports,spreads,home,-1.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,18a16e48c24998ab3ca114cfaf4a1c2f,2027-01-02T17:00:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,circasports,spreads,away,1.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,18a16e48c24998ab3ca114cfaf4a1c2f,2027-01-02T17:00:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,circasports,totals,over,137.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,18a16e48c24998ab3ca114cfaf4a1c2f,2027-01-02T17:00:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,circasports,totals,under,137.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,18a16e48c24998ab3ca114cfaf4a1c2f,2027-01-02T17:00:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,pinnacle,h2h,home,,-116,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,18a16e48c24998ab3ca114cfaf4a1c2f,2027-01-02T17:00:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,pinnacle,h2h,away,,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,18a16e48c24998ab3ca114cfaf4a1c2f,2027-01-02T17:00:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,pinnacle,spreads,home,-1.5,-105,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,18a16e48c24998ab3ca114cfaf4a1c2f,2027-01-02T17:00:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,pinnacle,spreads,away,1.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,18a16e48c24998ab3ca114cfaf4a1c2f,2027-01-02T17:00:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,pinnacle,totals,over,138.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,18a16e48c24998ab3ca114cfaf4a1c2f,2027-01-02T17:00:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,pinnacle,totals,under,138.0,-119,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,374c5029567a4f56a3141cb34e564bb6,2027-01-02T17:00:00Z,Syracuse Orange,Georgia Tech Yellow Jackets,circasports,spreads,away,16.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,374c5029567a4f56a3141cb34e564bb6,2027-01-02T17:00:00Z,Syracuse Orange,Georgia Tech Yellow Jackets,circasports,spreads,home,-16.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,374c5029567a4f56a3141cb34e564bb6,2027-01-02T17:00:00Z,Syracuse Orange,Georgia Tech Yellow Jackets,circasports,totals,over,149.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,374c5029567a4f56a3141cb34e564bb6,2027-01-02T17:00:00Z,Syracuse Orange,Georgia Tech Yellow Jackets,circasports,totals,under,149.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,374c5029567a4f56a3141cb34e564bb6,2027-01-02T17:00:00Z,Syracuse Orange,Georgia Tech Yellow Jackets,pinnacle,spreads,away,16.5,-117,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,374c5029567a4f56a3141cb34e564bb6,2027-01-02T17:00:00Z,Syracuse Orange,Georgia Tech Yellow Jackets,pinnacle,spreads,home,-16.5,-101,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,374c5029567a4f56a3141cb34e564bb6,2027-01-02T17:00:00Z,Syracuse Orange,Georgia Tech Yellow Jackets,pinnacle,totals,over,149.5,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,374c5029567a4f56a3141cb34e564bb6,2027-01-02T17:00:00Z,Syracuse Orange,Georgia Tech Yellow Jackets,pinnacle,totals,under,149.5,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,85f375e17d4bfc1dfc027094c97ffb32,2027-01-02T17:00:00Z,Iowa Hawkeyes,Ohio State Buckeyes,circasports,spreads,home,-3.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,85f375e17d4bfc1dfc027094c97ffb32,2027-01-02T17:00:00Z,Iowa Hawkeyes,Ohio State Buckeyes,circasports,spreads,away,3.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,85f375e17d4bfc1dfc027094c97ffb32,2027-01-02T17:00:00Z,Iowa Hawkeyes,Ohio State Buckeyes,circasports,totals,over,141.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,85f375e17d4bfc1dfc027094c97ffb32,2027-01-02T17:00:00Z,Iowa Hawkeyes,Ohio State Buckeyes,circasports,totals,under,141.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,85f375e17d4bfc1dfc027094c97ffb32,2027-01-02T17:00:00Z,Iowa Hawkeyes,Ohio State Buckeyes,pinnacle,h2h,home,,-164,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,85f375e17d4bfc1dfc027094c97ffb32,2027-01-02T17:00:00Z,Iowa Hawkeyes,Ohio State Buckeyes,pinnacle,h2h,away,,137,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,85f375e17d4bfc1dfc027094c97ffb32,2027-01-02T17:00:00Z,Iowa Hawkeyes,Ohio State Buckeyes,pinnacle,spreads,home,-3.5,-106,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,85f375e17d4bfc1dfc027094c97ffb32,2027-01-02T17:00:00Z,Iowa Hawkeyes,Ohio State Buckeyes,pinnacle,spreads,away,3.5,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,85f375e17d4bfc1dfc027094c97ffb32,2027-01-02T17:00:00Z,Iowa Hawkeyes,Ohio State Buckeyes,pinnacle,totals,over,141.0,-120,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,85f375e17d4bfc1dfc027094c97ffb32,2027-01-02T17:00:00Z,Iowa Hawkeyes,Ohio State Buckeyes,pinnacle,totals,under,141.0,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,35789e9ee7a023ad37b0402edfd5369a,2027-01-02T17:00:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,circasports,spreads,home,-8.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,35789e9ee7a023ad37b0402edfd5369a,2027-01-02T17:00:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,circasports,spreads,away,8.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,35789e9ee7a023ad37b0402edfd5369a,2027-01-02T17:00:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,circasports,totals,over,151.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,35789e9ee7a023ad37b0402edfd5369a,2027-01-02T17:00:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,circasports,totals,under,151.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,35789e9ee7a023ad37b0402edfd5369a,2027-01-02T17:00:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,pinnacle,h2h,home,,-389,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,35789e9ee7a023ad37b0402edfd5369a,2027-01-02T17:00:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,pinnacle,h2h,away,,304,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,35789e9ee7a023ad37b0402edfd5369a,2027-01-02T17:00:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,pinnacle,spreads,home,-8.0,-117,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,35789e9ee7a023ad37b0402edfd5369a,2027-01-02T17:00:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,pinnacle,spreads,away,8.0,-102,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,35789e9ee7a023ad37b0402edfd5369a,2027-01-02T17:00:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,pinnacle,totals,over,151.0,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,35789e9ee7a023ad37b0402edfd5369a,2027-01-02T17:00:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,pinnacle,totals,under,151.0,-120,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,09ef376782057816e748d9eeb6a8bf58,2027-01-02T17:00:00Z,Xavier Musketeers,Seton Hall Pirates,circasports,spreads,away,7.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,09ef376782057816e748d9eeb6a8bf58,2027-01-02T17:00:00Z,Xavier Musketeers,Seton Hall Pirates,circasports,spreads,home,-7.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,09ef376782057816e748d9eeb6a8bf58,2027-01-02T17:00:00Z,Xavier Musketeers,Seton Hall Pirates,circasports,totals,over,141.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,09ef376782057816e748d9eeb6a8bf58,2027-01-02T17:00:00Z,Xavier Musketeers,Seton Hall Pirates,circasports,totals,under,141.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,09ef376782057816e748d9eeb6a8bf58,2027-01-02T17:00:00Z,Xavier Musketeers,Seton Hall Pirates,pinnacle,h2h,away,,266,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,09ef376782057816e748d9eeb6a8bf58,2027-01-02T17:00:00Z,Xavier Musketeers,Seton Hall Pirates,pinnacle,h2h,home,,-335,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,09ef376782057816e748d9eeb6a8bf58,2027-01-02T17:00:00Z,Xavier Musketeers,Seton Hall Pirates,pinnacle,spreads,away,7.5,-105,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,09ef376782057816e748d9eeb6a8bf58,2027-01-02T17:00:00Z,Xavier Musketeers,Seton Hall Pirates,pinnacle,spreads,home,-7.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,09ef376782057816e748d9eeb6a8bf58,2027-01-02T17:00:00Z,Xavier Musketeers,Seton Hall Pirates,pinnacle,totals,over,141.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,09ef376782057816e748d9eeb6a8bf58,2027-01-02T17:00:00Z,Xavier Musketeers,Seton Hall Pirates,pinnacle,totals,under,141.0,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,d49279669b2b5b78b0cf974c3efb4647,2027-01-02T17:30:00Z,VCU Rams,Duquesne Dukes,circasports,spreads,away,14.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,d49279669b2b5b78b0cf974c3efb4647,2027-01-02T17:30:00Z,VCU Rams,Duquesne Dukes,circasports,spreads,home,-14.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,d49279669b2b5b78b0cf974c3efb4647,2027-01-02T17:30:00Z,VCU Rams,Duquesne Dukes,circasports,totals,over,144.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,d49279669b2b5b78b0cf974c3efb4647,2027-01-02T17:30:00Z,VCU Rams,Duquesne Dukes,circasports,totals,under,144.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,c614a41e308002b27a03636bff985481,2027-01-02T18:00:00Z,Appalachian St Mountaineers,South Alabama Jaguars,pinnacle,h2h,home,,-238,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,c614a41e308002b27a03636bff985481,2027-01-02T18:00:00Z,Appalachian St Mountaineers,South Alabama Jaguars,pinnacle,h2h,away,,195,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,c614a41e308002b27a03636bff985481,2027-01-02T18:00:00Z,Appalachian St Mountaineers,South Alabama Jaguars,pinnacle,spreads,home,-5.5,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,c614a41e308002b27a03636bff985481,2027-01-02T18:00:00Z,Appalachian St Mountaineers,South Alabama Jaguars,pinnacle,spreads,away,5.5,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,c614a41e308002b27a03636bff985481,2027-01-02T18:00:00Z,Appalachian St Mountaineers,South Alabama Jaguars,pinnacle,totals,over,133.5,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,c614a41e308002b27a03636bff985481,2027-01-02T18:00:00Z,Appalachian St Mountaineers,South Alabama Jaguars,pinnacle,totals,under,133.5,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,c614a41e308002b27a03636bff985481,2027-01-02T18:00:00Z,Appalachian St Mountaineers,South Alabama Jaguars,circasports,spreads,home,-5.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,c614a41e308002b27a03636bff985481,2027-01-02T18:00:00Z,Appalachian St Mountaineers,South Alabama Jaguars,circasports,spreads,away,5.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,c614a41e308002b27a03636bff985481,2027-01-02T18:00:00Z,Appalachian St Mountaineers,South Alabama Jaguars,circasports,totals,over,134.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,c614a41e308002b27a03636bff985481,2027-01-02T18:00:00Z,Appalachian St Mountaineers,South Alabama Jaguars,circasports,totals,under,134.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,ef86d7c11444fd9f5964423ccc9c941d,2027-01-02T18:00:00Z,The Citadel Bulldogs,Chattanooga Mocs,pinnacle,h2h,away,,-300,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ef86d7c11444fd9f5964423ccc9c941d,2027-01-02T18:00:00Z,The Citadel Bulldogs,Chattanooga Mocs,pinnacle,h2h,home,,241,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ef86d7c11444fd9f5964423ccc9c941d,2027-01-02T18:00:00Z,The Citadel Bulldogs,Chattanooga Mocs,pinnacle,spreads,away,-7.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ef86d7c11444fd9f5964423ccc9c941d,2027-01-02T18:00:00Z,The Citadel Bulldogs,Chattanooga Mocs,pinnacle,spreads,home,7.0,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ef86d7c11444fd9f5964423ccc9c941d,2027-01-02T18:00:00Z,The Citadel Bulldogs,Chattanooga Mocs,pinnacle,totals,over,145.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ef86d7c11444fd9f5964423ccc9c941d,2027-01-02T18:00:00Z,The Citadel Bulldogs,Chattanooga Mocs,pinnacle,totals,under,145.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,ef86d7c11444fd9f5964423ccc9c941d,2027-01-02T18:00:00Z,The Citadel Bulldogs,Chattanooga Mocs,circasports,spreads,away,-7.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,ef86d7c11444fd9f5964423ccc9c941d,2027-01-02T18:00:00Z,The Citadel Bulldogs,Chattanooga Mocs,circasports,spreads,home,7.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,ef86d7c11444fd9f5964423ccc9c941d,2027-01-02T18:00:00Z,The Citadel Bulldogs,Chattanooga Mocs,circasports,totals,over,145.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,ef86d7c11444fd9f5964423ccc9c941d,2027-01-02T18:00:00Z,The Citadel Bulldogs,Chattanooga Mocs,circasports,totals,under,145.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,b90d3916e51cb36fb3c4bb793e03ed5e,2027-01-02T18:00:00Z,NC State Wolfpack,Clemson Tigers,pinnacle,h2h,away,,267,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b90d3916e51cb36fb3c4bb793e03ed5e,2027-01-02T18:00:00Z,NC State Wolfpack,Clemson Tigers,pinnacle,h2h,home,,-335,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b90d3916e51cb36fb3c4bb793e03ed5e,2027-01-02T18:00:00Z,NC State Wolfpack,Clemson Tigers,pinnacle,spreads,away,7.5,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b90d3916e51cb36fb3c4bb793e03ed5e,2027-01-02T18:00:00Z,NC State Wolfpack,Clemson Tigers,pinnacle,spreads,home,-7.5,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b90d3916e51cb36fb3c4bb793e03ed5e,2027-01-02T18:00:00Z,NC State Wolfpack,Clemson Tigers,pinnacle,totals,over,139.0,-118,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b90d3916e51cb36fb3c4bb793e03ed5e,2027-01-02T18:00:00Z,NC State Wolfpack,Clemson Tigers,pinnacle,totals,under,139.0,-105,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b90d3916e51cb36fb3c4bb793e03ed5e,2027-01-02T18:00:00Z,NC State Wolfpack,Clemson Tigers,circasports,spreads,away,7.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,b90d3916e51cb36fb3c4bb793e03ed5e,2027-01-02T18:00:00Z,NC State Wolfpack,Clemson Tigers,circasports,spreads,home,-7.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,b90d3916e51cb36fb3c4bb793e03ed5e,2027-01-02T18:00:00Z,NC State Wolfpack,Clemson Tigers,circasports,totals,over,139.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,b90d3916e51cb36fb3c4bb793e03ed5e,2027-01-02T18:00:00Z,NC State Wolfpack,Clemson Tigers,circasports,totals,under,139.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,97a1698e91f15b685657466d098fb963,2027-01-02T18:00:00Z,Coastal Carolina Chanticleers,UL Monroe Warhawks,pinnacle,h2h,home,,-469,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,97a1698e91f15b685657466d098fb963,2027-01-02T18:00:00Z,Coastal Carolina Chanticleers,UL Monroe Warhawks,pinnacle,h2h,away,,357,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,97a1698e91f15b685657466d098fb963,2027-01-02T18:00:00Z,Coastal Carolina Chanticleers,UL Monroe Warhawks,pinnacle,spreads,home,-9.0,-117,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,97a1698e91f15b685657466d098fb963,2027-01-02T18:00:00Z,Coastal Carolina Chanticleers,UL Monroe Warhawks,pinnacle,spreads,away,9.0,-102,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,97a1698e91f15b685657466d098fb963,2027-01-02T18:00:00Z,Coastal Carolina Chanticleers,UL Monroe Warhawks,pinnacle,totals,over,146.5,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,97a1698e91f15b685657466d098fb963,2027-01-02T18:00:00Z,Coastal Carolina Chanticleers,UL Monroe Warhawks,pinnacle,totals,under,146.5,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,97a1698e91f15b685657466d098fb963,2027-01-02T18:00:00Z,Coastal Carolina Chanticleers,UL Monroe Warhawks,circasports,spreads,home,-9.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,97a1698e91f15b685657466d098fb963,2027-01-02T18:00:00Z,Coastal Carolina Chanticleers,UL Monroe Warhawks,circasports,spreads,away,9.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,97a1698e91f15b685657466d098fb963,2027-01-02T18:00:00Z,Coastal Carolina Chanticleers,UL Monroe Warhawks,circasports,totals,over,146.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,97a1698e91f15b685657466d098fb963,2027-01-02T18:00:00Z,Coastal Carolina Chanticleers,UL Monroe Warhawks,circasports,totals,under,146.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,036407d4d14118ccc3abb7b63231dd6e,2027-01-02T18:00:00Z,Ole Miss Rebels,Georgia Bulldogs,pinnacle,h2h,away,,342,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,036407d4d14118ccc3abb7b63231dd6e,2027-01-02T18:00:00Z,Ole Miss Rebels,Georgia Bulldogs,pinnacle,h2h,home,,-447,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,036407d4d14118ccc3abb7b63231dd6e,2027-01-02T18:00:00Z,Ole Miss Rebels,Georgia Bulldogs,pinnacle,spreads,away,9.0,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,036407d4d14118ccc3abb7b63231dd6e,2027-01-02T18:00:00Z,Ole Miss Rebels,Georgia Bulldogs,pinnacle,spreads,home,-9.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,036407d4d14118ccc3abb7b63231dd6e,2027-01-02T18:00:00Z,Ole Miss Rebels,Georgia Bulldogs,pinnacle,totals,over,150.0,-120,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,036407d4d14118ccc3abb7b63231dd6e,2027-01-02T18:00:00Z,Ole Miss Rebels,Georgia Bulldogs,pinnacle,totals,under,150.0,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,036407d4d14118ccc3abb7b63231dd6e,2027-01-02T18:00:00Z,Ole Miss Rebels,Georgia Bulldogs,circasports,spreads,away,9.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,036407d4d14118ccc3abb7b63231dd6e,2027-01-02T18:00:00Z,Ole Miss Rebels,Georgia Bulldogs,circasports,spreads,home,-9.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,036407d4d14118ccc3abb7b63231dd6e,2027-01-02T18:00:00Z,Ole Miss Rebels,Georgia Bulldogs,circasports,totals,over,150.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,036407d4d14118ccc3abb7b63231dd6e,2027-01-02T18:00:00Z,Ole Miss Rebels,Georgia Bulldogs,circasports,totals,under,150.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,8554dc4cf599ef421e009e7db2f1ff72,2027-01-02T18:00:00Z,Georgia St Panthers,Louisiana Ragin' Cajuns,pinnacle,h2h,home,,-265,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8554dc4cf599ef421e009e7db2f1ff72,2027-01-02T18:00:00Z,Georgia St Panthers,Louisiana Ragin' Cajuns,pinnacle,h2h,away,,215,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8554dc4cf599ef421e009e7db2f1ff72,2027-01-02T18:00:00Z,Georgia St Panthers,Louisiana Ragin' Cajuns,pinnacle,spreads,home,-6.0,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8554dc4cf599ef421e009e7db2f1ff72,2027-01-02T18:00:00Z,Georgia St Panthers,Louisiana Ragin' Cajuns,pinnacle,spreads,away,6.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8554dc4cf599ef421e009e7db2f1ff72,2027-01-02T18:00:00Z,Georgia St Panthers,Louisiana Ragin' Cajuns,pinnacle,totals,over,131.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8554dc4cf599ef421e009e7db2f1ff72,2027-01-02T18:00:00Z,Georgia St Panthers,Louisiana Ragin' Cajuns,pinnacle,totals,under,131.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8554dc4cf599ef421e009e7db2f1ff72,2027-01-02T18:00:00Z,Georgia St Panthers,Louisiana Ragin' Cajuns,circasports,spreads,home,-6.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,8554dc4cf599ef421e009e7db2f1ff72,2027-01-02T18:00:00Z,Georgia St Panthers,Louisiana Ragin' Cajuns,circasports,spreads,away,6.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,8554dc4cf599ef421e009e7db2f1ff72,2027-01-02T18:00:00Z,Georgia St Panthers,Louisiana Ragin' Cajuns,circasports,totals,over,131.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,8554dc4cf599ef421e009e7db2f1ff72,2027-01-02T18:00:00Z,Georgia St Panthers,Louisiana Ragin' Cajuns,circasports,totals,under,131.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,028454d213edee2b6b27d57d00d4b057,2027-01-02T18:00:00Z,Western Carolina Catamounts,VMI Keydets,pinnacle,h2h,away,,280,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,028454d213edee2b6b27d57d00d4b057,2027-01-02T18:00:00Z,Western Carolina Catamounts,VMI Keydets,pinnacle,h2h,home,,-354,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,028454d213edee2b6b27d57d00d4b057,2027-01-02T18:00:00Z,Western Carolina Catamounts,VMI Keydets,pinnacle,spreads,away,7.5,101,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,028454d213edee2b6b27d57d00d4b057,2027-01-02T18:00:00Z,Western Carolina Catamounts,VMI Keydets,pinnacle,spreads,home,-7.5,-120,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,028454d213edee2b6b27d57d00d4b057,2027-01-02T18:00:00Z,Western Carolina Catamounts,VMI Keydets,pinnacle,totals,over,148.5,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,028454d213edee2b6b27d57d00d4b057,2027-01-02T18:00:00Z,Western Carolina Catamounts,VMI Keydets,pinnacle,totals,under,148.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,028454d213edee2b6b27d57d00d4b057,2027-01-02T18:00:00Z,Western Carolina Catamounts,VMI Keydets,circasports,spreads,away,8.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,028454d213edee2b6b27d57d00d4b057,2027-01-02T18:00:00Z,Western Carolina Catamounts,VMI Keydets,circasports,spreads,home,-8.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,028454d213edee2b6b27d57d00d4b057,2027-01-02T18:00:00Z,Western Carolina Catamounts,VMI Keydets,circasports,totals,over,148.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,028454d213edee2b6b27d57d00d4b057,2027-01-02T18:00:00Z,Western Carolina Catamounts,VMI Keydets,circasports,totals,under,148.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,76fde23562ea5850000d0b6569713241,2027-01-02T18:30:00Z,Kansas Jayhawks,West Virginia Mountaineers,pinnacle,h2h,home,,-373,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,76fde23562ea5850000d0b6569713241,2027-01-02T18:30:00Z,Kansas Jayhawks,West Virginia Mountaineers,pinnacle,h2h,away,,293,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,76fde23562ea5850000d0b6569713241,2027-01-02T18:30:00Z,Kansas Jayhawks,West Virginia Mountaineers,pinnacle,spreads,home,-8.0,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,76fde23562ea5850000d0b6569713241,2027-01-02T18:30:00Z,Kansas Jayhawks,West Virginia Mountaineers,pinnacle,spreads,away,8.0,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,76fde23562ea5850000d0b6569713241,2027-01-02T18:30:00Z,Kansas Jayhawks,West Virginia Mountaineers,pinnacle,totals,over,148.0,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,76fde23562ea5850000d0b6569713241,2027-01-02T18:30:00Z,Kansas Jayhawks,West Virginia Mountaineers,pinnacle,totals,under,148.0,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,76fde23562ea5850000d0b6569713241,2027-01-02T18:30:00Z,Kansas Jayhawks,West Virginia Mountaineers,circasports,spreads,home,-8.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,76fde23562ea5850000d0b6569713241,2027-01-02T18:30:00Z,Kansas Jayhawks,West Virginia Mountaineers,circasports,spreads,away,8.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,76fde23562ea5850000d0b6569713241,2027-01-02T18:30:00Z,Kansas Jayhawks,West Virginia Mountaineers,circasports,totals,over,147.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,76fde23562ea5850000d0b6569713241,2027-01-02T18:30:00Z,Kansas Jayhawks,West Virginia Mountaineers,circasports,totals,under,147.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,f40edfb2c2a5ddf6368f8396f055e866,2027-01-02T19:00:00Z,Akron Zips,Western Michigan Broncos,pinnacle,h2h,home,,-471,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f40edfb2c2a5ddf6368f8396f055e866,2027-01-02T19:00:00Z,Akron Zips,Western Michigan Broncos,pinnacle,h2h,away,,358,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f40edfb2c2a5ddf6368f8396f055e866,2027-01-02T19:00:00Z,Akron Zips,Western Michigan Broncos,pinnacle,spreads,home,-9.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f40edfb2c2a5ddf6368f8396f055e866,2027-01-02T19:00:00Z,Akron Zips,Western Michigan Broncos,pinnacle,spreads,away,9.0,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f40edfb2c2a5ddf6368f8396f055e866,2027-01-02T19:00:00Z,Akron Zips,Western Michigan Broncos,pinnacle,totals,over,147.5,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f40edfb2c2a5ddf6368f8396f055e866,2027-01-02T19:00:00Z,Akron Zips,Western Michigan Broncos,pinnacle,totals,under,147.5,-119,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f40edfb2c2a5ddf6368f8396f055e866,2027-01-02T19:00:00Z,Akron Zips,Western Michigan Broncos,circasports,spreads,home,-9.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,f40edfb2c2a5ddf6368f8396f055e866,2027-01-02T19:00:00Z,Akron Zips,Western Michigan Broncos,circasports,spreads,away,9.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,f40edfb2c2a5ddf6368f8396f055e866,2027-01-02T19:00:00Z,Akron Zips,Western Michigan Broncos,circasports,totals,over,148.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,f40edfb2c2a5ddf6368f8396f055e866,2027-01-02T19:00:00Z,Akron Zips,Western Michigan Broncos,circasports,totals,under,148.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,6c50092b8a9b76bbb903f836c090ba56,2027-01-02T19:00:00Z,Massachusetts Minutemen,Ball State Cardinals,pinnacle,h2h,away,,340,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,6c50092b8a9b76bbb903f836c090ba56,2027-01-02T19:00:00Z,Massachusetts Minutemen,Ball State Cardinals,pinnacle,h2h,home,,-443,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,6c50092b8a9b76bbb903f836c090ba56,2027-01-02T19:00:00Z,Massachusetts Minutemen,Ball State Cardinals,pinnacle,spreads,away,9.0,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,6c50092b8a9b76bbb903f836c090ba56,2027-01-02T19:00:00Z,Massachusetts Minutemen,Ball State Cardinals,pinnacle,spreads,home,-9.0,-106,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,6c50092b8a9b76bbb903f836c090ba56,2027-01-02T19:00:00Z,Massachusetts Minutemen,Ball State Cardinals,pinnacle,totals,over,144.5,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,6c50092b8a9b76bbb903f836c090ba56,2027-01-02T19:00:00Z,Massachusetts Minutemen,Ball State Cardinals,pinnacle,totals,under,144.5,-118,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5c724c72cb1e898a75fc56d94394522f,2027-01-02T19:00:00Z,Bowling Green Falcons,Ohio Bobcats,pinnacle,h2h,home,,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5c724c72cb1e898a75fc56d94394522f,2027-01-02T19:00:00Z,Bowling Green Falcons,Ohio Bobcats,pinnacle,h2h,away,,-106,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5c724c72cb1e898a75fc56d94394522f,2027-01-02T19:00:00Z,Bowling Green Falcons,Ohio Bobcats,pinnacle,spreads,home,-1.0,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5c724c72cb1e898a75fc56d94394522f,2027-01-02T19:00:00Z,Bowling Green Falcons,Ohio Bobcats,pinnacle,spreads,away,1.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5c724c72cb1e898a75fc56d94394522f,2027-01-02T19:00:00Z,Bowling Green Falcons,Ohio Bobcats,pinnacle,totals,over,162.5,-102,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5c724c72cb1e898a75fc56d94394522f,2027-01-02T19:00:00Z,Bowling Green Falcons,Ohio Bobcats,pinnacle,totals,under,162.5,-121,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5c724c72cb1e898a75fc56d94394522f,2027-01-02T19:00:00Z,Bowling Green Falcons,Ohio Bobcats,circasports,spreads,home,-1.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,5c724c72cb1e898a75fc56d94394522f,2027-01-02T19:00:00Z,Bowling Green Falcons,Ohio Bobcats,circasports,spreads,away,1.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,5c724c72cb1e898a75fc56d94394522f,2027-01-02T19:00:00Z,Bowling Green Falcons,Ohio Bobcats,circasports,totals,over,162.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,5c724c72cb1e898a75fc56d94394522f,2027-01-02T19:00:00Z,Bowling Green Falcons,Ohio Bobcats,circasports,totals,under,162.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,12c396b861e66d52ee80721c28a293d6,2027-01-02T19:00:00Z,Kent State Golden Flashes,Buffalo Bulls,pinnacle,h2h,away,,251,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,12c396b861e66d52ee80721c28a293d6,2027-01-02T19:00:00Z,Kent State Golden Flashes,Buffalo Bulls,pinnacle,h2h,home,,-314,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,12c396b861e66d52ee80721c28a293d6,2027-01-02T19:00:00Z,Kent State Golden Flashes,Buffalo Bulls,pinnacle,spreads,away,7.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,12c396b861e66d52ee80721c28a293d6,2027-01-02T19:00:00Z,Kent State Golden Flashes,Buffalo Bulls,pinnacle,spreads,home,-7.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,12c396b861e66d52ee80721c28a293d6,2027-01-02T19:00:00Z,Kent State Golden Flashes,Buffalo Bulls,pinnacle,totals,over,143.0,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,12c396b861e66d52ee80721c28a293d6,2027-01-02T19:00:00Z,Kent State Golden Flashes,Buffalo Bulls,pinnacle,totals,under,143.0,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,12c396b861e66d52ee80721c28a293d6,2027-01-02T19:00:00Z,Kent State Golden Flashes,Buffalo Bulls,circasports,spreads,away,7.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,12c396b861e66d52ee80721c28a293d6,2027-01-02T19:00:00Z,Kent State Golden Flashes,Buffalo Bulls,circasports,spreads,home,-7.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,12c396b861e66d52ee80721c28a293d6,2027-01-02T19:00:00Z,Kent State Golden Flashes,Buffalo Bulls,circasports,totals,over,143.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,12c396b861e66d52ee80721c28a293d6,2027-01-02T19:00:00Z,Kent State Golden Flashes,Buffalo Bulls,circasports,totals,under,143.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,b14c5a3b46e119078f8ef2183fa16b35,2027-01-02T19:00:00Z,DePaul Blue Demons,Providence Friars,pinnacle,h2h,home,,-118,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b14c5a3b46e119078f8ef2183fa16b35,2027-01-02T19:00:00Z,DePaul Blue Demons,Providence Friars,pinnacle,h2h,away,,-101,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b14c5a3b46e119078f8ef2183fa16b35,2027-01-02T19:00:00Z,DePaul Blue Demons,Providence Friars,pinnacle,spreads,home,-1.5,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b14c5a3b46e119078f8ef2183fa16b35,2027-01-02T19:00:00Z,DePaul Blue Demons,Providence Friars,pinnacle,spreads,away,1.5,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b14c5a3b46e119078f8ef2183fa16b35,2027-01-02T19:00:00Z,DePaul Blue Demons,Providence Friars,pinnacle,totals,over,141.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b14c5a3b46e119078f8ef2183fa16b35,2027-01-02T19:00:00Z,DePaul Blue Demons,Providence Friars,pinnacle,totals,under,141.0,-118,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,173a84e6f67f564af2ca24b5b628b3b3,2027-01-02T19:00:00Z,Hampton Pirates,Drexel Dragons,pinnacle,h2h,away,,-116,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,173a84e6f67f564af2ca24b5b628b3b3,2027-01-02T19:00:00Z,Hampton Pirates,Drexel Dragons,pinnacle,h2h,home,,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,173a84e6f67f564af2ca24b5b628b3b3,2027-01-02T19:00:00Z,Hampton Pirates,Drexel Dragons,pinnacle,spreads,away,-1.0,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,173a84e6f67f564af2ca24b5b628b3b3,2027-01-02T19:00:00Z,Hampton Pirates,Drexel Dragons,pinnacle,spreads,home,1.0,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,173a84e6f67f564af2ca24b5b628b3b3,2027-01-02T19:00:00Z,Hampton Pirates,Drexel Dragons,pinnacle,totals,over,135.0,-116,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,173a84e6f67f564af2ca24b5b628b3b3,2027-01-02T19:00:00Z,Hampton Pirates,Drexel Dragons,pinnacle,totals,under,135.0,-106,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5a4acfc1abe1c8e883fc17ef44f6baed,2027-01-02T19:00:00Z,UAB Blazers,East Carolina Pirates,pinnacle,h2h,away,,247,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5a4acfc1abe1c8e883fc17ef44f6baed,2027-01-02T19:00:00Z,UAB Blazers,East Carolina Pirates,pinnacle,h2h,home,,-308,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5a4acfc1abe1c8e883fc17ef44f6baed,2027-01-02T19:00:00Z,UAB Blazers,East Carolina Pirates,pinnacle,spreads,away,7.0,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5a4acfc1abe1c8e883fc17ef44f6baed,2027-01-02T19:00:00Z,UAB Blazers,East Carolina Pirates,pinnacle,spreads,home,-7.0,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5a4acfc1abe1c8e883fc17ef44f6baed,2027-01-02T19:00:00Z,UAB Blazers,East Carolina Pirates,pinnacle,totals,over,150.0,-120,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5a4acfc1abe1c8e883fc17ef44f6baed,2027-01-02T19:00:00Z,UAB Blazers,East Carolina Pirates,pinnacle,totals,under,150.0,-102,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7b528599a75118f917f35b41fec53640,2027-01-02T19:00:00Z,Miami (OH) RedHawks,Eastern Michigan Eagles,pinnacle,h2h,away,,292,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7b528599a75118f917f35b41fec53640,2027-01-02T19:00:00Z,Miami (OH) RedHawks,Eastern Michigan Eagles,pinnacle,h2h,home,,-372,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7b528599a75118f917f35b41fec53640,2027-01-02T19:00:00Z,Miami (OH) RedHawks,Eastern Michigan Eagles,pinnacle,spreads,away,8.0,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7b528599a75118f917f35b41fec53640,2027-01-02T19:00:00Z,Miami (OH) RedHawks,Eastern Michigan Eagles,pinnacle,spreads,home,-8.0,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7b528599a75118f917f35b41fec53640,2027-01-02T19:00:00Z,Miami (OH) RedHawks,Eastern Michigan Eagles,pinnacle,totals,over,144.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7b528599a75118f917f35b41fec53640,2027-01-02T19:00:00Z,Miami (OH) RedHawks,Eastern Michigan Eagles,pinnacle,totals,under,144.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7b528599a75118f917f35b41fec53640,2027-01-02T19:00:00Z,Miami (OH) RedHawks,Eastern Michigan Eagles,circasports,spreads,away,8.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,7b528599a75118f917f35b41fec53640,2027-01-02T19:00:00Z,Miami (OH) RedHawks,Eastern Michigan Eagles,circasports,spreads,home,-8.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,7b528599a75118f917f35b41fec53640,2027-01-02T19:00:00Z,Miami (OH) RedHawks,Eastern Michigan Eagles,circasports,totals,over,145.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,7b528599a75118f917f35b41fec53640,2027-01-02T19:00:00Z,Miami (OH) RedHawks,Eastern Michigan Eagles,circasports,totals,under,145.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,e3b4d08bf1a4008d6d0cb267f9046c40,2027-01-02T19:00:00Z,William & Mary Tribe,Elon Phoenix,pinnacle,h2h,away,,336,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3b4d08bf1a4008d6d0cb267f9046c40,2027-01-02T19:00:00Z,William & Mary Tribe,Elon Phoenix,pinnacle,h2h,home,,-437,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3b4d08bf1a4008d6d0cb267f9046c40,2027-01-02T19:00:00Z,William & Mary Tribe,Elon Phoenix,pinnacle,spreads,away,9.0,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3b4d08bf1a4008d6d0cb267f9046c40,2027-01-02T19:00:00Z,William & Mary Tribe,Elon Phoenix,pinnacle,spreads,home,-9.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3b4d08bf1a4008d6d0cb267f9046c40,2027-01-02T19:00:00Z,William & Mary Tribe,Elon Phoenix,pinnacle,totals,over,161.0,-105,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3b4d08bf1a4008d6d0cb267f9046c40,2027-01-02T19:00:00Z,William & Mary Tribe,Elon Phoenix,pinnacle,totals,under,161.0,-117,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,e3b4d08bf1a4008d6d0cb267f9046c40,2027-01-02T19:00:00Z,William & Mary Tribe,Elon Phoenix,circasports,spreads,away,9.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,e3b4d08bf1a4008d6d0cb267f9046c40,2027-01-02T19:00:00Z,William & Mary Tribe,Elon Phoenix,circasports,spreads,home,-9.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,e3b4d08bf1a4008d6d0cb267f9046c40,2027-01-02T19:00:00Z,William & Mary Tribe,Elon Phoenix,circasports,totals,over,161.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,e3b4d08bf1a4008d6d0cb267f9046c40,2027-01-02T19:00:00Z,William & Mary Tribe,Elon Phoenix,circasports,totals,under,161.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,9230f2d2af656a9d9bfac4dd44ff3030,2027-01-02T19:00:00Z,Northern Iowa Panthers,Evansville Purple Aces,pinnacle,h2h,away,,191,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9230f2d2af656a9d9bfac4dd44ff3030,2027-01-02T19:00:00Z,Northern Iowa Panthers,Evansville Purple Aces,pinnacle,h2h,home,,-233,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9230f2d2af656a9d9bfac4dd44ff3030,2027-01-02T19:00:00Z,Northern Iowa Panthers,Evansville Purple Aces,pinnacle,spreads,away,5.5,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9230f2d2af656a9d9bfac4dd44ff3030,2027-01-02T19:00:00Z,Northern Iowa Panthers,Evansville Purple Aces,pinnacle,spreads,home,-5.5,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9230f2d2af656a9d9bfac4dd44ff3030,2027-01-02T19:00:00Z,Northern Iowa Panthers,Evansville Purple Aces,pinnacle,totals,over,149.0,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9230f2d2af656a9d9bfac4dd44ff3030,2027-01-02T19:00:00Z,Northern Iowa Panthers,Evansville Purple Aces,pinnacle,totals,under,149.0,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9230f2d2af656a9d9bfac4dd44ff3030,2027-01-02T19:00:00Z,Northern Iowa Panthers,Evansville Purple Aces,circasports,spreads,away,5.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,9230f2d2af656a9d9bfac4dd44ff3030,2027-01-02T19:00:00Z,Northern Iowa Panthers,Evansville Purple Aces,circasports,spreads,home,-5.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,9230f2d2af656a9d9bfac4dd44ff3030,2027-01-02T19:00:00Z,Northern Iowa Panthers,Evansville Purple Aces,circasports,totals,over,148.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,9230f2d2af656a9d9bfac4dd44ff3030,2027-01-02T19:00:00Z,Northern Iowa Panthers,Evansville Purple Aces,circasports,totals,under,148.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,0e03968bc01703c40b1022fdc5727071,2027-01-02T19:00:00Z,Hofstra Pride,Stony Brook Seawolves,pinnacle,h2h,home,,131,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0e03968bc01703c40b1022fdc5727071,2027-01-02T19:00:00Z,Hofstra Pride,Stony Brook Seawolves,pinnacle,h2h,away,,-156,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0e03968bc01703c40b1022fdc5727071,2027-01-02T19:00:00Z,Hofstra Pride,Stony Brook Seawolves,pinnacle,spreads,home,3.5,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0e03968bc01703c40b1022fdc5727071,2027-01-02T19:00:00Z,Hofstra Pride,Stony Brook Seawolves,pinnacle,spreads,away,-3.5,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0e03968bc01703c40b1022fdc5727071,2027-01-02T19:00:00Z,Hofstra Pride,Stony Brook Seawolves,pinnacle,totals,over,130.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0e03968bc01703c40b1022fdc5727071,2027-01-02T19:00:00Z,Hofstra Pride,Stony Brook Seawolves,pinnacle,totals,under,130.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0e03968bc01703c40b1022fdc5727071,2027-01-02T19:00:00Z,Hofstra Pride,Stony Brook Seawolves,circasports,spreads,home,3.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,0e03968bc01703c40b1022fdc5727071,2027-01-02T19:00:00Z,Hofstra Pride,Stony Brook Seawolves,circasports,spreads,away,-3.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,0e03968bc01703c40b1022fdc5727071,2027-01-02T19:00:00Z,Hofstra Pride,Stony Brook Seawolves,circasports,totals,over,130.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,0e03968bc01703c40b1022fdc5727071,2027-01-02T19:00:00Z,Hofstra Pride,Stony Brook Seawolves,circasports,totals,under,130.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,1e0da31aa5da7d131bbf46884ea14104,2027-01-02T19:00:00Z,Indiana Hoosiers,USC Trojans,pinnacle,h2h,home,,-298,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1e0da31aa5da7d131bbf46884ea14104,2027-01-02T19:00:00Z,Indiana Hoosiers,USC Trojans,pinnacle,h2h,away,,240,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1e0da31aa5da7d131bbf46884ea14104,2027-01-02T19:00:00Z,Indiana Hoosiers,USC Trojans,pinnacle,spreads,home,-7.0,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1e0da31aa5da7d131bbf46884ea14104,2027-01-02T19:00:00Z,Indiana Hoosiers,USC Trojans,pinnacle,spreads,away,7.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1e0da31aa5da7d131bbf46884ea14104,2027-01-02T19:00:00Z,Indiana Hoosiers,USC Trojans,pinnacle,totals,over,154.0,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1e0da31aa5da7d131bbf46884ea14104,2027-01-02T19:00:00Z,Indiana Hoosiers,USC Trojans,pinnacle,totals,under,154.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1e0da31aa5da7d131bbf46884ea14104,2027-01-02T19:00:00Z,Indiana Hoosiers,USC Trojans,circasports,spreads,home,-7.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,1e0da31aa5da7d131bbf46884ea14104,2027-01-02T19:00:00Z,Indiana Hoosiers,USC Trojans,circasports,spreads,away,7.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,1e0da31aa5da7d131bbf46884ea14104,2027-01-02T19:00:00Z,Indiana Hoosiers,USC Trojans,circasports,totals,over,154.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,1e0da31aa5da7d131bbf46884ea14104,2027-01-02T19:00:00Z,Indiana Hoosiers,USC Trojans,circasports,totals,under,154.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,31e5468435ec8e5209dd8aca5673a482,2027-01-02T19:00:00Z,James Madison Dukes,Troy Trojans,pinnacle,h2h,home,,-676,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,31e5468435ec8e5209dd8aca5673a482,2027-01-02T19:00:00Z,James Madison Dukes,Troy Trojans,pinnacle,h2h,away,,481,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,31e5468435ec8e5209dd8aca5673a482,2027-01-02T19:00:00Z,James Madison Dukes,Troy Trojans,pinnacle,spreads,home,-11.0,-106,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,31e5468435ec8e5209dd8aca5673a482,2027-01-02T19:00:00Z,James Madison Dukes,Troy Trojans,pinnacle,spreads,away,11.0,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,31e5468435ec8e5209dd8aca5673a482,2027-01-02T19:00:00Z,James Madison Dukes,Troy Trojans,pinnacle,totals,over,145.0,-121,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,31e5468435ec8e5209dd8aca5673a482,2027-01-02T19:00:00Z,James Madison Dukes,Troy Trojans,pinnacle,totals,under,145.0,-102,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,30a059557a50285df549ecb3548a7b92,2027-01-02T19:00:00Z,Kennesaw St Owls,Middle Tennessee Blue Raiders,circasports,spreads,home,-4.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,30a059557a50285df549ecb3548a7b92,2027-01-02T19:00:00Z,Kennesaw St Owls,Middle Tennessee Blue Raiders,circasports,spreads,away,4.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,30a059557a50285df549ecb3548a7b92,2027-01-02T19:00:00Z,Kennesaw St Owls,Middle Tennessee Blue Raiders,circasports,totals,over,147.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,30a059557a50285df549ecb3548a7b92,2027-01-02T19:00:00Z,Kennesaw St Owls,Middle Tennessee Blue Raiders,circasports,totals,under,147.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,46acbc467562b749027c2b9790ea7333,2027-01-02T19:00:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,pinnacle,h2h,away,,130,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,46acbc467562b749027c2b9790ea7333,2027-01-02T19:00:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,pinnacle,h2h,home,,-155,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,46acbc467562b749027c2b9790ea7333,2027-01-02T19:00:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,pinnacle,spreads,away,2.5,100,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,46acbc467562b749027c2b9790ea7333,2027-01-02T19:00:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,pinnacle,spreads,home,-2.5,-119,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,46acbc467562b749027c2b9790ea7333,2027-01-02T19:00:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,pinnacle,totals,over,131.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,46acbc467562b749027c2b9790ea7333,2027-01-02T19:00:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,pinnacle,totals,under,131.5,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,46acbc467562b749027c2b9790ea7333,2027-01-02T19:00:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,circasports,spreads,away,3.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,46acbc467562b749027c2b9790ea7333,2027-01-02T19:00:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,circasports,spreads,home,-3.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,46acbc467562b749027c2b9790ea7333,2027-01-02T19:00:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,circasports,totals,over,131.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,46acbc467562b749027c2b9790ea7333,2027-01-02T19:00:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,circasports,totals,under,131.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,dd4c69807089784556c3138f4d80c32f,2027-01-02T19:00:00Z,Pittsburgh Panthers,Miami Hurricanes,pinnacle,h2h,away,,-258,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,dd4c69807089784556c3138f4d80c32f,2027-01-02T19:00:00Z,Pittsburgh Panthers,Miami Hurricanes,pinnacle,h2h,home,,210,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,dd4c69807089784556c3138f4d80c32f,2027-01-02T19:00:00Z,Pittsburgh Panthers,Miami Hurricanes,pinnacle,spreads,away,-6.0,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,dd4c69807089784556c3138f4d80c32f,2027-01-02T19:00:00Z,Pittsburgh Panthers,Miami Hurricanes,pinnacle,spreads,home,6.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,dd4c69807089784556c3138f4d80c32f,2027-01-02T19:00:00Z,Pittsburgh Panthers,Miami Hurricanes,pinnacle,totals,over,151.0,-117,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,dd4c69807089784556c3138f4d80c32f,2027-01-02T19:00:00Z,Pittsburgh Panthers,Miami Hurricanes,pinnacle,totals,under,151.0,-105,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,dd4c69807089784556c3138f4d80c32f,2027-01-02T19:00:00Z,Pittsburgh Panthers,Miami Hurricanes,circasports,spreads,away,-6.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,dd4c69807089784556c3138f4d80c32f,2027-01-02T19:00:00Z,Pittsburgh Panthers,Miami Hurricanes,circasports,spreads,home,6.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,dd4c69807089784556c3138f4d80c32f,2027-01-02T19:00:00Z,Pittsburgh Panthers,Miami Hurricanes,circasports,totals,over,151.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,dd4c69807089784556c3138f4d80c32f,2027-01-02T19:00:00Z,Pittsburgh Panthers,Miami Hurricanes,circasports,totals,under,151.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,40691a8b116eff5b082934bd7a5dbe18,2027-01-02T19:00:00Z,Michigan Wolverines,Washington Huskies,pinnacle,h2h,home,,-761,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,40691a8b116eff5b082934bd7a5dbe18,2027-01-02T19:00:00Z,Michigan Wolverines,Washington Huskies,pinnacle,h2h,away,,528,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,40691a8b116eff5b082934bd7a5dbe18,2027-01-02T19:00:00Z,Michigan Wolverines,Washington Huskies,pinnacle,spreads,home,-11.5,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,40691a8b116eff5b082934bd7a5dbe18,2027-01-02T19:00:00Z,Michigan Wolverines,Washington Huskies,pinnacle,spreads,away,11.5,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,40691a8b116eff5b082934bd7a5dbe18,2027-01-02T19:00:00Z,Michigan Wolverines,Washington Huskies,pinnacle,totals,over,161.0,-105,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,40691a8b116eff5b082934bd7a5dbe18,2027-01-02T19:00:00Z,Michigan Wolverines,Washington Huskies,pinnacle,totals,under,161.0,-117,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,40691a8b116eff5b082934bd7a5dbe18,2027-01-02T19:00:00Z,Michigan Wolverines,Washington Huskies,circasports,spreads,home,-11.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,40691a8b116eff5b082934bd7a5dbe18,2027-01-02T19:00:00Z,Michigan Wolverines,Washington Huskies,circasports,spreads,away,11.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,40691a8b116eff5b082934bd7a5dbe18,2027-01-02T19:00:00Z,Michigan Wolverines,Washington Huskies,circasports,totals,over,161.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,40691a8b116eff5b082934bd7a5dbe18,2027-01-02T19:00:00Z,Michigan Wolverines,Washington Huskies,circasports,totals,under,161.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,7c9760bc3e0e0dfa4a30398154cd1f58,2027-01-02T19:00:00Z,Penn State Nittany Lions,Oregon Ducks,pinnacle,h2h,away,,-139,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7c9760bc3e0e0dfa4a30398154cd1f58,2027-01-02T19:00:00Z,Penn State Nittany Lions,Oregon Ducks,pinnacle,h2h,home,,116,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7c9760bc3e0e0dfa4a30398154cd1f58,2027-01-02T19:00:00Z,Penn State Nittany Lions,Oregon Ducks,pinnacle,spreads,away,-2.5,-105,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7c9760bc3e0e0dfa4a30398154cd1f58,2027-01-02T19:00:00Z,Penn State Nittany Lions,Oregon Ducks,pinnacle,spreads,home,2.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7c9760bc3e0e0dfa4a30398154cd1f58,2027-01-02T19:00:00Z,Penn State Nittany Lions,Oregon Ducks,pinnacle,totals,over,155.0,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7c9760bc3e0e0dfa4a30398154cd1f58,2027-01-02T19:00:00Z,Penn State Nittany Lions,Oregon Ducks,pinnacle,totals,under,155.0,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,039c792c1441d6699e59dfb56e26f3f8,2027-01-02T19:00:00Z,Temple Owls,UTSA Roadrunners,pinnacle,h2h,home,,-724,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,039c792c1441d6699e59dfb56e26f3f8,2027-01-02T19:00:00Z,Temple Owls,UTSA Roadrunners,pinnacle,h2h,away,,508,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,039c792c1441d6699e59dfb56e26f3f8,2027-01-02T19:00:00Z,Temple Owls,UTSA Roadrunners,pinnacle,spreads,home,-11.0,-118,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,039c792c1441d6699e59dfb56e26f3f8,2027-01-02T19:00:00Z,Temple Owls,UTSA Roadrunners,pinnacle,spreads,away,11.0,-101,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,039c792c1441d6699e59dfb56e26f3f8,2027-01-02T19:00:00Z,Temple Owls,UTSA Roadrunners,pinnacle,totals,over,152.0,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,039c792c1441d6699e59dfb56e26f3f8,2027-01-02T19:00:00Z,Temple Owls,UTSA Roadrunners,pinnacle,totals,under,152.0,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,039c792c1441d6699e59dfb56e26f3f8,2027-01-02T19:00:00Z,Temple Owls,UTSA Roadrunners,circasports,spreads,home,-11.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,039c792c1441d6699e59dfb56e26f3f8,2027-01-02T19:00:00Z,Temple Owls,UTSA Roadrunners,circasports,spreads,away,11.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,039c792c1441d6699e59dfb56e26f3f8,2027-01-02T19:00:00Z,Temple Owls,UTSA Roadrunners,circasports,totals,over,151.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,039c792c1441d6699e59dfb56e26f3f8,2027-01-02T19:00:00Z,Temple Owls,UTSA Roadrunners,circasports,totals,under,151.5,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,b2b8391bc85864f828c1e503ca1953e8,2027-01-02T19:00:00Z,UNC Greensboro Spartans,Wofford Terriers,pinnacle,h2h,home,,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b2b8391bc85864f828c1e503ca1953e8,2027-01-02T19:00:00Z,UNC Greensboro Spartans,Wofford Terriers,pinnacle,h2h,away,,-116,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b2b8391bc85864f828c1e503ca1953e8,2027-01-02T19:00:00Z,UNC Greensboro Spartans,Wofford Terriers,pinnacle,spreads,home,1.0,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b2b8391bc85864f828c1e503ca1953e8,2027-01-02T19:00:00Z,UNC Greensboro Spartans,Wofford Terriers,pinnacle,spreads,away,-1.0,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b2b8391bc85864f828c1e503ca1953e8,2027-01-02T19:00:00Z,UNC Greensboro Spartans,Wofford Terriers,pinnacle,totals,over,150.0,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b2b8391bc85864f828c1e503ca1953e8,2027-01-02T19:00:00Z,UNC Greensboro Spartans,Wofford Terriers,pinnacle,totals,under,150.0,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,b2b8391bc85864f828c1e503ca1953e8,2027-01-02T19:00:00Z,UNC Greensboro Spartans,Wofford Terriers,circasports,spreads,home,0.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,b2b8391bc85864f828c1e503ca1953e8,2027-01-02T19:00:00Z,UNC Greensboro Spartans,Wofford Terriers,circasports,spreads,away,0.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,b2b8391bc85864f828c1e503ca1953e8,2027-01-02T19:00:00Z,UNC Greensboro Spartans,Wofford Terriers,circasports,totals,over,150.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,b2b8391bc85864f828c1e503ca1953e8,2027-01-02T19:00:00Z,UNC Greensboro Spartans,Wofford Terriers,circasports,totals,under,150.0,-110,2027-01-02T01:36:48Z
+2027-01-02 01:37,cbb,7997e9c222b145c841ff19c2c23b3e7b,2027-01-02T19:15:00Z,Duke Blue Devils,California Golden Bears,pinnacle,spreads,away,16.5,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7997e9c222b145c841ff19c2c23b3e7b,2027-01-02T19:15:00Z,Duke Blue Devils,California Golden Bears,pinnacle,spreads,home,-16.5,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7997e9c222b145c841ff19c2c23b3e7b,2027-01-02T19:15:00Z,Duke Blue Devils,California Golden Bears,pinnacle,totals,over,146.0,-116,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7997e9c222b145c841ff19c2c23b3e7b,2027-01-02T19:15:00Z,Duke Blue Devils,California Golden Bears,pinnacle,totals,under,146.0,-106,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,43a86cff0e52568723c063b52ae4f333,2027-01-02T19:30:00Z,Davidson Wildcats,Dayton Flyers,pinnacle,h2h,home,,-211,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,43a86cff0e52568723c063b52ae4f333,2027-01-02T19:30:00Z,Davidson Wildcats,Dayton Flyers,pinnacle,h2h,away,,174,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,43a86cff0e52568723c063b52ae4f333,2027-01-02T19:30:00Z,Davidson Wildcats,Dayton Flyers,pinnacle,spreads,home,-5.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,43a86cff0e52568723c063b52ae4f333,2027-01-02T19:30:00Z,Davidson Wildcats,Dayton Flyers,pinnacle,spreads,away,5.0,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,43a86cff0e52568723c063b52ae4f333,2027-01-02T19:30:00Z,Davidson Wildcats,Dayton Flyers,pinnacle,totals,over,139.0,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,43a86cff0e52568723c063b52ae4f333,2027-01-02T19:30:00Z,Davidson Wildcats,Dayton Flyers,pinnacle,totals,under,139.0,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cb42a92a5efce2a17859599bb1e7d286,2027-01-02T20:00:00Z,Central Michigan Chippewas,Toledo Rockets,pinnacle,h2h,home,,140,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cb42a92a5efce2a17859599bb1e7d286,2027-01-02T20:00:00Z,Central Michigan Chippewas,Toledo Rockets,pinnacle,h2h,away,,-167,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cb42a92a5efce2a17859599bb1e7d286,2027-01-02T20:00:00Z,Central Michigan Chippewas,Toledo Rockets,pinnacle,spreads,home,3.5,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cb42a92a5efce2a17859599bb1e7d286,2027-01-02T20:00:00Z,Central Michigan Chippewas,Toledo Rockets,pinnacle,spreads,away,-3.5,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cb42a92a5efce2a17859599bb1e7d286,2027-01-02T20:00:00Z,Central Michigan Chippewas,Toledo Rockets,pinnacle,totals,over,155.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cb42a92a5efce2a17859599bb1e7d286,2027-01-02T20:00:00Z,Central Michigan Chippewas,Toledo Rockets,pinnacle,totals,under,155.0,-118,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,3356b4e25003c55ff4b8f4cd2e2c35c5,2027-01-02T20:00:00Z,Georgia Southern Eagles,Southern Miss Golden Eagles,pinnacle,h2h,home,,-158,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,3356b4e25003c55ff4b8f4cd2e2c35c5,2027-01-02T20:00:00Z,Georgia Southern Eagles,Southern Miss Golden Eagles,pinnacle,h2h,away,,132,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,3356b4e25003c55ff4b8f4cd2e2c35c5,2027-01-02T20:00:00Z,Georgia Southern Eagles,Southern Miss Golden Eagles,pinnacle,spreads,home,-3.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,3356b4e25003c55ff4b8f4cd2e2c35c5,2027-01-02T20:00:00Z,Georgia Southern Eagles,Southern Miss Golden Eagles,pinnacle,spreads,away,3.0,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,3356b4e25003c55ff4b8f4cd2e2c35c5,2027-01-02T20:00:00Z,Georgia Southern Eagles,Southern Miss Golden Eagles,pinnacle,totals,over,159.5,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,3356b4e25003c55ff4b8f4cd2e2c35c5,2027-01-02T20:00:00Z,Georgia Southern Eagles,Southern Miss Golden Eagles,pinnacle,totals,under,159.5,-116,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7a21a9d39d03082657c11ad3cad0d315,2027-01-02T20:00:00Z,Valparaiso Beacons,Southern Illinois Salukis,pinnacle,h2h,away,,192,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7a21a9d39d03082657c11ad3cad0d315,2027-01-02T20:00:00Z,Valparaiso Beacons,Southern Illinois Salukis,pinnacle,h2h,home,,-234,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7a21a9d39d03082657c11ad3cad0d315,2027-01-02T20:00:00Z,Valparaiso Beacons,Southern Illinois Salukis,pinnacle,spreads,away,6.0,-117,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7a21a9d39d03082657c11ad3cad0d315,2027-01-02T20:00:00Z,Valparaiso Beacons,Southern Illinois Salukis,pinnacle,spreads,home,-6.0,-102,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7a21a9d39d03082657c11ad3cad0d315,2027-01-02T20:00:00Z,Valparaiso Beacons,Southern Illinois Salukis,pinnacle,totals,over,155.0,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,7a21a9d39d03082657c11ad3cad0d315,2027-01-02T20:00:00Z,Valparaiso Beacons,Southern Illinois Salukis,pinnacle,totals,under,155.0,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,eddc3ecf9aded7eb536550bbf5d8c081,2027-01-02T20:30:00Z,LSU Tigers,South Carolina Gamecocks,pinnacle,h2h,home,,-1007,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,eddc3ecf9aded7eb536550bbf5d8c081,2027-01-02T20:30:00Z,LSU Tigers,South Carolina Gamecocks,pinnacle,h2h,away,,650,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,eddc3ecf9aded7eb536550bbf5d8c081,2027-01-02T20:30:00Z,LSU Tigers,South Carolina Gamecocks,pinnacle,spreads,home,-13.0,101,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,eddc3ecf9aded7eb536550bbf5d8c081,2027-01-02T20:30:00Z,LSU Tigers,South Carolina Gamecocks,pinnacle,spreads,away,13.0,-120,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,eddc3ecf9aded7eb536550bbf5d8c081,2027-01-02T20:30:00Z,LSU Tigers,South Carolina Gamecocks,pinnacle,totals,over,149.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,eddc3ecf9aded7eb536550bbf5d8c081,2027-01-02T20:30:00Z,LSU Tigers,South Carolina Gamecocks,pinnacle,totals,under,149.5,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,87d77c9f6714e930e3b453e245a6a4a1,2027-01-02T20:30:00Z,Wake Forest Demon Deacons,Virginia Tech Hokies,pinnacle,h2h,away,,101,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,87d77c9f6714e930e3b453e245a6a4a1,2027-01-02T20:30:00Z,Wake Forest Demon Deacons,Virginia Tech Hokies,pinnacle,h2h,home,,-120,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,87d77c9f6714e930e3b453e245a6a4a1,2027-01-02T20:30:00Z,Wake Forest Demon Deacons,Virginia Tech Hokies,pinnacle,spreads,away,1.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,87d77c9f6714e930e3b453e245a6a4a1,2027-01-02T20:30:00Z,Wake Forest Demon Deacons,Virginia Tech Hokies,pinnacle,spreads,home,-1.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,87d77c9f6714e930e3b453e245a6a4a1,2027-01-02T20:30:00Z,Wake Forest Demon Deacons,Virginia Tech Hokies,pinnacle,totals,over,150.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,87d77c9f6714e930e3b453e245a6a4a1,2027-01-02T20:30:00Z,Wake Forest Demon Deacons,Virginia Tech Hokies,pinnacle,totals,under,150.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5748e2238abba91fd89f64d2ed943789,2027-01-02T20:45:00Z,Nebraska Cornhuskers,Michigan St Spartans,pinnacle,h2h,away,,141,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5748e2238abba91fd89f64d2ed943789,2027-01-02T20:45:00Z,Nebraska Cornhuskers,Michigan St Spartans,pinnacle,h2h,home,,-169,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5748e2238abba91fd89f64d2ed943789,2027-01-02T20:45:00Z,Nebraska Cornhuskers,Michigan St Spartans,pinnacle,spreads,away,4.0,-118,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5748e2238abba91fd89f64d2ed943789,2027-01-02T20:45:00Z,Nebraska Cornhuskers,Michigan St Spartans,pinnacle,spreads,home,-4.0,-101,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5748e2238abba91fd89f64d2ed943789,2027-01-02T20:45:00Z,Nebraska Cornhuskers,Michigan St Spartans,pinnacle,totals,over,150.0,-102,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,5748e2238abba91fd89f64d2ed943789,2027-01-02T20:45:00Z,Nebraska Cornhuskers,Michigan St Spartans,pinnacle,totals,under,150.0,-121,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9462bb29f21cdab13bebea22ef84f355,2027-01-02T21:00:00Z,Arkansas Razorbacks,Missouri Tigers,pinnacle,h2h,home,,-338,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9462bb29f21cdab13bebea22ef84f355,2027-01-02T21:00:00Z,Arkansas Razorbacks,Missouri Tigers,pinnacle,h2h,away,,269,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9462bb29f21cdab13bebea22ef84f355,2027-01-02T21:00:00Z,Arkansas Razorbacks,Missouri Tigers,pinnacle,spreads,home,-7.5,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9462bb29f21cdab13bebea22ef84f355,2027-01-02T21:00:00Z,Arkansas Razorbacks,Missouri Tigers,pinnacle,spreads,away,7.5,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9462bb29f21cdab13bebea22ef84f355,2027-01-02T21:00:00Z,Arkansas Razorbacks,Missouri Tigers,pinnacle,totals,over,152.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,9462bb29f21cdab13bebea22ef84f355,2027-01-02T21:00:00Z,Arkansas Razorbacks,Missouri Tigers,pinnacle,totals,under,152.0,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f8344c618f85ddf11ceeec6c23487848,2027-01-02T21:00:00Z,Marshall Thundering Herd,Arkansas St Red Wolves,pinnacle,h2h,away,,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f8344c618f85ddf11ceeec6c23487848,2027-01-02T21:00:00Z,Marshall Thundering Herd,Arkansas St Red Wolves,pinnacle,h2h,home,,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f8344c618f85ddf11ceeec6c23487848,2027-01-02T21:00:00Z,Marshall Thundering Herd,Arkansas St Red Wolves,pinnacle,spreads,away,-1.5,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f8344c618f85ddf11ceeec6c23487848,2027-01-02T21:00:00Z,Marshall Thundering Herd,Arkansas St Red Wolves,pinnacle,spreads,home,1.5,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f8344c618f85ddf11ceeec6c23487848,2027-01-02T21:00:00Z,Marshall Thundering Herd,Arkansas St Red Wolves,pinnacle,totals,over,169.0,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,f8344c618f85ddf11ceeec6c23487848,2027-01-02T21:00:00Z,Marshall Thundering Herd,Arkansas St Red Wolves,pinnacle,totals,under,169.0,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1fe7d025f68b899e68bafe98caa4b716,2027-01-02T21:00:00Z,Boston College Eagles,North Carolina Tar Heels,pinnacle,h2h,home,,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1fe7d025f68b899e68bafe98caa4b716,2027-01-02T21:00:00Z,Boston College Eagles,North Carolina Tar Heels,pinnacle,h2h,away,,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1fe7d025f68b899e68bafe98caa4b716,2027-01-02T21:00:00Z,Boston College Eagles,North Carolina Tar Heels,pinnacle,spreads,home,-1.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1fe7d025f68b899e68bafe98caa4b716,2027-01-02T21:00:00Z,Boston College Eagles,North Carolina Tar Heels,pinnacle,spreads,away,1.0,-114,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1fe7d025f68b899e68bafe98caa4b716,2027-01-02T21:00:00Z,Boston College Eagles,North Carolina Tar Heels,pinnacle,totals,over,144.5,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,1fe7d025f68b899e68bafe98caa4b716,2027-01-02T21:00:00Z,Boston College Eagles,North Carolina Tar Heels,pinnacle,totals,under,144.5,-120,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,fe8048f45c0310f3101015b0016a55f3,2027-01-02T21:00:00Z,Charleston Cougars,North Carolina A&T Aggies,pinnacle,h2h,home,,-794,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,fe8048f45c0310f3101015b0016a55f3,2027-01-02T21:00:00Z,Charleston Cougars,North Carolina A&T Aggies,pinnacle,h2h,away,,545,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,fe8048f45c0310f3101015b0016a55f3,2027-01-02T21:00:00Z,Charleston Cougars,North Carolina A&T Aggies,pinnacle,spreads,home,-12.0,-106,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,fe8048f45c0310f3101015b0016a55f3,2027-01-02T21:00:00Z,Charleston Cougars,North Carolina A&T Aggies,pinnacle,spreads,away,12.0,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,fe8048f45c0310f3101015b0016a55f3,2027-01-02T21:00:00Z,Charleston Cougars,North Carolina A&T Aggies,pinnacle,totals,over,157.0,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,fe8048f45c0310f3101015b0016a55f3,2027-01-02T21:00:00Z,Charleston Cougars,North Carolina A&T Aggies,pinnacle,totals,under,157.0,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8409556354a5692c7f3e24c857a6bdbe,2027-01-02T21:00:00Z,La Salle Explorers,Fordham Rams,pinnacle,h2h,away,,-209,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8409556354a5692c7f3e24c857a6bdbe,2027-01-02T21:00:00Z,La Salle Explorers,Fordham Rams,pinnacle,h2h,home,,173,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8409556354a5692c7f3e24c857a6bdbe,2027-01-02T21:00:00Z,La Salle Explorers,Fordham Rams,pinnacle,spreads,away,-5.0,100,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8409556354a5692c7f3e24c857a6bdbe,2027-01-02T21:00:00Z,La Salle Explorers,Fordham Rams,pinnacle,spreads,home,5.0,-119,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8409556354a5692c7f3e24c857a6bdbe,2027-01-02T21:00:00Z,La Salle Explorers,Fordham Rams,pinnacle,totals,over,146.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,8409556354a5692c7f3e24c857a6bdbe,2027-01-02T21:00:00Z,La Salle Explorers,Fordham Rams,pinnacle,totals,under,146.0,-118,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cce30d6272f8559cd2b4334939bb005f,2027-01-02T21:00:00Z,Furman Paladins,Tennessee Tech Golden Eagles,pinnacle,h2h,home,,-103,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cce30d6272f8559cd2b4334939bb005f,2027-01-02T21:00:00Z,Furman Paladins,Tennessee Tech Golden Eagles,pinnacle,h2h,away,,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cce30d6272f8559cd2b4334939bb005f,2027-01-02T21:00:00Z,Furman Paladins,Tennessee Tech Golden Eagles,pinnacle,spreads,home,1.0,-108,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cce30d6272f8559cd2b4334939bb005f,2027-01-02T21:00:00Z,Furman Paladins,Tennessee Tech Golden Eagles,pinnacle,spreads,away,-1.0,-110,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cce30d6272f8559cd2b4334939bb005f,2027-01-02T21:00:00Z,Furman Paladins,Tennessee Tech Golden Eagles,pinnacle,totals,over,172.0,-107,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,cce30d6272f8559cd2b4334939bb005f,2027-01-02T21:00:00Z,Furman Paladins,Tennessee Tech Golden Eagles,pinnacle,totals,under,172.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2365f5b3d396ce5c8b12ee4e0fd47c36,2027-01-02T21:00:00Z,Oklahoma Sooners,Kentucky Wildcats,pinnacle,h2h,away,,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2365f5b3d396ce5c8b12ee4e0fd47c36,2027-01-02T21:00:00Z,Oklahoma Sooners,Kentucky Wildcats,pinnacle,h2h,home,,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2365f5b3d396ce5c8b12ee4e0fd47c36,2027-01-02T21:00:00Z,Oklahoma Sooners,Kentucky Wildcats,pinnacle,spreads,away,-1.5,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2365f5b3d396ce5c8b12ee4e0fd47c36,2027-01-02T21:00:00Z,Oklahoma Sooners,Kentucky Wildcats,pinnacle,spreads,home,1.5,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2365f5b3d396ce5c8b12ee4e0fd47c36,2027-01-02T21:00:00Z,Oklahoma Sooners,Kentucky Wildcats,pinnacle,totals,over,143.0,-119,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2365f5b3d396ce5c8b12ee4e0fd47c36,2027-01-02T21:00:00Z,Oklahoma Sooners,Kentucky Wildcats,pinnacle,totals,under,143.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2bf5f163b152db34b4285b684e0bc5a1,2027-01-02T21:00:00Z,New Mexico St Aggies,Missouri St Bears,pinnacle,h2h,away,,420,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2bf5f163b152db34b4285b684e0bc5a1,2027-01-02T21:00:00Z,New Mexico St Aggies,Missouri St Bears,pinnacle,h2h,home,,-570,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2bf5f163b152db34b4285b684e0bc5a1,2027-01-02T21:00:00Z,New Mexico St Aggies,Missouri St Bears,pinnacle,spreads,away,10.0,-106,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2bf5f163b152db34b4285b684e0bc5a1,2027-01-02T21:00:00Z,New Mexico St Aggies,Missouri St Bears,pinnacle,spreads,home,-10.0,-112,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2bf5f163b152db34b4285b684e0bc5a1,2027-01-02T21:00:00Z,New Mexico St Aggies,Missouri St Bears,pinnacle,totals,over,136.5,-109,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,2bf5f163b152db34b4285b684e0bc5a1,2027-01-02T21:00:00Z,New Mexico St Aggies,Missouri St Bears,pinnacle,totals,under,136.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0c77b5646c774c6fc67f4f25781e0083,2027-01-02T21:00:00Z,Montana Grizzlies,Portland St Vikings,pinnacle,h2h,home,,-102,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0c77b5646c774c6fc67f4f25781e0083,2027-01-02T21:00:00Z,Montana Grizzlies,Portland St Vikings,pinnacle,h2h,away,,-116,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0c77b5646c774c6fc67f4f25781e0083,2027-01-02T21:00:00Z,Montana Grizzlies,Portland St Vikings,pinnacle,spreads,home,1.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0c77b5646c774c6fc67f4f25781e0083,2027-01-02T21:00:00Z,Montana Grizzlies,Portland St Vikings,pinnacle,spreads,away,-1.5,-105,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0c77b5646c774c6fc67f4f25781e0083,2027-01-02T21:00:00Z,Montana Grizzlies,Portland St Vikings,pinnacle,totals,over,147.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,0c77b5646c774c6fc67f4f25781e0083,2027-01-02T21:00:00Z,Montana Grizzlies,Portland St Vikings,pinnacle,totals,under,147.0,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,187130ec418704ee20464c2cd6610faf,2027-01-02T21:00:00Z,Saint Louis Billikens,St. Bonaventure Bonnies,pinnacle,h2h,home,,-575,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,187130ec418704ee20464c2cd6610faf,2027-01-02T21:00:00Z,Saint Louis Billikens,St. Bonaventure Bonnies,pinnacle,h2h,away,,423,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,187130ec418704ee20464c2cd6610faf,2027-01-02T21:00:00Z,Saint Louis Billikens,St. Bonaventure Bonnies,pinnacle,spreads,home,-10.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,187130ec418704ee20464c2cd6610faf,2027-01-02T21:00:00Z,Saint Louis Billikens,St. Bonaventure Bonnies,pinnacle,spreads,away,10.0,-104,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,187130ec418704ee20464c2cd6610faf,2027-01-02T21:00:00Z,Saint Louis Billikens,St. Bonaventure Bonnies,pinnacle,totals,over,152.5,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,187130ec418704ee20464c2cd6610faf,2027-01-02T21:00:00Z,Saint Louis Billikens,St. Bonaventure Bonnies,pinnacle,totals,under,152.5,-111,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,556a9716c939ffd1e78fe7b76cf1c805,2027-01-02T21:00:00Z,UCF Knights,Utah Utes,pinnacle,h2h,home,,-626,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,556a9716c939ffd1e78fe7b76cf1c805,2027-01-02T21:00:00Z,UCF Knights,Utah Utes,pinnacle,h2h,away,,453,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,556a9716c939ffd1e78fe7b76cf1c805,2027-01-02T21:00:00Z,UCF Knights,Utah Utes,pinnacle,spreads,home,-10.5,-113,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,556a9716c939ffd1e78fe7b76cf1c805,2027-01-02T21:00:00Z,UCF Knights,Utah Utes,pinnacle,spreads,away,10.5,-106,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,556a9716c939ffd1e78fe7b76cf1c805,2027-01-02T21:00:00Z,UCF Knights,Utah Utes,pinnacle,totals,over,149.0,-115,2027-01-02T01:37:05Z
+2027-01-02 01:37,cbb,556a9716c939ffd1e78fe7b76cf1c805,2027-01-02T21:00:00Z,UCF Knights,Utah Utes,pinnacle,totals,under,149.0,-107,2027-01-02T01:37:05Z
