@@ -105,3 +105,19 @@ def test_neutral_line_file():
     d = pd.read_csv(lines.ROOT / "data" / "cbb_neutral_lines.csv.gz", dtype={"game_id": str})
     assert d.game_id.is_unique and d.spread.notna().all() and d.spread.abs().max() < 60
     assert set(d.book) == {"pinnacle", "us_median"} and set(d.season) == set(range(2021, 2027))
+
+
+def test_a_zero_projection_picks_nobody_and_a_moved_game_is_graded_once(tmp_path, monkeypatch):
+    """L29 (Jan 2, 2027): a margin of 0.0 or -0.0 has no straight-up grade; a game on two nights counts on the last."""
+    import json
+    for zero in (0.0, -0.0):
+        g = archive.grade_game({"margin": zero, "mkt_spread": 1.5}, 74, 70)
+        assert g["su"] is None and g["ats"] == "L"
+    monkeypatch.setattr(archive, "ROOT", tmp_path)
+    (tmp_path / "cbb").mkdir()
+    game = {"id": "9", "home": "A", "away": "B", "margin": 3.0, "mkt_spread": 1.0}
+    for night in ("2026-12-01", "2026-12-05"):
+        (tmp_path / "cbb" / f"{night}.json").write_text(json.dumps({"date": night, "games": {"9": dict(game, date=night)}}))
+    idx = archive.grade("cbb", pd.DataFrame([{"game_id": "9", "home": "A", "away": "B", "pts_h": 80, "pts_a": 70}]), "2026-10-01")
+    assert idx["season"]["graded"] == 1 and idx["season"]["su"]["w"] == 1
+    assert [n["date"] for n in idx["nights"] if n["graded"]] == ["2026-12-05"]

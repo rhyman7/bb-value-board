@@ -1,0 +1,9 @@
+{
+ "files": [
+  "docs/archive/cbb/2026-11-24.json",
+  "docs/archive/cbb/2026-12-19.json",
+  "docs/archive/nba/2026-12-18.json"
+ ],
+ "decision": "claude/fix-decisions.md, L29 (Ryan, Jan 2, 2027): a projection of exactly 0.0 picked nobody, so its straight-up loss comes off (1 NBA game, 3 college games). Nothing else in the files changes.",
+ "date": "2027-01-02"
+}
