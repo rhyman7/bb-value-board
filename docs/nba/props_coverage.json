@@ -1,5 +1,5 @@
 {
- "written": "2027-01-02T00:37:07Z",
+ "written": "2027-01-02T01:07:08Z",
  "rules": {
   "missing_minutes_before_tip": 90
  },
@@ -59,8 +59,8 @@
    "players_with_lines": 12,
    "pretip_read": "2027-01-01T22:07:00Z",
    "picks": 21,
-   "picks_closed": 0,
-   "close_read": null
+   "picks_closed": 21,
+   "close_read": "2027-01-02T01:07:01Z"
   },
   {
    "id": "401910240",
