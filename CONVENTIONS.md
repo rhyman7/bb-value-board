@@ -196,7 +196,8 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   need live prices and are not rebuilt; their blend can be redone from the model chance. College
   has no player prop lines.
 - **Where:** `scripts/shadow_columns.py`, run by the **Shadow columns** Action (`shadow-columns.yml`)
-  after each successful **Update NBA and college boards** run. The first build records the downloads
+  after each successful **Update NBA and college boards** run (from Jan 2, 2027 a build the Watchdog started too;
+  see "An Action that follows the board build"). The first build records the downloads
   and the rest replay them (`scripts/reach_net.py`); no Odds API key, no credits. It commits only to
   the **`shadow-log` branch**: `<league>/<year>_w<WW>.csv.gz` by ISO week of the run, `runs.csv`,
   `runs_columns.csv`. It never writes `docs/` or `main`, and a red run never stops a board.
@@ -459,6 +460,12 @@ never count in a player's or a team's numbers.
   Circa log for 24, while games are near (the Circa log hides its own errors, and a gap can't be filled in later).
   `tests/test_quiet_alerts.py`. The rules are in `scripts/fail_streaks.py`, the same file in both board repos, so change both together;
   `tests/test_fail_streaks.py`.
+- **An Action that follows the board build (Outstanding tracker L25, Jan 2, 2027).** GitHub sends no `workflow_run`
+  event for a build started with the Actions token, which is every build the Watchdog or the props backstop
+  starts. From Dec 6 to Jan 1 none of those 80 builds was followed by the matchup PDFs or the shadow columns, so
+  the PDFs could be a day old until evening. `update-nba.yml` now starts both itself after such a build
+  (`github.actor == 'github-actions[bot]'`); any other build starts them by the event, so neither runs twice. A new
+  Action meant to run after a build needs adding to that step too. `tests/test_after_build.py`.
 - **The pre-tip loop runs whenever a game is near, not only in the evening (fix C5; corrected by
   fix H20, Dec 14, 2026).** C5 started it after any successful build, but GitHub sends no
   `workflow_run` event for a build the Watchdog started (the Actions token). So from Dec 5 to Dec 14

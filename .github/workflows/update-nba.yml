@@ -19,7 +19,7 @@ on:
 
 permissions:
   contents: write
-  actions: write    # the gate lists recent runs; the last step starts the Watchdog if it has died (F17)
+  actions: write    # the gate lists recent runs; the last steps start the PDFs and shadow columns (L25) and a dead Watchdog (F17)
 
 concurrency:
   group: update-nba
@@ -125,6 +125,21 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Start the PDFs and the shadow columns
+        # Outstanding tracker L25 (Jan 2, 2027; review findings BB-06, BB-14): GitHub sends no workflow_run event
+        # for a build started with the Actions token (the Watchdog, the props backstop), so matchup-report.yml
+        # and shadow-columns.yml never ran after one (80 of 80 builds, Dec 6 to Jan 1). Every other build
+        # still starts them by that event, so they are started here only for the token's. Never fails this run.
+        if: ${{ success() && github.actor == 'github-actions[bot]' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for w in matchup-report.yml shadow-columns.yml; do
+            ok=0
+            for i in 1 2 3; do gh workflow run "$w" --ref main && { ok=1; break; }; sleep 10; done
+            [ "$ok" = 1 ] && echo "started $w" || echo "::warning::could not start $w after this build"
+          done
       - name: Start the Watchdog if it has died
         # second review F17: it can't restart itself (scripts/watchdog_alive.py). Never fails this run.
         if: always()
