@@ -6,7 +6,8 @@ name: Shadow columns
 # margins and totals, win chances, player projections, NBA prop chances and tonight's prop picks,
 # for games not yet tipped. The rechecks read them with scripts/shadow_read.py.
 #
-# Runs after each successful board update. Apart from the board builds on purpose: it never
+# Runs after each successful board update. A build the Watchdog started sends no workflow_run event, so
+# update-nba.yml starts this one itself (Outstanding tracker L25, Jan 2, 2027). Apart from the board builds on purpose: it never
 # writes docs/ or main, and a red run never stops a board. It commits only to the shadow-log
 # branch. The builds record their downloads once and replay them (scripts/reach_net.py), and
 # ODDS_API_KEY is not set here: no credits.

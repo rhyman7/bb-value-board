@@ -1,7 +1,8 @@
 name: Matchup report PDFs
 
 # Builds tonight's NBA and college matchup report PDFs after each board update, so they use the
-# latest projections, injuries and (on the late-afternoon run) prop lines.
+# latest projections, injuries and (on the late-afternoon run) prop lines. A build the Watchdog started
+# sends no workflow_run event, so update-nba.yml starts this one itself (Outstanding tracker L25, Jan 2, 2027).
 on:
   workflow_run:
     workflows: ["Update NBA and college boards"]
