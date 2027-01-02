@@ -14,7 +14,8 @@ provisional changes, betting and build rules). This file is the long record.
    adjusted for opponents and home court. This season's games are weighted by recency (45-day
    half-life); last season's count 35% and fade as this season fills in. Same engine as the
    football boards' EPA ratings.
-2. **Schedule spots** (`nbamodel/data.py`): days of rest (back-to-backs), and games in the last 7 days.
+2. **Schedule spots** (`nbamodel/data.py`): days of rest (back-to-backs), and games in the last 7 days
+   (for a later day's card, games still to be played before then count in both).
 3. **Missing players** (`nbamodel/availability.py`): each team's regulars who don't play, valued by
    their minutes times their production per minute above replacement (Hollinger's Game Score,
    shrunk toward replacement). The backtest knows who played; the live board reads ESPN's injury

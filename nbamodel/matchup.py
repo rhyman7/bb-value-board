@@ -1,7 +1,8 @@
 """NBA matchup grades: how tonight's opponent treats players like him, as a % against his normal.
 
-Display only. Shown beside the model's projections, never inside them, until the pre-set test in
-CFB/NFL Model project doc `claude/plan-nba-matchup-grades-2026-11-30.md` says otherwise.
+Shown beside the model's projections. Points and rebounds projections also take a small share of the
+grade (`APPLY`, grade ** 0.15) since Nov 30, 2026; assists and threes are display only.
+Plan: CFB/NFL Model project doc `claude/plan-nba-matchup-grades-2026-11-30.md`.
 
 For player P, stat S, opponent D (only games before tonight):
   pos     every player-game against D at P's position group (G, F, C): actual / normal, where normal
@@ -267,7 +268,8 @@ def build(season, games, out_ids, abbr, today, kit=None, st=None, proj=None):
     return {"generatedAt": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"), "date": today,
             "spread": spread, "zones": zones, "plays": plays, "applied": kit.apply, "factors": factors, "players": out_players, "cards": cards, "defence": allow,
             "n_teams": len(allow),
-            "note": "Display only: not in the model's projections. Not proven until the pre-set test passes."}
+            "note": ("A small share (grade ** 0.15) of the points and rebounds grades is in the model's projections. Assists and threes are display only. Not proven."
+                     if kit.apply else "Display only: not in the model's projections. Not proven until the pre-set test passes.")}
 
 
 STAT_COLS = {"pts": "points", "fgm": "field_goals_made", "fga": "field_goals_attempted", "3pm": "three_point_field_goals_made",

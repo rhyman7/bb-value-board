@@ -115,6 +115,16 @@ def upcoming(season, today):
     return s
 
 
+def games_last_7(played, sched, tid, day) -> int:
+    """Games team `tid` plays in the 6 days before `day`: the ones played, and the ones still on the
+    schedule before then, as the rest days count them (Outstanding tracker L23, review finding BB-02,
+    Jan 2, 2027; before, a later day's card left out the games in between). A day counts once."""
+    day = pd.Timestamp(day)
+    mine = lambda d: (d.home_id.astype(int) == tid) | (d.away_id.astype(int) == tid)
+    days = {pd.Timestamp(d).normalize() for d in played[mine(played)].date} | {pd.Timestamp(d) for d in sched[mine(sched)].day}
+    return sum(0 < (day - d).days <= 6 for d in days)
+
+
 def injury_returns() -> dict:
     """{athlete_id: date} ESPN expects each listed player back, from the list injuries() last read."""
     return dict(injuryreport.LAST_RETURNS)
@@ -297,8 +307,7 @@ def run(do_backtest: bool = False):
                 return 4
             return int(min(4, max(0, (gday - max(prev)).days - 1)))
         def g7(tid):
-            ds = [d for d in this[(this.home_id == tid) | (this.away_id == tid)].date if 0 < (gday - d).days <= 6]
-            return len(ds)
+            return games_last_7(this, sched, tid, x.day)
         rh, ra = R.get(hid, (0, 0, 0)), R.get(aid, (0, 0, 0))
         og = outs.get(str(x.game_id)) or {"out": inj, "started": [], "later": False}
         ok = frozenset(og["out"] or {})

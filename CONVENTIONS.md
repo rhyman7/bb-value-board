@@ -331,6 +331,11 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
 - **The matchup grade scales only the games it was built for** (today's): `matchup.apply(proj, feed,
   game_ids)` touches only those games' projections. The factors are keyed by player, so until Dec 14,
   2026 a player's later-day projections took today's opponent's grade too (fix H23, finding bb F-02).
+- **The NBA grade is in two projections, and every page says so** (Outstanding tracker L23, finding BB-04, Jan 2,
+  2027): points and rebounds take grade ** 0.15 (`matchup.APPLY`), assists and threes none. If `APPLY` changes,
+  change the two notes in `docs/nba/matchups.html` and the feed's `note` in `nbamodel/matchup.py` with it.
+- **"Games in the last 7 days" counts games still to play** (`pipeline.games_last_7`, L23, finding BB-02, Jan 2, 2027),
+  as the rest days do, so a card two days out counts tonight's game and tomorrow's.
 - **College matchup grades are display only** (`cbbmodel/matchup.py`, `docs/cbb/matchups.html`; Ryan
   approved the mockup Dec 16, 2026). Same method and code as the NBA's (`nbamodel/matchup.Kit` holds what
   differs): two position groups (guards; forwards and centers), Division I games only, no shot zones or
