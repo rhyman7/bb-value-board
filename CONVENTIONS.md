@@ -551,7 +551,8 @@ never count in a player's or a team's numbers.
     `docs/players/*_log.csv` by game): the build's rows per key, except keys only the loop changed
     since the base, which keep the loop's. Replaced rows never come back.
   - **build**, files rebuilt whole (`docs/feed/nba.json`, `docs/nba/sharp.json`, `prop_picks.json`,
-    `props_coverage.json`): the build's copy.
+    `props_coverage.json`) or written by the build only (`nba_prop_results.csv`, `nba_sharp_results.csv`, F34): the
+    build's copy.
   Merged files keep their bytes, line endings included (the Circa logs end lines with `\r\n`; fix
   H19b). A file with no rule takes the build's copy and the script names it. A new file either one writes
   goes in `RULES` and in the loop's `FILES` list in `pretip.yml` (a test checks every `FILES` entry
@@ -610,13 +611,25 @@ the same pull request when a piece or its backup changes.
     final. In Past nights a game's numbers are final once it has tipped (3 hours' grace for a run under way),
     and its grade once given.
   - **Consistency** (`CHECKS`): one pick per night, game, player, stat and side; every close has a pick; the
-    straight-up and spread grades follow from the final score.
+    straight-up and spread grades follow from the final score; a stored prop or sharp-price grade (below) has its
+    pick, fits the stat or the margin, and pays its price.
+  - **Flags** (`FLAGS`; Outstanding tracker F34, Jan 2, 2027): a prop pick graded with no close row, or a sharp-price
+    flag graded with no Pinnacle close, from the night of Jan 1, 2027. A flag never stops a push: it is a warning in
+    the run that adds it and one phone alert from the Watchdog (`watchdog.no_close_alerts`), 3 hours after the
+    grading. A close row with a blank Pinnacle price is normal (about half the picks).
   - A problem the commit adds stops the push; one already on `main` only warns (4 closes of Dec 5 with no pick,
     from before fix H20). A stopped build ends red. The loop drops that run's rows, goes on, and ends red.
   - **An approved correction** adds `data/corrections/<name>.json` in the same commit, with `files` (the exact
     paths it rewrites), `decision` and `date`. It covers only those files, only in that commit.
   - A new log gets a line in `RECORDS` in the same pull request. `records_check.py` is the same file in
-    rhyman7/fb-value-board: change both.
+    rhyman7/fb-value-board, prop-ladder, nfl and cfb: change all five.
+- **Stored NBA grades (F34, Jan 2, 2027; `nbamodel/gradelog.py`).** The prop picks and the sharp-price spreads are
+  graded afresh from the box scores on every build; each grade is now also kept, in `docs/lines/nba_prop_results.csv`
+  (one row per pick, at its logged price) and `nba_sharp_results.csv` (`record` first = the game's first flag at any
+  book, mine = the first at Ryan's books). Only the board build writes them, never the pre-tip loop. A grade that later
+  comes out differently (a stat correction) is added as a new row; the old one stays and the newest is the grade. The
+  pages work their records out as before, so no shown number comes from these files. The first build after the merge
+  stored the whole season in one go, so those rows share one `graded_at`.
 - **Built files under `docs/` are rewritten by the builds.** Change the code or the page scripts,
   not the built JSON.
 - **Research scripts live in `experiments/`** and never change a board. A look-back over the stored

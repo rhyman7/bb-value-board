@@ -1,12 +1,13 @@
-"""Records integrity check (review item N9, Dec 23, 2026). The same file in rhyman7/fb-value-board and
-rhyman7/bb-value-board; what each repo checks is in its scripts/records_rules.py.
+"""Records integrity check (review item N9, Dec 23, 2026). The same file in rhyman7/fb-value-board,
+bb-value-board, prop-ladder, nfl and cfb (the last three from Outstanding tracker F34, Jan 2, 2027); what
+each repo checks is in its scripts/records_rules.py.
 
 Every board build runs it right before it pushes, comparing the commit it is about to push with main:
 
     python scripts/records_check.py                      # HEAD against origin/main
     python scripts/records_check.py --base A --head B    # any two commits
 
-Two kinds of check:
+Three kinds of check:
 
 1. Rewrites. A record row that is on main must still be there, with the same values. Fails on a row
    changed or deleted, a column dropped or a file removed. Adding rows, or a new column, is fine, and so is the same
@@ -18,6 +19,8 @@ Two kinds of check:
 2. Consistency. No duplicate ids, every result has a pick, units match the price, and W/L/P matches the
    score. A problem the commit adds fails. One already on main is reported as a warning and never stops
    a build, so an old bad row can't freeze a board.
+3. Flags (F34). A record that is right but incomplete, such as a graded bet with no closing price. Each new
+   one is a warning in the run and never stops a push; the Watchdog sends it to the phone (flags_between).
 
 Exit code 1 means: don't push. Standard library and git only.
 """
@@ -120,6 +123,13 @@ def csv_rewrites(old: str, new: str, frozen=None) -> list[str]:
     return out
 
 
+def by_path(rule):
+    """Marks a JSON rule that also needs the file's path (a daily file whose date is only in its name):
+    rule(doc, now, path)."""
+    rule.by_path = True
+    return rule
+
+
 def json_rewrites(old: dict, new: dict, frozen) -> list[str]:
     """frozen(doc) -> {name: value}, the parts of a JSON record that may no longer change."""
     a, b = frozen(old), frozen(new)
@@ -152,7 +162,7 @@ def rewrites(base: Tree, head: Tree, diff: dict, records: list, now: dt.datetime
         elif kind == "csv":
             found = csv_rewrites(base.text(path), head.text(path), frozen and (lambda r: frozen(r, now)))
         else:
-            found = json_rewrites(base.json(path), head.json(path), lambda d: frozen(d, now))
+            found = json_rewrites(base.json(path), head.json(path), lambda d: frozen(d, now, path) if getattr(frozen, "by_path", False) else frozen(d, now))
         if found and path in ok:
             notes.append(f"{path}: {len(found)} approved change(s), {ok[path]}")
         elif found:
@@ -178,7 +188,31 @@ def run(base_ref: str, head_ref: str, rules, root: Path = ROOT, now: dt.datetime
         if len(found) > len(new):
             known = [x for x in found if x in old]
             notes.append(f"{name}: {len(known)} problem(s) already on main, e.g. {known[0]}")
+    for name, flag in getattr(rules, "FLAGS", []):
+        found = _try_flag(flag, head)
+        if found:
+            old = {x for _, x in _try_flag(flag, base)}
+            notes += [f"{name}: {x}" for _, x in found if x not in old]
     return bad, notes
+
+
+def flags_between(rules, since: dt.datetime, until: dt.datetime, tree: Tree | None = None) -> list[str]:
+    """The flags whose time falls in (since, until], for the Watchdog. A flag is (time graded, text); a time
+    with no zone is UTC."""
+    out = []
+    for name, flag in getattr(rules, "FLAGS", []):
+        for at, text in flag(tree or Tree("HEAD")):
+            t = dt.datetime.fromisoformat(at)
+            if since < (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)) <= until:
+                out.append(f"{name}: {text}")
+    return out
+
+
+def _try_flag(flag, tree: Tree) -> list[tuple[str, str]]:
+    try:
+        return flag(tree)
+    except Exception as e:                                                       # noqa: BLE001
+        return [("", f"could not be read: {type(e).__name__}: {str(e)[:150]}")]
 
 
 def _try(check, tree: Tree) -> list[str]:

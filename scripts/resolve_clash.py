@@ -57,6 +57,7 @@ RULES = [
     (r"^docs/lines/nba_prop_closes\.csv$", "union", None),             # nbamodel/prop_close.py, appends (loop only)
     (r"^docs/lines/api_usage/[a-z0-9-]+_\d{4}-\d{2}\.csv$", "union", None),  # oddsapi/client.py credit log, appends (B7)
     (r"^docs/lines/nba_prop_picks\.csv$", "keyed", ("date", "game_id")),   # proppicks.log replaces a game's picks
+    (r"^docs/lines/nba_(prop|sharp)_results\.csv$", "build", None),        # nbamodel/gradelog.py, written by the build only (F34)
     (r"^docs/players/[a-z]+_log\.csv$", "keyed", ("game_id",)),            # players.log replaces a game's rows
     (r"^docs/nba/sharp\.json$", "build", None),
     (r"^docs/nba/prop_picks\.json$", "build", None),

@@ -257,8 +257,9 @@ def _record_my_price(x: pd.DataFrame) -> dict:
     return r
 
 
-def grade(season, day, tonight):
-    """Grade logged picks against the box scores; write tonight's list and the record."""
+def grade(season, day, tonight, store=False):
+    """Grade logged picks against the box scores; write tonight's list and the record. store: also keep each
+    grade as a row (nbamodel/gradelog.py); the board build only, so the pre-tip loop never writes the file."""
     # tonight's rows come back from the CSV, where a pick with no DraftKings or FanDuel price has
     # blanks: blanks become null, or the strict JSON write below would fail and drop the whole file
     tonight = [{k: (None if isinstance(v, float) and np.isnan(v) else v) for k, v in r.items()} for r in tonight]
@@ -282,6 +283,12 @@ def grade(season, day, tonight):
         if len(m):
             m["res"] = np.where(m.side == "over", np.sign(m.actual - m.line), np.sign(m.line - m.actual))
             m["profit"] = np.where(m.res > 0, m.price.map(_dec) - 1, np.where(m.res < 0, -1.0, 0.0))
+            if store:                            # F34 (Jan 2, 2027); never stops the record
+                try:
+                    from . import gradelog
+                    print(f"prop grades stored: {gradelog.props(m, LOG.parent)} new")
+                except Exception as e:
+                    print("prop grades not stored:", repr(e))
             last = m.date.max()
             mine = books.mine_mask(m.book, m.date)        # his books as of each pick's own day (F19)
             out["record"] = {"season": _record(m), "last_night": _record(m[m.date == last]), "last_night_date": last,

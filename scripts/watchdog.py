@@ -345,6 +345,18 @@ def coverage_alerts(cov: dict | None, since: datetime, now: datetime) -> list[st
     return out
 
 
+FLAG_LAG_H = 3
+
+
+def no_close_alerts(since: datetime, now: datetime) -> list[str]:
+    """Bets graded with no closing price (Outstanding tracker F34, Jan 2, 2027), once each: FLAGS in
+    scripts/records_rules.py. Read FLAG_LAG_H late, because a grade reaches main some time after its build stamps it."""
+    import records_check
+    import records_rules
+    lag = timedelta(hours=FLAG_LAG_H)
+    return records_check.flags_between(records_rules, since - lag, now - lag)
+
+
 def previous_check(now: datetime) -> datetime:
     """When the previous Watchdog run started (at most 6 hours back); an hour ago if unknown."""
     try:
@@ -481,6 +493,13 @@ def main() -> int:
     except Exception as e:                        # the check must never stop the Watchdog
         alerts = []
         print(f"Prop coverage: could not be checked ({str(e)[:120]}).")
+    try:                                          # F34, Jan 2, 2027
+        blank = no_close_alerts(since, now)
+        alerts += blank
+        if not blank:
+            print("Graded with no closing price: none new.")
+    except Exception as e:
+        print(f"Graded with no closing price: could not be checked ({str(e)[:120]}).")
     stuck = failing_alerts(since, now)            # Dec 22, 2026
     alerts += stuck
     if not stuck:

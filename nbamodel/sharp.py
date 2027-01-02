@@ -186,16 +186,23 @@ def grade(season, pretip_log):
     res = data.games(season)[["game_id", "margin"]].assign(game_id=lambda d: d.game_id.astype(str))
     first = lg.drop_duplicates("game_id", keep="first")
     closes = pin_closes()
-    rec = _record(first, res, pretip_log, closes)
+    kept = {"first": []}                          # the graded flags, kept as rows (F34, nbamodel/gradelog.py)
+    rec = _record(first, res, pretip_log, closes, kept["first"])
     if rec:
         # where Ryan bets (fix H22): the first flag at DraftKings/FanDuel/Kalshi in each game, and the
         # games flagged only at other books; together they cover every graded game once
         at_mine = lg[books.mine_mask(lg.book, lg.fetched_at)].drop_duplicates("game_id", keep="first")   # as of each flag's day (F19)
         other = first[~first.game_id.isin(at_mine.game_id)]
-        rec["by_books"] = {"mine": _record(at_mine, res, pretip_log, closes), "other": _record(other, res, pretip_log, closes)}
+        kept["mine"] = []
+        rec["by_books"] = {"mine": _record(at_mine, res, pretip_log, closes, kept["mine"]), "other": _record(other, res, pretip_log, closes)}
     out["record"] = rec
     out["status"], out["release"] = release(rec)
     OUT.write_text(json.dumps(out, indent=1, default=float))
+    try:
+        from . import gradelog
+        print(f"sharp grades stored: {gradelog.sharp({k: v[0] for k, v in kept.items() if v}, LOG.parent)} new")
+    except Exception as e:                        # never stops the record
+        print("sharp grades not stored:", repr(e))
     return out
 
 
@@ -252,8 +259,9 @@ def release(rec):
     return ("bets" if ok else "tracked"), {"n": n, "mean": mean, "se": se, "need": RELEASE_N}
 
 
-def _record(first, res, pretip_log, closes=None):
-    """W-L-P, units, return and closing-line value for one flag per game (first: the flags to grade)."""
+def _record(first, res, pretip_log, closes=None, keep=None):
+    """W-L-P, units, return and closing-line value for one flag per game (first: the flags to grade).
+    keep: a list that gets the graded flags themselves, one row each (F34)."""
     x = first.merge(res, on="game_id")
     rec = None
     if len(x):
@@ -274,8 +282,11 @@ def _record(first, res, pretip_log, closes=None):
                 rec["beat_close_pct"] = round(100 * float(np.mean(clv > 0)), 1)
         if closes is not None:
             v = close_value(x, closes)
+            x["clv_pin"] = v
             v = 100 * v[~np.isnan(v)]
             rec["clv_pin"] = {"n": int(len(v)), "mean": round(float(v.mean()), 2) if len(v) else None,
                               "se": round(float(v.std(ddof=1) / len(v) ** 0.5), 2) if len(v) > 1 else None,
                               "beat_pct": round(100 * float((v > 0).mean()), 1) if len(v) else None}
+        if keep is not None:
+            keep.append(x)
     return rec
