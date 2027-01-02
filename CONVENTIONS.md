@@ -343,6 +343,11 @@ games nobody had seen when it was decided. Same design as rhyman7/fb-value-board
   test for college says so. The page says "Never tested for college". A change to the NBA grade
   method changes college too; check both pages.
 
+- **The college matchup PDF reads two position groups** (Outstanding tracker L24, Jan 2, 2027; Ryan's OK): the college
+  dashboard ranks defense against guards, and against forwards and centers together, because ESPN lists few college
+  centers. `reports/matchup_pdf.player_spots` reads a center as a forward when the dashboard has no center row, and
+  says "forwards and centers". The NBA keeps three groups.
+
 - **College market-implied ratings are switched off (`cbbmodel/market.MARKET_RATINGS`, review item I21, Dec 22, 2026).**
   They passed the pre-set test, but going live is Ryan's decision after the Apr 19, 2027 rechecks. Until then only
   the shadow column builds them. `data/cbb_11am_lines.csv.gz` (each game's 11 AM consensus home margin, 2020-21 to
