@@ -116,9 +116,10 @@ def _res(a, b):
 
 
 def grade_game(g, pts_h, pts_a, league=None):
+    """su is None when the model's margin is exactly 0.0: it picked nobody (L29, Ryan, Jan 2, 2027)."""
     margin, total = pts_h - pts_a, pts_h + pts_a
     g["final"] = {"home": int(pts_h), "away": int(pts_a)}
-    g["su"] = None if margin == 0 or g.get("margin") is None else ("W" if np.sign(margin) == np.sign(g["margin"]) else "L")
+    g["su"] = None if margin == 0 or not g.get("margin") else ("W" if np.sign(margin) == np.sign(g["margin"]) else "L")
     sp, tot = g.get("mkt_spread"), g.get("mkt_total")
     g["ats"] = _res(margin - sp, g["margin"] - sp) if sp is not None and g.get("margin") is not None else None
     cut = OU_GRADED_THROUGH.get(league)
@@ -160,13 +161,18 @@ def grade(league, results, season_start: str):
         return None
     fin = {str(r.game_id): (int(r.pts_h), int(r.pts_a), getattr(r, "home", None), getattr(r, "away", None)) for r in results.itertuples()}
     nights, season = [], []
+    # a game moved to another day keeps its id and is frozen again that day: only the last night it is on is graded (L29)
+    last = {}
+    for p in sorted(d.glob("????-??-??.json")):
+        for gid in (_read(p) or {}).get("games", {}):
+            last[gid] = p.name
     for p in sorted(d.glob("????-??-??.json")):
         night = _read(p)
         if not night:
             continue
         changed = False
         for gid, g in night["games"].items():
-            if not g.get("final") and gid in fin:
+            if not g.get("final") and gid in fin and last[gid] == p.name:
                 grade_game(g, *points_for(g, *fin[gid]), league=league)
                 changed = True
         if changed:

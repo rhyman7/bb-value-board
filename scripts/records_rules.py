@@ -72,7 +72,7 @@ def nights(t) -> list[str]:
                 continue
             m, sp = fin["home"] - fin["away"], g.get("mkt_spread")
             mod = g.get("margin")
-            su = None if m == 0 or mod is None else "W" if _sign(m) == _sign(mod) else "L"
+            su = None if m == 0 or not mod else "W" if _sign(m) == _sign(mod) else "L"
             ats = None
             if sp is not None and mod is not None and mod != sp:
                 s = _sign(m - sp) * _sign(mod - sp)

@@ -391,6 +391,10 @@ never count in a player's or a team's numbers.
   theirs from `data/refs/cbb_line_homes.csv`, read once from the feeds published at the time (5,398 of 5,401
   rows). Read the log through `lines.read`: it puts every row of a game on one team's side.
 - **Past nights** put the final on the team, whichever way the results list the game (`archive.points_for`).
+- **Past nights, two grading rules (Outstanding tracker L29, Ryan, Jan 2, 2027).** A model margin of exactly 0.0 picked
+  nobody, so that game has no straight-up grade (spread and total grades are unaffected); four were corrected once
+  (1 NBA, 3 college; `data/corrections/l29-zero-projections.json`). A game moved to another day keeps its id and sits
+  on both nights: only the last night it is on is graded.
 - **The shadow log has no team in its keys.** A recheck that scores a logged college margin against a final takes
   the home team from the game's Past nights file (`docs/archive/cbb/`), which is frozen from the same board.
 - Found on college games to Dec 29, 2026: 41 of 1,303 graded games had the final on the wrong team, and 8 games
