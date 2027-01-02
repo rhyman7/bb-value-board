@@ -443,7 +443,7 @@ def run(do_backtest: bool = False):
             if proppicks.LOG.exists():
                 lp = pd.read_csv(proppicks.LOG, dtype={"game_id": str})
                 tonight = lp[lp.date == today.isoformat()].sort_values("edge", ascending=False).to_dict("records")
-            proppicks.grade(season, today, tonight)
+            proppicks.grade(season, today, tonight, store=True)
         except Exception as e:
             print("prop picks failed:", repr(e))
     except Exception as e:  # the board still goes out without them
