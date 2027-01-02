@@ -248,7 +248,7 @@ function playerView(id) {
       <p>${verdict}</p>
       <div class="cols"><div><h3>What helps him</h3><ul>${helps.map(x => `<li>${esc(x)}</li>`).join("") || "<li>Nothing stands out.</li>"}</ul></div>
       <div><h3>What could go wrong</h3><ul>${hurts.map(x => `<li>${esc(x)}</li>`).join("") || "<li>Nothing stands out.</li>"}</ul></div></div>
-      <p class="note">A plain summary of the numbers on this page, not a new model and not a bet. The grade is not in the model's projection and has not been tested against the line yet.</p></section>
+      <p class="note">A plain summary of the numbers on this page, not a new model and not a bet. A small share of the points and rebounds grades is already in the model's projection; the assists and threes grades are not.</p></section>
     <section class="panel"><div class="ph"><h2>Where tonight lands</h2><span>model ${s.proj.toFixed(1)} · season ${s.avg ?? "–"}</span></div>
       <p style="margin:0 0 6px"><b style="font-size:22px;font-family:var(--narrow)">${s.rung}+ in ${Math.round(s.p_rung*100)}%</b> <span class="lab" style="display:inline">of his nights, if he plays${s.approx ? " (PRA treats the three stats as separate, so this is approximate)" : ""}</span></p>
       <div class="fig"><svg id="chart" role="img" aria-label="Chance of each ${ST[pstat]} total tonight"></svg></div>
